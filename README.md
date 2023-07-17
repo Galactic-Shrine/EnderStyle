@@ -1,2 +1,2 @@
-# Shrine-Framework-Css
-The HTML, CSS and JavaScript framework for developing responsive projects on the web.
+# EnderFramework Js&Css
+The HTML, CSS and JavaScript part of the framework for developing responsive web projects.
