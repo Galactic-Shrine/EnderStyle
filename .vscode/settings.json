@@ -1,0 +1,57 @@
+{
+  "editor.minimap.scale": 2,
+  "editor.minimap.sectionHeaderFontSize": 15,
+  "editor.minimap.size": "proportional",
+  "editor.inlineSuggest.suppressSuggestions": false,
+  "editor.suggest.localityBonus": true,
+  "editor.suggest.preview": false,
+  "php-docblocker.alignParams": true,
+  "php-docblocker.alignReturn": true,
+  "php-docblocker.qualifyClassNames": true,
+  "php-docblocker.returnGap": true,
+  "php-docblocker.useShortNames": true,
+  "php-docblocker.author": {
+    "name": "Galactic-Shrine",
+    "email": "Support@Galactic-Shrine.com"
+  },
+  "material-icon-theme.activeIconPack": "angular",
+  "material-icon-theme.folders.color": "#ef5350",
+  "workbench.iconTheme": "material-icon-theme",
+  "php.version": "8.5",
+  "liveSassCompile.settings.formats": [
+    // This is the default.
+    {
+        "format": "expanded",
+        "extensionName": ".css",
+
+        // null for all three -> denotes the same path as the SASS file
+        "savePathReplacementPairs": {
+          "/Src": "/Dist/Css"
+      }
+    },
+    // You can add more
+    {
+        "format": "compressed",
+        "extensionName": ".min.css",
+
+        // / -> denotes relative to the workspace root
+        "savePathReplacementPairs": {
+          "/Src": "/Dist/Css"
+      }
+    }
+  ],
+  "liveSassCompile.settings.partialsList": [
+    "/**/_*.s[ac]ss",
+    "/_Partials/_*.s[ac]ss",
+    "/**/_Partials/_*.s[ac]ss",
+    "/Src/_Partials/_*.s[ac]ss",
+    "/**/Src/_Partials/_*.s[ac]ss"
+  ],
+  "liveSassCompile.settings.watchOnLaunch": true,
+  "liveSassCompile.settings.excludeList": [
+    "/**/node_modules/**",
+    "/.vscode/**",
+    "/.git/**"
+  ],
+  "liveSassCompile.settings.generateMap": true,
+}

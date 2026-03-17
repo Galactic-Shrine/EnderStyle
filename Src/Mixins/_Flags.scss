@@ -1,0 +1,37 @@
+.flags {
+    background-size: contain;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+    border-radius: 25%;
+    -webkit-border-radius: 25%;
+    -moz-border-radius: 25%;
+    -ms-border-radius: 25%;
+    -o-border-radius: 25%;
+}
+  
+.flag {
+    @extend .flags;
+    position: relative;
+    display: inline-block;
+    width: 1.333333 * 1em;
+    line-height: 1em;
+    &:before {
+        content: "\00a0";
+    }
+    &.square {
+        width: 1em;
+    }
+}
+  
+@mixin Flag($country) {
+    .flag-#{$country} {
+        background-image: url(#{$flag-path}#{$flag-rectangle-path}/#{$country}.svg);
+
+        @if $flag-use-square {
+            &.square {
+                background-image: url(#{$flag-path}#{$flag-square-path}/#{$country}.svg);
+            }
+        }
+    }
+}
