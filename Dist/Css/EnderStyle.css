@@ -1,8 +1,8 @@
 @charset "UTF-8";
 /*
- * EnderStyle v1.0.0-alpha Dev Test 
+ * EnderStyle v1.0.0-alpha Dev
  * https://Galactic-Shrine.com/Project/EnderStyle
- * Copyright © ⋞Galactic-Shrine⋟ 2020-2024, Tous droits réservés.
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
  * Licensed (https://github.com/Galactic-Shrine/EnderStyle/blob/main/LICENSE)
  * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
  */
@@ -104,36 +104,6 @@
 }
 .flag.square {
   width: 1em;
-}
-
-.active {
-  color: var(--Es-Color-White);
-}
-
-spolier {
-  filter: blur(3px);
-  position: absolute;
-  width: 100%;
-  -webkit-filter: blur(3px);
-}
-
-spolier:hover {
-  filter: blur(0px);
-  position: absolute;
-  width: 100%;
-}
-
-.spolier {
-  filter: blur(3px);
-  position: absolute;
-  width: 100%;
-  -webkit-filter: blur(3px);
-}
-
-.spolier:hover {
-  filter: blur(0px);
-  position: absolute;
-  width: 100%;
 }
 
 .flag-xx {
@@ -2024,4 +1994,34 @@ spolier:hover {
 }
 .flag-xk.square {
   background-image: url(../Images/Flags/1x1/xk.svg);
+}
+
+.active {
+  color: var(--Es-Color-White);
+}
+
+spolier {
+  filter: blur(3px);
+  position: absolute;
+  width: 100%;
+  -webkit-filter: blur(3px);
+}
+
+spolier:hover {
+  filter: blur(0px);
+  position: absolute;
+  width: 100%;
+}
+
+.spolier {
+  filter: blur(3px);
+  position: absolute;
+  width: 100%;
+  -webkit-filter: blur(3px);
+}
+
+.spolier:hover {
+  filter: blur(0px);
+  position: absolute;
+  width: 100%;
 }/*# sourceMappingURL=EnderStyle.css.map */

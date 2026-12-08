@@ -1,0 +1,7 @@
+
+# Local dependencies, credentials and private reconstruction evidence
+/node_modules/
+/.history/
+/HISTORIQUE-RECONSTRUIT.md
+/.env*.local
+/auth.json

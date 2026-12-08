@@ -1,20 +1,21 @@
+@use "Configuration/Colors-Map" as cmap;
+@use "Configuration/Variables" as vars;
 
 // fusv-enable
 :root {
-
-  @each $color, $value in $colors {
-    --#{$prefix}Color-#{$color}: #{$value};
+  @each $color, $value in cmap.$colors {
+    --#{vars.$prefix}Color-#{$color}: #{$value};
   }
 
-  @each $color, $value in $colors-html {
-    --#{$prefix}Color-Html-#{$color}: #{$value};
+  @each $color, $value in cmap.$colors-html {
+    --#{vars.$prefix}Color-Html-#{$color}: #{$value};
   }
 
-  @each $color, $value in $grays {
-    --#{$prefix}Color-Grays-#{$color}: #{$value};
+  @each $color, $value in cmap.$grays {
+    --#{vars.$prefix}Color-Grays-#{$color}: #{$value};
   }
 
-  @each $color, $value in $white-rgba {
-    --#{$prefix}Color-Alfa-White-#{$color}: #{$value};
+  @each $color, $value in cmap.$white-rgba {
+    --#{vars.$prefix}Color-Alfa-White-#{$color}: #{$value};
   }
 }
