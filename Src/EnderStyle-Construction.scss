@@ -20,7 +20,7 @@ html, body{
 body{
 	font-family:'Oswald', Arial;
 	color:var(--#{vars.$prefix}Color-Purple);
-	background:url(../../Images/bg.png) top center no-repeat var(--#{vars.$prefix}Color-Black);
+	background:var(--#{vars.$prefix}Construction-Background, none) top center no-repeat var(--#{vars.$prefix}Color-Black);
 	text-align:center;
 	display: flex;
 	flex-direction: column;
@@ -168,6 +168,17 @@ footer.copyright a{
 /* Responsive styles */
 /*------------------------------------------------*/
 
+@media (min-width: 561px) and (max-width: 720px) {
+  .countdown-section { margin: 5px; }
+}
+@media (max-width: 600px){
+  .countdown-section { width:75px; height:75px; margin:6px; }
+  .countdown-amount { font-size:32px; font-weight:700; line-height:74px; }
+}
+@media (min-width: 1200px){
+  .container { width:auto; }
+}
+
 @media (max-width: 420px){
 		
 	.image-align-header{
@@ -215,34 +226,4 @@ footer.copyright a{
     line-height:58px;
   }
 
-	@media (min-width: 561px) and (max-width: 720px) {
-  
-		.countdown-section {
-			margin:5px;
-		}
-	}
-	
-	@media (max-width: 600px){
-		
-		.countdown-section {
-			display: block;
-			float: left;
-			text-align: center;
-			width:75px;
-			height:75px;
-			margin:6px;
-		}
-		
-		.countdown-amount {
-			font-size: 32px;
-			font-weight:700;
-			line-height:74px;
-		}
-	}
-
-	@media (min-width: 1200px){
-		.container {
-			width:auto;
-		}
-	}
 }

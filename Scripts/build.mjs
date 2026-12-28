@@ -1,4 +1,5 @@
 import { compile } from 'sass';
+import { minify } from 'terser';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,5 +26,10 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
 const jsOutput = resolve(root, 'Dist/Js');
 await mkdir(jsOutput, { recursive: true });
 const modules = await Promise.all(['Theme.js', 'Navigation.js', 'Dialog.js', 'Tabs.js', 'Status.js'].map(file => readFile(resolve(root, 'Src/Js', file), 'utf8')));
-await writeFile(resolve(jsOutput, 'EnderStyle.js'), modules.join('\n;\n') + '\n');
+const bundle = modules.join('\n;\n') + '\n';
+await writeFile(resolve(jsOutput, 'EnderStyle.js'), bundle);
+const compact = await minify(bundle, { ecma: 2020, compress: true, mangle: true, format: { comments: /^!/ } });
+if (!compact.code) throw new Error('Empty minified JavaScript');
+await writeFile(resolve(jsOutput, 'EnderStyle.min.js'), compact.code + '\n');
+console.log('Built Dist/Js/EnderStyle.min.js');
 console.log('Built Dist/Js/EnderStyle.js');

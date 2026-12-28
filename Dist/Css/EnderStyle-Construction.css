@@ -90,7 +90,7 @@ html, body {
 body {
   font-family: "Oswald", Arial;
   color: var(--Es-Color-Purple);
-  background: url(../../Images/bg.png) top center no-repeat var(--Es-Color-Black);
+  background: var(--Es-Construction-Background, none) top center no-repeat var(--Es-Color-Black);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -239,6 +239,28 @@ footer.copyright a {
 /*------------------------------------------------*/
 /* Responsive styles */
 /*------------------------------------------------*/
+@media (min-width: 561px) and (max-width: 720px) {
+  .countdown-section {
+    margin: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .countdown-section {
+    width: 75px;
+    height: 75px;
+    margin: 6px;
+  }
+  .countdown-amount {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 74px;
+  }
+}
+@media (min-width: 1200px) {
+  .container {
+    width: auto;
+  }
+}
 @media (max-width: 420px) {
   .image-align-header {
     padding-top: 20px;
@@ -277,31 +299,6 @@ footer.copyright a {
     font-size: 24px;
     font-weight: 700;
     line-height: 58px;
-  }
-}
-@media (max-width: 420px) and (min-width: 561px) and (max-width: 720px) {
-  .countdown-section {
-    margin: 5px;
-  }
-}
-@media (max-width: 420px) and (max-width: 600px) {
-  .countdown-section {
-    display: block;
-    float: left;
-    text-align: center;
-    width: 75px;
-    height: 75px;
-    margin: 6px;
-  }
-  .countdown-amount {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 74px;
-  }
-}
-@media (max-width: 420px) and (min-width: 1200px) {
-  .container {
-    width: auto;
   }
 }
 /*# sourceMappingURL=EnderStyle-Construction.css.map */
