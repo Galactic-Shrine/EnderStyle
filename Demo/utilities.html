@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnderStyle — Typographie et utilitaires</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css">
+  <script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>body{margin:0;min-height:100vh}a{color:var(--Es-Theme-Accent)}#skip-link:focus{display:inline-block;margin:1rem;padding:.75rem;outline:3px solid var(--Es-Theme-Focus);background:var(--Es-Theme-Panel)}</style>
+</head>
+<body class="es-surface">
+<a id="skip-link" class="es-sr-only-focusable" href="#main-content">Aller au contenu</a>
+<main id="main-content" tabindex="-1" class="es-container es-p-4 es-p-md-6">
+  <nav class="es-nav es-mb-5" data-es-nav aria-label="Navigation principale">
+    <a class="es-nav__brand" href="./index.html">EnderStyle</a>
+    <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="util-nav" aria-expanded="true" type="button" hidden>Menu</button>
+    <ul class="es-nav__links" id="util-nav"><li><a href="./index.html">Grille et thèmes</a></li><li><a href="./components.html">Formulaires</a></li><li><a href="./navigation.html">Navigation</a></li><li><a href="./utilities.html" aria-current="page">Utilitaires</a></li></ul>
+  </nav>
+  <div class="es-flex es-flex-column es-flex-row-md es-items-start es-justify-between es-gap-3 es-mb-4">
+    <h1 class="es-m-0">Typographie et utilitaires</h1>
+    <div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-gap-2"><button type="button" class="es-button" data-es-theme-control="dark">Sombre</button><button type="button" class="es-button es-button--secondary" data-es-theme-control="light">Clair</button></div>
+  </div>
+  <section class="es-grid" aria-label="Composition">
+    <article class="es-card es-span-lg-8"><div class="es-card__body es-prose">
+      <h2>Un article lisible</h2><p class="es-text-lead">Une interface cohérente commence par une typographie lisible et des espacements réutilisables.</p>
+      <p>Les classes de mise en page utilisent des propriétés logiques pour s’adapter à l’écriture. Les composants sont composables.</p>
+      <h3>Exemples natifs</h3><ul><li>Les titres conservent leur niveau HTML.</li><li>Les liens restent identifiables, <a href="./navigation.html">même au clavier</a>.</li><li>Le texte long ne déborde pas.</li></ul>
+      <blockquote>Une bibliothèque de styles n’a pas besoin de remplacer les éléments HTML pour les rendre plus agréables.</blockquote>
+      <pre tabindex="0" aria-label="Exemple CSS"><code>.es-flex-column .es-flex-row-md { /* exemple des classes disponibles */ }</code></pre>
+    </div></article>
+    <aside class="es-card es-span-lg-4"><header class="es-card__header"><h2 class="es-card__title">Composition responsive</h2></header><div class="es-card__body">
+      <p class="es-hidden-md">Affiché sur mobile.</p><p class="es-hidden es-block-md">Affiché sur tablette et ordinateur.</p>
+      <div id="utility-spacing" class="es-flex es-flex-column es-flex-row-md es-gap-2 es-gap-md-4 es-p-2 es-p-md-4"><span class="es-badge">A</span><span class="es-badge es-badge--info">B</span><span class="es-badge es-badge--success">C</span></div>
+      <button class="es-button"><span aria-hidden="true">✓</span><span class="es-sr-only">Valider la démonstration</span></button>
+    </div></aside>
+  </section>
+</main></body></html>

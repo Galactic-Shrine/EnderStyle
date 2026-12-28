@@ -21,6 +21,8 @@
 @use "Components/Table";
 @use "Components/Disclosure";
 @use "Utilities/Spacing";
+@use "Utilities/Layout";
+@use "Utilities/Typography";
 
 @include banner.Banner("Dev Test", "1.0.0-alpha", 2026);
 

@@ -1,9 +1,25 @@
+@use "../Layout/Grid" as grid;
 $space: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem) !default;
-@each $key, $value in $space {
-  .es-p-#{$key} { padding: $value; }
-  .es-mb-#{$key} { margin-block-end: $value; }
-  .es-gap-#{$key} { gap: $value; }
+
+@mixin scale($suffix: "") {
+  @each $key, $value in $space {
+    .es-p#{$suffix}-#{$key} { padding: $value; }
+    .es-px#{$suffix}-#{$key} { padding-inline: $value; }
+    .es-py#{$suffix}-#{$key} { padding-block: $value; }
+    .es-ps#{$suffix}-#{$key} { padding-inline-start: $value; }
+    .es-pe#{$suffix}-#{$key} { padding-inline-end: $value; }
+    .es-m#{$suffix}-#{$key} { margin: $value; }
+    .es-mx#{$suffix}-#{$key} { margin-inline: $value; }
+    .es-my#{$suffix}-#{$key} { margin-block: $value; }
+    .es-mt#{$suffix}-#{$key} { margin-block-start: $value; }
+    .es-mb#{$suffix}-#{$key} { margin-block-end: $value; }
+    .es-ms#{$suffix}-#{$key} { margin-inline-start: $value; }
+    .es-me#{$suffix}-#{$key} { margin-inline-end: $value; }
+    .es-gap#{$suffix}-#{$key} { gap: $value; }
+  }
+  .es-mx#{$suffix}-auto { margin-inline: auto; }
 }
-.es-flex { display: flex; }
-.es-flex-wrap { flex-wrap: wrap; }
-.es-text-center { text-align: center; }
+@include scale();
+@each $key, $width in grid.$breakpoints {
+  @media (min-width: $width) { @include scale("-#{$key}"); }
+}
