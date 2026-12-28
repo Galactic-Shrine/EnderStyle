@@ -1,0 +1,40 @@
+@use "../Configuration/Variables" as vars;
+.es-progress {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  block-size:.8rem;
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:100vw;
+  overflow:hidden;
+  color:var(--es-progress-fill,var(--#{vars.$prefix}Theme-Accent));
+  background:var(--#{vars.$prefix}Theme-Surface);
+  accent-color:currentColor;
+  appearance:none;
+}
+.es-progress--success { --es-progress-fill: var(--#{vars.$prefix}Theme-Success); }
+.es-progress--warning { --es-progress-fill: var(--#{vars.$prefix}Theme-Warning); }
+.es-progress::-webkit-progress-bar { background:var(--#{vars.$prefix}Theme-Surface); border-radius:100vw; }
+.es-progress::-webkit-progress-value { background:currentColor; border-radius:100vw; }
+.es-progress::-moz-progress-bar { background:currentColor; border-radius:100vw; }
+.es-progress:indeterminate {
+  background:repeating-linear-gradient(115deg, var(--#{vars.$prefix}Theme-Surface) 0 .45rem,currentColor .45rem .8rem);
+  background-size:2rem 100%;
+  animation:es-progress-unknown .85s linear infinite;
+}
+.es-progress:indeterminate::-webkit-progress-bar { background:transparent; }
+.es-progress:indeterminate::-moz-progress-bar { background:transparent; }
+@keyframes es-progress-unknown { to { background-position:2rem 0; } }
+.es-spinner {
+  display:inline-block;
+  box-sizing:border-box;
+  inline-size:1.3rem;block-size:1.3rem;flex:none;
+  border:.17rem solid var(--#{vars.$prefix}Theme-Border);
+  border-block-start-color:var(--#{vars.$prefix}Theme-Accent);
+  border-radius:50%;
+  animation:es-spinner .8s linear infinite;
+}
+@keyframes es-spinner { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  .es-progress:indeterminate,.es-spinner { animation:none; }
+}

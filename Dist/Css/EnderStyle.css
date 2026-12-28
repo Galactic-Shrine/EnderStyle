@@ -2842,6 +2842,129 @@ body {
   display: none !important;
 }
 
+.es-progress {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  block-size: 0.8rem;
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 100vw;
+  overflow: hidden;
+  color: var(--es-progress-fill, var(--Es-Theme-Accent));
+  background: var(--Es-Theme-Surface);
+  accent-color: currentColor;
+  appearance: none;
+}
+
+.es-progress--success {
+  --es-progress-fill: var(--Es-Theme-Success);
+}
+
+.es-progress--warning {
+  --es-progress-fill: var(--Es-Theme-Warning);
+}
+
+.es-progress::-webkit-progress-bar {
+  background: var(--Es-Theme-Surface);
+  border-radius: 100vw;
+}
+
+.es-progress::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 100vw;
+}
+
+.es-progress::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 100vw;
+}
+
+.es-progress:indeterminate {
+  background: repeating-linear-gradient(115deg, var(--Es-Theme-Surface) 0 0.45rem, currentColor 0.45rem 0.8rem);
+  background-size: 2rem 100%;
+  animation: es-progress-unknown 0.85s linear infinite;
+}
+
+.es-progress:indeterminate::-webkit-progress-bar {
+  background: transparent;
+}
+
+.es-progress:indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes es-progress-unknown {
+  to {
+    background-position: 2rem 0;
+  }
+}
+.es-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  flex: none;
+  border: 0.17rem solid var(--Es-Theme-Border);
+  border-block-start-color: var(--Es-Theme-Accent);
+  border-radius: 50%;
+  animation: es-spinner 0.8s linear infinite;
+}
+
+@keyframes es-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-progress:indeterminate, .es-spinner {
+    animation: none;
+  }
+}
+.es-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.es-pagination a, .es-pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 0.4rem;
+  background: var(--Es-Theme-Panel);
+  color: var(--Es-Theme-Text);
+  text-decoration: none;
+}
+
+.es-pagination a:hover {
+  background: var(--Es-Theme-Surface);
+}
+
+.es-pagination [aria-current=page] {
+  background: var(--Es-Theme-Accent);
+  color: var(--Es-Theme-On-Accent);
+  border-color: transparent;
+}
+
+.es-pagination [aria-disabled=true] {
+  opacity: 0.63;
+  cursor: not-allowed;
+}
+
+.es-pagination a:focus-visible {
+  outline: 3px solid var(--Es-Theme-Focus);
+  outline-offset: 2px;
+}
+
 .es-p-0 {
   padding: 0;
 }

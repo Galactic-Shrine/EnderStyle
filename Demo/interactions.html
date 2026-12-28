@@ -26,5 +26,30 @@
       </div>
     </div>
   </section>
+  <section class="es-grid es-mb-5" aria-label="Progression et pagination">
+    <article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">Progression native</h2></header>
+      <div class="es-card__body">
+        <label for="download-progress" class="es-label">Téléchargement : 65 %</label>
+        <progress id="download-progress" class="es-progress es-mt-2 es-mb-4" max="100" value="65">65 %</progress>
+        <label for="success-progress" class="es-label">Validation : 100 %</label>
+        <progress id="success-progress" class="es-progress es-progress--success es-mt-2 es-mb-4" max="100" value="100">100 %</progress>
+        <label for="pending-progress" class="es-label">Analyse en cours</label>
+        <progress id="pending-progress" class="es-progress es-mt-2 es-mb-4" max="100">En cours</progress>
+        <p class="es-flex es-items-center es-gap-2"><span class="es-spinner" aria-hidden="true"></span><span role="status">Chargement fictif</span></p>
+      </div>
+    </article>
+    <article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">Pagination statique</h2></header>
+      <div class="es-card__body" id="list-page">
+        <p class="es-text-muted">Le composant présente les liens d’une pagination fournie par l’application.</p>
+        <nav aria-label="Pages des résultats"><ul class="es-pagination">
+          <li><span aria-disabled="true">Précédent</span></li>
+          <li><a href="#list-page" aria-current="page" aria-label="Page 1">1</a></li>
+          <li><a href="#list-page" aria-label="Page 2">2</a></li>
+          <li><a href="#list-page" aria-label="Page 3">3</a></li>
+          <li><a href="#list-page" aria-label="Page suivante">Suivant</a></li>
+        </ul></nav>
+      </div>
+    </article>
+  </section>
 </main>
 </body></html>

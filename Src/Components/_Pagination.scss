@@ -1,0 +1,23 @@
+@use "../Configuration/Variables" as vars;
+.es-pagination {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.35rem;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.es-pagination a,.es-pagination span {
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;min-inline-size:2.5rem;min-block-size:2.5rem;
+  padding:.45rem .7rem;
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:.4rem;
+  background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);
+  text-decoration:none;
+}
+.es-pagination a:hover { background:var(--#{vars.$prefix}Theme-Surface); }
+.es-pagination [aria-current="page"] { background:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-On-Accent); border-color:transparent; }
+.es-pagination [aria-disabled="true"] { opacity:.63; cursor:not-allowed; }
+.es-pagination a:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px; }
