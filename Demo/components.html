@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnderStyle — Formulaires et présentation</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css"><script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>body{margin:0;min-height:100vh}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.5rem 0}a{color:var(--Es-Theme-Accent)}.demo-muted{color:var(--Es-Theme-Muted)}</style>
+</head>
+<body class="es-surface">
+<main class="es-container es-p-4">
+<header class="es-mb-5"><a href="./index.html">← Prototype EnderStyle</a><h1>Composants de présentation</h1><p class="demo-muted">Cartes, états et formulaires natifs.</p>
+<div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-flex-wrap es-gap-2"><button type="button" class="es-button" data-es-theme-control="dark">Sombre</button><button type="button" class="es-button es-button--secondary" data-es-theme-control="light">Clair</button></div></header>
+<section class="es-grid" aria-label="Catalogue de composants">
+<article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">Profil de démonstration</h2></header>
+<div class="es-card__body"><form>
+<div class="es-field"><label class="es-label" for="display-name">Nom d’affichage</label><input id="display-name" class="es-input" type="text" autocomplete="nickname" aria-describedby="name-help" placeholder="Nom public"><span id="name-help" class="es-help">Visible publiquement.</span></div>
+<div class="es-field"><label class="es-label" for="email">Courriel</label><input id="email" type="email" class="es-input" value="exemple" aria-invalid="true" aria-describedby="email-error"><span id="email-error" class="es-error">Saisissez une adresse électronique valide.</span></div>
+<div class="es-field"><label for="language" class="es-label">Langue</label><select class="es-select" id="language"><option>Français</option><option>English</option></select></div>
+<div class="es-field"><label for="bio" class="es-label">Présentation</label><textarea class="es-textarea" id="bio" placeholder="Votre présentation"></textarea></div>
+<fieldset class="es-fieldset"><legend>Préférences</legend><label class="es-check"><input type="checkbox" checked> Recevoir les nouvelles</label><label class="es-check"><input type="checkbox" disabled> Option indisponible</label></fieldset>
+</form></div><footer class="es-card__footer"><button type="button" class="es-button">Enregistrer (démo)</button></footer></article>
+<article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">États et retours utilisateur</h2></header><div class="es-card__body">
+<div class="es-flex es-flex-wrap es-gap-2 es-mb-4"><span class="es-badge">Brouillon</span><span class="es-badge es-badge--success">Validé</span><span class="es-badge es-badge--warning">À vérifier</span><span class="es-badge es-badge--danger">Refusé</span><span class="es-badge es-badge--info">Information</span></div>
+<div class="es-alert es-alert--success es-mb-3"><h3 class="es-alert__title">Enregistré</h3><p>La modification fictive est validée.</p></div>
+<div class="es-alert es-alert--warning es-mb-3"><h3 class="es-alert__title">À vérifier</h3><p>Un champ requiert votre attention.</p></div>
+<div class="es-alert es-alert--danger es-mb-3"><h3 class="es-alert__title">Erreur</h3><p>Corrigez les informations indiquées.</p></div>
+<div class="es-alert es-alert--info"><h3 class="es-alert__title">Information</h3><p>Les données affichées sont fictives.</p></div>
+</div></article>
+</section>
+</main></body></html>

@@ -1,0 +1,34 @@
+@use "../Configuration/Variables" as vars;
+.es-field { display: grid; gap: .45rem; min-inline-size: 0; margin-block-end: 1rem; }
+.es-label { font-weight: 600; }
+.es-help { font-size: .875rem; color: var(--#{vars.$prefix}Theme-Muted); line-height: 1.4; }
+.es-error { font-size: .875rem; color: var(--#{vars.$prefix}Theme-Danger); font-weight: 600; }
+.es-input, .es-select, .es-textarea {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .6rem .8rem;
+  border: 1px solid var(--#{vars.$prefix}Theme-Field-Border);
+  border-radius: .45rem;
+  background: var(--#{vars.$prefix}Theme-Panel);
+  color: var(--#{vars.$prefix}Theme-Text);
+  font: inherit;
+  line-height: 1.4;
+}
+.es-textarea { min-block-size: 6rem; resize: vertical; }
+.es-input::placeholder, .es-textarea::placeholder { color: var(--#{vars.$prefix}Theme-Muted); opacity: 1; }
+.es-input:focus-visible, .es-select:focus-visible, .es-textarea:focus-visible, .es-check input:focus-visible {
+  outline: 3px solid var(--#{vars.$prefix}Theme-Focus);
+  outline-offset: 2px;
+}
+.es-input[aria-invalid="true"], .es-select[aria-invalid="true"], .es-textarea[aria-invalid="true"] {
+  border-color: var(--#{vars.$prefix}Theme-Danger);
+  border-width: 2px;
+}
+.es-input:disabled, .es-select:disabled, .es-textarea:disabled { opacity: .63; cursor: not-allowed; }
+.es-check { display: flex; align-items: flex-start; gap:.55rem; min-block-size: 2rem; cursor: pointer; }
+.es-check input { inline-size:1.2rem; block-size:1.2rem; margin:.15rem 0 0; flex:0 0 auto; accent-color:var(--#{vars.$prefix}Theme-Accent); }
+.es-check:has(input:disabled) { opacity:.63; cursor:not-allowed; }
+.es-fieldset { box-sizing:border-box; min-inline-size:0; padding:1rem; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.5rem; }
+.es-fieldset legend { padding-inline:.35rem; font-weight:600; }

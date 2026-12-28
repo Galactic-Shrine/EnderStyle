@@ -1,0 +1,10 @@
+@use "../Configuration/Variables" as vars;
+.es-card {
+  box-sizing:border-box; min-inline-size:0; border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:.75rem; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
+  overflow-wrap:anywhere;
+}
+.es-card__header, .es-card__body, .es-card__footer { padding:1.25rem; }
+.es-card__header { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-card__footer { border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-card__title { margin:0; font-size:1.15rem; line-height:1.35; }
