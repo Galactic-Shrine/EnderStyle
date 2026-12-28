@@ -1,0 +1,10 @@
+@use "../Configuration/Variables" as vars;
+.es-table-scroll { box-sizing:border-box; max-inline-size:100%; overflow-x:auto; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.55rem; }
+.es-table-scroll:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
+.es-table { inline-size:100%; border-collapse:collapse; text-align:start; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); }
+.es-table caption { color:var(--#{vars.$prefix}Theme-Muted); padding:.75rem; text-align:start; font-weight:600; }
+.es-table th, .es-table td { padding:.75rem; text-align:start; vertical-align:top; border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-table thead th { background:var(--#{vars.$prefix}Theme-Surface); font-weight:700; }
+.es-table tbody tr:last-child > * { border-block-end:none; }
+.es-table--striped tbody tr:nth-child(even) { background:var(--#{vars.$prefix}Theme-Surface); }
+.es-table--nowrap th, .es-table--nowrap td { white-space:nowrap; }

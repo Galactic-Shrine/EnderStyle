@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnderStyle — Navigation et tableaux</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css"><script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>body{margin:0;min-height:100vh}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.5rem 0}.demo-muted{color:var(--Es-Theme-Muted)}.es-button[hidden]{display:none}</style>
+</head>
+<body class="es-surface">
+<main class="es-container es-p-4">
+<header class="es-mb-5">
+  <nav class="es-nav" data-es-nav aria-label="Navigation principale">
+    <a class="es-nav__brand" href="./index.html">EnderStyle</a>
+    <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="primary-nav" aria-expanded="true" type="button" hidden>Menu</button>
+    <ul class="es-nav__links" id="primary-nav">
+      <li><a href="./index.html">Grille et thèmes</a></li>
+      <li><a href="./components.html">Formulaires</a></li>
+      <li><a href="./navigation.html" aria-current="page">Navigation</a></li>
+    </ul>
+  </nav>
+  <h1>Navigation et tableaux</h1><p class="demo-muted">Composants natifs et interactions progressives.</p>
+  <div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-flex-wrap es-gap-2"><button type="button" class="es-button" data-es-theme-control="dark">Sombre</button><button type="button" class="es-button es-button--secondary" data-es-theme-control="light">Clair</button></div>
+</header>
+<section class="es-grid" aria-label="Composants">
+  <article class="es-card es-span-lg-8">
+    <header class="es-card__header"><h2 class="es-card__title">Tableau responsive</h2></header>
+    <div class="es-card__body"><div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau des composants, défilement horizontal">
+      <table class="es-table es-table--striped es-table--nowrap">
+        <caption>Modules fictifs et état local</caption>
+        <thead><tr><th scope="col">Composant</th><th scope="col">Catégorie</th><th scope="col">Version</th><th scope="col">Statut</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thèmes</th><td>Apparence</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--success">Validé</span></td></tr>
+          <tr><th scope="row">Formulaires natifs</th><td>Interaction</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--success">Validé</span></td></tr>
+          <tr><th scope="row">Navigation responsive</th><td>Disposition</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--info">Recette</span></td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </article>
+  <article class="es-card es-span-lg-4">
+    <header class="es-card__header"><h2 class="es-card__title">Sections et dialogue</h2></header>
+    <div class="es-card__body">
+      <details class="es-disclosure" name="faq" open><summary>Fonctionnalités</summary><div class="es-disclosure__body">Le contenu reste disponible sans JavaScript.</div></details>
+      <details class="es-disclosure" name="faq"><summary>Accessibilité</summary><div class="es-disclosure__body">Les éléments HTML natifs préservent les commandes clavier.</div></details>
+      <button class="es-button" type="button" data-es-dialog-open="demo-dialog" hidden>Ouvrir le dialogue</button>
+      <noscript><p>Le dialogue modal nécessite JavaScript, les sections et la navigation restent disponibles.</p></noscript>
+    </div>
+  </article>
+</section>
+<dialog class="es-dialog" id="demo-dialog" aria-labelledby="dialog-title">
+  <header class="es-dialog__header"><h2 class="es-dialog__title" id="dialog-title">Dialogue de démonstration</h2></header>
+  <div class="es-dialog__body"><p>Cette boîte modale utilise le dialogue HTML natif. Aucun envoi de données.</p></div>
+  <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary" value="cancel" autofocus>Annuler</button><button class="es-button" value="ok">Confirmer</button></form>
+</dialog>
+</main></body></html>

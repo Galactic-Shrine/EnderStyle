@@ -17,6 +17,9 @@
 @use "Components/Form";
 @use "Components/Card";
 @use "Components/Feedback";
+@use "Components/Navigation";
+@use "Components/Table";
+@use "Components/Disclosure";
 @use "Utilities/Spacing";
 
 @include banner.Banner("Dev Test", "1.0.0-alpha", 2026);

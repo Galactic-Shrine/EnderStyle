@@ -1,0 +1,17 @@
+@use "../Configuration/Variables" as vars;
+.es-nav {
+  box-sizing:border-box; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
+  border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.6rem; padding:.75rem;
+  display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
+}
+.es-nav__brand { color:var(--#{vars.$prefix}Theme-Text); text-decoration:none; font-weight:700; font-size:1.1rem; }
+.es-nav__links { display:flex; flex:1 1 auto; flex-wrap:wrap; gap:.3rem; padding:0; margin:0; list-style:none; min-inline-size:0; }
+.es-nav__links a { display:block; padding:.65rem .85rem; border-radius:.4rem; color:var(--#{vars.$prefix}Theme-Text); text-decoration:none; overflow-wrap:anywhere; }
+.es-nav__links a:hover { background:var(--#{vars.$prefix}Theme-Surface); }
+.es-nav__links a[aria-current="page"] { background:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-On-Accent); }
+.es-nav__brand:focus-visible, .es-nav__links a:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
+.es-nav__links[hidden], .es-nav__toggle[hidden] { display:none !important; }
+@media (max-width:47.999rem) {
+  .es-nav { justify-content:space-between; }
+  .es-nav__links { flex-basis:100%; flex-direction:column; }
+}
