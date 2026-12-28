@@ -42,6 +42,9 @@
   .es-select:not([multiple]):not([size])::picker(select) {
     box-sizing: border-box;
     margin-block-start: .25rem;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    position-try-order: normal;
     padding: .25rem;
     border: 1px solid var(--#{vars.$prefix}Theme-Field-Border);
     border-radius: .6rem;

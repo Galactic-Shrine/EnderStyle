@@ -24,3 +24,17 @@ test('native customizable select opens a rounded picker and retains keyboard sel
     assert.equal(await select.inputValue(),'English');
   }finally{await page.close();}
 });
+test('picker prefers below when it fits, flips above for a short viewport',async()=>{
+  const page=await f.browser.newPage();
+  try{
+    await page.setViewportSize({width:1440,height:1000});await page.goto(f.url.replace('index.html','components.html'));
+    const select=page.getByLabel('Langue');
+    if(!await select.evaluate(()=>CSS.supports('appearance','base-select')&&CSS.supports('position-try-order','normal')))return;
+    await select.click();
+    assert.ok(await select.evaluate(el=>el.options[0].getBoundingClientRect().top>=el.getBoundingClientRect().bottom),'picker should be below');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({width:1440,height:650});await page.goto(f.url.replace('index.html','components.html'));
+    await select.click();
+    assert.ok(await select.evaluate(el=>el.options[1].getBoundingClientRect().bottom<=el.getBoundingClientRect().top),'picker should flip above when needed');
+  }finally{await page.close();}
+});
