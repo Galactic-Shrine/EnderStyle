@@ -1,0 +1,7 @@
+<article class="es-card es-span-md-4">
+  <header class="es-card__header"><h2 class="es-card__title">{{ module.name }}</h2></header>
+  <div class="es-card__body"><p>{{ module.description }}</p></div>
+  <footer class="es-card__footer">
+    {% if module.ready %}<span class="es-badge es-badge--success">Validé</span>{% else %}<span class="es-badge es-badge--warning">En cours</span>{% endif %}
+  </footer>
+</article>

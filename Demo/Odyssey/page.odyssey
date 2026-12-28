@@ -1,0 +1,17 @@
+{% extends "base.odyssey" %}
+{% block content %}
+<header class="es-mb-6">
+  <h1 class="es-mb-2">{{ title }}</h1>
+  <p class="es-text-lead es-text-muted">{{ introduction }}</p>
+  <div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-gap-2">
+    <button class="es-button" type="button" data-es-theme-control="dark">Sombre</button>
+    <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button>
+  </div>
+</header>
+<section class="es-grid" aria-label="Modules générés par Odyssey">
+  {% for module in modules %}
+    {% include "module.odyssey" %}
+  {% endfor %}
+</section>
+<p class="es-text-small es-text-muted es-mt-5">Exemple rendu par Odyssey TE à partir de données fictives. EnderStyle demeure indépendant du moteur de templates.</p>
+{% endblock %}

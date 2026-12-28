@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr" data-es-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css">
+  <script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>body{margin:0;min-height:100vh}a{color:var(--Es-Theme-Accent)}</style>
+</head>
+<body class="es-surface">
+<main class="es-container es-p-4 es-p-md-6">
+  <nav class="es-nav es-mb-5" data-es-nav aria-label="Navigation principale">
+    <a class="es-nav__brand" href="./index.html">EnderStyle</a>
+    <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="ody-nav" aria-expanded="true" type="button" hidden>Menu</button>
+    <ul class="es-nav__links" id="ody-nav">
+      <li><a href="./components.html">Composants</a></li><li><a href="./utilities.html">Utilitaires</a></li><li><a href="./odyssey.html" aria-current="page">Odyssey</a></li>
+    </ul>
+  </nav>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
