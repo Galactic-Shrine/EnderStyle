@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const mime = { '.html': 'text/html;charset=utf-8', '.css': 'text/css;charset=utf-8', '.js': 'application/javascript;charset=utf-8',
   '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
-export async function fixture(rootOverride = root) {
+export async function fixture(rootOverride = process.env.ENDERSTYLE_RECIPE_ROOT || root) {
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://127.0.0.1');
