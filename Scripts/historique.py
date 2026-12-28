@@ -26,7 +26,18 @@ def copy_scope(src, dest):
                 q = dest / f.relative_to(src)
                 q.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(f, q)
-    for name in TRACKED_FILES:
+    # Existing transferred assets are excluded from baseline; explicitly added
+    # audited SVG assets are tracked as new files starting with their own lot.
+    extra = src / "Scripts/historique-assets.json"
+    assets = json.loads(extra.read_text(encoding="utf-8")) if extra.is_file() else []
+    if not isinstance(assets,list) or len(assets) != len(set(assets)):
+        raise ValueError("Invalid history asset manifest")
+    for name in assets:
+        if not re.fullmatch(r"Dist/Images/Flags/(?:1x1|4x3)/[a-z0-9-]+\.svg",name):
+            raise ValueError("Unapproved history asset path: "+name)
+        p = src / name
+        if not p.is_file() or p.is_symlink(): raise RuntimeError("Missing or linked history asset: "+name)
+    for name in (*TRACKED_FILES, *assets):
         p = src / name
         if p.is_file():
             q = dest / name

@@ -260,6 +260,14 @@
   @include flags.Flag(zw);
 
   // Other flags
+  @include flags.Flag(afu);
+  @include flags.Flag(asean);
+  @include flags.Flag(bq-bo);
+  @include flags.Flag(bq-se);
+  @include flags.Flag(iq-kr);
+  @include flags.Flag(nato);
+  @include flags.Flag(pt-20);
+  @include flags.Flag(pt-30);
   @include flags.Flag(arab);
   @include flags.Flag(cefta);
   @include flags.Flag(cp);

@@ -1,4 +1,5 @@
 @charset "UTF-8";
+@forward "Configuration/Variables" as config-*;
 @forward "Layout/Grid" as grid-*;
 @use "Mixins/Banner" as banner;
 
