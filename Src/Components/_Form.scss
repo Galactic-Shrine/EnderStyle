@@ -32,3 +32,33 @@
 .es-check:has(input:disabled) { opacity:.63; cursor:not-allowed; }
 .es-fieldset { box-sizing:border-box; min-inline-size:0; padding:1rem; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.5rem; }
 .es-fieldset legend { padding-inline:.35rem; font-weight:600; }
+// Progressive enhancement: the native HTML select, including its popup, stays
+// keyboard/form accessible. Unsupported browsers retain their OS-native picker.
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .es-select:not([multiple]):not([size]),
+  .es-select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  .es-select:not([multiple]):not([size])::picker(select) {
+    box-sizing: border-box;
+    margin-block-start: .25rem;
+    padding: .25rem;
+    border: 1px solid var(--#{vars.$prefix}Theme-Field-Border);
+    border-radius: .6rem;
+    background: var(--#{vars.$prefix}Theme-Panel);
+    color: var(--#{vars.$prefix}Theme-Text);
+    overflow: auto;
+  }
+  .es-select:not([multiple]):not([size]) option {
+    padding: .6rem .75rem;
+    border-radius: .35rem;
+  }
+  .es-select:not([multiple]):not([size]) option:checked {
+    background: var(--#{vars.$prefix}Theme-Accent);
+    color: var(--#{vars.$prefix}Theme-On-Accent);
+  }
+  .es-select:not([multiple]):not([size]) option:focus-visible {
+    outline: 2px solid var(--#{vars.$prefix}Theme-Focus);
+    outline-offset: -2px;
+  }
+}

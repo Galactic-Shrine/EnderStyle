@@ -2405,6 +2405,34 @@ body {
   font-weight: 600;
 }
 
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .es-select:not([multiple]):not([size]),
+  .es-select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  .es-select:not([multiple]):not([size])::picker(select) {
+    box-sizing: border-box;
+    margin-block-start: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--Es-Theme-Field-Border);
+    border-radius: 0.6rem;
+    background: var(--Es-Theme-Panel);
+    color: var(--Es-Theme-Text);
+    overflow: auto;
+  }
+  .es-select:not([multiple]):not([size]) option {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.35rem;
+  }
+  .es-select:not([multiple]):not([size]) option:checked {
+    background: var(--Es-Theme-Accent);
+    color: var(--Es-Theme-On-Accent);
+  }
+  .es-select:not([multiple]):not([size]) option:focus-visible {
+    outline: 2px solid var(--Es-Theme-Focus);
+    outline-offset: -2px;
+  }
+}
 .es-card {
   box-sizing: border-box;
   min-inline-size: 0;
