@@ -51,5 +51,19 @@
       </div>
     </article>
   </section>
+  <section class="es-card es-mb-5"><header class="es-card__header"><h2 class="es-card__title">Messages et notifications</h2></header>
+    <div class="es-card__body">
+      <div class="es-alert es-alert--info es-mb-4" id="dismissible-alert" data-es-dismissible>
+        <h3 class="es-alert__title">Message de démonstration</h3>
+        <p>Cette alerte peut être fermée. Le focus est restitué au bouton qui la rend de nouveau disponible.</p>
+        <div class="es-alert__actions"><button type="button" class="es-button es-button--secondary" data-es-dismiss="dismissible-alert" data-es-focus-return="show-alert" hidden>Fermer le message</button></div>
+      </div>
+      <div class="es-flex es-flex-wrap es-gap-3 es-mb-3">
+        <button id="show-alert" type="button" class="es-button es-button--secondary" data-es-show="dismissible-alert" hidden>Afficher le message</button>
+        <button type="button" class="es-button" data-es-announce="demo-status" data-es-message="La notification fictive a été reçue." hidden>Simuler une notification</button>
+      </div>
+      <p class="es-live-status" id="demo-status" role="status" aria-atomic="true"></p>
+    </div>
+  </section>
 </main>
 </body></html>

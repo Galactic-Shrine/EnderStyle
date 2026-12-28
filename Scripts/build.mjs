@@ -24,6 +24,6 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
 }
 const jsOutput = resolve(root, 'Dist/Js');
 await mkdir(jsOutput, { recursive: true });
-const modules = await Promise.all(['Theme.js', 'Navigation.js', 'Dialog.js', 'Tabs.js'].map(file => readFile(resolve(root, 'Src/Js', file), 'utf8')));
+const modules = await Promise.all(['Theme.js', 'Navigation.js', 'Dialog.js', 'Tabs.js', 'Status.js'].map(file => readFile(resolve(root, 'Src/Js', file), 'utf8')));
 await writeFile(resolve(jsOutput, 'EnderStyle.js'), modules.join('\n;\n') + '\n');
 console.log('Built Dist/Js/EnderStyle.js');

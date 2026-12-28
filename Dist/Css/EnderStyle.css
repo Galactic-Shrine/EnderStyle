@@ -2591,6 +2591,28 @@ body {
   border-color: currentColor;
 }
 
+.es-alert[hidden] {
+  display: none !important;
+}
+
+.es-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.es-button[data-es-dismiss][hidden], .es-button[data-es-show][hidden], .es-button[data-es-announce][hidden] {
+  display: none !important;
+}
+
+.es-live-status {
+  min-block-size: 1.75rem;
+  color: var(--Es-Theme-Text);
+  overflow-wrap: anywhere;
+}
+
 .es-nav {
   box-sizing: border-box;
   background: var(--Es-Theme-Panel);
