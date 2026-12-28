@@ -1,0 +1,28 @@
+$columns: 12 !default;
+$breakpoints: (md: 48rem, lg: 64rem) !default;
+
+.es-container {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+.es-grid {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: var(--es-grid-gap, 1rem);
+}
+.es-grid > * {
+  box-sizing: border-box;
+  grid-column: span $columns;
+  min-width: 0;
+}
+@for $i from 1 through $columns {
+  .es-grid > .es-span-#{$i} { grid-column: span $i; }
+}
+@each $key, $width in $breakpoints {
+  @media (min-width: $width) {
+    @for $i from 1 through $columns {
+      .es-grid > .es-span-#{$key}-#{$i} { grid-column: span $i; }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@use "../Configuration/Variables" as vars;
+
+@mixin light {
+  --#{vars.$prefix}Theme-Surface: #f7f7fa;
+  --#{vars.$prefix}Theme-Panel: #fff;
+  --#{vars.$prefix}Theme-Text: #24232b;
+  --#{vars.$prefix}Theme-Muted: #5c5868;
+  --#{vars.$prefix}Theme-Border: #d3cedb;
+  --#{vars.$prefix}Theme-Accent: #6f42c1;
+  --#{vars.$prefix}Theme-On-Accent: #fff;
+  --#{vars.$prefix}Theme-Focus: #542f9d;
+  color-scheme: light;
+}
+@mixin dark {
+  --#{vars.$prefix}Theme-Surface: #15141a;
+  --#{vars.$prefix}Theme-Panel: #211f29;
+  --#{vars.$prefix}Theme-Text: #f4f1fb;
+  --#{vars.$prefix}Theme-Muted: #bfb9cf;
+  --#{vars.$prefix}Theme-Border: #51495f;
+  --#{vars.$prefix}Theme-Accent: #b99df5;
+  --#{vars.$prefix}Theme-On-Accent: #24143d;
+  --#{vars.$prefix}Theme-Focus: #d9c5ff;
+  color-scheme: dark;
+}
+:root, [data-es-theme="light"], [data-es-theme="auto"] { @include light; }
+[data-es-theme="dark"] { @include dark; }
+@media (prefers-color-scheme: dark) {
+  [data-es-theme="auto"] { @include dark; }
+}
+.es-surface {
+  background: var(--#{vars.$prefix}Theme-Surface);
+  color: var(--#{vars.$prefix}Theme-Text);
+}

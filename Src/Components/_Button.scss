@@ -1,0 +1,39 @@
+@use "../Configuration/Variables" as vars;
+
+.es-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .6rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  background: var(--#{vars.$prefix}Theme-Accent);
+  color: var(--#{vars.$prefix}Theme-On-Accent);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .12s ease, box-shadow .12s ease;
+}
+.es-button:hover:not(:disabled) { filter: brightness(.92); }
+.es-button:active:not(:disabled) { filter: brightness(.84); }
+.es-button:focus-visible {
+  outline: 3px solid var(--#{vars.$prefix}Theme-Focus);
+  outline-offset: 3px;
+}
+.es-button:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+}
+.es-button--secondary {
+  background: var(--#{vars.$prefix}Theme-Panel);
+  color: var(--#{vars.$prefix}Theme-Text);
+  border-color: var(--#{vars.$prefix}Theme-Border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-button { transition: none; }
+}

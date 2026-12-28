@@ -1,0 +1,9 @@
+$space: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem) !default;
+@each $key, $value in $space {
+  .es-p-#{$key} { padding: $value; }
+  .es-mb-#{$key} { margin-block-end: $value; }
+  .es-gap-#{$key} { gap: $value; }
+}
+.es-flex { display: flex; }
+.es-flex-wrap { flex-wrap: wrap; }
+.es-text-center { text-align: center; }

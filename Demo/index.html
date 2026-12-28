@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnderStyle — Prototype</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css">
+  <script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>
+    body { margin: 0; min-height: 100vh; }
+    .demo-panel { background:var(--Es-Theme-Panel);border:1px solid var(--Es-Theme-Border);border-radius:.7rem; }
+    .demo-muted { color:var(--Es-Theme-Muted); }
+    h1 { font-size:clamp(2rem,5vw,3.8rem); margin:0; }
+    h2 { margin-top:0; }
+    .demo-grid { min-height:5rem; }
+    code { overflow-wrap:anywhere; }
+  </style>
+</head>
+<body class="es-surface">
+  <main class="es-container es-p-6">
+    <header class="es-mb-6">
+      <p class="demo-muted">GALACTIC-SHRINE / ENDERSTYLE</p>
+      <h1>Premiers composants.</h1>
+      <p>Un socle indépendant, modulaire et accessible.</p>
+    </header>
+    <section class="es-grid es-mb-6" aria-label="Grille responsive">
+      <article class="demo-panel es-p-5 es-span-md-8 demo-grid"><h2>Grille · 8/12</h2><p>Une colonne sur mobile, huit unités à partir de 48 rem.</p></article>
+      <article class="demo-panel es-p-5 es-span-md-4 demo-grid"><h2>4/12</h2><p>Le second panneau accompagne le premier.</p></article>
+      <article class="demo-panel es-p-5 es-span-md-6"><h2>États de bouton</h2><div class="es-flex es-flex-wrap es-gap-3"><button class="es-button">Action</button><button class="es-button es-button--secondary">Secondaire</button><button class="es-button" disabled>Désactivé</button></div></article>
+      <article class="demo-panel es-p-5 es-span-md-6"><h2>Thèmes</h2><p class="demo-muted">Choisir une apparence pour cette démonstration.</p><div class="es-flex es-flex-wrap es-gap-3"><button class="es-button" data-theme="dark">Sombre</button><button class="es-button es-button--secondary" data-theme="light">Clair</button><button class="es-button es-button--secondary" data-theme="auto">Système</button></div></article>
+    </section>
+    <p class="demo-muted">Prototype local — navigation clavier native, styles sans dépendance d’exécution.</p>
+  </main>
+  <script>
+    document.querySelectorAll('[data-theme]').forEach(button => button.addEventListener('click', () => {
+      document.documentElement.dataset.esTheme = button.dataset.theme;
+    }));
+  </script>
+</body>
+</html>
