@@ -1,5 +1,15 @@
+@use "sass:math";
+@use "sass:meta";
+
 $columns: 12 !default;
 $breakpoints: (md: 48rem, lg: 64rem) !default;
+
+@if meta.type-of($columns) != "number" {
+  @error "EnderStyle grid columns must be a positive unitless integer.";
+}
+@if not math.is-unitless($columns) or $columns < 1 or math.floor($columns) != $columns {
+  @error "EnderStyle grid columns must be a positive unitless integer.";
+}
 
 .es-container {
   box-sizing: border-box;

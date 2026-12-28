@@ -1,4 +1,5 @@
 @charset "UTF-8";
+@forward "Layout/Grid" as grid-*;
 @use "Mixins/Banner" as banner;
 
 
@@ -12,7 +13,6 @@
 @use "Flags";
 @use "Body";
 @use "Theme/Tokens";
-@use "Layout/Grid";
 @use "Components/Button";
 @use "Components/Form";
 @use "Components/Card";
