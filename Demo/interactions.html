@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnderStyle — Composants interactifs</title>
+  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css"><script defer src="../Dist/Js/EnderStyle.js"></script>
+  <style>body{margin:0;min-height:100vh}a{color:var(--Es-Theme-Accent)}h1{font-size:clamp(1.7rem,4vw,2.7rem)}</style>
+</head>
+<body class="es-surface">
+<main class="es-container es-p-4 es-p-md-6">
+  <header class="es-mb-5"><a href="./index.html">← Prototype EnderStyle</a><h1>Composants interactifs</h1>
+    <p class="es-text-muted">Des comportements JavaScript natifs, avec une interface utilisable même sans JavaScript.</p>
+    <div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-gap-2"><button type="button" class="es-button" data-es-theme-control="dark">Sombre</button><button type="button" class="es-button es-button--secondary" data-es-theme-control="light">Clair</button></div>
+  </header>
+  <section class="es-card es-mb-5"><header class="es-card__header"><h2 class="es-card__title">Onglets</h2></header>
+    <div class="es-card__body">
+      <div class="es-tabs" data-es-tabs>
+        <div class="es-tabs__list" data-es-tablist aria-label="Présentation du framework">
+          <a class="es-tabs__tab" data-es-tab href="#tab-apercu">Aperçu</a>
+          <a class="es-tabs__tab" data-es-tab href="#tab-composants">Composants</a>
+          <a class="es-tabs__tab" data-es-tab href="#tab-details">Détails</a>
+        </div>
+        <section class="es-tabs__panel" id="tab-apercu" data-es-tabpanel><h3>Aperçu du projet</h3><p>Une bibliothèque HTML, SCSS et JavaScript natif.</p></section>
+        <section class="es-tabs__panel" id="tab-composants" data-es-tabpanel><h3>Catalogue des composants</h3><p>Les onglets sont compatibles avec la navigation clavier.</p></section>
+        <section class="es-tabs__panel" id="tab-details" data-es-tabpanel><h3>Détails techniques</h3><p>Sans JavaScript, les trois sections et leurs liens restent présents.</p></section>
+      </div>
+    </div>
+  </section>
+</main>
+</body></html>
