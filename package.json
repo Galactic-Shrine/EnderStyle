@@ -1,0 +1,14 @@
+{
+  "name": "@galactic-shrine/ender-style",
+  "version": "1.0.0-alpha.0",
+  "private": true,
+  "description": "Sources SCSS et JavaScript EnderStyle — développement local",
+  "license": "MIT",
+  "scripts": {
+    "build": "node Scripts/build.mjs",
+    "test": "node --test Tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "sass": "1.104.1"
+  }
+}

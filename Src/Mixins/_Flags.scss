@@ -1,3 +1,5 @@
+@use "../Configuration/Variables" as vars;
+
 .flags {
     background-size: contain;
     background-position: 50%;
@@ -26,11 +28,11 @@
   
 @mixin Flag($country) {
     .flag-#{$country} {
-        background-image: url(#{$flag-path}#{$flag-rectangle-path}/#{$country}.svg);
+        background-image: url(#{vars.$flag-path}#{vars.$flag-rectangle-path}/#{$country}.svg);
 
-        @if $flag-use-square {
+        @if vars.$flag-use-square {
             &.square {
-                background-image: url(#{$flag-path}#{$flag-square-path}/#{$country}.svg);
+                background-image: url(#{vars.$flag-path}#{vars.$flag-square-path}/#{$country}.svg);
             }
         }
     }

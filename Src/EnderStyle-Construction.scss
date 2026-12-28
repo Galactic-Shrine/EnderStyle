@@ -1,13 +1,15 @@
 @charset "UTF-8";
-@import "Mixins/Banner";
-@include Banner("Construction", "1.0.0-alpha");
+@use "Mixins/Banner" as banner;
 
-@import "Configuration/Colors";
-@import "Configuration/Colors-Map";
-@import "Configuration/Variables";
+
+@use "Configuration/Colors";
+@use "Configuration/Colors-Map";
+@use "Configuration/Variables" as vars;
 
 // Layout & components
-@import "root";
+@use "root";
+
+@include banner.Banner("Construction", "1.0.0-alpha", 2026);
 
 html, body{
 	height: 100%;
@@ -17,8 +19,8 @@ html, body{
 
 body{
 	font-family:'Oswald', Arial;
-	color:var(--#{$prefix}Color-Purple);
-	background:url(../../Images/bg.png) top center no-repeat var(--#{$prefix}Color-Black);
+	color:var(--#{vars.$prefix}Color-Purple);
+	background:url(../../Images/bg.png) top center no-repeat var(--#{vars.$prefix}Color-Black);
 	text-align:center;
 	display: flex;
 	flex-direction: column;
@@ -62,8 +64,8 @@ body{
   border-radius:50%;
   -webkit-border-radius:50%;
   -moz-border-radius:50%;
-  border:solid 1px var(--#{$prefix}Color-Purple); /*default #fff*/
-  background-color: rgba(var(--#{$prefix}Color-Alfa-White-150)); /* rgba(255, 255, 255, 0.15) */
+  border:solid 1px var(--#{vars.$prefix}Color-Purple); /*default #fff*/
+  background-color: rgba(var(--#{vars.$prefix}Color-Alfa-White-150)); /* rgba(255, 255, 255, 0.15) */
   text-align:center;
   margin:40px 20px;
 }
@@ -76,7 +78,7 @@ body{
 .countdown-period {
   display: block;
   line-height:60px;
-  color:var(--#{$prefix}Color-Gold);
+  color:var(--#{vars.$prefix}Color-Gold);
   font-size:18px;
   font-weight:100;
 }
@@ -104,11 +106,11 @@ h1 span{
 
 .active{
 	font-weight: bold;
-	color: var(--#{$prefix}Color-Purple);
+	color: var(--#{vars.$prefix}Color-Purple);
 }
 
 .gold{
-	color:var(--#{$prefix}Color-Gold);
+	color:var(--#{vars.$prefix}Color-Gold);
 }
 .fz32{
 	font-size:32px;
@@ -131,13 +133,13 @@ input[type="text"]{
 	border-radius:5px;
 	-webkit-border-radius:5px;
 	-moz-border-radius:5px;
-	background:rgba(var(--#{$prefix}Color-Alfa-White-100));
+	background:rgba(var(--#{vars.$prefix}Color-Alfa-White-100));
 	-webkit-background-clip: padding-box !important;
 	background-clip: padding-box !important;
 	border:none;
-	border: 1px solid rgba(var(--#{$prefix}Color-Alfa-White-200));
+	border: 1px solid rgba(var(--#{vars.$prefix}Color-Alfa-White-200));
 	height:53px;
-	color:var(--#{$prefix}Color-White);
+	color:var(--#{vars.$prefix}Color-White);
 	font-family:'Oswald', Arial;
 	font-size:16px;
 	padding-left:20px;
@@ -145,7 +147,7 @@ input[type="text"]{
 }
 
 a{
-	color:var(--#{$prefix}Color-Gold);
+	color:var(--#{vars.$prefix}Color-Gold);
 	text-decoration:underline;
 }
 
@@ -159,7 +161,7 @@ footer.copyright{
 }
 
 footer.copyright a{
-	color:var(--#{$prefix}Color-Gold);
+	color:var(--#{vars.$prefix}Color-Gold);
 }
 
 /*------------------------------------------------*/

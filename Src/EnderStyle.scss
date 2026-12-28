@@ -1,29 +1,32 @@
 @charset "UTF-8";
-@import "Mixins/Banner";
-@include Banner("Dev Test", "1.0.0-alpha");
+@use "Mixins/Banner" as banner;
 
-@import "Configuration/Colors";
-@import "Configuration/Colors-Map";
-@import "Configuration/Variables";
+
+@use "Configuration/Colors";
+@use "Configuration/Colors-Map";
+@use "Configuration/Variables" as vars;
 
 // Layout & components
-@import "Font-Face";
-@import "root";
-@import "Mixins/Flags";
+@use "Font-Face";
+@use "root";
+@use "Flags";
+@use "Body";
+
+@include banner.Banner("Dev Test", "1.0.0-alpha", 2026);
 
 .GsMember {
   font-family: 'Shrine Sans', sans-serif;
 }
 
 .active {
-    color: var(--#{$prefix}Color-White);
+    color: var(--#{vars.$prefix}Color-White);
 }
   
 spolier {
-    filter: blur(#{$spolier-blur});
+    filter: blur(#{vars.$spolier-blur});
     position: absolute;
     width: 100%;
-    -webkit-filter: blur(#{$spolier-blur});
+    -webkit-filter: blur(#{vars.$spolier-blur});
 }
 spolier:hover  {
     filter: blur(0px);
@@ -32,10 +35,10 @@ spolier:hover  {
 }
 
 .spolier {
-    filter: blur(#{$spolier-blur});
+    filter: blur(#{vars.$spolier-blur});
     position: absolute;
     width: 100%;
-    -webkit-filter: blur(#{$spolier-blur});
+    -webkit-filter: blur(#{vars.$spolier-blur});
 }
 .spolier:hover  {
     filter: blur(0px);
@@ -43,5 +46,5 @@ spolier:hover  {
     width: 100%;
 }
 
-@import "Body";
-@import "Flags";
+
+

@@ -1,11 +1,60 @@
 @charset "UTF-8";
-/*
- * EnderStyle v1.0.0-alpha Dev
- * https://Galactic-Shrine.com/Project/EnderStyle
- * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
- * Licensed (https://github.com/Galactic-Shrine/EnderStyle/blob/main/LICENSE)
- * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
- */
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shrine Sans";
+  src: url("../Fonts/ShrineSans/ShrineSans-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
   --Es-Color-Blue: #0d6efd;
   --Es-Color-Indigo: #6610f2;
@@ -1996,6 +2045,21 @@
   background-image: url(../Images/Flags/1x1/xk.svg);
 }
 
+body {
+  font-family: "Shrine Sans", sans-serif;
+}
+
+/*!
+ * EnderStyle v1.0.0-alpha Dev Test 
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
+.GsMember {
+  font-family: "Shrine Sans", sans-serif;
+}
+
 .active {
   color: var(--Es-Color-White);
 }
@@ -2024,4 +2088,5 @@ spolier:hover {
   filter: blur(0px);
   position: absolute;
   width: 100%;
-}/*# sourceMappingURL=EnderStyle.css.map */
+}
+/*# sourceMappingURL=EnderStyle.css.map */

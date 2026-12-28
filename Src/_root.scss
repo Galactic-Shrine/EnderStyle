@@ -1,20 +1,23 @@
+@use "Configuration/Variables" as vars;
+@use "Configuration/Colors-Map" as palette;
+
 
 // fusv-enable
 :root {
 
-  @each $color, $value in $colors {
-    --#{$prefix}Color-#{$color}: #{$value};
+  @each $color, $value in palette.$colors {
+    --#{vars.$prefix}Color-#{$color}: #{$value};
   }
 
-  @each $color, $value in $colors-html {
-    --#{$prefix}Color-Html-#{$color}: #{$value};
+  @each $color, $value in palette.$colors-html {
+    --#{vars.$prefix}Color-Html-#{$color}: #{$value};
   }
 
-  @each $color, $value in $grays {
-    --#{$prefix}Color-Grays-#{$color}: #{$value};
+  @each $color, $value in palette.$grays {
+    --#{vars.$prefix}Color-Grays-#{$color}: #{$value};
   }
 
-  @each $color, $value in $white-rgba {
-    --#{$prefix}Color-Alfa-White-#{$color}: #{$value};
+  @each $color, $value in palette.$white-rgba {
+    --#{vars.$prefix}Color-Alfa-White-#{$color}: #{$value};
   }
 }

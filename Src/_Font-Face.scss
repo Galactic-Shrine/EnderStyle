@@ -1,3 +1,5 @@
+@use "Configuration/Variables" as vars;
+
 // Famille de polices créée par Galactic-Shrine.
 // Font family created by Galactic-Shrine.
 @each $style, $weight, $slant in (
@@ -12,7 +14,7 @@
 ) {
     @font-face {
         font-family: "Shrine Sans";
-        src: url("../../Fonts/ShrineSans/ShrineSans-#{$style}.woff2") format("woff2");
+        src: url("#{vars.$font-path}/ShrineSans-#{$style}.woff2") format("woff2");
         font-weight: $weight;
         font-style: $slant;
         font-display: swap;
