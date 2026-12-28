@@ -27,14 +27,9 @@
       <article class="demo-panel es-p-5 es-span-md-8 demo-grid"><h2>Grille · 8/12</h2><p>Une colonne sur mobile, huit unités à partir de 48 rem.</p></article>
       <article class="demo-panel es-p-5 es-span-md-4 demo-grid"><h2>4/12</h2><p>Le second panneau accompagne le premier.</p></article>
       <article class="demo-panel es-p-5 es-span-md-6"><h2>États de bouton</h2><div class="es-flex es-flex-wrap es-gap-3"><button class="es-button">Action</button><button class="es-button es-button--secondary">Secondaire</button><button class="es-button" disabled>Désactivé</button></div></article>
-      <article class="demo-panel es-p-5 es-span-md-6"><h2>Thèmes</h2><p class="demo-muted">Choisir une apparence pour cette démonstration.</p><div class="es-flex es-flex-wrap es-gap-3"><button class="es-button" data-theme="dark">Sombre</button><button class="es-button es-button--secondary" data-theme="light">Clair</button><button class="es-button es-button--secondary" data-theme="auto">Système</button></div></article>
+      <article class="demo-panel es-p-5 es-span-md-6"><h2>Thèmes</h2><p class="demo-muted">Choisir une apparence pour cette démonstration.</p><div class="es-flex es-flex-wrap es-gap-3" role="group" aria-label="Apparence" data-es-theme-switcher><button type="button" class="es-button" aria-pressed="true" data-es-theme-control="dark">Sombre</button><button type="button" class="es-button es-button--secondary" aria-pressed="false" data-es-theme-control="light">Clair</button><button type="button" class="es-button es-button--secondary" aria-pressed="false" data-es-theme-control="auto">Système</button></div></article>
     </section>
     <p class="demo-muted">Prototype local — navigation clavier native, styles sans dépendance d’exécution.</p>
   </main>
-  <script>
-    document.querySelectorAll('[data-theme]').forEach(button => button.addEventListener('click', () => {
-      document.documentElement.dataset.esTheme = button.dataset.theme;
-    }));
-  </script>
 </body>
 </html>

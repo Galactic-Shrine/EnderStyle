@@ -1,0 +1,31 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { extname, resolve, sep } from 'node:path';
+import { chromium } from 'playwright';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const mime = { '.html': 'text/html;charset=utf-8', '.css': 'text/css;charset=utf-8', '.js': 'application/javascript;charset=utf-8',
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+
+export async function fixture() {
+  const server = createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url, 'http://127.0.0.1');
+      if (req.method !== 'GET' || !/^\/(Demo|Dist)\//.test(url.pathname)) { res.writeHead(404).end(); return; }
+      const path = resolve(root, '.' + decodeURIComponent(url.pathname));
+      if (!['Demo','Dist'].some(folder => path.startsWith(resolve(root,folder) + sep))) { res.writeHead(404).end(); return; }
+      const type = mime[extname(path)];
+      if (!type) { res.writeHead(404).end(); return; }
+      const bytes = await readFile(path); res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(bytes);
+    } catch { if (!res.headersSent) res.writeHead(404); res.end(); }
+  });
+  await new Promise((ok, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', ok); });
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true, ...(process.env.ENDERSTYLE_BROWSER ? { executablePath: process.env.ENDERSTYLE_BROWSER } :
+      process.platform === 'win32' ? { channel: 'msedge' } : {}) });
+    return { browser, url: 'http://127.0.0.1:' + server.address().port + '/Demo/index.html',
+      close: async () => { try { await browser.close(); } finally { await new Promise(ok => server.close(ok)); } } };
+  } catch (error) { await new Promise(ok => server.close(ok)); throw error; }
+}

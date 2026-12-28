@@ -1,5 +1,5 @@
 import { compile } from 'sass';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,3 +22,7 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
     console.log('Built ' + relative(root, target));
   }
 }
+const jsOutput = resolve(root, 'Dist/Js');
+await mkdir(jsOutput, { recursive: true });
+await copyFile(resolve(root, 'Src/Js/Theme.js'), resolve(jsOutput, 'EnderStyle.js'));
+console.log('Built Dist/Js/EnderStyle.js');
