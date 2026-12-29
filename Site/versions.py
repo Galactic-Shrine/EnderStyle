@@ -37,6 +37,11 @@ def compose(current, archives):
             if name == 'Assets/search.css':data += CSS
             if name.endswith('.html'):
                 html = MENU.sub('', data.decode('utf-8'))
+                if name in ('index.html','en/index.html') and archives:
+                    version=prefix.removeprefix('versions/').strip('/') or next(iter(archives))
+                    url=f'https://github.com/Galactic-Shrine/EnderStyle/releases/download/v{version}/EnderStyle-{version}.zip'
+                    text='Download ZIP' if name.startswith('en/') else 'Télécharger le ZIP'
+                    html=re.sub(r'(<article[^>]*data-channel="github-zip"[^>]*data-status=")planned("[^>]*>.*?<div class="home-channel-action">).*?(</div></article>)',lambda m:m[1]+'available'+m[2]+f'<a class="es-button es-button--secondary" href="{url}">{text}</a>'+m[3],html,count=1,flags=re.S)
                 if 'id="doc-shell-navbar"' in html:
                     lang = 'en' if name.startswith('en/') else 'fr'
                     label = 'Version'

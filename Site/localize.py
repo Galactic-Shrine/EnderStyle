@@ -122,7 +122,8 @@ def apply_languages(files,write):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--extract',action='store_true');p.add_argument('--strict',action='store_true');args=p.parse_args()
-    files={f.name:f.read_bytes() for f in (SITE/'Public').glob('*.html')};strings=collect(files)
+    from build import build_files
+    strings=collect(build_files(standalone=True))
     if args.extract:save_pack('fr',strings)
     missing=set(strings)-set(read_pack('en'))
     print(f'{len(strings)} translation keys, {len(missing)} pending')

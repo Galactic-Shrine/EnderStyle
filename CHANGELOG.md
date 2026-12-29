@@ -2,7 +2,7 @@
 
 Ce document résume les évolutions d’EnderStyle depuis sa création. Les premiers commits ont été reconstruits à partir des sauvegardes de développement et envoyés ensemble. Les changements sont regroupés par domaine, sans date de modification individuelle. Les entrées de développement ne constituent pas des versions publiées.
 
-## [1.0.0-alpha.0] — En développement
+## [1.0.0-alpha.0] — Première préversion
 
 ### Ajouté
 - Navbar complète et responsive : choix des positions et formes, logos, menus déroulants à quatre directions, recherche, navigation latérale et panneaux coulissants.
@@ -16,6 +16,7 @@ Ce document résume les évolutions d’EnderStyle depuis sa création. Les prem
 
 ### Modifié et corrigé
 - Générateur statique maison et préparation du site GitHub Pages, avec filtrage des recettes internes et vérification des liens.
+- Documentation versionnée et sélecteur de versions ; archive de distribution dédiée, indépendante des sources du site.
 - Site bilingue français/anglais, index Docs par catégorie, sélecteur de langue, fil d’Ariane et index de recherche dérivé des pages réellement générées.
 - 39 pages par langue, documentation de grille, utilitaires et menus déroulants enrichie, aperçu local HTTP avec types MIME des modules natifs.
 - Synchronisation de la collection de drapeaux SVG flag-icons 7.10.0 avec conservation de sa licence MIT et de sa provenance.
