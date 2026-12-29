@@ -6,7 +6,7 @@ GROUPS = (
     ('Démarrage',(('index.html','Accueil'),('catalogue.html','Catalogue'),('examples.html','Exemples'),('construction.html','Construction'),('odyssey.html','Odyssey'))),
     ('Mise en page',(('grid.html','Grille'),('utilities.html','Utilitaires'))),
     ('Navigation',(('navbar-variantes.html','Navbars'),('positionnement.html','Positionnement'),('navigation.html','Navigation'),('dropdown.html','Menus déroulants'),('sidebar.html','Navigation latérale'))),
-    ('Composants',(('components.html','Composants'),('controls.html','Contrôles avancés'),('interactions.html','Interactions'),('syntax.html','Coloration syntaxique'))),
+    ('Composants',(('components.html','Composants'),('controls.html','Contrôles avancés'),('interactions.html','Interactions'),('spoilers.html','Spoilers'),('syntax.html','Coloration syntaxique'))),
     ('Ressources',(('icons.html','Icônes'),('brands.html','Marques'),('flags.html','Drapeaux'))),
 )
 OPEN='<!-- es-doc-layout:open -->'; CLOSE='<!-- es-doc-layout:close -->'

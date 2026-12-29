@@ -4312,6 +4312,73 @@ html[data-es-drawer-lock] {
   border-block-start: 1px solid var(--Es-Theme-Border);
 }
 
+.es-spoiler {
+  --es-spoiler-blur:3px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.es-spoiler--hover {
+  display: inline-block;
+  cursor: help;
+}
+
+.es-spoiler--hover > .es-spoiler__content {
+  filter: blur(var(--es-spoiler-blur));
+  user-select: none;
+}
+
+.es-spoiler--hover:hover > .es-spoiler__content,
+.es-spoiler--hover:focus-within > .es-spoiler__content {
+  filter: none;
+  user-select: text;
+}
+
+.es-spoiler--hover:focus-visible {
+  outline: 3px solid var(--Es-Theme-Focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.es-spoiler--click {
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 0.65rem;
+  background: var(--Es-Theme-Panel);
+  padding: 0.75rem;
+}
+
+.es-spoiler--click > summary {
+  cursor: pointer;
+  list-style: none;
+  max-inline-size: 100%;
+}
+
+.es-spoiler--click > summary::-webkit-details-marker {
+  display: none;
+}
+
+.es-spoiler--click:not([open]) .es-spoiler__hide,
+.es-spoiler--click[open] .es-spoiler__show {
+  display: none;
+}
+
+.es-spoiler--click > .es-spoiler__content {
+  margin-block-start: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+/* Enhancement only when inert is supported; otherwise native closed details hides the content. */
+@supports selector(details::details-content) {
+  .es-spoiler--click[data-es-spoiler-ready]::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .es-spoiler--click[data-es-spoiler-ready]:not([open]) > .es-spoiler__content {
+    filter: blur(var(--es-spoiler-blur));
+    user-select: none;
+    pointer-events: none;
+  }
+}
 .es-tabs {
   box-sizing: border-box;
   min-inline-size: 0;
