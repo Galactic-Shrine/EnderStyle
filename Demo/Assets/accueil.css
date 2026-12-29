@@ -1,7 +1,6 @@
 /* EnderStyle showcase — original product page, same theme tokens as the documentation. */
 .home-shell{width:min(calc(100% - 2rem),1240px);margin-inline:auto;padding-block:0 4rem}
 .home-hero{position:relative;text-align:center;padding:clamp(2rem,4vw,4.4rem) 1rem clamp(2.5rem,5vw,4.5rem);isolation:isolate}
-.home-hero::before{content:"";position:absolute;inset:0 -1rem;z-index:-1;background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(--Es-Theme-Accent) 15%,transparent),transparent 65%);pointer-events:none}
 .home-emblem{display:block;width:clamp(4rem,7vw,6.2rem);height:auto;object-fit:contain;margin:0 auto .65rem;filter:drop-shadow(0 0 1.25rem #9762df44)}
 .home-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:700;color:var(--Es-Theme-Accent);margin:0 0 .6rem}
 .home-version{display:inline-flex;align-items:center;gap:.45rem;max-width:100%;border:1px solid var(--Es-Theme-Border);border-radius:999px;background:var(--Es-Theme-Panel);color:var(--Es-Theme-Muted);font-size:.84rem;padding:.38rem .8rem;margin:.5rem 0 1.25rem;overflow-wrap:anywhere}
@@ -24,6 +23,6 @@
 .home-code{background:var(--Es-Theme-Panel);border:1px solid var(--Es-Theme-Border);border-radius:.75rem;padding:1rem;max-width:54rem;margin-inline:auto;min-width:0}.home-code pre{overflow:auto;margin:0 0 1rem}.home-code [role=status]{color:var(--Es-Theme-Muted);font-size:.85rem;margin-left:.5rem}
 #demarrage>p{text-align:center}
 @media(max-width:62rem){.home-channels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:35rem){.home-shell{width:calc(100% - 1rem)}.home-hero{padding-inline:.4rem}.home-hero::before{inset:0 -.5rem}.home-channels{grid-template-columns:minmax(0,1fr)}.home-actions{align-items:stretch;flex-direction:column}.home-cta{width:100%}.home-section{padding:1.5rem 0}.home-local-actions{width:100%}}
+@media(max-width:35rem){.home-shell{width:calc(100% - 1rem)}.home-hero{padding-inline:.4rem}.home-channels{grid-template-columns:minmax(0,1fr)}.home-actions{align-items:stretch;flex-direction:column}.home-cta{width:100%}.home-section{padding:1.5rem 0}.home-local-actions{width:100%}}
 .home-cta{box-sizing:border-box;max-inline-size:100%;white-space:normal}
 .home-version{box-sizing:border-box}
