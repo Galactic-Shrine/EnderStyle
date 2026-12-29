@@ -27,6 +27,7 @@ def generate_search(check=False):
         write(OUT/(path.stem+'.js'),'globalThis.EnderDocSearchLocales ??= {};\nglobalThis.EnderDocSearchLocales['+json.dumps(locale)+'] = '+json.dumps(data,ensure_ascii=False,sort_keys=True)+';\n')
     write(OUT/'EnderDocSearch.js',(SRC/'EnderDocSearch.js').read_bytes())
     write(OUT/'standalone-demo.js',(SRC/'EnderDemo.js').read_bytes())
+    write(OUT/'documentation.js',(SRC/'EnderDocToc.js').read_bytes())
     entries=[]
     for page in sorted((ROOT/'Demo').glob('*.html')):
         from standalone_demo import PAGES
