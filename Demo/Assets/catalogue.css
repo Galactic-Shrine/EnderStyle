@@ -1,0 +1,33 @@
+/* EnderStyle local documentation — presentation only, not library runtime CSS. */
+body.es-doc{margin:0;min-height:100vh;background:var(--Es-Theme-Surface);color:var(--Es-Theme-Text)}
+.doc-shell{width:min(calc(100% - 2rem),1360px);margin-inline:auto;padding-block:2rem 5rem}
+.doc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.doc-eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--Es-Theme-Accent);font-weight:700}
+.doc-header h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.1;margin:.6rem 0}.doc-header p{max-width:65ch;color:var(--Es-Theme-Muted)}
+.doc-theme{display:flex;flex-wrap:wrap;gap:.35rem}.doc-theme button[aria-pressed=true]{background:var(--Es-Theme-Accent);color:var(--Es-Theme-On-Accent)}
+.doc-index{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1.3rem 2rem}
+.doc-index a{color:var(--Es-Theme-Text);font-size:.85rem;text-decoration:none;padding:.35rem .65rem;border-radius:.4rem;border:1px solid var(--Es-Theme-Border)}
+.doc-index a:hover{background:var(--Es-Theme-Panel);color:var(--Es-Theme-Accent)}
+.doc-card{margin-block:1.25rem;scroll-margin-top:1rem;border:1px solid var(--Es-Theme-Border);border-radius:.85rem;background:var(--Es-Theme-Panel);min-width:0}
+.doc-meta{padding:1.15rem 1.25rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.7rem}
+.doc-meta h2{margin:.1rem 0 .45rem;font-size:1.25rem}.doc-meta p{margin:0;color:var(--Es-Theme-Muted);font-size:.9rem}
+.doc-preview{position:relative;min-height:6rem;padding:1.1rem;box-sizing:border-box;border-block:1px solid var(--Es-Theme-Border);background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Accent) 7%,var(--Es-Theme-Surface)) 0 24px,var(--Es-Theme-Surface) 24px 48px)}
+.doc-preview:has(details[open]){z-index:3}.doc-preview>*{min-inline-size:0}.doc-preview .es-grid{align-items:start}
+.doc-code{padding:.75rem 1.25rem}.doc-code summary{cursor:pointer;color:var(--Es-Theme-Accent);font-weight:600;min-height:2rem}
+.doc-code pre{margin:.35rem 0 .7rem;max-block-size:24rem}
+.doc-code [role=status]{color:var(--Es-Theme-Muted);font-size:.85rem;margin-inline-start:.5rem}
+.doc-catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.doc-tile{min-inline-size:0;display:flex;flex-direction:column;text-decoration:none;color:var(--Es-Theme-Text);border:1px solid var(--Es-Theme-Border);border-radius:.8rem;background:var(--Es-Theme-Panel);overflow:hidden}
+.doc-tile:hover{border-color:var(--Es-Theme-Accent)}.doc-tile:focus-visible{outline:3px solid var(--Es-Theme-Focus);outline-offset:3px}
+.doc-tile__preview{min-height:6rem;display:grid;place-items:center;overflow:hidden;padding:.85rem;box-sizing:border-box;pointer-events:none;background:linear-gradient(125deg,color-mix(in srgb,var(--Es-Theme-Accent) 12%,var(--Es-Theme-Surface)),var(--Es-Theme-Surface))}
+.doc-tile__info{padding:1rem;display:grid;gap:.4rem;flex:1}
+.doc-tile__info h3{margin:0;font-size:1.12rem}.doc-tile__info p{margin:0;color:var(--Es-Theme-Muted);font-size:.9rem}
+.doc-tile__link{color:var(--Es-Theme-Accent);font-weight:700;font-size:.86rem}
+.doc-filter{max-width:28rem;margin:1.1rem 0}
+.doc-catalogue .doc-tile[hidden]{display:none!important}
+.doc-section{margin-block:1.7rem 2.6rem}
+.doc-section h2{margin:.6rem 0 .85rem}
+.doc-footer{margin-top:3rem;padding-block:1.2rem;border-top:1px solid var(--Es-Theme-Border);color:var(--Es-Theme-Muted);display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.doc-footer a{color:var(--Es-Theme-Accent)}
+@media(max-width:48rem){.doc-shell{width:calc(100% - 1rem);padding-block:1.2rem 2rem}.doc-preview{padding:.65rem}.doc-meta,.doc-code{padding-inline:.75rem}.doc-header{gap:.4rem}}
+.doc-preview > .es-card{max-inline-size:min(100%,42rem);margin-inline:auto}

@@ -5,7 +5,7 @@ import argparse, hashlib, json, zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {"Dist": {".css", ".map", ".js", ".svg", ".woff2", ".txt"},
            "Src": {".scss", ".js", ".md", ".json"},
-           "Demo": {".html", ".odyssey", ".png"}}
+           "Demo": {".html", ".odyssey", ".png", ".css", ".js"}}
 DOCS = ("COMPOSANTS.fr.md", "COMPOSANTS.en.md", "DEVELOPPEMENT.fr.md",
         "DEVELOPPEMENT.en.md", "LIVRAISON.fr.md", "LIVRAISON.en.md")
 def sha(data):

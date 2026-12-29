@@ -30,11 +30,11 @@ test('picker prefers below when it fits, flips above for a short viewport',async
     await page.setViewportSize({width:1440,height:1000});await page.goto(f.url.replace('index.html','components.html'));
     const select=page.getByLabel('Langue');
     if(!await select.evaluate(()=>CSS.supports('appearance','base-select')&&CSS.supports('position-try-order','normal')))return;
-    await select.click();
+    await select.evaluate(el=>el.scrollIntoView({block:'start'}));await select.click();
     assert.ok(await select.evaluate(el=>el.options[0].getBoundingClientRect().top>=el.getBoundingClientRect().bottom),'picker should be below');
     await page.keyboard.press('Escape');
     await page.setViewportSize({width:1440,height:650});await page.goto(f.url.replace('index.html','components.html'));
-    await select.click();
+    await select.evaluate(el=>el.scrollIntoView({block:'end'}));await select.click();
     assert.ok(await select.evaluate(el=>el.options[1].getBoundingClientRect().bottom<=el.getBoundingClientRect().top),'picker should flip above when needed');
   }finally{await page.close();}
 });
