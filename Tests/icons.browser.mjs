@@ -15,3 +15,17 @@ test('icons are visible, inherit themed color, and breadcrumbs wrap on mobile',a
  const loaded=await p.evaluate(async()=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');const u=document.createElementNS(svg.namespaceURI,'use');u.setAttribute('href','../Dist/Images/Icons/EnderStyle.svg#es-menu');svg.append(u);svg.setAttribute('width','24');svg.setAttribute('height','24');document.body.append(svg);for(let i=0;i<30;i++){await new Promise(r=>setTimeout(r,20));if(u.getBBox().width>0)return true;}return false;});assert.equal(loaded,true);
  }finally{await p.close();}
 });
+test('info solid has genuine transparent i, not an overpainted background',async()=>{
+ const p=await f.browser.newPage();
+ try{await p.goto(f.url.replace('index.html','icons.html'));
+ const result=await p.evaluate(async()=>{
+  const svg=await(await fetch('../Dist/Images/Icons/info-solid.svg')).text();
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const c=document.createElement('canvas');c.width=c.height=240;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,240,240);
+  const px=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
+  return {circle:px(90,120),i:px(120,130),dot:px(120,75),outside:px(1,1)};
+ });assert.deepEqual(result,{circle:255,i:0,dot:0,outside:0});
+ await p.getByRole('searchbox').fill('info');assert.equal(await p.locator('[data-icon-name]:visible').count(),1);
+ assert.equal(await p.locator('[data-icon-name=info] svg').count(),2);
+ }finally{await p.close();}
+});

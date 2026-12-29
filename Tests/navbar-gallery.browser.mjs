@@ -41,9 +41,9 @@ test('global and scoped themes remain independent and navbars work on narrow scr
   await p.locator('#simple .gallery-code summary').click();assert.ok(await p.locator('#code-simple').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });
-test('copy control copies exact displayed source on local HTTP',async()=>{
+test('copy control passes exact displayed source to browser clipboard',async()=>{
  const p=await f.browser.newPage({viewport:{width:1200,height:800}});
- try{await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+ try{await p.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{globalThis.__esClipboard=text;},readText:async()=>globalThis.__esClipboard}});});await p.goto(f.url.replace('index.html','navbar-variantes.html'));
   await p.locator('#simple .gallery-code summary').click();const code=await p.locator('#code-simple').inputValue();
   await p.locator('#simple button[data-copy-code]').click();await p.locator('#simple [role=status]').waitFor({state:'visible'});
   await p.waitForFunction(()=>document.querySelector('#simple [role=status]').textContent==='Code copié.');

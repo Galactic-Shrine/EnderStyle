@@ -33,6 +33,8 @@ if (!compact.code) throw new Error('Empty minified JavaScript');
 await writeFile(resolve(jsOutput, 'EnderStyle.min.js'), compact.code + '\n');
 console.log('Built Dist/Js/EnderStyle.min.js');
 console.log('Built Dist/Js/EnderStyle.js');const iconSource = JSON.parse(await readFile(resolve(root, 'Src/Icons/catalogue.json'), 'utf8'));
+const solidSource = JSON.parse((await readFile(resolve(root, 'Src/Icons/solid.json'), 'utf8')).replace(/^\uFEFF/,''));
+if (Object.keys(iconSource).sort().join('|') !== Object.keys(solidSource).sort().join('|')) throw new Error('Unpaired icons');
 const iconOutput = resolve(root, 'Dist/Images/Icons');
 await mkdir(iconOutput, {recursive:true});
 const symbols=[];
@@ -45,6 +47,11 @@ for (const name of Object.keys(iconSource).sort()) {
   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'+group+'</svg>\n';
   await writeFile(resolve(iconOutput,name+'.svg'),svg);
   symbols.push('<symbol id="es-'+name+'" viewBox="0 0 24 24">'+group+'</symbol>');
+  const solid=solidSource[name];
+  if (!Array.isArray(solid)||!solid.length||solid.some(d=>typeof d!=='string'||!/^[Mm][MmLlHhVvCcSsQqTtAaZz0-9., +\-]+$/.test(d))) throw new Error('Invalid solid SVG '+name);
+  const filled='<g fill="currentColor" fill-rule="evenodd">'+solid.map(d=>'<path d="'+d+'"/>').join('')+'</g>';
+  await writeFile(resolve(iconOutput,name+'-solid.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'+filled+'</svg>\n');
+  symbols.push('<symbol id="es-'+name+'-solid" viewBox="0 0 24 24">'+filled+'</symbol>');
 }
 await writeFile(resolve(iconOutput,'EnderStyle.svg'),'<svg xmlns="http://www.w3.org/2000/svg">\n'+symbols.join('\n')+'\n</svg>\n');
 console.log('Built '+symbols.length+' icons and SVG sprite');
