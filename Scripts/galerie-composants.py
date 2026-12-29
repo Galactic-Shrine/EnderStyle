@@ -151,7 +151,7 @@ def navigation():
     <a class="es-nav__brand" href="./index.html">EnderStyle</a>
     <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="primary-nav" aria-expanded="true" type="button" hidden>Menu</button>
     <ul class="es-nav__links" id="primary-nav">
-      <li><a href="./index.html">Grille et thèmes</a></li>
+      <li><a href="./grid.html">Grille et thèmes</a></li>
       <li><a href="./components.html">Formulaires</a></li>
       <li><a href="./navigation.html" aria-current="page">Navigation</a></li>
     </ul>
