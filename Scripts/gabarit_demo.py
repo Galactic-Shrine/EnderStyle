@@ -6,6 +6,7 @@ galleries call apply_shell before writing; Odyssey includes a generated partial.
 from pathlib import Path
 import argparse, re
 from documentation_search import generate_search
+from standalone_demo import standalone, PAGES as STANDALONE_PAGES
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
@@ -29,7 +30,7 @@ def remove_global_theme(source):
     # Retain any example explicitly targeting a local component.
     return re.sub(r'<div\b(?=[^>]*\bdata-es-theme-switcher\b)(?![^>]*\bdata-es-theme-target\b)[^>]*>\s*(?:<button\b[^>]*>[^<]*</button>\s*)+</div>', '', source)
 def common_nav(page):
-    links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in (LINKS if page=="index.html" else LINKS+[("examples.html","Exemples")]))
+    links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in (LINKS+[("examples.html","Exemples")]))
     return f'''{START}
 <nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">
@@ -75,24 +76,7 @@ def apply_shell(source,page):
     source=source[:at]+"\n"+common_nav(page)+"\n"+source[at:].lstrip("\r\n")
     return apply_layout(source.replace("</body>",footer()+"\n</body>",1),page)
 def special_nav(source,edge=False):
-    source=base_styles(remove_global_theme(strip_markers(strip_layout(source))))
-    source=re.sub(r'<li data-es-demo-theme>.*?</li>','',source,flags=re.S)
-    if edge:
-        source=source.replace('<!-- es-demo-theme-actions -->','')
-        source=re.sub(r'<ul class="es-navbar__actions" data-es-demo-theme-actions>.*?</ul>','',source,flags=re.S)
-        at=source.index('</ul>',source.index('id="edge-top-panel"'))+len('</ul>')
-        source=source[:at]+'<ul class="es-navbar__actions" data-es-demo-theme-actions>'+theme_menu()+'</ul>'+source[at:]
-    else:
-        source=source.replace('<ul class="es-navbar__actions">','<ul class="es-navbar__actions">'+theme_menu(),1)
-    # Preserve the actual interactive navbar(s) that these dedicated pages demonstrate.
-    source=source.replace('class="es-navbar es-navbar--fixed" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-navbar--expand-xl es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
-    source=source.replace('class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-navbar--expand-xl es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
-    source=source.replace('id="edge-top-nav"', 'id="edge-top-nav"')  # no second fixed header
-    if 'data-es-demo-link="catalogue"' not in source:
-        anchor='<li data-es-demo-link="catalogue"><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li><li data-es-demo-link="syntax"><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>'
-        source=source.replace('<ul class="es-navbar__links">','<ul class="es-navbar__links">'+anchor,1)
-    if not edge:return apply_layout(source.replace("</body>",footer()+"\n</body>",1),"navbar.html")
-    return apply_layout(source.replace('<div class="es-navbar__spacer" id="edge-bottom-spacer"',footer()+'\n<div class="es-navbar__spacer" id="edge-bottom-spacer"',1),"navbar-edges.html")
+    return standalone(source,"navbar-edges.html" if edge else "navbar.html")
 def write_struct(path,source,check=False):
     data=source.encode("utf-8")
     if check:
@@ -103,8 +87,8 @@ if __name__=="__main__":
     for name in NORMAL:
         target=DEMO/name
         write_struct(target,apply_shell(target.read_text(encoding="utf-8-sig"),name),args.check)
-    for name in ("navbar.html","navbar-edges.html"):
-        target=DEMO/name;write_struct(target,special_nav(target.read_text(encoding="utf-8-sig"),name=="navbar-edges.html"),args.check)
+    for name in sorted(STANDALONE_PAGES):
+        target=DEMO/name;write_struct(target,standalone(target.read_text(encoding="utf-8-sig"),name),args.check)
     write_struct(DEMO/"Odyssey"/"shell-nav.odyssey",common_nav("odyssey.html")+"\n",args.check)
     write_struct(DEMO/"Odyssey"/"shell-footer.odyssey",footer()+"\n",args.check)
     base=DEMO/"Odyssey"/"base.odyssey"

@@ -5,7 +5,8 @@ from gabarit_demo import apply_shell
 ROOT=Path(__file__).resolve().parents[1]
 GROUPS=[('Navigation',[
  ('Navbar fixe','Une barre de navigation complète, avec marque, recherche et menus.','navbar.html','navbar-variantes.html','navbar.png'),
- ('Positionnement','Barres supérieure et inférieure, flottantes, fixes et sticky dans une vraie page.','navbar-edges.html','positionnement.html','positionnement.png')]),('Pages complètes',[
+ ('Positionnement Navbar Top','Barre flottante fixée en haut avec coins inférieurs arrondis.','navbar-top.html','positionnement.html','navbar-top.png'),
+ ('Positionnement Navbar Bottom','Barre flottante fixée en bas avec coins supérieurs arrondis.','navbar-bottom.html','positionnement.html','navbar-bottom.png')]),('Pages complètes',[
  ('Construction','Exemple autonome du thème de construction historique.','construction-exemple.html','construction.html','construction.png')])]
 def generate():
  sections=[]

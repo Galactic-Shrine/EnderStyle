@@ -6,7 +6,7 @@ before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
 test('all documentation pages use the approved shared shell and navigation links',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
- const pages=['index','grid','catalogue','components','controls','dropdown','flags','icons','interactions','navbar-variantes','navbar','navbar-edges','navigation','odyssey','sidebar','syntax','utilities','construction','positionnement','examples'];
+ const pages=['index','grid','catalogue','components','controls','dropdown','flags','icons','interactions','navbar-variantes','navigation','odyssey','sidebar','syntax','utilities','construction','positionnement','examples'];
  try{for(const slug of pages){
    await p.goto(f.url.replace('index.html',slug+'.html'));
    const main=p.locator('body.es-demo-page');assert.equal(await main.count(),1,slug);

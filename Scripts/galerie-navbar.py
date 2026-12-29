@@ -118,7 +118,7 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
 <h1>Barres de navigation</h1><p>Dix-neuf variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
-<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="navbar-edges.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div>'''+controls()+'''</header>
+<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="positionnement.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div>'''+controls()+'''</header>
 '''
     index='<nav class="gallery-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{number}. {html.escape(title)}</a>' for slug,number,title,*_ in EXAMPLES)+'</nav>\n'
     cards=[]

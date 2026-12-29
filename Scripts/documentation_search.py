@@ -26,9 +26,11 @@ def generate_search(check=False):
             if sorted(re.findall(r'\{(\w+)\}',v))!=sorted(re.findall(r'\{(\w+)\}',fallback[k])):raise ValueError('Translation parameters differ: '+locale+'/'+k)
         write(OUT/(path.stem+'.js'),'globalThis.EnderDocSearchLocales ??= {};\nglobalThis.EnderDocSearchLocales['+json.dumps(locale)+'] = '+json.dumps(data,ensure_ascii=False,sort_keys=True)+';\n')
     write(OUT/'EnderDocSearch.js',(SRC/'EnderDocSearch.js').read_bytes())
+    write(OUT/'standalone-demo.js',(SRC/'EnderDemo.js').read_bytes())
     entries=[]
     for page in sorted((ROOT/'Demo').glob('*.html')):
-        if page.name=='construction-exemple.html':continue
+        from standalone_demo import PAGES
+        standalone_page=page.name in PAGES
         source=page.read_text(encoding='utf-8-sig')
         main=re.search(r'<main\b[^>]*>.*?</main>',source,re.S)
         if main is None:continue
@@ -40,7 +42,7 @@ def generate_search(check=False):
         seen=set()
         for level,h in headings:
             value=text(h)
-            if level=='1' or not value or value in seen or len(value)>130:continue
+            if standalone_page or level=='1' or not value or value in seen or len(value)>130:continue
             seen.add(value)
             aliases={'key':'clé cle','search':'loupe recherche','lock':'cadenas','info':'information','home':'maison accueil','mail':'courrier email','user':'utilisateur'}.get(value,'') if page.name=='icons.html' else ''
             # Index cannot promise a deep link into the approved unchanged home page.
