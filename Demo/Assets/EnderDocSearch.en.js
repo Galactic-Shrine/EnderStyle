@@ -1,0 +1,2 @@
+globalThis.EnderDocSearchLocales ??= {};
+globalThis.EnderDocSearchLocales["en"] = {"global.close": "Close", "global.count": "{count} result(s)", "global.empty": "No results.", "global.hint": "Type a term to search the entire documentation.", "global.open": "Search the documentation", "global.placeholder": "Component, icon, page…", "global.short": "Search", "global.title": "Global search", "local.count": "{count} example(s)", "local.empty": "No matching examples.", "local.label": "Filter examples on this page", "local.placeholder": "Search this page…"};

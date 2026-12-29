@@ -1,0 +1,14 @@
+{
+  "global.open": "Rechercher dans la documentation",
+  "global.short": "Rechercher",
+  "global.title": "Recherche globale",
+  "global.placeholder": "Composant, icône, page…",
+  "global.hint": "Saisissez un terme pour parcourir toute la documentation.",
+  "global.empty": "Aucun résultat.",
+  "global.count": "{count} résultat(s)",
+  "global.close": "Fermer",
+  "local.label": "Filtrer les exemples de cette page",
+  "local.placeholder": "Rechercher dans cette page…",
+  "local.count": "{count} exemple(s)",
+  "local.empty": "Aucun exemple correspondant."
+}

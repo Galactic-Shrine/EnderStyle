@@ -1,0 +1,10 @@
+/* Native EnderStyle global search and local gallery filters. */
+.es-doc-search-trigger{display:flex;align-items:center;gap:.45rem;min-width:9rem;justify-content:start;}
+.es-doc-search-dialog{width:min(42rem,calc(100% - 1.5rem));max-width:100%;max-height:85dvh;box-sizing:border-box;}
+.es-doc-search-results{max-block-size:45vh;overflow:auto;overscroll-behavior:contain}
+.es-doc-search-results a{display:flex;flex-direction:column;align-items:start;gap:.1rem}
+.es-doc-search-results small,.es-doc-search-status{color:var(--Es-Theme-Muted);font-size:.875rem}
+.es-doc-search-dialog input,.es-doc-local-search input{width:100%;box-sizing:border-box;}
+.es-doc-local-search{margin:1rem 0;max-width:30rem}
+.es-doc-layout .gallery-card[hidden],.es-doc-layout .doc-card[hidden]{display:none!important}
+@media (min-width:62rem) and (max-width:79.99rem){.es-doc-search-trigger{min-width:0}.es-doc-search-trigger-label{display:none}}

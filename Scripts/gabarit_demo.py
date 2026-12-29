@@ -5,6 +5,7 @@ galleries call apply_shell before writing; Odyssey includes a generated partial.
 """
 from pathlib import Path
 import argparse, re
+from documentation_search import generate_search
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
@@ -110,4 +111,5 @@ if __name__=="__main__":
     write_struct(base,apply_layout(base.read_text(encoding="utf-8-sig"),"odyssey.html"),args.check)
     target=DEMO/"odyssey.html"
     write_struct(target,apply_layout(target.read_text(encoding="utf-8-sig"),"odyssey.html"),args.check)
+    generate_search(args.check)
     print("Gabarit documentaire : pages hors index et template Odyssey.")
