@@ -1,0 +1,30 @@
+@use "../Configuration/Variables" as vars;
+.es-code-block {
+  border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.6rem; padding:1rem;
+  background:var(--#{vars.$prefix}Theme-Surface); max-inline-size:100%; min-inline-size:0; overflow:auto;
+  font: .875rem/1.65 Consolas,"Cascadia Code",monospace; tab-size:2;
+  white-space:pre; text-align:start;
+}
+.es-code {
+  font:inherit; white-space:pre; color:var(--#{vars.$prefix}Theme-Text);
+}
+:root,[data-es-theme="light"],[data-es-theme="auto"] {
+  --es-syntax-comment:#64705f; --es-syntax-tag:#7441ab; --es-syntax-attribute:#1a6585;
+  --es-syntax-string:#356234; --es-syntax-keyword:#9b2865; --es-syntax-number:#86551c;
+  --es-syntax-operator:#5b5467; --es-syntax-punctuation:#5b5467; --es-syntax-property:#24659a;
+  --es-syntax-selector:#754b1f; --es-syntax-variable:#995313; --es-syntax-function:#1c6a69;
+  --es-syntax-directive:#9b2865; --es-syntax-constant:#86551c; --es-syntax-entity:#24659a;
+}
+@mixin syntax-dark {
+  --es-syntax-comment:#9caf96; --es-syntax-tag:#cbb0ff; --es-syntax-attribute:#8ed8eb;
+  --es-syntax-string:#b8df9b; --es-syntax-keyword:#ffabe0; --es-syntax-number:#ffcb8c;
+  --es-syntax-operator:#d5c9e5; --es-syntax-punctuation:#d5c9e5; --es-syntax-property:#a3d0ff;
+  --es-syntax-selector:#ffe0a6; --es-syntax-variable:#ffcb8c; --es-syntax-function:#8fe5df;
+  --es-syntax-directive:#ffabe0; --es-syntax-constant:#ffcb8c; --es-syntax-entity:#a3d0ff;
+}
+[data-es-theme="dark"],[data-es-theme="ender"] { @include syntax-dark; }
+@media(prefers-color-scheme:dark) { [data-es-theme="auto"] { @include syntax-dark; } }
+@each $type in comment,tag,attribute,string,keyword,number,operator,punctuation,property,selector,variable,function,directive,constant,entity {
+  .es-syntax-#{$type} { color:var(--es-syntax-#{$type}); }
+}
+.es-syntax-comment { font-style:italic; }

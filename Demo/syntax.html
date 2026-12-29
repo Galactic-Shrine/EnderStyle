@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Coloration syntaxique</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><style>body{margin:0}.demo-section{margin-block:1.2rem}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:1rem}.demo-grid article{min-width:0}.demo-grid pre{margin:0}</style></head>
+<body class="es-surface"><main class="es-container es-p-4"><nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Coloration syntaxique</li></ol></nav><h1>Coloration syntaxique</h1><p>Un surligneur maison, multilangage, sans exécuter le code affiché. Les couleurs décrivent la syntaxe et sont personnalisables indépendamment du thème du site.</p><div data-es-theme-switcher role="group" aria-label="Apparence"><button class="es-button" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button></div>
+<section class="demo-grid demo-section">
+<article class="es-card es-p-4"><h2>HTML5</h2><pre class="es-code-block"><code data-es-language="html" id="html-code">&lt;!-- Navigation principale --&gt;
+&lt;nav class="es-navbar" aria-label="Menu"&gt;
+  &lt;a href="/"&gt;Accueil&lt;/a&gt;
+  &lt;button type="button"&gt;Menu&lt;/button&gt;
+&lt;/nav&gt;</code></pre></article>
+<article class="es-card es-p-4"><h2>JavaScript natif</h2><pre class="es-code-block"><code data-es-language="javascript" id="js-code">const theme = "ender";
+function apply(value) {
+  // Choix local, sans dépendance.
+  document.documentElement.dataset.esTheme = value;
+  return true;
+}
+apply(theme);</code></pre></article>
+<article class="es-card es-p-4"><h2>CSS</h2><pre class="es-code-block"><code data-es-language="css">.es-navbar {
+  background: #20152e;
+  color: #f2edf8;
+  border-radius: 0.85rem;
+}</code></pre></article>
+<article class="es-card es-p-4"><h2>SCSS</h2><pre class="es-code-block"><code data-es-language="scss">@use "theme" as t;
+$radius: .85rem;
+.card {
+  padding: 1rem;
+  border-radius: $radius;
+  &amp;:hover { opacity: .9; }
+}</code></pre></article>
+<article class="es-card es-p-4"><h2>PHP</h2><pre class="es-code-block"><code data-es-language="php" id="php-code">&lt;?php
+function greet(string $name): string {
+    return "Bonjour " . $name;
+}
+?&gt;
+&lt;p&gt;&lt;?= htmlspecialchars(greet("Ender")) ?&gt;&lt;/p&gt;</code></pre></article>
+<article class="es-card es-p-4"><h2>JSON</h2><pre class="es-code-block"><code data-es-language="json">{
+  "theme": "ender",
+  "columns": 12,
+  "responsive": true
+}</code></pre></article>
+<article class="es-card es-p-4" data-es-theme="ender" id="syntax-local"><h2>Zone Ender indépendante</h2><pre class="es-code-block"><code data-es-language="html">&lt;article data-es-theme="ender"&gt;
+  &lt;h2&gt;Un thème local&lt;/h2&gt;
+&lt;/article&gt;</code></pre></article>
+<article class="es-card es-p-4"><h2>Affichage inerte</h2><pre class="es-code-block"><code data-es-language="html" id="hostile">&lt;img src=x onerror="alert(1)"&gt;
+&lt;script&gt;throw new Error("Non exécuté")&lt;/script&gt;</code></pre><p>Aucun script de cet extrait n'est chargé ou évalué.</p></article>
+</section></main></body></html>
