@@ -1,0 +1,370 @@
+name: EnderStyle package releases
+
+# Deliberate, manual release of an already signed and published GitHub tag.
+# Use the tag as the dispatch ref, so npm provenance points to the exact commit.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Exact 40-character commit SHA of the signed release tag"
+        type: string
+        required: true
+      publish_npm:
+        description: "Publish the validated, new version to npm (OIDC)"
+        type: boolean
+        default: false
+        required: true
+      check_packagist:
+        description: "Wait for and verify the tag on Packagist/Composer"
+        type: boolean
+        default: false
+        required: true
+      refresh_packagist:
+        description: "Explicitly request a Packagist recrawl (optional SAFE API token)"
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: enderstyle-package-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.guard.outputs.version }}
+      channel: ${{ steps.guard.outputs.channel }}
+      digest: ${{ steps.pack.outputs.digest }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Require an explicit release-tag dispatch
+        env:
+          EXPECTED_SHA: ${{ inputs.commit }}
+          REFRESH_PACKAGIST: ${{ inputs.refresh_packagist }}
+          CHECK_PACKAGIST: ${{ inputs.check_packagist }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == "Galactic-Shrine/EnderStyle" ]]
+          [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]
+          [[ "$GITHUB_REF" =~ ^refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(alpha|beta|rc)\.(0|[1-9][0-9]*))?$ ]] || {
+            echo "::error::Select a release tag, not a branch."
+            exit 1
+          }
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ && "$EXPECTED_SHA" == "$GITHUB_SHA" ]] || {
+            echo "::error::The explicit commit must match the tag's commit."
+            exit 1
+          }
+          if [[ "$REFRESH_PACKAGIST" == true && "$CHECK_PACKAGIST" != true ]]; then
+            echo "::error::Packagist refresh requires Packagist verification."
+            exit 1
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Verify the tag, commit, GitHub release and package versions
+        id: guard
+        env:
+          EXPECTED_SHA: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF#refs/tags/}"
+          version="${tag#v}"
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ "$(git rev-parse "refs/tags/$tag^{commit}")" == "$EXPECTED_SHA" ]]
+          [[ "$(git cat-file -t "refs/tags/$tag")" == tag ]]
+          git merge-base --is-ancestor HEAD refs/remotes/origin/master
+          tag_object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq 'select(.object.type == "tag") | .object.sha')"
+          [[ "$tag_object" == "$(git rev-parse "refs/tags/$tag")" ]]
+          gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" |
+            jq -e --arg sha "$EXPECTED_SHA" --arg tag "$tag" \
+              '.verification.verified == true and .tag == $tag and .object.type == "commit" and .object.sha == $sha' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/commits/$EXPECTED_SHA" |
+            jq -e '.commit.verification.verified == true' >/dev/null
+          channel=latest
+          case "$version" in
+            *-alpha.*) channel=alpha ;;
+            *-beta.*) channel=beta ;;
+            *-rc.*) channel=rc ;;
+          esac
+          prerelease=false
+          if [[ "$channel" != latest ]]; then prerelease=true; fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" |
+            jq -e --arg tag "$tag" --argjson pre "$prerelease" \
+              '.tag_name == $tag and .draft == false and .published_at != null and .prerelease == $pre' >/dev/null
+
+          # Do not let an old release retarget a channel or replace the current publication.
+          python - "$tag" "$version" <<'PY'
+          import json, re, subprocess, sys
+          from pathlib import Path
+          tag, version = sys.argv[1:]
+          spec = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-(alpha|beta|rc)\.(0|[1-9][0-9]*))?")
+          def precedence(value):
+              m = spec.fullmatch(value)
+              if not m:
+                  return None
+              a, b, c, pre, n = m.groups()
+              return int(a), int(b), int(c), {"alpha": 0, "beta": 1, "rc": 2, None: 3}[pre], int(n or 0)
+          refs = subprocess.check_output(["git", "tag", "--list"], text=True).splitlines()
+          releases = [x for x in refs if precedence(x) is not None]
+          assert releases and max(releases, key=precedence) == tag, "Not the newest release tag"
+          pkg = json.loads(Path("package.json").read_text(encoding="utf-8"))
+          lock = json.loads(Path("package-lock.json").read_text(encoding="utf-8"))
+          master = json.loads(subprocess.check_output(
+              ["git", "show", "refs/remotes/origin/master:package.json"], text=True))
+          composer = json.loads(Path("composer.json").read_text(encoding="utf-8"))
+          assert pkg["name"] == "@galactic-shrine/ender-style"
+          assert pkg["version"] == lock["version"] == lock["packages"][""]["version"] == master["version"] == version
+          assert pkg["private"] is False
+          assert pkg["license"] == composer["license"] == "MIT"
+          assert pkg["repository"]["url"] == "git+https://github.com/Galactic-Shrine/EnderStyle.git"
+          assert pkg["publishConfig"]["access"] == "public"
+          assert composer["name"] == "galactic-shrine/ender-style" and "version" not in composer
+          PY
+          printf 'version=%s\nchannel=%s\n' "$version" "$channel" >> "$GITHUB_OUTPUT"
+      - name: Rebuild and test the signed sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+          # Only ship already committed, reproducible assets.
+          git diff --exit-code -- Dist
+          test -z "$(git status --porcelain -- Dist)"
+      - name: Validate Composer manifest and source distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          composer validate --strict --no-interaction
+          git archive --format=tar --output="$RUNNER_TEMP/enderstyle-source.tar" HEAD
+          python - "$RUNNER_TEMP/enderstyle-source.tar" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1]) as archive:
+              names = set(archive.getnames())
+          required = {"composer.json", "LICENSE", "Dist/Css/EnderStyle.min.css",
+                      "Dist/Js/EnderStyle.min.js", "Src/Scss/EnderStyle.scss"}
+          assert required <= names, "Missing published source files"
+          private = {"Site", "Demo", "Tests", "Scripts", "Documentation",
+                     "Historique", "Livraisons", "Photoshop", "node_modules", ".github", ".vscode"}
+          assert not any(n.split("/")[0] in private for n in names), "Excluded directories in source archive"
+          PY
+      - name: Pack and inspect the exact npm tarball
+        id: pack
+        env:
+          VERSION: ${{ steps.guard.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/npm-release"
+          npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/npm-release" > "$RUNNER_TEMP/npm-pack.json"
+          python - "$RUNNER_TEMP/npm-pack.json" "$RUNNER_TEMP/npm-release" "$VERSION" <<'PY'
+          import hashlib, json, sys, tarfile
+          from pathlib import Path, PurePosixPath
+          metadata, output, version = sys.argv[1:]
+          pack = json.loads(Path(metadata).read_text(encoding="utf-8"))
+          assert len(pack) == 1 and pack[0]["name"] == "@galactic-shrine/ender-style"
+          assert pack[0]["version"] == version
+          filename = pack[0]["filename"]
+          assert Path(filename).name == filename
+          source = Path(output) / filename
+          with tarfile.open(source, "r:gz") as archive:
+              names = set()
+              for member in archive.getmembers():
+                  path = PurePosixPath(member.name)
+                  assert path.parts[0] == "package" and not path.is_absolute() and ".." not in path.parts
+                  assert member.isfile(), "Only regular files are expected in the npm package"
+                  parts = path.parts[1:]
+                  assert parts
+                  root = parts[0]
+                  assert root in {"Dist", "Src"} or (len(parts) == 1 and
+                      (root in {"package.json", "LICENSE", "CHANGELOG.md"} or root.startswith("README") and root.endswith(".md"))), member.name
+                  names.add("/".join(parts))
+              required = {"package.json", "LICENSE", "Dist/Css/EnderStyle.min.css",
+                          "Dist/Js/EnderStyle.min.js", "Src/Scss/EnderStyle.scss"}
+              assert required <= names
+              for name in required - {"package.json"}:
+                  assert archive.extractfile("package/" + name).read() == Path(name).read_bytes()
+          digest = hashlib.sha256(source.read_bytes()).hexdigest()
+          source.rename(Path(output) / "enderstyle.tgz")
+          import os
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("digest=" + digest, file=out)
+          PY
+      - name: Archive the validated npm package
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: enderstyle-npm-package
+          path: ${{ runner.temp }}/npm-release/enderstyle.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-npm:
+    needs: validate
+    if: inputs.publish_npm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org/"
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact_id }}
+          path: ${{ runner.temp }}/npm-release
+          merge-multiple: true
+      - name: Publish new version with the trusted publisher
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          CHANNEL: ${{ needs.validate.outputs.channel }}
+          DIGEST: ${{ needs.validate.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/npm-release/enderstyle.tgz"
+          printf '%s  %s\n' "$DIGEST" "$archive" | sha256sum --check
+          # OIDC requires npm >= 11.5.1. No NPM_TOKEN is needed.
+          node -e 'const [major,minor,patch]=process.argv[1].split(".").map(Number); if(!(major>11 || major===11 && (minor>5 || minor===5 && patch>=1))) process.exit(1)' "$(npm --version)"
+          # Recheck the tag after environment approval, before any publication.
+          tag="v$VERSION"
+          object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq 'select(.object.type == "tag") | .object.sha')"
+          gh api "repos/$GITHUB_REPOSITORY/git/tags/$object" |
+            jq -e --arg sha "$GITHUB_SHA" '.verification.verified == true and .object.sha == $sha' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=master" --jq .content |
+            base64 -d | jq -e --arg version "$VERSION" '.version == $version' >/dev/null
+          endpoint="https://registry.npmjs.org/@galactic-shrine%2fender-style/$VERSION"
+          status="$(curl --silent --show-error --connect-timeout 10 --max-time 30 --output /dev/null --write-out '%{http_code}' "$endpoint")"
+          if [[ "$status" != 404 ]]; then
+            echo "::error::Expected a new npm version (HTTP 404), got HTTP $status. No publish attempted."
+            exit 1
+          fi
+          npm publish "$archive" --ignore-scripts --access public --tag "$CHANNEL" --registry https://registry.npmjs.org/
+      - name: Verify the published npm bytes and CDN
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/npm-release/enderstyle.tgz"
+          metadata="https://registry.npmjs.org/@galactic-shrine%2fender-style/$VERSION"
+          integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+          for attempt in $(seq 1 24); do
+            if curl -fsS --connect-timeout 10 --max-time 20 "$metadata" -o "$RUNNER_TEMP/npm-metadata.json" &&
+               jq -e --arg version "$VERSION" --arg integrity "$integrity" \
+                 '.version == $version and .dist.integrity == $integrity' "$RUNNER_TEMP/npm-metadata.json" >/dev/null; then
+              break
+            fi
+            if [[ "$attempt" == 24 ]]; then
+              echo "::error::Publication accepted but the matching registry version is not yet visible. Do not retry publication."
+              exit 1
+            fi
+            sleep 10
+          done
+          for file in Dist/Css/EnderStyle.min.css Dist/Js/EnderStyle.min.js; do
+            tar -xOf "$archive" "package/$file" > "$RUNNER_TEMP/expected"
+            url="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@$VERSION/$file"
+            for attempt in $(seq 1 12); do
+              if curl -fsS --connect-timeout 10 --max-time 20 "$url" -o "$RUNNER_TEMP/cdn" &&
+                 cmp -s "$RUNNER_TEMP/expected" "$RUNNER_TEMP/cdn"; then
+                break
+              fi
+              if [[ "$attempt" == 12 ]]; then
+                echo "::error::CDN bytes not yet verified: $file. Do not retry publication."
+                exit 1
+              fi
+              sleep 10
+            done
+          done
+
+  refresh-packagist:
+    needs: validate
+    if: inputs.refresh_packagist == true && inputs.check_packagist == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: packagist-release
+    permissions: {}
+    steps:
+      - name: Request a recrawl only if explicitly selected
+        env:
+          PACKAGIST_USERNAME: ${{ vars.PACKAGIST_USERNAME }}
+          PACKAGIST_SAFE_TOKEN: ${{ secrets.PACKAGIST_SAFE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$PACKAGIST_USERNAME" || -z "$PACKAGIST_SAFE_TOKEN" ]]; then
+            echo "::error::Configure the Packagist username and SAFE token in packagist-release, or use the GitHub hook instead."
+            exit 1
+          fi
+          curl -fsS --connect-timeout 10 --max-time 30 \
+            -X POST -H 'Content-Type: application/json' \
+            -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_SAFE_TOKEN" \
+            'https://packagist.org/api/update-package' \
+            -d '{"repository":"https://github.com/Galactic-Shrine/EnderStyle"}' \
+            -o "$RUNNER_TEMP/packagist-update.json"
+          jq -e '.status == "success"' "$RUNNER_TEMP/packagist-update.json" >/dev/null
+
+  verify-packagist:
+    needs: [validate, refresh-packagist]
+    if: >-
+      ${{ always() && !cancelled() && inputs.check_packagist == true &&
+          needs.validate.result == 'success' &&
+          (needs.refresh-packagist.result == 'success' || needs.refresh-packagist.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
+    steps:
+      - name: Wait for the GitHub tag to be indexed, then test Composer
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 24); do
+            if curl -fsS --connect-timeout 10 --max-time 20 \
+                'https://repo.packagist.org/p2/galactic-shrine/ender-style.json' \
+                -o "$RUNNER_TEMP/packagist-metadata.json" &&
+               jq -e --arg version "$VERSION" --arg sha "$GITHUB_SHA" \
+                 '.packages["galactic-shrine/ender-style"][] |
+                   select(.version == $version or .version == ("v"+$version)) |
+                   select(.source.reference == $sha and .dist.reference == $sha)' \
+                 "$RUNNER_TEMP/packagist-metadata.json" >/dev/null; then
+              break
+            fi
+            if [[ "$attempt" == 24 ]]; then
+              echo "::error::Tag not yet indexed on Packagist. Check its GitHub hook or refresh explicitly."
+              exit 1
+            fi
+            sleep 10
+          done
+          install="$RUNNER_TEMP/composer-install"
+          mkdir -p "$install"
+          jq -n --arg version "$VERSION" '{"name":"local/enderstyle-check","require":{"galactic-shrine/ender-style":$version}}' > "$install/composer.json"
+          composer install --working-dir="$install" --prefer-dist --no-interaction --no-plugins --no-scripts
+          jq -e --arg sha "$GITHUB_SHA" '.packages[] |
+            select(.name == "galactic-shrine/ender-style" and .dist.reference == $sha)' "$install/composer.lock" >/dev/null
+          package="$install/vendor/galactic-shrine/ender-style"
+          test -f "$package/Dist/Css/EnderStyle.min.css"
+          test -f "$package/Dist/Js/EnderStyle.min.js"
+          test -f "$package/Src/Scss/EnderStyle.scss"
+          test ! -e "$package/Site"
+
