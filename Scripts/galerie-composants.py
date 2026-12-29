@@ -215,7 +215,7 @@ code='<pre class="es-code-block" style="margin:0;width:95%;font-size:.75rem"><co
 def catalog():
  categories=[
  ("Navigation",[
-  ("navbar-variantes.html","Navbars","19 variantes en code et aperçu.",bar),("navbar-edges.html","Positionnement","Fixe, sticky, flottante, haut et bas.",bar),
+  ("navbar-variantes.html","Navbars","19 variantes en code et aperçu.",bar),("positionnement.html","Positionnement","Fixe, sticky, flottante, haut et bas.",bar),
   ("dropdown.html","Menus déroulants","Quatre directions et deux modes de placement.",'<span class="es-badge es-badge--info">Menu ▾</span>'),("sidebar.html","Sidebar et panneaux","Navigation latérale et offcanvas.",'<div style="display:grid;grid-template-columns:1fr 2fr;gap:.4rem;width:90%"><span class="es-card es-p-2">Menu</span><span class="es-card es-p-2">Contenu</span></div>')]),
  ("Composants et mise en page",[
  ("components.html","Formulaires et présentation","Cartes, boutons, badges, alertes et champs.",form),("controls.html","Contrôles avancés","Groupes, radio, switch, curseur et fichiers.",'<span class="es-badge es-badge--success">Actif</span>'),("interactions.html","Interactions","Onglets, progression, pagination et messages.",'<span class="es-badge es-badge--info">Onglets · 1 2 3</span>'),("navigation.html","Navigation et tableaux","Tableaux responsives et dialogue natif.",'<div class="es-card es-p-2" style="width:90%;text-align:center">Nom · État<br>Module · Validé</div>'),

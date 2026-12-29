@@ -7,7 +7,7 @@
  const language=()=>document.documentElement.lang.toLowerCase().split('-')[0];
  const tr=(key,values={})=>{const template=dictionaries[language()]?.[key]??dictionaries.en?.[key]??key;return template.replace(/\{([\w]+)\}/g,(_,name)=>String(values[name]??''));};
  function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
- function locateHeading(){const hash=location.hash;if(!hash.startsWith('#es-find='))return;let text;try{text=decodeURIComponent(hash.slice(9));}catch{return;}const main=document.querySelector('.es-doc-layout > main');if(!main)return;const heading=[...main.querySelectorAll('h1,h2,h3')].find(e=>normalize(e.textContent)===normalize(text));if(!heading)return;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
+ function locateHeading(){const hash=location.hash;if(!hash.startsWith('#es-find='))return;let text;try{text=decodeURIComponent(hash.slice(9));}catch{return;}const main=document.querySelector('.es-doc-layout > main,body > main');if(!main)return;const heading=[...main.querySelectorAll('h1,h2,h3')].find(e=>normalize(e.textContent)===normalize(text));if(!heading)return;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
  function globalSearch(){
   const nav=document.querySelector('#doc-shell-navbar,#main-navbar,#edge-top-nav'),actions=nav?.querySelector('.es-navbar__actions');
   const index=globalThis.EnderDocSearchIndex;if(!actions||!Array.isArray(index)||!globalThis.EnderStyle?.dialog)return;

@@ -9,7 +9,7 @@ from documentation_search import generate_search
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
+NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html")
 LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"
@@ -29,7 +29,7 @@ def remove_global_theme(source):
     # Retain any example explicitly targeting a local component.
     return re.sub(r'<div\b(?=[^>]*\bdata-es-theme-switcher\b)(?![^>]*\bdata-es-theme-target\b)[^>]*>\s*(?:<button\b[^>]*>[^<]*</button>\s*)+</div>', '', source)
 def common_nav(page):
-    links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in LINKS)
+    links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in (LINKS if page=="index.html" else LINKS+[("examples.html","Exemples")]))
     return f'''{START}
 <nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">

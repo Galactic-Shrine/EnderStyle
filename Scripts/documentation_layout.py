@@ -3,9 +3,9 @@ from html import escape
 import re
 from pathlib import Path
 GROUPS = (
-    ('Démarrage',(('index.html','Accueil'),('catalogue.html','Catalogue'),('construction.html','Construction'),('odyssey.html','Odyssey'))),
+    ('Démarrage',(('index.html','Accueil'),('catalogue.html','Catalogue'),('examples.html','Exemples'),('construction.html','Construction'),('odyssey.html','Odyssey'))),
     ('Mise en page',(('grid.html','Grille'),('utilities.html','Utilitaires'))),
-    ('Navigation',(('navbar.html','Navbar'),('navbar-variantes.html','Variantes de navbar'),('navbar-edges.html','Positionnement'),('navigation.html','Navigation'),('dropdown.html','Menus déroulants'),('sidebar.html','Navigation latérale'))),
+    ('Navigation',(('navbar-variantes.html','Navbars'),('positionnement.html','Positionnement'),('navigation.html','Navigation'),('dropdown.html','Menus déroulants'),('sidebar.html','Navigation latérale'))),
     ('Composants',(('components.html','Composants'),('controls.html','Contrôles avancés'),('interactions.html','Interactions'),('syntax.html','Coloration syntaxique'))),
     ('Ressources',(('icons.html','Icônes'),('flags.html','Drapeaux'))),
 )
@@ -43,7 +43,8 @@ def apply_search_assets(source):
     return source.replace('</head>',SEARCHSTYLE+'\n'+SEARCH+'\n</head>',1)
 
 def apply_layout(source,page):
-    if page=='index.html':return apply_search_assets(source)
+    if page in ('index.html','examples.html','navbar.html','navbar-edges.html'):
+        return apply_search_assets(strip_layout(source))
     source=strip_layout(source)
     main=re.search(r'<main\b[^>]*>.*?</main>',source,re.S)
     if not main:raise ValueError('Missing main: '+page)
