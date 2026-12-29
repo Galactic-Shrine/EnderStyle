@@ -30,6 +30,8 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 @media(max-width:48rem){.gallery-shell{width:calc(100% - 1rem)}.gallery-preview{padding:.65rem}.gallery-meta,.gallery-code{padding-inline:.75rem}.gallery-header{gap:.4rem}}
 </style>
 <link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+<link rel="stylesheet" href="Assets/documentation.css" data-es-doc-layout-style>
+<script defer src="Assets/documentation.js" data-es-doc-layout-script></script>
 </head>
 <body class="es-surface es-demo-page">
 <!-- es-demo-shell:start -->
@@ -51,6 +53,11 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 </nav>
 <div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
 <!-- es-demo-shell:end -->
+<!-- es-doc-layout:open -->
+<div class="es-sidebar-layout es-doc-layout">
+<!-- es-doc-layout:left -->
+<aside class="es-sidebar es-sidebar--sticky es-doc-sidebar" aria-label="Documentation"><details class="es-doc-disclosure" open><summary>Documentation</summary><nav aria-label="Rubriques de documentation"><section><h2 class="es-sidebar__title">Démarrage</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="index.html">Accueil</a></li><li><a class="es-sidebar__link" href="catalogue.html">Catalogue</a></li><li><a class="es-sidebar__link" href="construction.html">Construction</a></li><li><a class="es-sidebar__link" href="odyssey.html">Odyssey</a></li></ul></section><section><h2 class="es-sidebar__title">Mise en page</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="grid.html">Grille</a></li><li><a class="es-sidebar__link" href="utilities.html">Utilitaires</a></li></ul></section><section><h2 class="es-sidebar__title">Navigation</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="navbar.html">Navbar</a></li><li><a class="es-sidebar__link" href="navbar-variantes.html" aria-current="page">Variantes de navbar</a></li><li><a class="es-sidebar__link" href="navbar-edges.html">Positionnement</a></li><li><a class="es-sidebar__link" href="navigation.html">Navigation</a></li><li><a class="es-sidebar__link" href="dropdown.html">Menus déroulants</a></li><li><a class="es-sidebar__link" href="sidebar.html">Navigation latérale</a></li></ul></section><section><h2 class="es-sidebar__title">Composants</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="components.html">Composants</a></li><li><a class="es-sidebar__link" href="controls.html">Contrôles avancés</a></li><li><a class="es-sidebar__link" href="interactions.html">Interactions</a></li><li><a class="es-sidebar__link" href="syntax.html">Coloration syntaxique</a></li></ul></section><section><h2 class="es-sidebar__title">Ressources</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="icons.html">Icônes</a></li><li><a class="es-sidebar__link" href="flags.html">Drapeaux</a></li></ul></section></nav></details></aside>
+<!-- es-doc-layout:left -->
 <main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
@@ -1113,7 +1120,12 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
     <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-square">Copier le code</button><span role="status" aria-live="polite"></span>
   </details>
 </section>
-</main><script>
+</main>
+<!-- es-doc-layout:right -->
+<aside class="es-sidebar es-sidebar--sticky es-doc-toc" aria-label="Sommaire de la page" hidden><details class="es-doc-disclosure" open><summary>Sur cette page</summary><nav aria-label="Sections de la page"><ul class="es-sidebar__list" data-es-doc-toc></ul></nav></details></aside>
+<!-- es-doc-layout:right -->
+</div>
+<!-- es-doc-layout:close --><script>
 /* Demo-only copy and syntax view; native source remains selectable with JS disabled. */
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.gallery-code').forEach(section=>{

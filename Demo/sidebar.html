@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="fr" data-es-theme="dark"><head><script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Navigation latérale</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><style>body{margin:0;min-height:180vh}.demo-demo{min-height:60vh}</style><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+<link rel="stylesheet" href="Assets/documentation.css" data-es-doc-layout-style>
+<script defer src="Assets/documentation.js" data-es-doc-layout-script></script>
 </head>
 <body class="es-surface es-demo-page">
 <!-- es-demo-shell:start -->
@@ -22,6 +24,11 @@
 </nav>
 <div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
 <!-- es-demo-shell:end -->
+<!-- es-doc-layout:open -->
+<div class="es-sidebar-layout es-doc-layout">
+<!-- es-doc-layout:left -->
+<aside class="es-sidebar es-sidebar--sticky es-doc-sidebar" aria-label="Documentation"><details class="es-doc-disclosure" open><summary>Documentation</summary><nav aria-label="Rubriques de documentation"><section><h2 class="es-sidebar__title">Démarrage</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="index.html">Accueil</a></li><li><a class="es-sidebar__link" href="catalogue.html">Catalogue</a></li><li><a class="es-sidebar__link" href="construction.html">Construction</a></li><li><a class="es-sidebar__link" href="odyssey.html">Odyssey</a></li></ul></section><section><h2 class="es-sidebar__title">Mise en page</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="grid.html">Grille</a></li><li><a class="es-sidebar__link" href="utilities.html">Utilitaires</a></li></ul></section><section><h2 class="es-sidebar__title">Navigation</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="navbar.html">Navbar</a></li><li><a class="es-sidebar__link" href="navbar-variantes.html">Variantes de navbar</a></li><li><a class="es-sidebar__link" href="navbar-edges.html">Positionnement</a></li><li><a class="es-sidebar__link" href="navigation.html">Navigation</a></li><li><a class="es-sidebar__link" href="dropdown.html">Menus déroulants</a></li><li><a class="es-sidebar__link" href="sidebar.html" aria-current="page">Navigation latérale</a></li></ul></section><section><h2 class="es-sidebar__title">Composants</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="components.html">Composants</a></li><li><a class="es-sidebar__link" href="controls.html">Contrôles avancés</a></li><li><a class="es-sidebar__link" href="interactions.html">Interactions</a></li><li><a class="es-sidebar__link" href="syntax.html">Coloration syntaxique</a></li></ul></section><section><h2 class="es-sidebar__title">Ressources</h2><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="icons.html">Icônes</a></li><li><a class="es-sidebar__link" href="flags.html">Drapeaux</a></li></ul></section></nav></details></aside>
+<!-- es-doc-layout:left -->
 <main class="es-container es-p-4">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 10v10h13V10M10 20v-6h4v6"/></svg> Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Navigation latérale</li></ol></nav><header><p>ENDERSTYLE / NAVIGATION</p><h1>Navigation latérale et panneaux</h1></header>
 <div class="es-sidebar-layout">
@@ -32,6 +39,11 @@
 <noscript><p>Les panneaux modaux nécessitent JavaScript ; les liens ci-contre restent disponibles.</p></noscript>
 <h3>Variantes</h3><p>Le développeur sélectionne une position, une largeur ou hauteur avec les variables CSS. Le panneau ne force aucune navigation ni action.</p></article></section></div>
 </main>
+<!-- es-doc-layout:right -->
+<aside class="es-sidebar es-sidebar--sticky es-doc-toc" aria-label="Sommaire de la page" hidden><details class="es-doc-disclosure" open><summary>Sur cette page</summary><nav aria-label="Sections de la page"><ul class="es-sidebar__list" data-es-doc-toc></ul></nav></details></aside>
+<!-- es-doc-layout:right -->
+</div>
+<!-- es-doc-layout:close -->
 <dialog class="es-drawer" id="drawer-left" aria-labelledby="left-title" data-es-drawer-dismiss="outside"><header class="es-drawer__header"><h2 id="left-title">Navigation gauche</h2><form method="dialog"><button class="es-button es-button--secondary" type="submit" autofocus><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg> Fermer</button></form></header><div class="es-drawer__body"><nav aria-label="Navigation du panneau"><ul class="es-sidebar__list"><li><a class="es-sidebar__link" href="navbar.html">Navbar</a></li><li><a class="es-sidebar__link" href="components.html">Composants</a></li></ul></nav></div></dialog>
 <dialog class="es-drawer es-drawer--right" id="drawer-right" aria-labelledby="right-title"><header class="es-drawer__header"><h2 id="right-title">Paramètres</h2><form method="dialog"><button class="es-button es-button--secondary" autofocus><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg> Fermer</button></form></header><div class="es-drawer__body"><label for="density">Densité</label><select class="es-select" id="density"><option>Standard</option><option>Compacte</option></select></div></dialog>
 <dialog class="es-drawer es-drawer--top" id="drawer-top" aria-labelledby="top-title"><header class="es-drawer__header"><h2 id="top-title">Panneau supérieur</h2><form method="dialog"><button class="es-button es-button--secondary" autofocus><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg> Fermer</button></form></header><div class="es-drawer__body">Contenu de démonstration.</div></dialog>

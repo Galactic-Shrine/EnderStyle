@@ -1,0 +1,14 @@
+/* Presentation only: existing EnderStyle sidebar, navbar and original document content. */
+.es-doc-layout.es-sidebar-layout{--es-sidebar-top:4.25rem;--es-sidebar-width:14rem;display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) minmax(0,12rem);gap:clamp(.65rem,1.5vw,1.5rem);max-width:1600px;margin:0 auto;padding:1.75rem clamp(.8rem,2vw,2rem);align-items:start;box-sizing:border-box}
+.es-doc-layout>main{box-sizing:border-box;min-width:0;width:100%;max-width:none;margin:0;padding:0 0 2rem;overflow-wrap:anywhere;}
+.es-doc-layout>main pre{max-width:100%;overflow:auto;overflow-wrap:normal}
+.es-doc-layout>main img{max-width:100%;height:auto}
+.es-doc-layout>main .es-navbar img{height:var(--es-navbar-logo-size,2rem);width:auto}
+.es-doc-sidebar,.es-doc-toc{background:color-mix(in srgb,var(--Es-Theme-Panel) 86%,transparent);border-color:var(--Es-Theme-Border);font-size:.875rem;}
+.es-doc-sidebar>.es-doc-disclosure>summary,.es-doc-toc>.es-doc-disclosure>summary{font-size:.95rem;font-weight:700;cursor:pointer;padding:.35rem .5rem;}
+.es-doc-layout .es-sidebar__link{padding:.35rem .5rem;font-size:.85rem}
+.es-doc-sidebar .es-sidebar__title{margin:.85rem .5rem .3rem;}
+.es-doc-toc[hidden]{display:none}
+.es-doc-layout>main [id]{scroll-margin-top:4.25rem}
+@media (max-width:79.99rem){.es-doc-layout.es-sidebar-layout{grid-template-columns:minmax(0,13rem) minmax(0,1fr)}.es-doc-toc{grid-column:2;grid-row:1;position:static;max-block-size:none}.es-doc-layout>main{grid-column:2;grid-row:2}.es-doc-sidebar{grid-column:1;grid-row:1/span 2}}
+@media (max-width:55.99rem){.es-doc-layout.es-sidebar-layout{grid-template-columns:minmax(0,1fr);padding:.75rem;gap:.75rem}.es-doc-sidebar,.es-doc-toc,.es-doc-layout>main{grid-column:auto;grid-row:auto;position:static;max-block-size:none}.es-doc-toc{grid-row:2}.es-doc-layout>main{grid-row:3}.es-doc-sidebar{grid-row:1}}

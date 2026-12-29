@@ -7,7 +7,7 @@ after(async()=>{if(f)await f.close();});
 test('sidebar groups are accessible without JS and layout stacks responsively',async()=>{
  const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:1200,height:800}});
  try{await p.goto(f.url.replace('index.html','sidebar.html'));let a=await p.locator('#sidebar').boundingBox(),b=await p.locator('.es-sidebar-content').boundingBox();assert.ok(a.x+a.width<=b.x);
- await p.locator('.es-sidebar__section summary').click();assert.equal(await p.getByRole('link',{name:'Menus'}).isVisible(),false);await p.locator('.es-sidebar__section summary').click();assert.equal(await p.getByRole('link',{name:'Menus'}).isVisible(),true);
+ await p.locator('.es-sidebar__section summary').click();assert.equal(await p.locator('#sidebar').getByRole('link',{name:'Menus',exact:true}).isVisible(),false);await p.locator('.es-sidebar__section summary').click();assert.equal(await p.locator('#sidebar').getByRole('link',{name:'Menus',exact:true}).isVisible(),true);
  await p.setViewportSize({width:320,height:800});a=await p.locator('#sidebar').boundingBox();b=await p.locator('.es-sidebar-content').boundingBox();assert.ok(a.y+a.height<=b.y);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await p.getByRole('button',{name:'Gauche'}).isVisible(),false);
  }finally{await p.close();}
 });

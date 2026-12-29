@@ -5,9 +5,10 @@ galleries call apply_shell before writing; Odyssey includes a generated partial.
 """
 from pathlib import Path
 import argparse, re
+from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("index.html","grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
+NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
 LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"
@@ -63,7 +64,7 @@ def strip_markers(source):
         source=re.sub(re.escape(a)+r".*?"+re.escape(b)+r"\n?","",source,flags=re.S)
     return source
 def apply_shell(source,page):
-    source=base_styles(remove_global_theme(strip_markers(source)))
+    source=base_styles(remove_global_theme(strip_markers(strip_layout(source))))
     body=re.search(r"<body(?:\s[^>]*)?>",source)
     if body is None:raise ValueError("No body: "+page)
     at=body.end()
@@ -71,9 +72,9 @@ def apply_shell(source,page):
     skip=re.match(r'\s*<a id="skip-link"[^>]*>.*?</a>',source[at:],re.S)
     if skip:at+=skip.end()
     source=source[:at]+"\n"+common_nav(page)+"\n"+source[at:].lstrip("\r\n")
-    return source.replace("</body>",footer()+"\n</body>",1)
+    return apply_layout(source.replace("</body>",footer()+"\n</body>",1),page)
 def special_nav(source,edge=False):
-    source=base_styles(remove_global_theme(strip_markers(source)))
+    source=base_styles(remove_global_theme(strip_markers(strip_layout(source))))
     source=re.sub(r'<li data-es-demo-theme>.*?</li>','',source,flags=re.S)
     if edge:
         source=source.replace('<!-- es-demo-theme-actions -->','')
@@ -89,8 +90,8 @@ def special_nav(source,edge=False):
     if 'data-es-demo-link="catalogue"' not in source:
         anchor='<li data-es-demo-link="catalogue"><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li><li data-es-demo-link="syntax"><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>'
         source=source.replace('<ul class="es-navbar__links">','<ul class="es-navbar__links">'+anchor,1)
-    if not edge:return source.replace("</body>",footer()+"\n</body>",1)
-    return source.replace('<div class="es-navbar__spacer" id="edge-bottom-spacer"',footer()+'\n<div class="es-navbar__spacer" id="edge-bottom-spacer"',1)
+    if not edge:return apply_layout(source.replace("</body>",footer()+"\n</body>",1),"navbar.html")
+    return apply_layout(source.replace('<div class="es-navbar__spacer" id="edge-bottom-spacer"',footer()+'\n<div class="es-navbar__spacer" id="edge-bottom-spacer"',1),"navbar-edges.html")
 def write_struct(path,source,check=False):
     data=source.encode("utf-8")
     if check:
@@ -105,4 +106,8 @@ if __name__=="__main__":
         target=DEMO/name;write_struct(target,special_nav(target.read_text(encoding="utf-8-sig"),name=="navbar-edges.html"),args.check)
     write_struct(DEMO/"Odyssey"/"shell-nav.odyssey",common_nav("odyssey.html")+"\n",args.check)
     write_struct(DEMO/"Odyssey"/"shell-footer.odyssey",footer()+"\n",args.check)
-    print("Gabarit commun : 17 pages HTML et partiels Odyssey.")
+    base=DEMO/"Odyssey"/"base.odyssey"
+    write_struct(base,apply_layout(base.read_text(encoding="utf-8-sig"),"odyssey.html"),args.check)
+    target=DEMO/"odyssey.html"
+    write_struct(target,apply_layout(target.read_text(encoding="utf-8-sig"),"odyssey.html"),args.check)
+    print("Gabarit documentaire : pages hors index et template Odyssey.")

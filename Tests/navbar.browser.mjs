@@ -35,7 +35,7 @@ test('mobile navbar expands, keeps nested form inside viewport, Escape closes an
 });
 test('navbar has usable links and form without JS',async()=>{
  const p=await f.browser.newPage({viewport:{width:375,height:800},javaScriptEnabled:false});
- try{await p.goto(f.url.replace('index.html','navbar.html'));assert.equal(await p.locator('#navbar-content').isVisible(),true);await p.locator('#services summary').click();assert.equal(await p.getByRole('link',{name:'Interactions'}).isVisible(),true);assert.equal(await p.getByRole('searchbox').isVisible(),true);}finally{await p.close();}
+ try{await p.goto(f.url.replace('index.html','navbar.html'));assert.equal(await p.locator('#navbar-content').isVisible(),true);await p.locator('#services summary').click();assert.equal(await p.locator('#services').getByRole('link',{name:'Interactions'}).isVisible(),true);assert.equal(await p.getByRole('searchbox').isVisible(),true);}finally{await p.close();}
 });
 test('navbar density is configurable without changing the responsive layout',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:850}});
