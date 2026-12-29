@@ -1,14 +1,9 @@
 <!doctype html>
-<html lang="fr" data-es-theme="dark">
-<head><script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>
-
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EnderStyle — Composants interactifs</title>
-  <link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script>
-  <style>body{margin:0;min-height:100vh}a{color:var(--Es-Theme-Accent)}h1{font-size:clamp(1.7rem,4vw,2.7rem)}</style>
-<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+<html lang="fr" data-es-theme="dark"><head><script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Composants interactifs</title>
+<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
 </head>
-<body class="es-surface es-demo-page">
+<body class="es-surface es-doc es-demo-page">
 <!-- es-demo-shell:start -->
 <nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">
@@ -28,14 +23,13 @@
 </nav>
 <div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
 <!-- es-demo-shell:end -->
-<main class="es-container es-p-4 es-p-md-6">
-  <header class="es-mb-5"><a href="./index.html">← Prototype EnderStyle</a><h1>Composants interactifs</h1>
-    <p class="es-text-muted">Des comportements JavaScript natifs, avec une interface utilisable même sans JavaScript.</p>
-    
-  </header>
-  <section class="es-card es-mb-5"><header class="es-card__header"><h2 class="es-card__title">Onglets</h2></header>
-    <div class="es-card__body">
-      <div class="es-tabs" data-es-tabs>
+<main class="doc-shell">
+<nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">Composants interactifs</li></ol></nav>
+<header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Composants interactifs</h1><p>Onglets, progression, pagination et notifications : exemples fonctionnels et code exact.</p></div></header>
+<nav class="doc-index" aria-label="Exemples"><a href="#tabs">01. Onglets progressifs</a><a href="#progress">02. Progression et chargement</a><a href="#pagination">03. Pagination</a><a href="#notifications">04. Alertes et notifications</a></nav>
+<section class="doc-card" id="tabs">
+<header class="doc-meta"><div><h2>01 · Onglets progressifs</h2><p>Navigation au clavier, liens natifs de repli et panneaux associés.</p></div><span class="es-badge es-badge--info">Navigation</span></header>
+<div class="doc-preview" data-doc-preview="tabs"><div class="es-tabs" data-es-tabs>
         <div class="es-tabs__list" data-es-tablist aria-label="Présentation du framework">
           <a class="es-tabs__tab" data-es-tab href="#tab-apercu">Aperçu</a>
           <a class="es-tabs__tab" data-es-tab href="#tab-composants">Composants</a>
@@ -44,12 +38,21 @@
         <section class="es-tabs__panel" id="tab-apercu" data-es-tabpanel><h3>Aperçu du projet</h3><p>Une bibliothèque HTML, SCSS et JavaScript natif.</p></section>
         <section class="es-tabs__panel" id="tab-composants" data-es-tabpanel><h3>Catalogue des composants</h3><p>Les onglets sont compatibles avec la navigation clavier.</p></section>
         <section class="es-tabs__panel" id="tab-details" data-es-tabpanel><h3>Détails techniques</h3><p>Sans JavaScript, les trois sections et leurs liens restent présents.</p></section>
-      </div>
-    </div>
-  </section>
-  <section class="es-grid es-mb-5" aria-label="Progression et pagination">
-    <article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">Progression native</h2></header>
-      <div class="es-card__body">
+      </div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-tabs" data-es-language="html">&lt;div class=&quot;es-tabs&quot; data-es-tabs&gt;
+        &lt;div class=&quot;es-tabs__list&quot; data-es-tablist aria-label=&quot;Présentation du framework&quot;&gt;
+          &lt;a class=&quot;es-tabs__tab&quot; data-es-tab href=&quot;#tab-apercu&quot;&gt;Aperçu&lt;/a&gt;
+          &lt;a class=&quot;es-tabs__tab&quot; data-es-tab href=&quot;#tab-composants&quot;&gt;Composants&lt;/a&gt;
+          &lt;a class=&quot;es-tabs__tab&quot; data-es-tab href=&quot;#tab-details&quot;&gt;Détails&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;section class=&quot;es-tabs__panel&quot; id=&quot;tab-apercu&quot; data-es-tabpanel&gt;&lt;h3&gt;Aperçu du projet&lt;/h3&gt;&lt;p&gt;Une bibliothèque HTML, SCSS et JavaScript natif.&lt;/p&gt;&lt;/section&gt;
+        &lt;section class=&quot;es-tabs__panel&quot; id=&quot;tab-composants&quot; data-es-tabpanel&gt;&lt;h3&gt;Catalogue des composants&lt;/h3&gt;&lt;p&gt;Les onglets sont compatibles avec la navigation clavier.&lt;/p&gt;&lt;/section&gt;
+        &lt;section class=&quot;es-tabs__panel&quot; id=&quot;tab-details&quot; data-es-tabpanel&gt;&lt;h3&gt;Détails techniques&lt;/h3&gt;&lt;p&gt;Sans JavaScript, les trois sections et leurs liens restent présents.&lt;/p&gt;&lt;/section&gt;
+      &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-tabs" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="progress">
+<header class="doc-meta"><div><h2>02 · Progression et chargement</h2><p>Progression déterminée, indéterminée et indicateur respectant le mouvement réduit.</p></div><span class="es-badge es-badge--info">Retour utilisateur</span></header>
+<div class="doc-preview" data-doc-preview="progress"><div class="es-card__body">
         <label for="download-progress" class="es-label">Téléchargement : 65 %</label>
         <progress id="download-progress" class="es-progress es-mt-2 es-mb-4" max="100" value="65">65 %</progress>
         <label for="success-progress" class="es-label">Validation : 100 %</label>
@@ -57,10 +60,20 @@
         <label for="pending-progress" class="es-label">Analyse en cours</label>
         <progress id="pending-progress" class="es-progress es-mt-2 es-mb-4" max="100">En cours</progress>
         <p class="es-flex es-items-center es-gap-2"><span class="es-spinner" aria-hidden="true"></span><span role="status">Chargement fictif</span></p>
-      </div>
-    </article>
-    <article class="es-card es-span-lg-6"><header class="es-card__header"><h2 class="es-card__title">Pagination statique</h2></header>
-      <div class="es-card__body" id="list-page">
+      </div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-progress" data-es-language="html">&lt;div class=&quot;es-card__body&quot;&gt;
+        &lt;label for=&quot;download-progress&quot; class=&quot;es-label&quot;&gt;Téléchargement : 65 %&lt;/label&gt;
+        &lt;progress id=&quot;download-progress&quot; class=&quot;es-progress es-mt-2 es-mb-4&quot; max=&quot;100&quot; value=&quot;65&quot;&gt;65 %&lt;/progress&gt;
+        &lt;label for=&quot;success-progress&quot; class=&quot;es-label&quot;&gt;Validation : 100 %&lt;/label&gt;
+        &lt;progress id=&quot;success-progress&quot; class=&quot;es-progress es-progress--success es-mt-2 es-mb-4&quot; max=&quot;100&quot; value=&quot;100&quot;&gt;100 %&lt;/progress&gt;
+        &lt;label for=&quot;pending-progress&quot; class=&quot;es-label&quot;&gt;Analyse en cours&lt;/label&gt;
+        &lt;progress id=&quot;pending-progress&quot; class=&quot;es-progress es-mt-2 es-mb-4&quot; max=&quot;100&quot;&gt;En cours&lt;/progress&gt;
+        &lt;p class=&quot;es-flex es-items-center es-gap-2&quot;&gt;&lt;span class=&quot;es-spinner&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span role=&quot;status&quot;&gt;Chargement fictif&lt;/span&gt;&lt;/p&gt;
+      &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-progress" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="pagination">
+<header class="doc-meta"><div><h2>03 · Pagination</h2><p>Page courante, liens explicites et état désactivé non interactif.</p></div><span class="es-badge es-badge--info">Navigation</span></header>
+<div class="doc-preview" data-doc-preview="pagination"><div class="es-card__body" id="list-page">
         <p class="es-text-muted">Le composant présente les liens d’une pagination fournie par l’application.</p>
         <nav aria-label="Pages des résultats"><ul class="es-pagination">
           <li><span aria-disabled="true">Précédent</span></li>
@@ -69,11 +82,21 @@
           <li><a href="#list-page" aria-label="Page 3">3</a></li>
           <li><a href="#list-page" aria-label="Page suivante">Suivant</a></li>
         </ul></nav>
-      </div>
-    </article>
-  </section>
-  <section class="es-card es-mb-5"><header class="es-card__header"><h2 class="es-card__title">Messages et notifications</h2></header>
-    <div class="es-card__body">
+      </div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-pagination" data-es-language="html">&lt;div class=&quot;es-card__body&quot; id=&quot;list-page&quot;&gt;
+        &lt;p class=&quot;es-text-muted&quot;&gt;Le composant présente les liens d’une pagination fournie par l’application.&lt;/p&gt;
+        &lt;nav aria-label=&quot;Pages des résultats&quot;&gt;&lt;ul class=&quot;es-pagination&quot;&gt;
+          &lt;li&gt;&lt;span aria-disabled=&quot;true&quot;&gt;Précédent&lt;/span&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;#list-page&quot; aria-current=&quot;page&quot; aria-label=&quot;Page 1&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;#list-page&quot; aria-label=&quot;Page 2&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;#list-page&quot; aria-label=&quot;Page 3&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;#list-page&quot; aria-label=&quot;Page suivante&quot;&gt;Suivant&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;&lt;/nav&gt;
+      &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-pagination" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="notifications">
+<header class="doc-meta"><div><h2>04 · Alertes et notifications</h2><p>Message refermable, retour du focus et région live ; données de démonstration.</p></div><span class="es-badge es-badge--info">Retour utilisateur</span></header>
+<div class="doc-preview" data-doc-preview="notifications"><div class="es-card__body">
       <div class="es-alert es-alert--info es-mb-4" id="dismissible-alert" data-es-dismissible>
         <h3 class="es-alert__title">Message de démonstration</h3>
         <p>Cette alerte peut être fermée. Le focus est restitué au bouton qui la rend de nouveau disponible.</p>
@@ -84,10 +107,22 @@
         <button type="button" class="es-button" data-es-announce="demo-status" data-es-message="La notification fictive a été reçue." hidden>Simuler une notification</button>
       </div>
       <p class="es-live-status" id="demo-status" role="status" aria-atomic="true"></p>
-    </div>
-  </section>
-</main>
-<!-- es-demo-footer:start -->
+    </div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-notifications" data-es-language="html">&lt;div class=&quot;es-card__body&quot;&gt;
+      &lt;div class=&quot;es-alert es-alert--info es-mb-4&quot; id=&quot;dismissible-alert&quot; data-es-dismissible&gt;
+        &lt;h3 class=&quot;es-alert__title&quot;&gt;Message de démonstration&lt;/h3&gt;
+        &lt;p&gt;Cette alerte peut être fermée. Le focus est restitué au bouton qui la rend de nouveau disponible.&lt;/p&gt;
+        &lt;div class=&quot;es-alert__actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;es-button es-button--secondary&quot; data-es-dismiss=&quot;dismissible-alert&quot; data-es-focus-return=&quot;show-alert&quot; hidden&gt;Fermer le message&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;es-flex es-flex-wrap es-gap-3 es-mb-3&quot;&gt;
+        &lt;button id=&quot;show-alert&quot; type=&quot;button&quot; class=&quot;es-button es-button--secondary&quot; data-es-show=&quot;dismissible-alert&quot; hidden&gt;Afficher le message&lt;/button&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button&quot; data-es-announce=&quot;demo-status&quot; data-es-message=&quot;La notification fictive a été reçue.&quot; hidden&gt;Simuler une notification&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;es-live-status&quot; id=&quot;demo-status&quot; role=&quot;status&quot; aria-atomic=&quot;true&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-notifications" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span><a href="catalogue.html">Tous les composants →</a></footer>
+</main><!-- es-demo-footer:start -->
 <footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
 <!-- es-demo-footer:end -->
 </body></html>

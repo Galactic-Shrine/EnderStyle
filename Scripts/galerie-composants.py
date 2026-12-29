@@ -63,6 +63,87 @@ def components():
  ("alerts","05","Messages contextuels","Quatre états sémantiques ; le sens est aussi exprimé en texte.",ALERTS,"Retour utilisateur")]
  index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
  return page("Formulaires et présentation","Un catalogue de vrais composants HTML5, avec exemples séparés et code source. Les styles restent indépendants du moteur qui génère la page.",index+"\n"+"\n".join(card(*x) for x in examples))
+def controls():
+ examples=[
+  ('joined','01','Groupe horizontal','Actions liées, bordures jointes et états secondaires.',
+   '''<div class="es-button-group es-button-group--joined" role="group" aria-label="Actions"><button type="button" class="es-button es-button--secondary">Précédent</button><button type="button" class="es-button">Suivant</button></div>''','Actions'),
+  ('vertical','02','Groupe vertical','Disposition verticale avec état désactivé natif.',
+   '''<div class="es-button-group es-button-group--vertical es-button-group--joined" role="group" aria-label="Outils"><button type="button" class="es-button es-button--secondary">Modifier</button><button type="button" class="es-button es-button--secondary">Dupliquer</button><button type="button" class="es-button es-button--secondary" disabled>Supprimer</button></div>''','Actions'),
+  ('segmented','03','Sélection segmentée','Vrais boutons radio : choix unique, clavier et valeur de formulaire.',
+   '''<fieldset class="es-fieldset es-mt-4"><legend>Choix segmenté natif</legend><div class="es-segmented"><label class="es-segmented__option"><input type="radio" name="density" value="compact"><span class="es-segmented__label">Compact</span></label><label class="es-segmented__option"><input type="radio" name="density" value="standard" checked><span class="es-segmented__label">Standard</span></label><label class="es-segmented__option"><input type="radio" name="density" value="large"><span class="es-segmented__label">Large</span></label></div></fieldset>''','Formulaires'),
+  ('input-groups','04','Champs composés','Préfixe, suffixe, bouton associé et nombre. Les libellés restent visibles.',
+   '''<div class="es-field"><label class="es-label" for="domain">Domaine</label><div class="es-input-group"><span class="es-input-group__addon">https://</span><input id="domain" class="es-input" type="text" placeholder="exemple"><span class="es-input-group__addon">.com</span></div></div>
+<div class="es-field"><label class="es-label" for="search">Recherche</label><div class="es-input-group"><input id="search" class="es-input" type="search" placeholder="Mot-clé"><button class="es-button es-button--secondary" type="button">Lancer</button></div></div>
+<div class="es-field"><label class="es-label" for="price">Montant fictif</label><div class="es-input-group"><span class="es-input-group__addon">€</span><input id="price" class="es-input" type="number" min="0" step=".01" value="0"></div></div>''','Formulaires'),
+  ('preferences','05','Interrupteurs et curseur','Case native présentée en switch, indicateur de valeur et remise à zéro.',
+   '''<form id="preferences"><label class="es-switch"><input type="checkbox" role="switch" name="notifications" checked> Notifications</label><br><label class="es-switch"><input type="checkbox" role="switch" name="preview"> Aperçu automatique</label><br><label class="es-switch"><input type="checkbox" role="switch" disabled> Réservé</label>
+<div class="es-field es-mt-3"><label class="es-label" for="volume">Volume <output class="es-range-value" for="volume" id="volume-value">50%</output></label><input class="es-range" id="volume" name="volume" type="range" min="0" max="100" step="5" value="50" data-es-range-output="volume-value" data-es-range-suffix="%"><div class="es-range-labels"><span>0%</span><span>100%</span></div></div><button class="es-button es-button--secondary" type="reset">Réinitialiser</button></form>''','Formulaires'),
+  ('native-validation','06','Fichier et validation','Sélection de fichier locale, e-mail validé par le navigateur ; aucun transfert.',
+   '''<form class="es-form-validation" action="#validation" id="validation"><div class="es-field"><label class="es-label" for="email">Adresse fictive</label><input type="email" class="es-input" name="email" id="email" placeholder="nom@exemple.test" required><span class="es-help">La validation HTML native contrôle ce champ.</span></div><div class="es-field"><label for="attachment" class="es-label">Document local</label><input type="file" id="attachment" class="es-file" accept=".txt,.pdf"><span class="es-help">Aucun envoi de fichier par EnderStyle.</span></div><button type="submit" class="es-button">Vérifier</button></form>''','Formulaires'),
+  ('toolbar','07','Barre d’outils avec SVG','Pictogrammes autonomes avec noms accessibles ; groupes d’actions composables.',
+   '''<div class="es-toolbar" role="group" aria-label="Outils de document">
+  <div class="es-button-group es-button-group--joined" role="group" aria-label="Édition">
+    <button class="es-button es-button--secondary" type="button" aria-label="Modifier" title="Modifier"><svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 16l12-12 4 4L8 20H4v-4ZM13 7l4 4"/></svg></button>
+    <button class="es-button es-button--secondary" type="button" aria-label="Copier" title="Copier"><svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M8 7h12v14H8zM16 7V3H4v14h4"/></svg></button>
+    <button class="es-button es-button--secondary" type="button" aria-label="Supprimer" title="Supprimer"><svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button>
+  </div>
+  <button class="es-button" type="button"><svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg> Enregistrer</button>
+</div>''','Actions'),
+]
+ index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
+ return page('Contrôles avancés','Groupes de boutons, champs composés, choix natifs et exemples HTML réutilisables.',index+"\n"+"\n".join(card(*x) for x in examples))
+
+def interactions():
+ examples=[
+  ('tabs','01','Onglets progressifs','Navigation au clavier, liens natifs de repli et panneaux associés.',
+   '''<div class="es-tabs" data-es-tabs>
+        <div class="es-tabs__list" data-es-tablist aria-label="Présentation du framework">
+          <a class="es-tabs__tab" data-es-tab href="#tab-apercu">Aperçu</a>
+          <a class="es-tabs__tab" data-es-tab href="#tab-composants">Composants</a>
+          <a class="es-tabs__tab" data-es-tab href="#tab-details">Détails</a>
+        </div>
+        <section class="es-tabs__panel" id="tab-apercu" data-es-tabpanel><h3>Aperçu du projet</h3><p>Une bibliothèque HTML, SCSS et JavaScript natif.</p></section>
+        <section class="es-tabs__panel" id="tab-composants" data-es-tabpanel><h3>Catalogue des composants</h3><p>Les onglets sont compatibles avec la navigation clavier.</p></section>
+        <section class="es-tabs__panel" id="tab-details" data-es-tabpanel><h3>Détails techniques</h3><p>Sans JavaScript, les trois sections et leurs liens restent présents.</p></section>
+      </div>''','Navigation'),
+  ('progress','02','Progression et chargement','Progression déterminée, indéterminée et indicateur respectant le mouvement réduit.',
+   '''<div class="es-card__body">
+        <label for="download-progress" class="es-label">Téléchargement : 65 %</label>
+        <progress id="download-progress" class="es-progress es-mt-2 es-mb-4" max="100" value="65">65 %</progress>
+        <label for="success-progress" class="es-label">Validation : 100 %</label>
+        <progress id="success-progress" class="es-progress es-progress--success es-mt-2 es-mb-4" max="100" value="100">100 %</progress>
+        <label for="pending-progress" class="es-label">Analyse en cours</label>
+        <progress id="pending-progress" class="es-progress es-mt-2 es-mb-4" max="100">En cours</progress>
+        <p class="es-flex es-items-center es-gap-2"><span class="es-spinner" aria-hidden="true"></span><span role="status">Chargement fictif</span></p>
+      </div>''','Retour utilisateur'),
+  ('pagination','03','Pagination','Page courante, liens explicites et état désactivé non interactif.',
+   '''<div class="es-card__body" id="list-page">
+        <p class="es-text-muted">Le composant présente les liens d’une pagination fournie par l’application.</p>
+        <nav aria-label="Pages des résultats"><ul class="es-pagination">
+          <li><span aria-disabled="true">Précédent</span></li>
+          <li><a href="#list-page" aria-current="page" aria-label="Page 1">1</a></li>
+          <li><a href="#list-page" aria-label="Page 2">2</a></li>
+          <li><a href="#list-page" aria-label="Page 3">3</a></li>
+          <li><a href="#list-page" aria-label="Page suivante">Suivant</a></li>
+        </ul></nav>
+      </div>''','Navigation'),
+  ('notifications','04','Alertes et notifications','Message refermable, retour du focus et région live ; données de démonstration.',
+   '''<div class="es-card__body">
+      <div class="es-alert es-alert--info es-mb-4" id="dismissible-alert" data-es-dismissible>
+        <h3 class="es-alert__title">Message de démonstration</h3>
+        <p>Cette alerte peut être fermée. Le focus est restitué au bouton qui la rend de nouveau disponible.</p>
+        <div class="es-alert__actions"><button type="button" class="es-button es-button--secondary" data-es-dismiss="dismissible-alert" data-es-focus-return="show-alert" hidden>Fermer le message</button></div>
+      </div>
+      <div class="es-flex es-flex-wrap es-gap-3 es-mb-3">
+        <button id="show-alert" type="button" class="es-button es-button--secondary" data-es-show="dismissible-alert" hidden>Afficher le message</button>
+        <button type="button" class="es-button" data-es-announce="demo-status" data-es-message="La notification fictive a été reçue." hidden>Simuler une notification</button>
+      </div>
+      <p class="es-live-status" id="demo-status" role="status" aria-atomic="true"></p>
+    </div>''','Retour utilisateur'),
+]
+ index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
+ return page('Composants interactifs','Onglets, progression, pagination et notifications : exemples fonctionnels et code exact.',index+"\n"+"\n".join(card(*x) for x in examples))
+
 # Decorative previews inside links are inert and do not contain nested interactive controls.
 def tile(url,title,desc,preview):
  return f'''<a href="{url}" class="doc-tile" data-doc-tile>
@@ -88,7 +169,7 @@ def catalog():
  return page("Catalogue EnderStyle","Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.",search+"\n<div id=\"catalogue-sections\">"+"\n".join(sections)+"</div>",crumb=False)
 if __name__=="__main__":
  parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
- for name,render in [("components.html",components),("catalogue.html",catalog)]:
+ for name,render in [("components.html",components),("controls.html",controls),("interactions.html",interactions),("catalogue.html",catalog)]:
   target=ROOT/"Demo"/name;data=apply_shell(render(),target.name).encode()
   if args.check:
    if target.read_bytes()!=data:raise SystemExit(name+" mismatch")
