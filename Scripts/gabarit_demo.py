@@ -37,7 +37,7 @@ def remove_global_theme(source):
 def common_nav(page):
     links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in (LINKS+[("examples.html","Exemples")]))
     return f'''{START}
-<nav class="es-navbar es-navbar--fixed es-navbar--expand-xl es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+<nav class="es-navbar es-navbar--fixed es-navbar--expand-xl es-navbar--floating es-navbar--flush es-navbar--round-bottom es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">
     <a class="es-navbar__brand" href="index.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
     <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>

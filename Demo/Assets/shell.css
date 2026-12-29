@@ -9,7 +9,7 @@ body.es-demo-page {
 html[data-es-theme="ender"] body.es-demo-page {background:linear-gradient(125deg,#2c124a,#100b19 55%,#381852);background-attachment:fixed}
 html[data-es-theme="light"] body.es-demo-page {background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}
 @media(prefers-color-scheme:light){html[data-es-theme="auto"] body.es-demo-page{background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}}
-.es-demo-page .es-demo-navbar { color:var(--Es-Theme-Text); }
+.es-demo-page .es-demo-navbar { color:var(--Es-Theme-Text); border-block-start-color:transparent; }
 .es-demo-page .es-demo-navbar .es-navbar__brand,
 .es-demo-page .es-demo-navbar .es-navbar__link { color:inherit; }
 .es-demo-page .es-demo-navbar .es-navbar__link[aria-current="page"] { color:var(--es-navbar-active-text); }
