@@ -120,9 +120,9 @@ EnderStyle/
 #### `Src/`
 フレームワークの開発ソースを含みます。
 
-- `Src/Configuration/`: 変数、グローバル設定、SCSS 設定
-- `Src/Mixins/`: 再利用可能な SCSS ミックスイン
-- `Src/...`: その他のモジュール、コンポーネント、パーシャル、スタイルソースファイル
+- `Src/Scss/Configuration/`: 変数、グローバル設定、SCSS 設定
+- `Src/Scss/Mixins/`: 再利用可能な SCSS ミックスイン
+- `Src/Scss/...`: その他のモジュール、コンポーネント、パーシャル、スタイルソースファイル
 
 ---
 

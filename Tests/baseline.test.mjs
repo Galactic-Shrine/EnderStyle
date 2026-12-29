@@ -11,7 +11,7 @@ const css = await readFile(main, 'utf8');
 
 test('both Sass entrypoints compile without legacy global imports', () => {
   for (const name of ['EnderStyle', 'EnderStyle-Construction'])
-    assert.ok(compile(resolve(root, 'Src', name + '.scss'), {
+    assert.ok(compile(resolve(root, 'Src', 'Scss', name + '.scss'), {
       fatalDeprecations: ['import', 'global-builtin']
     }).css.length > 1000);
 });
@@ -37,7 +37,7 @@ test('source maps are relocatable, minified CSS retains license banner', async (
     assert.match(min, /\/\*!/);
     const map = JSON.parse(await readFile(resolve(root, 'Dist/Css', name + '.css.map'), 'utf8'));
     for (const source of map.sources) {
-      assert.ok(source.startsWith('../../Src/'));
+      assert.ok(source.startsWith('../../Src/Scss/'));
       await access(resolve(root, 'Dist/Css', source));
     }
   }

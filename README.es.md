@@ -120,9 +120,9 @@ Contiene los archivos destinados a la distribución y a la integración en proye
 #### `Src/`
 Contiene las fuentes de desarrollo del framework.
 
-- `Src/Configuration/`: variables, ajustes globales y configuración SCSS;
-- `Src/Mixins/`: mixins SCSS reutilizables;
-- `Src/...`: otros módulos, componentes, parciales y archivos fuente de estilo.
+- `Src/Scss/Configuration/`: variables, ajustes globales y configuración SCSS;
+- `Src/Scss/Mixins/`: mixins SCSS reutilizables;
+- `Src/Scss/...`: otros módulos, componentes, parciales y archivos fuente de estilo.
 
 ---
 

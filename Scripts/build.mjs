@@ -11,7 +11,7 @@ await mkdir(output, { recursive: true });
 for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
   for (const [style, suffix] of [['expanded', ''], ['compressed', '.min']]) {
     const target = resolve(output, name + suffix + '.css');
-    const result = compile(resolve(root, 'Src', name + '.scss'), {
+    const result = compile(resolve(root, 'Src', 'Scss', name + '.scss'), {
       style, sourceMap: true, sourceMapIncludeSources: true,
       fatalDeprecations: ['import', 'global-builtin']
     });

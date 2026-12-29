@@ -120,9 +120,9 @@ Contient les fichiers destinés à la distribution et à l’intégration dans l
 #### `Src/`
 Contient les sources de développement du framework.
 
-- `Src/Configuration/` : variables, paramètres globaux et configuration SCSS ;
-- `Src/Mixins/` : mixins SCSS réutilisables ;
-- `Src/...` : autres modules, composants, partiels et fichiers source du style.
+- `Src/Scss/Configuration/` : variables, paramètres globaux et configuration SCSS ;
+- `Src/Scss/Mixins/` : mixins SCSS réutilisables ;
+- `Src/Scss/...` : autres modules, composants, partiels et fichiers source du style.
 
 ---
 

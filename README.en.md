@@ -120,9 +120,9 @@ Contains files intended for distribution and integration into final projects.
 #### `Src/`
 Contains the framework development sources.
 
-- `Src/Configuration/`: variables, global settings, and SCSS configuration;
-- `Src/Mixins/`: reusable SCSS mixins;
-- `Src/...`: other modules, components, partials, and style source files.
+- `Src/Scss/Configuration/`: variables, global settings, and SCSS configuration;
+- `Src/Scss/Mixins/`: reusable SCSS mixins;
+- `Src/Scss/...`: other modules, components, partials, and style source files.
 
 ---
 
