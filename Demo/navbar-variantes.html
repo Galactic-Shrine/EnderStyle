@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnderStyle — Galerie des navbars</title>
+<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css">
+<script defer src="../Dist/Js/EnderStyle.min.js"></script>
+<style>
+body.es-surface{margin:0;min-height:100vh}
+.gallery-shell{width:min(100% - 2rem,1400px);margin-inline:auto;padding-block:2rem 5rem}
+.gallery-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1.75rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.gallery-eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--Es-Theme-Accent);font-weight:700}
+.gallery-header h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.1;margin:.6rem 0}.gallery-header p{max-width:65ch;color:var(--Es-Theme-Muted)}
+.gallery-theme{display:flex;flex-wrap:wrap;gap:.35rem}.gallery-theme button[aria-pressed=true]{background:var(--Es-Theme-Accent);color:var(--Es-Theme-On-Accent)}
+.gallery-index{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1.5rem 2rem}
+.gallery-index a{color:var(--Es-Theme-Text);font-size:.84rem;text-decoration:none;padding:.35rem .6rem;border-radius:.4rem;border:1px solid var(--Es-Theme-Border)}
+.gallery-index a:hover{background:var(--Es-Theme-Panel);color:var(--Es-Theme-Accent)}
+.gallery-card{margin-block:1.4rem;scroll-margin-top:1rem;border:1px solid var(--Es-Theme-Border);border-radius:.85rem;background:var(--Es-Theme-Panel);min-width:0}
+.gallery-meta{padding:1.15rem 1.25rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.7rem}
+.gallery-meta h2{margin:.1rem 0 .45rem;font-size:1.25rem}.gallery-meta p{margin:0;color:var(--Es-Theme-Muted);font-size:.9rem}
+.gallery-preview{position:relative;min-height:6.5rem;padding:1.05rem;box-sizing:border-box;border-block:1px solid var(--Es-Theme-Border);
+background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Accent) 11%,var(--Es-Theme-Surface)) 0 24px,var(--Es-Theme-Surface) 24px 48px)}
+.gallery-preview:has(details[open]){z-index:3}
+.gallery-preview .es-navbar{max-inline-size:100%}.gallery-preview .es-navbar__subnav{list-style:none;padding-inline-start:0;margin:0}
+.gallery-code{padding:.75rem 1.25rem}.gallery-code summary{cursor:pointer;color:var(--Es-Theme-Accent);font-weight:600;min-height:2rem}
+.gallery-code textarea{font:13px/1.5 Consolas,monospace;width:100%;min-height:15rem;resize:vertical;box-sizing:border-box;margin:.35rem 0 .7rem;tab-size:2}
+.gallery-code [role=status]{color:var(--Es-Theme-Muted);font-size:.85rem;margin-inline-start:.5rem}
+.gallery-card .gallery-local-controls{padding:0 1.25rem 1rem}
+@media(max-width:48rem){.gallery-shell{width:calc(100% - 1rem)}.gallery-preview{padding:.65rem}.gallery-meta,.gallery-code{padding-inline:.75rem}.gallery-header{gap:.4rem}}
+</style>
+</head>
+<body class="es-surface"><main class="gallery-shell">
+<nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
+<header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
+<h1>Barres de navigation</h1><p>Quatorze variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a></p></div><div data-es-theme-switcher class="gallery-theme" role="group" aria-label="Thème de la page"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
+<nav class="gallery-index" aria-label="Exemples"><a href="#simple">01. Navigation standard</a><a href="#center-links">02. Navigation centrée</a><a href="#center-brand">03. Marque au centre</a><a href="#search-account">04. Portail avec recherche</a><a href="#double-level">05. Deux niveaux</a><a href="#glass">06. Verre translucide</a><a href="#floating">07. Barre arrondie et ombrée</a><a href="#primary">08. Violet principal</a><a href="#green">09. Vert</a><a href="#danger">10. Rouge profond</a><a href="#blue">11. Bleu</a><a href="#gold">12. Or</a><a href="#gradient">13. Dégradé</a><a href="#ender">14. Identité Ender</a></nav>
+<section class="gallery-card" id="simple">
+  <header class="gallery-meta"><div><h2>01 · Navigation standard</h2><p>Une marque et des liens ; la structure de base, en pleine largeur.</p></div><span class="es-badge es-badge--info">Composition</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="simple">
+<nav class="es-navbar es-navbar--opaque" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#simple">◆ EnderStyle</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-simple" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-simple">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#simple" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#simple">Documentation</a></li>
+        <li><a class="es-navbar__link" href="#simple">À propos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-simple" aria-label="HTML Navigation standard">&lt;nav class=&quot;es-navbar es-navbar--opaque&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#simple&quot;&gt;◆ EnderStyle&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-simple&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-simple&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#simple&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#simple&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#simple&quot;&gt;À propos&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-simple">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="center-links">
+  <header class="gallery-meta"><div><h2>02 · Navigation centrée</h2><p>Liens centrés dans leur zone et action indépendante à droite.</p></div><span class="es-badge es-badge--info">Composition</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="center-links">
+<nav class="es-navbar es-navbar--opaque es-navbar--center-links" data-es-navbar aria-label="Portfolio">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#center-links">◆ Portfolio</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-center-links" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-center-links">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#center-links" aria-current="page">Projets</a></li>
+        <li><a class="es-navbar__link" href="#center-links">Équipe</a></li>
+        <li><a class="es-navbar__link" href="#center-links">Contact</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#center-links">Connexion</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-center-links" aria-label="HTML Navigation centrée">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--center-links&quot; data-es-navbar aria-label=&quot;Portfolio&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#center-links&quot;&gt;◆ Portfolio&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-center-links&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-center-links&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#center-links&quot; aria-current=&quot;page&quot;&gt;Projets&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#center-links&quot;&gt;Équipe&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#center-links&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#center-links&quot;&gt;Connexion&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-center-links">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="center-brand">
+  <header class="gallery-meta"><div><h2>03 · Marque au centre</h2><p>Le centre géométrique de la barre est réservé à la marque ; liens à gauche, actions à droite.</p></div><span class="es-badge es-badge--info">Composition</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="center-brand">
+<nav class="es-navbar es-navbar--opaque es-navbar--brand-center" data-es-navbar aria-label="Studio">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#center-brand">◆ Studio</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-center-brand" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-center-brand">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#center-brand" aria-current="page">Créations</a></li>
+        <li><a class="es-navbar__link" href="#center-brand">Services</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#center-brand"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Compte</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-center-brand" aria-label="HTML Marque au centre">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--brand-center&quot; data-es-navbar aria-label=&quot;Studio&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#center-brand&quot;&gt;◆ Studio&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-center-brand&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-center-brand&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#center-brand&quot; aria-current=&quot;page&quot;&gt;Créations&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#center-brand&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#center-brand&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-center-brand">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="search-account">
+  <header class="gallery-meta"><div><h2>04 · Portail avec recherche</h2><p>Recherche native, formulaire utilisable et menu de compte aligné à droite.</p></div><span class="es-badge es-badge--info">Composition</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="search-account">
+<nav class="es-navbar es-navbar--opaque" data-es-navbar aria-label="Portail">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#search-account">◆ Portail</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-search-account" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-search-account">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#search-account" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#search-account">Services</a></li>
+      </ul>
+      <form role="search" class="es-navbar__search" action="#search-account">
+        <input class="es-input" name="q" type="search" aria-label="Rechercher" placeholder="Rechercher">
+        <button type="submit" class="es-button es-button--secondary" aria-label="Lancer la recherche"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg></button>
+      </form>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#search-account">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#search-account">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-search-account" aria-label="HTML Portail avec recherche">&lt;nav class=&quot;es-navbar es-navbar--opaque&quot; data-es-navbar aria-label=&quot;Portail&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#search-account&quot;&gt;◆ Portail&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-search-account&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-search-account&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#search-account&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#search-account&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;form role=&quot;search&quot; class=&quot;es-navbar__search&quot; action=&quot;#search-account&quot;&gt;
+        &lt;input class=&quot;es-input&quot; name=&quot;q&quot; type=&quot;search&quot; aria-label=&quot;Rechercher&quot; placeholder=&quot;Rechercher&quot;&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;es-button es-button--secondary&quot; aria-label=&quot;Lancer la recherche&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#search-account&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#search-account&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-search-account">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="double-level">
+  <header class="gallery-meta"><div><h2>05 · Deux niveaux</h2><p>Un menu principal et une seconde rangée dédiée à une section de l&#x27;application.</p></div><span class="es-badge es-badge--info">Composition</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="double-level">
+<nav class="es-navbar es-navbar--opaque" data-es-navbar aria-label="Console">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#double-level">◆ Console</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-double-level" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-double-level">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#double-level" aria-current="page">Tableau de bord</a></li>
+        <li><a class="es-navbar__link" href="#double-level">Projets</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#double-level"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.6 3.2 2 .9 2.8-1.6 2 3.5-2.2 2.2v2.6l2.2 2.2-2 3.5-2.8-1.6-2 .9L14 22h-4l-.6-3.2-2-.9-2.8 1.6-2-3.5 2.2-2.2v-2.6L2.6 8l2-3.5 2.8 1.6 2-.9L10 2Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Paramètres</a></li></ul>
+      <ul class="es-navbar__subnav">
+        <li><a class="es-navbar__link" href="#double-level" aria-current="page">Vue d’ensemble</a></li>
+        <li><a class="es-navbar__link" href="#double-level">Activité</a></li>
+        <li><a class="es-navbar__link" href="#double-level">Historique</a></li>
+        <li><a class="es-navbar__link" href="#double-level">Exports</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-double-level" aria-label="HTML Deux niveaux">&lt;nav class=&quot;es-navbar es-navbar--opaque&quot; data-es-navbar aria-label=&quot;Console&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#double-level&quot;&gt;◆ Console&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-double-level&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-double-level&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot; aria-current=&quot;page&quot;&gt;Tableau de bord&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot;&gt;Projets&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#double-level&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 2h4l.6 3.2 2 .9 2.8-1.6 2 3.5-2.2 2.2v2.6l2.2 2.2-2 3.5-2.8-1.6-2 .9L14 22h-4l-.6-3.2-2-.9-2.8 1.6-2-3.5 2.2-2.2v-2.6L2.6 8l2-3.5 2.8 1.6 2-.9L10 2Z&quot;/&gt;&lt;path d=&quot;M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z&quot;/&gt;&lt;/svg&gt; Paramètres&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__subnav&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot; aria-current=&quot;page&quot;&gt;Vue d’ensemble&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot;&gt;Activité&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot;&gt;Historique&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#double-level&quot;&gt;Exports&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-double-level">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="glass">
+  <header class="gallery-meta"><div><h2>06 · Verre translucide</h2><p>Fond à 50 %, flou de 10 px ; le motif derrière la barre rend la transparence visible.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="glass">
+<nav class="es-navbar" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#glass">◆ EnderStyle</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-glass" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-glass">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#glass" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#glass">Composants</a></li>
+        <li><a class="es-navbar__link" href="#glass">Démos</a></li>
+      </ul>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#glass">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#glass">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-glass" aria-label="HTML Verre translucide">&lt;nav class=&quot;es-navbar&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#glass&quot;&gt;◆ EnderStyle&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-glass&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-glass&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#glass&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#glass&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#glass&quot;&gt;Démos&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#glass&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#glass&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-glass">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="floating">
+  <header class="gallery-meta"><div><h2>07 · Barre arrondie et ombrée</h2><p>Bordure arrondie et ombre ; un rendu flottant sans positionnement fixe obligatoire.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="floating">
+<nav class="es-navbar es-navbar--opaque es-navbar--rounded es-navbar--shadow es-navbar--expand-md" data-es-navbar aria-label="Atelier">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#floating">◆ Atelier</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-floating" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-floating">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#floating" aria-current="page">Design</a></li>
+        <li><a class="es-navbar__link" href="#floating">Code</a></li>
+        <li><a class="es-navbar__link" href="#floating">Ressources</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#floating"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg> Démarrer</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-floating" aria-label="HTML Barre arrondie et ombrée">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--rounded es-navbar--shadow es-navbar--expand-md&quot; data-es-navbar aria-label=&quot;Atelier&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#floating&quot;&gt;◆ Atelier&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-floating&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-floating&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#floating&quot; aria-current=&quot;page&quot;&gt;Design&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#floating&quot;&gt;Code&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#floating&quot;&gt;Ressources&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#floating&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 12h17M14 6l6 6-6 6&quot;/&gt;&lt;/svg&gt; Démarrer&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-floating">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="primary">
+  <header class="gallery-meta"><div><h2>08 · Violet principal</h2><p>Couleur accent indépendante du thème du reste de la page.</p></div><span class="es-badge es-badge--info">Couleur</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="primary">
+<nav class="es-navbar es-navbar--rounded" data-es-navbar aria-label="Développeurs" data-es-navbar-tone="primary">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#primary">◆ Développeurs</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-primary" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-primary">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#primary" aria-current="page">Documentation</a></li>
+        <li><a class="es-navbar__link" href="#primary">SDK</a></li>
+        <li><a class="es-navbar__link" href="#primary">API</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#primary">Connexion</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-primary" aria-label="HTML Violet principal">&lt;nav class=&quot;es-navbar es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Développeurs&quot; data-es-navbar-tone=&quot;primary&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#primary&quot;&gt;◆ Développeurs&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-primary&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-primary&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#primary&quot; aria-current=&quot;page&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#primary&quot;&gt;SDK&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#primary&quot;&gt;API&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#primary&quot;&gt;Connexion&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-primary">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="green">
+  <header class="gallery-meta"><div><h2>09 · Vert</h2><p>Palette verte de contraste élevé et état actif distinct.</p></div><span class="es-badge es-badge--info">Couleur</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="green">
+<nav class="es-navbar es-navbar--rounded" data-es-navbar aria-label="Équipe" data-es-navbar-tone="success">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#green">◆ Équipe</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-green" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-green">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#green" aria-current="page">Projets</a></li>
+        <li><a class="es-navbar__link" href="#green">Membres</a></li>
+        <li><a class="es-navbar__link" href="#green">Activité</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#green"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> Ajouter</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-green" aria-label="HTML Vert">&lt;nav class=&quot;es-navbar es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Équipe&quot; data-es-navbar-tone=&quot;success&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#green&quot;&gt;◆ Équipe&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-green&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-green&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#green&quot; aria-current=&quot;page&quot;&gt;Projets&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#green&quot;&gt;Membres&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#green&quot;&gt;Activité&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#green&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 4v16M4 12h16&quot;/&gt;&lt;/svg&gt; Ajouter&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-green">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="danger">
+  <header class="gallery-meta"><div><h2>10 · Rouge profond</h2><p>Barre colorée et éléments d&#x27;action contrastés.</p></div><span class="es-badge es-badge--info">Couleur</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="danger">
+<nav class="es-navbar es-navbar--rounded" data-es-navbar aria-label="Assistance" data-es-navbar-tone="danger">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#danger">◆ Assistance</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-danger" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-danger">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#danger" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#danger">Demandes</a></li>
+        <li><a class="es-navbar__link" href="#danger">Aide</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#danger">Contact</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-danger" aria-label="HTML Rouge profond">&lt;nav class=&quot;es-navbar es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Assistance&quot; data-es-navbar-tone=&quot;danger&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#danger&quot;&gt;◆ Assistance&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-danger&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-danger&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#danger&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#danger&quot;&gt;Demandes&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#danger&quot;&gt;Aide&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#danger&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-danger">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="blue">
+  <header class="gallery-meta"><div><h2>11 · Bleu</h2><p>Navigation d&#x27;information, sans modifier le thème global.</p></div><span class="es-badge es-badge--info">Couleur</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="blue">
+<nav class="es-navbar es-navbar--rounded" data-es-navbar aria-label="Centre d&#x27;aide" data-es-navbar-tone="info">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#blue">◆ Centre d&#x27;aide</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-blue" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-blue">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#blue" aria-current="page">Guides</a></li>
+        <li><a class="es-navbar__link" href="#blue">Questions</a></li>
+        <li><a class="es-navbar__link" href="#blue">Support</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#blue"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg> Rechercher</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-blue" aria-label="HTML Bleu">&lt;nav class=&quot;es-navbar es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Centre d&amp;#x27;aide&quot; data-es-navbar-tone=&quot;info&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#blue&quot;&gt;◆ Centre d&amp;#x27;aide&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-blue&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-blue&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#blue&quot; aria-current=&quot;page&quot;&gt;Guides&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#blue&quot;&gt;Questions&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#blue&quot;&gt;Support&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#blue&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt; Rechercher&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-blue">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="gold">
+  <header class="gallery-meta"><div><h2>12 · Or</h2><p>Palette claire à texte sombre pour une lecture confortable.</p></div><span class="es-badge es-badge--info">Couleur</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="gold">
+<nav class="es-navbar es-navbar--rounded" data-es-navbar aria-label="Organisation" data-es-navbar-tone="gold">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#gold">◆ Organisation</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-gold" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-gold">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#gold" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#gold">Équipes</a></li>
+        <li><a class="es-navbar__link" href="#gold">Offres</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#gold"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Compte</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-gold" aria-label="HTML Or">&lt;nav class=&quot;es-navbar es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Organisation&quot; data-es-navbar-tone=&quot;gold&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#gold&quot;&gt;◆ Organisation&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-gold&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-gold&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gold&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gold&quot;&gt;Équipes&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gold&quot;&gt;Offres&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#gold&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-gold">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="gradient">
+  <header class="gallery-meta"><div><h2>13 · Dégradé</h2><p>Couleurs de départ et de fin personnalisables ; état actif et leur contraste sont conservés.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="gradient">
+<nav class="es-navbar es-navbar--gradient es-navbar--rounded es-navbar--shadow" data-es-navbar aria-label="Experience">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#gradient">◆ Experience</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-gradient" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-gradient">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#gradient" aria-current="page">Explorer</a></li>
+        <li><a class="es-navbar__link" href="#gradient">Galerie</a></li>
+        <li><a class="es-navbar__link" href="#gradient">À propos</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#gradient"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M11 5H4v15h15v-7"/></svg> En savoir plus</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-gradient" aria-label="HTML Dégradé">&lt;nav class=&quot;es-navbar es-navbar--gradient es-navbar--rounded es-navbar--shadow&quot; data-es-navbar aria-label=&quot;Experience&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#gradient&quot;&gt;◆ Experience&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-gradient&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-gradient&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gradient&quot; aria-current=&quot;page&quot;&gt;Explorer&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gradient&quot;&gt;Galerie&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#gradient&quot;&gt;À propos&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#gradient&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M14 3h7v7M21 3l-9 9M11 5H4v15h15v-7&quot;/&gt;&lt;/svg&gt; En savoir plus&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-gradient">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="ender">
+  <header class="gallery-meta"><div><h2>14 · Identité Ender</h2><p>Le thème Ender est appliqué uniquement à cette navbar par un attribut data-es-theme.</p></div><span class="es-badge es-badge--info">Thème</span></header>
+  <div class="gallery-local-controls"><p>Thème de cet exemple uniquement :</p><div data-es-theme-switcher data-es-theme-target="theme-ender-example" class="gallery-theme" role="group" aria-label="Thème local"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></div>
+  <div class="gallery-preview" data-gallery-preview="ender">
+<nav class="es-navbar es-navbar--opaque es-navbar--shadow es-navbar--rounded" data-es-navbar aria-label="Ender" data-es-theme="ender" id="theme-ender-example">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#ender">◆ Ender</a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-ender" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-ender">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#ender" aria-current="page">Framework</a></li>
+        <li><a class="es-navbar__link" href="#ender">Odyssey</a></li>
+        <li><a class="es-navbar__link" href="#ender">EnderStyle</a></li>
+      </ul>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#ender">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#ender">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-ender" aria-label="HTML Identité Ender">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--shadow es-navbar--rounded&quot; data-es-navbar aria-label=&quot;Ender&quot; data-es-theme=&quot;ender&quot; id=&quot;theme-ender-example&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#ender&quot;&gt;◆ Ender&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-ender&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-ender&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#ender&quot; aria-current=&quot;page&quot;&gt;Framework&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#ender&quot;&gt;Odyssey&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#ender&quot;&gt;EnderStyle&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#ender&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#ender&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-ender">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+</main><script>
+/* Demo-only code copy; the library itself has no clipboard dependency. */
+document.querySelectorAll('button[data-copy-code]').forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    const field=document.getElementById(button.dataset.copyCode);
+    const status=button.nextElementSibling;
+    if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
+      try{await navigator.clipboard.writeText(field.value);status.textContent='Code copié.';return;}catch{}
+    }
+    field.focus();field.select();status.textContent='Code sélectionné. Copiez avec Ctrl+C.';
+  });
+});
+</script></body></html>

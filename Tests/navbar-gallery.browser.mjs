@@ -1,0 +1,52 @@
+import {test,before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {fixture} from './browser-fixture.mjs';
+let f;
+before(async()=>{f=await fixture();});
+after(async()=>{if(f)await f.close();});
+test('fourteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});
+ try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  const check=await p.evaluate(()=>{
+   const previews=[...document.querySelectorAll('[data-gallery-preview]')];
+   function lum(v){const c=v.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;}
+   return previews.map(preview=>{
+    const nav=preview.querySelector('nav'),slug=preview.dataset.galleryPreview;
+    const source=document.getElementById('code-'+slug).value;
+    const parsed=new DOMParser().parseFromString(source,'text/html').querySelector('nav');
+    const style=getComputedStyle(nav),link=nav.querySelector('.es-navbar__link:not([aria-current])');
+    const colors=getComputedStyle(link);const colored=nav.hasAttribute('data-es-navbar-tone');
+    const l=colored?lum(colors.color):0,b=colored?lum(style.backgroundColor):0;
+    return {slug,height:nav.getBoundingClientRect().height,markup:parsed.className===nav.className&&parsed.querySelector('[aria-controls]').getAttribute('aria-controls')===nav.querySelector('[aria-controls]').getAttribute('aria-controls')&&parsed.querySelectorAll('a,button,input,summary').length===nav.querySelectorAll('a,button,input,summary').length,contrast:colored?(Math.max(l,b)+.05)/(Math.min(l,b)+.05):10};
+   });
+  });
+  assert.equal(check.length,14);
+  for(const x of check){assert.ok(x.markup,x.slug);assert.ok(x.contrast>=4.5,x.slug+': '+x.contrast);if(x.slug!=='double-level')assert.ok(x.height>=50&&x.height<=55,x.slug+': '+x.height);}
+  const centered=await p.locator('#center-brand nav').evaluate(nav=>{const a=nav.getBoundingClientRect(),b=nav.querySelector('.es-navbar__brand').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});assert.ok(centered<2);
+  assert.equal(await p.locator('#double-level .es-navbar__subnav').isVisible(),true);
+  await p.locator('#search-account .es-dropdown summary').click();assert.equal(await p.locator('#search-account .es-dropdown__panel').isVisible(),true);
+  await p.locator('#simple .gallery-code summary').click();assert.ok((await p.locator('#code-simple').inputValue()).includes('panel-simple'));
+  const ids=await p.evaluate(()=>[...document.querySelectorAll('[id]')].map(e=>e.id));assert.equal(ids.length,new Set(ids).size);
+ }finally{await p.close();}
+});
+test('global and scoped themes remain independent and navbars work on narrow screens',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  await p.getByRole('group',{name:'Thème de la page'}).getByRole('button',{name:'Clair'}).click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await p.locator('#theme-ender-example').getAttribute('data-es-theme'),'ender');
+  await p.getByRole('group',{name:'Thème local'}).getByRole('button',{name:'Sombre'}).click();assert.equal(await p.locator('#theme-ender-example').getAttribute('data-es-theme'),'dark');assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');
+  for(const slug of ['center-brand','glass','double-level','gold','ender']){
+   const n=p.locator('#'+slug+' nav').first(),toggle=n.locator('[data-es-navbar-toggle]');
+   await toggle.click();await n.locator('.es-navbar__panel').waitFor({state:'visible'});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+slug);await toggle.click();
+  }
+  await p.locator('#simple .gallery-code summary').click();assert.ok(await p.locator('#code-simple').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }finally{await p.close();}
+});
+test('copy control copies exact displayed source on local HTTP',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1200,height:800}});
+ try{await p.context().grantPermissions(['clipboard-read','clipboard-write']);await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  await p.locator('#simple .gallery-code summary').click();const code=await p.locator('#code-simple').inputValue();
+  await p.locator('#simple button[data-copy-code]').click();await p.locator('#simple [role=status]').waitFor({state:'visible'});
+  await p.waitForFunction(()=>document.querySelector('#simple [role=status]').textContent==='Code copié.');
+  assert.equal((await p.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),code);
+ }finally{await p.close();}
+});
