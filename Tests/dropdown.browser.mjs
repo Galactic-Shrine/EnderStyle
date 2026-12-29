@@ -35,3 +35,22 @@ test('native details dropdown remains usable without JavaScript',async()=>{
  const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:700}});
  try{await p.goto(f.url.replace('index.html','dropdown.html'));await p.locator('#start summary').click();assert.equal(await p.getByRole('link',{name:'Offres'}).isVisible(),true);assert.equal(await p.locator('#start .es-dropdown__panel').evaluate(e=>getComputedStyle(e).position),'static');}finally{await p.close();}
 });
+test('four explicit directions and default below; side placement when vertical fit impossible',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1000,height:500}});
+ try{
+  await p.goto(f.url.replace('index.html','dropdown.html'));
+  const root=p.locator('#start'),trigger=root.locator('summary');
+  await root.evaluate(e=>{e.style.position='fixed';e.style.left='400px';e.style.top='190px';e.style.width='110px';});
+  for (const direction of ['below','above','right','left']){
+   await root.evaluate((e,d)=>{e.dataset.esDropdownDirection=d;},direction);await trigger.click();
+   await p.waitForFunction(d=>document.querySelector('#start').dataset.esDropdownPlacement===d,direction);
+   const a=await trigger.boundingBox(),b=await root.locator('.es-dropdown__panel').boundingBox();
+   assert.ok(direction==='below'?b.y>=a.y+a.height-1:direction==='above'?b.y+b.height<=a.y+1:direction==='right'?b.x>=a.x+a.width-1:b.x+b.width<=a.x+1);
+   await trigger.click();
+  }
+  await root.evaluate(e=>{delete e.dataset.esDropdownDirection;e.style.top='190px';});
+  await trigger.click();await p.waitForFunction(()=>document.querySelector('#start').dataset.esDropdownPlacement==='below');await trigger.click();
+  await p.setViewportSize({width:1000,height:180});await root.evaluate(e=>{e.style.top='70px';});
+  await trigger.click();await p.waitForFunction(()=>document.querySelector('#start').dataset.esDropdownPlacement==='right');
+ }finally{await p.close();}
+});

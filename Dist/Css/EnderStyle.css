@@ -2737,7 +2737,7 @@ body {
   z-index: 20;
   inset-block-start: 100%;
   inset-inline-start: 0;
-  transform: translateX(var(--es-dropdown-shift, 0px));
+  transform: translate(var(--es-dropdown-shift, 0px), var(--es-dropdown-shift-y, 0px));
   max-block-size: var(--es-dropdown-max, min(70vh, 28rem));
 }
 
@@ -2751,6 +2751,16 @@ body {
   inset-block-end: 100%;
   margin-block-start: 0;
   margin-block-end: 0.3rem;
+}
+
+.es-dropdown[data-es-dropdown-placement=right] > .es-dropdown__panel {
+  inset: 0 auto auto 100%;
+  margin: 0rem 0 0 0.3rem;
+}
+
+.es-dropdown[data-es-dropdown-placement=left] > .es-dropdown__panel {
+  inset: 0 100% auto auto;
+  margin: 0 0.3rem 0 0;
 }
 
 .es-dropdown__list {
