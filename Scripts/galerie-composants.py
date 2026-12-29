@@ -1,5 +1,6 @@
 """Original, deterministic documentation pages; preview markup is also the code example."""
 from pathlib import Path
+from gabarit_demo import apply_shell
 import argparse,html
 ROOT=Path(__file__).resolve().parents[1]
 def theme():
@@ -84,11 +85,11 @@ def catalog():
  for category,items in categories:
   sections.append('<section class="doc-section" data-doc-section><h2>'+category+'</h2><div class="doc-catalogue">'+''.join(tile(*x) for x in items)+'</div></section>')
  search='<div class="doc-filter" hidden><label class="es-label" for="doc-search">Rechercher un composant</label><input id="doc-search" data-doc-search class="es-input" type="search" placeholder="Navbar, formulaire, icônes…"><p role="status" data-doc-count>15 pages</p></div>'
- return page("Catalogue EnderStyle","Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.",search+"\n"+"\n".join(sections),crumb=False)
+ return page("Catalogue EnderStyle","Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.",search+"\n<div id=\"catalogue-sections\">"+"\n".join(sections)+"</div>",crumb=False)
 if __name__=="__main__":
  parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
  for name,render in [("components.html",components),("catalogue.html",catalog)]:
-  target=ROOT/"Demo"/name;data=render().encode()
+  target=ROOT/"Demo"/name;data=apply_shell(render(),target.name).encode()
   if args.check:
    if target.read_bytes()!=data:raise SystemExit(name+" mismatch")
   else:target.write_bytes(data)

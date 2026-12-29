@@ -5,8 +5,28 @@
   <title>EnderStyle — Navigation et tableaux</title>
   <link rel="stylesheet" href="../Dist/Css/EnderStyle.css"><script defer src="../Dist/Js/EnderStyle.js"></script>
   <style>body{margin:0;min-height:100vh}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.5rem 0}.demo-muted{color:var(--Es-Theme-Muted)}.es-button[hidden]{display:none}</style>
+<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
 </head>
-<body class="es-surface">
+<body class="es-surface es-demo-page">
+<!-- es-demo-shell:start -->
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+    <li><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li>
+    <li><a class="es-navbar__link" href="navbar-variantes.html">Navbars</a></li>
+    <li><a class="es-navbar__link" href="components.html">Composants</a></li>
+    <li><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
+    <li><a class="es-navbar__link" href="icons.html">Icônes</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+<!-- es-demo-shell:end -->
 <main class="es-container es-p-4">
 <header class="es-mb-5">
   <nav class="es-nav" data-es-nav aria-label="Navigation principale">
@@ -52,4 +72,7 @@
   <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary" value="cancel" autofocus>Annuler</button><button class="es-button" value="ok">Confirmer</button></form>
 </dialog>
 <p><a style="color:var(--Es-Theme-Accent)" href="./utilities.html">Voir la typographie et les utilitaires.</a></p>
-</main></body></html>
+</main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>

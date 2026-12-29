@@ -1,11 +1,32 @@
 <!doctype html>
 <html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Catalogue EnderStyle</title>
-<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script></head>
-<body class="es-surface es-doc"><main class="doc-shell">
+<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+</head>
+<body class="es-surface es-doc es-demo-page">
+<!-- es-demo-shell:start -->
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+    <li><a class="es-navbar__link" href="catalogue.html" aria-current="page">Catalogue</a></li>
+    <li><a class="es-navbar__link" href="navbar-variantes.html">Navbars</a></li>
+    <li><a class="es-navbar__link" href="components.html">Composants</a></li>
+    <li><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
+    <li><a class="es-navbar__link" href="icons.html">Icônes</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+<!-- es-demo-shell:end -->
+<main class="doc-shell">
 
 <header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Catalogue EnderStyle</h1><p>Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.</p></div><div data-es-theme-switcher role="group" aria-label="Apparence" class="doc-theme"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
 <div class="doc-filter" hidden><label class="es-label" for="doc-search">Rechercher un composant</label><input id="doc-search" data-doc-search class="es-input" type="search" placeholder="Navbar, formulaire, icônes…"><p role="status" data-doc-count>15 pages</p></div>
-<section class="doc-section" data-doc-section><h2>Navigation</h2><div class="doc-catalogue"><a href="navbar-variantes.html" class="doc-tile" data-doc-tile>
+<div id="catalogue-sections"><section class="doc-section" data-doc-section><h2>Navigation</h2><div class="doc-catalogue"><a href="navbar-variantes.html" class="doc-tile" data-doc-tile>
 <div class="doc-tile__preview" aria-hidden="true"><div style="width:95%;background:var(--Es-Theme-Panel);border:1px solid var(--Es-Theme-Border);padding:.5rem;border-radius:.4rem;display:flex;justify-content:space-between;gap:.3rem"><strong>◆ Ender</strong><span style="color:var(--Es-Theme-Accent)">Accueil · Menu</span></div></div>
 <div class="doc-tile__info"><h3>Navbars</h3><p>19 variantes en code et aperçu.</p><span class="doc-tile__link">Ouvrir les exemples →</span></div></a><a href="navbar-edges.html" class="doc-tile" data-doc-tile>
 <div class="doc-tile__preview" aria-hidden="true"><div style="width:95%;background:var(--Es-Theme-Panel);border:1px solid var(--Es-Theme-Border);padding:.5rem;border-radius:.4rem;display:flex;justify-content:space-between;gap:.3rem"><strong>◆ Ender</strong><span style="color:var(--Es-Theme-Accent)">Accueil · Menu</span></div></div>
@@ -39,6 +60,9 @@
 <div class="doc-tile__preview" aria-hidden="true"><span class="es-badge es-badge--success">HTML5</span></div>
 <div class="doc-tile__info"><h3>Exemple Odyssey</h3><p>La bibliothèque fonctionne avec tout moteur HTML.</p><span class="doc-tile__link">Ouvrir les exemples →</span></div></a><a href="construction.html" class="doc-tile" data-doc-tile>
 <div class="doc-tile__preview" aria-hidden="true"><span class="es-badge es-badge--warning">En construction</span></div>
-<div class="doc-tile__info"><h3>Thème Construction</h3><p>Feuille historique autonome.</p><span class="doc-tile__link">Ouvrir les exemples →</span></div></a></div></section>
+<div class="doc-tile__info"><h3>Thème Construction</h3><p>Feuille historique autonome.</p><span class="doc-tile__link">Ouvrir les exemples →</span></div></a></div></section></div>
 <footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span><a href="catalogue.html">Tous les composants →</a></footer>
-</main></body></html>
+</main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>

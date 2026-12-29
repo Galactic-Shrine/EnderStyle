@@ -1,6 +1,27 @@
 <!doctype html>
-<html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Contrôles et groupes</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><style>body{margin:0}.demo-section{margin-block:1.25rem}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}.demo-grid article{min-width:0}h2{font-size:1.25rem}.demo-label{display:block;margin:.8rem 0 .4rem;color:var(--Es-Theme-Muted)}</style></head>
-<body class="es-surface"><main class="es-container es-p-4"><nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Contrôles avancés</li></ol></nav><h1>Contrôles et groupes</h1><p>Composants natifs et accessibles : formulaires, barres d’outils, sélection segmentée, switch et curseur.</p>
+<html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Contrôles et groupes</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><style>body{margin:0}.demo-section{margin-block:1.25rem}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}.demo-grid article{min-width:0}h2{font-size:1.25rem}.demo-label{display:block;margin:.8rem 0 .4rem;color:var(--Es-Theme-Muted)}</style><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+</head>
+<body class="es-surface es-demo-page">
+<!-- es-demo-shell:start -->
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+    <li><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li>
+    <li><a class="es-navbar__link" href="navbar-variantes.html">Navbars</a></li>
+    <li><a class="es-navbar__link" href="components.html">Composants</a></li>
+    <li><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
+    <li><a class="es-navbar__link" href="icons.html">Icônes</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+<!-- es-demo-shell:end -->
+<main class="es-container es-p-4"><nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Contrôles avancés</li></ol></nav><h1>Contrôles et groupes</h1><p>Composants natifs et accessibles : formulaires, barres d’outils, sélection segmentée, switch et curseur.</p>
 <div data-es-theme-switcher role="group" aria-label="Apparence"><button class="es-button" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button></div>
 <section class="demo-grid demo-section">
 <article class="es-card es-p-4"><h2>Barres d’outils et groupes</h2><span class="demo-label">Boutons joints</span><div class="es-button-group es-button-group--joined" role="group" aria-label="Actions"><button type="button" class="es-button es-button--secondary">Précédent</button><button type="button" class="es-button">Suivant</button></div><span class="demo-label">Orientation verticale</span><div class="es-button-group es-button-group--vertical es-button-group--joined" role="group" aria-label="Outils"><button type="button" class="es-button es-button--secondary">Modifier</button><button type="button" class="es-button es-button--secondary">Dupliquer</button><button type="button" class="es-button es-button--secondary" disabled>Supprimer</button></div>
@@ -9,4 +30,7 @@
 <article class="es-card es-p-4"><h2>Préférences et valeurs</h2><form id="preferences"><label class="es-switch"><input type="checkbox" role="switch" name="notifications" checked> Notifications</label><br><label class="es-switch"><input type="checkbox" role="switch" name="preview"> Aperçu automatique</label><br><label class="es-switch"><input type="checkbox" role="switch" disabled> Réservé</label>
 <div class="es-field es-mt-3"><label class="es-label" for="volume">Volume <output class="es-range-value" for="volume" id="volume-value">50%</output></label><input class="es-range" id="volume" name="volume" type="range" min="0" max="100" step="5" value="50" data-es-range-output="volume-value" data-es-range-suffix="%"><div class="es-range-labels"><span>0%</span><span>100%</span></div></div><button class="es-button es-button--secondary" type="reset">Réinitialiser</button></form></article>
 <article class="es-card es-p-4"><h2>Fichiers et validation native</h2><form class="es-form-validation" action="#validation" id="validation"><div class="es-field"><label class="es-label" for="email">Adresse fictive</label><input type="email" class="es-input" name="email" id="email" placeholder="nom@exemple.test" required><span class="es-help">La validation HTML native contrôle ce champ.</span></div><div class="es-field"><label for="attachment" class="es-label">Document local</label><input type="file" id="attachment" class="es-file" accept=".txt,.pdf"><span class="es-help">Aucun envoi de fichier par EnderStyle.</span></div><button type="submit" class="es-button">Vérifier</button></form></article>
-</section></main></body></html>
+</section></main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>

@@ -1,0 +1,86 @@
+"""Normalize EnderStyle demo shell using the approved navbar design.
+
+The script is idempotent and only changes project-local demo pages. Generated
+galleries call apply_shell before writing; Odyssey includes a generated partial.
+"""
+from pathlib import Path
+import argparse, re
+ROOT=Path(__file__).resolve().parents[1]
+DEMO=ROOT/"Demo"
+NORMAL=("index.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
+LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
+START="<!-- es-demo-shell:start -->"
+END="<!-- es-demo-shell:end -->"
+FSTART="<!-- es-demo-footer:start -->"
+FEND="<!-- es-demo-footer:end -->"
+CSS='<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>'
+def common_nav(page):
+    links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in LINKS)
+    return f'''{START}
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+{links}
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+{END}'''
+def footer():
+    return f'''{FSTART}
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+{FEND}'''
+def base_styles(source):
+    source=source.replace(CSS+"\n","").replace(CSS,"")
+    source=source.replace("</head>",CSS+"\n</head>",1)
+    def body(match):
+        tag=match.group(0)
+        if re.search(r'\bclass="[^"]*"',tag):
+            tag=re.sub(r'\bclass="([^"]*)"',lambda x:'class="'+ " ".join(dict.fromkeys((x.group(1)+" es-surface es-demo-page").split()))+'"',tag,count=1)
+        else:tag=tag[:-1]+' class="es-surface es-demo-page">'
+        return tag
+    return re.sub(r"<body(?:\s[^>]*)?>",body,source,count=1)
+def strip_markers(source):
+    for a,b in [(START,END),(FSTART,FEND)]:
+        source=re.sub(re.escape(a)+r".*?"+re.escape(b)+r"\n?","",source,flags=re.S)
+    return source
+def apply_shell(source,page):
+    source=base_styles(strip_markers(source))
+    body=re.search(r"<body(?:\s[^>]*)?>",source)
+    if body is None:raise ValueError("No body: "+page)
+    at=body.end()
+    # Existing utility demo skip link stays first in DOM.
+    skip=re.match(r'\s*<a id="skip-link"[^>]*>.*?</a>',source[at:],re.S)
+    if skip:at+=skip.end()
+    source=source[:at]+"\n"+common_nav(page)+"\n"+source[at:].lstrip("\r\n")
+    return source.replace("</body>",footer()+"\n</body>",1)
+def special_nav(source,edge=False):
+    source=base_styles(strip_markers(source))
+    # Preserve the actual interactive navbar(s) that these dedicated pages demonstrate.
+    source=source.replace('class="es-navbar es-navbar--fixed" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
+    source=source.replace('id="edge-top-nav"', 'id="edge-top-nav"')  # no second fixed header
+    if 'data-es-demo-link="catalogue"' not in source:
+        anchor='<li data-es-demo-link="catalogue"><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li><li data-es-demo-link="syntax"><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>'
+        source=source.replace('<ul class="es-navbar__links">','<ul class="es-navbar__links">'+anchor,1)
+    if not edge:return source.replace("</body>",footer()+"\n</body>",1)
+    return source.replace('<div class="es-navbar__spacer" id="edge-bottom-spacer"',footer()+'\n<div class="es-navbar__spacer" id="edge-bottom-spacer"',1)
+def write_struct(path,source,check=False):
+    data=source.encode("utf-8")
+    if check:
+        if path.read_bytes()!=data:raise RuntimeError(str(path)+" differs")
+    elif not path.exists() or path.read_bytes()!=data:path.write_bytes(data)
+if __name__=="__main__":
+    parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
+    for name in NORMAL:
+        target=DEMO/name
+        write_struct(target,apply_shell(target.read_text(encoding="utf-8-sig"),name),args.check)
+    for name in ("navbar.html","navbar-edges.html"):
+        target=DEMO/name;write_struct(target,special_nav(target.read_text(encoding="utf-8-sig"),name=="navbar-edges.html"),args.check)
+    write_struct(DEMO/"Odyssey"/"shell-nav.odyssey",common_nav("odyssey.html")+"\n",args.check)
+    write_struct(DEMO/"Odyssey"/"shell-footer.odyssey",footer()+"\n",args.check)
+    print("Gabarit commun : 16 pages HTML et partiels Odyssey.")

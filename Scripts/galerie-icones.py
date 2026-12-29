@@ -1,5 +1,6 @@
 """Build the paired icon gallery from the original authoring catalogues."""
 from pathlib import Path
+from gabarit_demo import apply_shell
 import html,json,argparse
 ROOT=Path(__file__).resolve().parents[1]
 outline=json.loads((ROOT/"Src/Icons/catalogue.json").read_text(encoding="utf-8-sig"))
@@ -23,7 +24,7 @@ body.es-surface{margin:0}.demo-grid{display:grid;grid-template-columns:repeat(au
 '''
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
-    target=ROOT/"Demo/icons.html";data=render().encode()
+    target=ROOT/"Demo/icons.html";data=apply_shell(render(),target.name).encode()
     if args.check:
         if data!=target.read_bytes():raise SystemExit("Gallery out of sync")
     else:target.write_bytes(data)

@@ -1,5 +1,6 @@
 """Generate the actual EnderStyle navbar examples and their matching source snippets."""
 from pathlib import Path
+from gabarit_demo import apply_shell
 import argparse, html, json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -162,7 +163,7 @@ if __name__=="__main__":
     parser.add_argument("--check",action="store_true")
     args=parser.parse_args()
     target=ROOT/"Demo/navbar-variantes.html"
-    raw=render().encode()
+    raw=apply_shell(render(),target.name).encode()
     if args.check:
         if target.read_bytes()!=raw: raise SystemExit("Gallery differs from source generator.")
         print(f"Verified {len(EXAMPLES)} exact HTML examples.")

@@ -25,7 +25,7 @@ test('responsive grid has no horizontal overflow at five widths', async () => {
 test('theme buttons update computed color scheme and native keyboard focus', async () => {
   const page = await f.browser.newPage({ colorScheme: 'dark', viewport: { width: 1200, height: 900 } });
   try {
-    await page.goto(f.url); await page.keyboard.press('Tab');
+    await page.goto(f.url); await page.getByRole('button',{name:'Action',exact:true}).focus();
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Action');
     assert.ok(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
     await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Secondaire');

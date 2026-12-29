@@ -9,7 +9,7 @@ const url=()=>f.url.replace('index.html','navigation.html');
 test('mobile navigation toggles native links, Escape and responsive resize',async()=>{
   const page=await f.browser.newPage({viewport:{width:375,height:900}});
   try{
-    await page.goto(url());const toggle=page.getByRole('button',{name:'Menu'}),nav=page.getByRole('navigation');
+    await page.goto(url());const toggle=page.getByRole('button',{name:'Menu',exact:true}),nav=page.getByRole('navigation',{name:'Navigation principale'});
     const link=nav.getByRole('link',{name:'Formulaires'});
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await link.isVisible(),false);
     await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');assert.equal(await link.isVisible(),true);
@@ -21,8 +21,8 @@ test('mobile navigation toggles native links, Escape and responsive resize',asyn
 test('navigation and details remain useful without JavaScript',async()=>{
   const page=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:900}});
   try{
-    await page.goto(url());assert.equal(await page.getByRole('navigation').getByRole('link',{name:'Formulaires'}).isVisible(),true);
-    assert.equal(await page.getByRole('button',{name:'Menu'}).isVisible(),false);
+    await page.goto(url());assert.equal(await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('link',{name:'Formulaires'}).isVisible(),true);
+    assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).isVisible(),false);
     await page.locator('summary').nth(1).click();assert.equal(await page.locator('details').nth(1).getAttribute('open'),'');
     assert.equal(await page.locator('details').nth(0).getAttribute('open'),null);
   }finally{await page.close();}

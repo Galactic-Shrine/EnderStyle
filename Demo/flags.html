@@ -5,8 +5,29 @@
   <title>EnderStyle — Drapeaux</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.css">
   <script defer src="../Dist/Js/EnderStyle.js"></script>
   <style>body{margin:0;min-height:100vh}a{color:var(--Es-Theme-Accent)} .flag-display{font-size:2rem}</style>
+<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
 </head>
-<body class="es-surface"><main class="es-container es-p-4 es-p-md-6">
+<body class="es-surface es-demo-page">
+<!-- es-demo-shell:start -->
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+    <li><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li>
+    <li><a class="es-navbar__link" href="navbar-variantes.html">Navbars</a></li>
+    <li><a class="es-navbar__link" href="components.html">Composants</a></li>
+    <li><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
+    <li><a class="es-navbar__link" href="icons.html">Icônes</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+<!-- es-demo-shell:end -->
+<main class="es-container es-p-4 es-p-md-6">
 <a href="./index.html">← Prototype EnderStyle</a><h1>Nouveaux drapeaux intégrés</h1>
 <p class="es-text-muted">Huit nouveaux codes issus de la référence flag-icons fournie, en rectangle 4:3 et en carré 1:1. Les drapeaux historiques sont conservés.</p>
 <section class="es-grid" aria-label="Nouveaux drapeaux">
@@ -19,4 +40,7 @@
 <article class="es-card es-span-md-6 es-span-lg-3"><div class="es-card__body"><h2 class="es-card__title es-mb-3">Açores</h2><div class="es-flex es-gap-3 flag-display"><span class="flag flag-pt-20" aria-hidden="true"></span><span class="flag flag-pt-20 square" aria-hidden="true"></span></div><p class="es-text-small es-text-muted">pt-20</p></div></article>
 <article class="es-card es-span-md-6 es-span-lg-3"><div class="es-card__body"><h2 class="es-card__title es-mb-3">Madère</h2><div class="es-flex es-gap-3 flag-display"><span class="flag flag-pt-30" aria-hidden="true"></span><span class="flag flag-pt-30 square" aria-hidden="true"></span></div><p class="es-text-small es-text-muted">pt-30</p></div></article>
 </section><p class="es-text-small es-text-muted">Nouveaux SVG : flag-icons, MIT, Panayiotis Lipiridis ; notice dans Dist/Images/Flags. Aucun remplacement des SVG existants.</p>
-</main></body></html>
+</main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>

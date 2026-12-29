@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="fr" data-es-theme="dark">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Navbar</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script>
-<style>body.es-surface{margin:0;min-height:180vh;background:linear-gradient(125deg,#2c1a4b,#15141a 55%,#443154);background-attachment:fixed}[data-es-theme=ender] body.es-surface{background:linear-gradient(125deg,#2c124a,#100b19 55%,#381852);background-attachment:fixed}[data-es-theme=light] body.es-surface{background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}.demo-hero{min-height:50vh;padding-block:4rem}.demo-hero h1{font-size:clamp(2rem,4vw,4rem);line-height:1.1}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}</style></head>
-<body class="es-surface">
-<nav class="es-navbar es-navbar--fixed" data-es-navbar data-es-navbar-spacer="navbar-offset" aria-label="Navigation principale" id="main-navbar">
+<style>body.es-surface{margin:0;min-height:180vh;background:linear-gradient(125deg,#2c1a4b,#15141a 55%,#443154);background-attachment:fixed}[data-es-theme=ender] body.es-surface{background:linear-gradient(125deg,#2c124a,#100b19 55%,#381852);background-attachment:fixed}[data-es-theme=light] body.es-surface{background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}.demo-hero{min-height:50vh;padding-block:4rem}.demo-hero h1{font-size:clamp(2rem,4vw,4rem);line-height:1.1}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}</style><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+</head>
+<body class="es-surface es-demo-page">
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset" aria-label="Navigation principale" id="main-navbar">
 <div class="es-navbar__inner">
  <a class="es-navbar__brand" href="index.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
  <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="navbar-content" aria-expanded="true" type="button" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
  <div class="es-navbar__panel" id="navbar-content">
-  <ul class="es-navbar__links">
+  <ul class="es-navbar__links"><li data-es-demo-link="catalogue"><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li><li data-es-demo-link="syntax"><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
    <li><a href="navbar.html" class="es-navbar__link" aria-current="page">Accueil</a></li>
    <li><a href="components.html" class="es-navbar__link">Composants</a></li>
    <li><details class="es-dropdown" data-es-dropdown id="services"><summary>Services</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="utilities.html">Utilitaires</a><a class="es-dropdown__item" href="navigation.html">Navigation</a><a class="es-dropdown__item" href="interactions.html">Interactions</a></div></details></li>
@@ -26,4 +27,7 @@
 <h2>Variante opaque et dans le flux</h2>
 <nav class="es-navbar es-navbar--opaque es-navbar--expand-md" data-es-navbar aria-label="Navigation secondaire" id="secondary-navbar"><div class="es-navbar__inner"><a class="es-navbar__brand" href="#resultats">Documentation</a><button type="button" class="es-button es-navbar__toggle" data-es-navbar-toggle aria-controls="secondary-content" aria-expanded="true" hidden>Menu secondaire</button><div class="es-navbar__panel" id="secondary-content"><ul class="es-navbar__links"><li><a class="es-navbar__link" href="dropdown.html">Menus</a></li><li><a class="es-navbar__link" href="flags.html">Drapeaux</a></li></ul></div></div></nav>
 <div style="height:40vh"></div>
-</main></body></html>
+</main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>

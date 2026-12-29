@@ -1,7 +1,28 @@
 <!doctype html>
 <html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Formulaires et présentation</title>
-<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script></head>
-<body class="es-surface es-doc"><main class="doc-shell">
+<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+</head>
+<body class="es-surface es-doc es-demo-page">
+<!-- es-demo-shell:start -->
+<nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
+    <div class="es-navbar__panel" id="doc-shell-panel">
+      <ul class="es-navbar__links">
+    <li><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li>
+    <li><a class="es-navbar__link" href="navbar-variantes.html">Navbars</a></li>
+    <li><a class="es-navbar__link" href="components.html" aria-current="page">Composants</a></li>
+    <li><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>
+    <li><a class="es-navbar__link" href="icons.html">Icônes</a></li>
+      </ul>
+      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
+<!-- es-demo-shell:end -->
+<main class="doc-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">Formulaires et présentation</li></ol></nav>
 <header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Formulaires et présentation</h1><p>Un catalogue de vrais composants HTML5, avec exemples séparés et code source. Les styles restent indépendants du moteur qui génère la page.</p></div><div data-es-theme-switcher role="group" aria-label="Apparence" class="doc-theme"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
 <nav class="doc-index" aria-label="Exemples"><a href="#forms">01. Formulaire natif</a><a href="#buttons">02. États de bouton</a><a href="#cards">03. Cartes modulaires</a><a href="#badges">04. Badges d’état</a><a href="#alerts">05. Messages contextuels</a></nav>
@@ -87,4 +108,7 @@
 &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-alerts" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
 </section>
 <footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span><a href="catalogue.html">Tous les composants →</a></footer>
-</main></body></html>
+</main><!-- es-demo-footer:start -->
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<!-- es-demo-footer:end -->
+</body></html>
