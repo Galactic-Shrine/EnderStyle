@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { compile } from 'sass';
 import { minify } from 'terser';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
@@ -55,3 +56,24 @@ for (const name of Object.keys(iconSource).sort()) {
 }
 await writeFile(resolve(iconOutput,'EnderStyle.svg'),'<svg xmlns="http://www.w3.org/2000/svg">\n'+symbols.join('\n')+'\n</svg>\n');
 console.log('Built '+symbols.length+' icons and SVG sprite');
+
+// Original Ender identity icons: distinct from the ordinary pictogram count.
+const ender = JSON.parse((await readFile(resolve(root,'Src/Icons/Brands/Ender.json'),'utf8')).replace(/^\uFEFF/,''));
+const brandOutput=resolve(root,'Dist/Images/Brands');await mkdir(brandOutput,{recursive:true});
+for(const [kind,suffix] of [['outline',''],['solid','-solid']]){
+  const paths=ender[kind];if(!Array.isArray(paths)||!paths.length||paths.some(d=>typeof d!=='string'||!/^[Mm][MmLlHhVvCcSsQqTtAaZz0-9., +\-]+$/.test(d)))throw new Error('Invalid Ender brand '+kind);
+  const attrs=kind==='outline'?'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"':'fill="currentColor" fill-rule="evenodd"';
+  await writeFile(resolve(brandOutput,'ender'+suffix+'.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g '+attrs+'>'+paths.map(d=>'<path d="'+d+'"/>').join('')+'</g></svg>\n');
+}
+
+const brands=JSON.parse(await readFile(resolve(root,'Src/Icons/Brands/catalogue.json'),'utf8'));
+const brandNames=new Set(['ender','ender-solid']);
+for(const brand of brands.assets){
+  if(!/^[a-z][a-z0-9-]+$/.test(brand.slug)||brandNames.has(brand.slug))throw new Error('Invalid brand name');
+  brandNames.add(brand.slug);
+  const file=brand.slug+'.svg';const bytes=await readFile(resolve(root,'Src/Icons/Brands/Originals',file));
+  if(createHash('sha256').update(bytes).digest('hex')!==brand.sha256)throw new Error('Brand origin hash differs: '+brand.slug);
+  await writeFile(resolve(brandOutput,file),bytes);
+}
+await writeFile(resolve(brandOutput,'NOTICE.txt'),await readFile(resolve(root,'Src/Icons/Brands/NOTICE.txt')));
+console.log('Brand assets: '+brandNames.size+' SVG, independent from ordinary icons');

@@ -4,13 +4,13 @@ The script is idempotent and only changes project-local demo pages. Generated
 galleries call apply_shell before writing; Odyssey includes a generated partial.
 """
 from pathlib import Path
-import argparse, re
+import argparse, re, json
 from documentation_search import generate_search
 from standalone_demo import standalone, PAGES as STANDALONE_PAGES
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html")
+NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html","brands.html")
 LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"
@@ -18,11 +18,16 @@ FSTART="<!-- es-demo-footer:start -->"
 FEND="<!-- es-demo-footer:end -->"
 CSS='<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>'
 PREF='<script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>'
+def ender_theme_icon():
+    paths=json.loads((ROOT/"Src/Icons/Brands/Ender.json").read_text(encoding="utf-8-sig"))["outline"]
+    return '<svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+''.join('<path d="'+d+'"/>' for d in paths)+'</svg>'
+def replace_ender_theme_icon(source):
+    return re.sub(r'(<button\b[^>]*data-es-theme-control="ender"[^>]*>)<img\b[^>]*>',lambda m:m.group(1)+ender_theme_icon(),source)
 def theme_menu():
     icons={"light":"M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2", "dark":"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z", "auto":"M3 4h18v13H3zM12 17v4M7 21h10"}
     controls=[]
     for key,label in (("light","Clair"),("dark","Sombre"),("auto","Système"),("ender","Ender")):
-        icon='<img src="Assets/Ender-emblem.png" alt="" width="1254" height="1254">' if key=="ender" else '<svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'
+        icon=ender_theme_icon() if key=="ender" else '<svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'
         controls.append(f'<button type="button" class="es-button es-button--secondary es-demo-theme-button" data-es-theme-control="{key}" aria-label="{label}" title="{label}">{icon}</button>')
     return '<li data-es-demo-theme><div data-es-theme-switcher role="group" aria-label="Thème de la page" id="doc-theme-menu">'+"".join(controls)+'</div></li>'
 def remove_global_theme(source):
@@ -88,7 +93,7 @@ if __name__=="__main__":
         target=DEMO/name
         write_struct(target,apply_shell(target.read_text(encoding="utf-8-sig"),name),args.check)
     for name in sorted(STANDALONE_PAGES):
-        target=DEMO/name;write_struct(target,standalone(target.read_text(encoding="utf-8-sig"),name),args.check)
+        target=DEMO/name;write_struct(target,replace_ender_theme_icon(standalone(target.read_text(encoding="utf-8-sig"),name)),args.check)
     write_struct(DEMO/"Odyssey"/"shell-nav.odyssey",common_nav("odyssey.html")+"\n",args.check)
     write_struct(DEMO/"Odyssey"/"shell-footer.odyssey",footer()+"\n",args.check)
     base=DEMO/"Odyssey"/"base.odyssey"

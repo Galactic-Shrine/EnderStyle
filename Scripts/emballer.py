@@ -4,7 +4,7 @@ import argparse, hashlib, io, json, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {"Dist": {".css", ".map", ".js", ".svg", ".woff2", ".txt"},
-           "Src": {".scss", ".js", ".md", ".json"},
+           "Src": {".scss", ".js", ".md", ".json", ".svg", ".txt"},
            "Demo": {".html", ".odyssey", ".png", ".css", ".js"}}
 DOCS = ("COMPOSANTS.fr.md", "COMPOSANTS.en.md", "DEVELOPPEMENT.fr.md",
         "DEVELOPPEMENT.en.md", "LIVRAISON.fr.md", "LIVRAISON.en.md")

@@ -7,7 +7,7 @@ GROUPS = (
     ('Mise en page',(('grid.html','Grille'),('utilities.html','Utilitaires'))),
     ('Navigation',(('navbar-variantes.html','Navbars'),('positionnement.html','Positionnement'),('navigation.html','Navigation'),('dropdown.html','Menus déroulants'),('sidebar.html','Navigation latérale'))),
     ('Composants',(('components.html','Composants'),('controls.html','Contrôles avancés'),('interactions.html','Interactions'),('syntax.html','Coloration syntaxique'))),
-    ('Ressources',(('icons.html','Icônes'),('flags.html','Drapeaux'))),
+    ('Ressources',(('icons.html','Icônes'),('brands.html','Marques'),('flags.html','Drapeaux'))),
 )
 OPEN='<!-- es-doc-layout:open -->'; CLOSE='<!-- es-doc-layout:close -->'
 LEFT='<!-- es-doc-layout:left -->'; RIGHT='<!-- es-doc-layout:right -->'

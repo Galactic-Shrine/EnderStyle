@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile,readdir} from 'node:fs/promises';import {createHash} from 'node:crypto';
+const root=new URL('../',import.meta.url),meta=JSON.parse(await readFile(new URL('Src/Icons/Brands/catalogue.json',root),'utf8'));
+test('original brand SVG bytes and attributions are preserved, separate from ordinary icons',async()=>{
+ const expected=['ender.svg','ender-solid.svg','NOTICE.txt',...meta.assets.map(x=>x.slug+'.svg')].sort();assert.deepEqual((await readdir(new URL('Dist/Images/Brands',root))).sort(),expected);
+ const notice=await readFile(new URL('Dist/Images/Brands/NOTICE.txt',root),'utf8');for(const asset of meta.assets){const name=asset.slug+'.svg',source=await readFile(new URL('Src/Icons/Brands/Originals/'+name,root)),dist=await readFile(new URL('Dist/Images/Brands/'+name,root));assert.deepEqual(dist,source);assert.equal(createHash('sha256').update(dist).digest('hex'),asset.sha256);assert.ok(notice.includes(asset.licenseUrl)&&notice.includes(asset.creator)&&notice.includes(asset.assetUrl));assert.doesNotMatch(dist.toString(),/<\s*(script|foreignObject)\b|\son[a-z]+\s*=/i);}
+ assert.ok(notice.includes('The MIT License (MIT)'));for(const name of ['ender.svg','ender-solid.svg']){const svg=await readFile(new URL('Dist/Images/Brands/'+name,root),'utf8');assert.match(svg,/currentColor/);assert.match(svg,/viewBox="0 0 24 24"/);}
+});

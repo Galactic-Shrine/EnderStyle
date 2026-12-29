@@ -33,7 +33,7 @@ test('theme icons in navbar support all four options and keyboard, including mob
   for(const [name,value] of [['Clair','light'],['Ender','ender'],['Système','auto'],['Sombre','dark']]){
    const b=theme.getByRole('button',{name,exact:true});await b.click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),value);assert.equal(await b.getAttribute('aria-pressed'),'true');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
-  await theme.getByRole('button',{name:'Clair'}).focus();await p.keyboard.press('Enter');assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await theme.locator('button[aria-pressed=true]').count(),1);assert.equal(await theme.locator('svg').count(),3);assert.equal(await theme.locator('img').count(),1);
+  await theme.getByRole('button',{name:'Clair'}).focus();await p.keyboard.press('Enter');assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await theme.locator('button[aria-pressed=true]').count(),1);assert.equal(await theme.locator('svg').count(),4);assert.equal(await theme.locator('img').count(),0);
   await closeDemoTheme(p);await p.setViewportSize({width:1024,height:780});await p.goto(f.url.replace('index.html','navbar.html'));assert.ok((await p.locator('#main-navbar').boundingBox()).height<=54);await openDemoTheme(p);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });

@@ -1,0 +1,196 @@
+{
+  "assets": [
+    {
+      "slug": "android",
+      "title": "Android",
+      "creator": "Google LLC",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://developer.android.com/distribute/marketing-tools/brand-guidelines",
+      "assetUrl": "https://developer.android.com/static/images/brand/android-head_flat.svg",
+      "sha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb"
+    },
+    {
+      "slug": "css",
+      "title": "CSS",
+      "creator": "CSS-Next Community Group",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://github.com/CSS-Next/logo.css",
+      "assetUrl": "https://raw.githubusercontent.com/CSS-Next/logo.css/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg",
+      "sha256": "7a38fe2adfbd214adb92ac08fd26b382ad9e890bd4f6b249424d7931c4b2846b"
+    },
+    {
+      "slug": "git",
+      "title": "Git",
+      "creator": "Jason Long",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://git-scm.com/community/logos",
+      "assetUrl": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.svg",
+      "sha256": "1080a5430edb6278dc03e4b04efc16c8bed5b943408d648ad721a28836814220"
+    },
+    {
+      "slug": "godot",
+      "title": "Godot Engine",
+      "creator": "Andrea Calabró (2017)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://godotengine.org/press/",
+      "assetUrl": "https://godotengine.org/assets/press/icon_color.svg",
+      "sha256": "7e2f17cf43a151e26736468544023ced8c07210c57b9d238264a1f1b28af9868"
+    },
+    {
+      "slug": "html5",
+      "title": "HTML5",
+      "creator": "World Wide Web Consortium (W3C)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://www.w3.org/html/logo/",
+      "assetUrl": "https://www.w3.org/html/logo/downloads/HTML5_Badge.svg",
+      "sha256": "c62bf88b08aabe3f04950aa858e45201453c67095df4a1c23fe1166f1249aa38"
+    },
+    {
+      "slug": "javascript",
+      "title": "JavaScript",
+      "creator": "Christopher Williams (2011)",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE",
+      "source": "https://github.com/voodootikigod/logo.js",
+      "assetUrl": "https://raw.githubusercontent.com/voodootikigod/logo.js/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg",
+      "sha256": "a70a3d8d36ea6b0e614a04ec30d5a4fb2bf36d515492cb84050ded2b84d14393"
+    },
+    {
+      "slug": "php",
+      "title": "PHP",
+      "creator": "Colin Viebrock",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://www.php.net/download-logos.php",
+      "assetUrl": "https://www.php.net/images/logos/new-php-logo.svg",
+      "sha256": "2132ce6951ad588f001d6e17d7b8d6389de2f64d659c5eeb2615551ade79a9aa"
+    },
+    {
+      "slug": "yarn",
+      "title": "Yarn",
+      "creator": "Yarn project contributors",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/yarnpkg/assets",
+      "assetUrl": "https://raw.githubusercontent.com/yarnpkg/assets/76d30ca2aebed5b73ea8131d972218fb860bd32d/yarn-kitten-circle.svg",
+      "sha256": "683406caba9c47fb2ea29e6ffe7fc951da41e6678e40100acb7d62073a7c64a3"
+    }
+  ],
+  "pending": [
+    {
+      "title": "Amazon",
+      "source": "https://www.amazon.com/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Apple",
+      "source": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Apple Music",
+      "source": "https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Bing",
+      "source": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Chrome",
+      "source": "https://partnermarketinghub.withgoogle.com/brands/chrome",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Discord",
+      "source": "https://discord.com/branding",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Edge",
+      "source": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Firefox",
+      "source": "https://www.mozilla.org/en-US/foundation/trademarks/policy/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "GitHub",
+      "source": "https://brand.github.com/foundations/logo",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Linux",
+      "source": "https://www.linuxfoundation.org/the-linux-mark/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Meta",
+      "source": "https://www.facebook.com/brand/resources/meta/company-brand",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "NVIDIA",
+      "source": "https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Open Collective",
+      "source": "https://docs.opencollective.com/help/about",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "PayPal",
+      "source": "https://newsroom.paypal-corp.com/media-resources",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Rust",
+      "source": "https://rustfoundation.org/policy/rust-trademark-policy/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Steam",
+      "source": "https://partner.steamgames.com/doc/marketing/branding",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Ubuntu",
+      "source": "https://design.ubuntu.com/brand",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Windows",
+      "source": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "WordPress",
+      "source": "https://wordpressfoundation.org/trademark-policy",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "X",
+      "source": "https://about.x.com/en/who-we-are/brand-toolkit",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "Xbox",
+      "source": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    },
+    {
+      "title": "YouTube",
+      "source": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/",
+      "reason": "Conditions de redistribution du SVG à confirmer"
+    }
+  ]
+}
