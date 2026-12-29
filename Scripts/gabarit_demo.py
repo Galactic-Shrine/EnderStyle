@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, re
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("index.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
+NORMAL=("index.html","grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html")
 LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"
@@ -31,7 +31,7 @@ def common_nav(page):
     return f'''{START}
 <nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">
-    <a class="es-navbar__brand" href="catalogue.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <a class="es-navbar__brand" href="index.html"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
     <button class="es-button es-button--secondary es-navbar__toggle" data-es-navbar-toggle aria-controls="doc-shell-panel" aria-expanded="true" type="button" hidden>☰ Documentation</button>
     <div class="es-navbar__panel" id="doc-shell-panel">
       <ul class="es-navbar__links">
@@ -105,4 +105,4 @@ if __name__=="__main__":
         target=DEMO/name;write_struct(target,special_nav(target.read_text(encoding="utf-8-sig"),name=="navbar-edges.html"),args.check)
     write_struct(DEMO/"Odyssey"/"shell-nav.odyssey",common_nav("odyssey.html")+"\n",args.check)
     write_struct(DEMO/"Odyssey"/"shell-footer.odyssey",footer()+"\n",args.check)
-    print("Gabarit commun : 16 pages HTML et partiels Odyssey.")
+    print("Gabarit commun : 17 pages HTML et partiels Odyssey.")

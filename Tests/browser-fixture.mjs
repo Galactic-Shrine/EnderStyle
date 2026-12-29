@@ -6,15 +6,16 @@ import { chromium } from 'playwright';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const mime = { '.html': 'text/html;charset=utf-8', '.css': 'text/css;charset=utf-8', '.js': 'application/javascript;charset=utf-8',
-  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+  '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.zip':'application/zip', '.sha256':'text/plain;charset=utf-8' };
 
 export async function fixture(rootOverride = process.env.ENDERSTYLE_RECIPE_ROOT || root) {
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://127.0.0.1');
-      if (req.method !== 'GET' || !/^\/(Demo|Dist)\//.test(url.pathname)) { res.writeHead(404).end(); return; }
+      const localArchive=/^\/Livraisons\/EnderStyle-[a-zA-Z0-9.-]+-local\.zip(?:\.sha256)?$/.test(url.pathname);
+      if (req.method !== 'GET' || (!/^\/(Demo|Dist)\//.test(url.pathname)&&!localArchive)) { res.writeHead(404).end(); return; }
       const path = resolve(rootOverride, '.' + decodeURIComponent(url.pathname));
-      if (!['Demo','Dist'].some(folder => path.startsWith(resolve(rootOverride,folder) + sep))) { res.writeHead(404).end(); return; }
+      if (!(localArchive?['Livraisons']:['Demo','Dist']).some(folder => path.startsWith(resolve(rootOverride,folder) + sep))) { res.writeHead(404).end(); return; }
       const type = mime[extname(path)];
       if (!type) { res.writeHead(404).end(); return; }
       const bytes = await readFile(path); res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(bytes);

@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/Galactic-Shrine/EnderStyle",
+  "channels": [
+    {"id":"github-zip","label":"ZIP direct","description":"Archive de distribution hébergée dans les fichiers de version GitHub Releases.","status":"planned","url":null},
+    {"id":"npm","label":"npm, pnpm et Yarn","description":"Installation depuis le registre npm avec votre gestionnaire préféré.","status":"planned","url":null},
+    {"id":"composer","label":"Composer","description":"Intégration aux projets PHP via un paquet Composer.","status":"planned","url":null},
+    {"id":"cdn","label":"CDN","description":"Chargement des fichiers CSS et JavaScript versionnés sans installation locale.","status":"planned","url":null}
+  ]
+}

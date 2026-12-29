@@ -10,7 +10,7 @@ test('responsive grid has no horizontal overflow at five widths', async () => {
   const page = await f.browser.newPage();
   try {
     for (const width of [320,375,768,1024,1440]) {
-      await page.setViewportSize({ width, height: 900 }); await page.goto(f.url);
+      await page.setViewportSize({ width, height: 900 }); await page.goto(f.url.replace("index.html","grid.html"));
       const metrics = await page.evaluate(() => {
         const [a,b] = document.querySelectorAll('.es-grid > article');
         return { total: document.documentElement.scrollWidth, viewport: innerWidth, a: a.getBoundingClientRect().toJSON(), b: b.getBoundingClientRect().toJSON() };
@@ -25,7 +25,7 @@ test('responsive grid has no horizontal overflow at five widths', async () => {
 test('theme buttons update computed color scheme and native keyboard focus', async () => {
   const page = await f.browser.newPage({ colorScheme: 'dark', viewport: { width: 1200, height: 900 } });
   try {
-    await page.goto(f.url); await page.getByRole('button',{name:'Action',exact:true}).focus();
+    await page.goto(f.url.replace("index.html","grid.html")); await page.getByRole('button',{name:'Action',exact:true}).focus();
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Action');
     assert.ok(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
     await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Secondaire');
@@ -48,7 +48,7 @@ test('Shrine Sans files load through local HTTP without network errors', async (
   page.on('requestfailed', req => failed.push(req.url()));
   page.on('response', r => { if (r.status() >= 400) failed.push(r.url() + ': ' + r.status()); });
   try {
-    await page.goto(f.url);
+    await page.goto(f.url.replace("index.html","grid.html"));
     const fonts = await page.evaluate(async () => {
       const tested = [];
       for (const [weight,slant] of [[300,'normal'],[300,'italic'],[400,'normal'],[400,'italic'],[600,'normal'],[600,'italic'],[700,'normal'],[700,'italic']]) {

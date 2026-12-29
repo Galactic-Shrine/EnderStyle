@@ -27,6 +27,20 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(len(list((extracted / "Dist/Images/Flags").rglob("*.svg"))), 556)
             self.assertFalse((extracted / "node_modules").exists())
             self.assertFalse((extracted / "Historique").exists())
+            version=json.loads((emballer.ROOT / "package.json").read_text())["version"]
+            nested=extracted / "Livraisons" / f"EnderStyle-{version}-local.zip"
+            self.assertTrue(nested.is_file()); emballer.verify(nested)
+            with zipfile.ZipFile(nested) as runtime:
+                self.assertFalse(any(n.startswith(("Demo/","Livraisons/")) for n in runtime.namelist()))
+                self.assertTrue("Dist/Css/EnderStyle.min.css" in runtime.namelist())
+
+    def test_distribution_profile(self):
+        with tempfile.TemporaryDirectory() as work:
+            path=Path(work)/"local.zip";emballer.package(path,True);emballer.verify(path)
+            with zipfile.ZipFile(path) as a:
+                self.assertEqual(json.loads(a.read("MANIFEST.json"))["profile"],"distribution")
+                self.assertFalse(any(n.startswith(("Demo/","Livraisons/")) for n in a.namelist()))
+                self.assertEqual(a.read("Dist/Js/EnderStyle.min.js"), (emballer.ROOT/"Dist/Js/EnderStyle.min.js").read_bytes())
 
     def test_modified_bytes_rejected(self):
         with tempfile.TemporaryDirectory() as work:

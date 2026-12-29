@@ -1,6 +1,6 @@
 """Build and verify a local EnderStyle distribution; never publish it."""
 from pathlib import Path, PurePosixPath
-import argparse, hashlib, json, zipfile
+import argparse, hashlib, io, json, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {"Dist": {".css", ".map", ".js", ".svg", ".woff2", ".txt"},
@@ -11,10 +11,11 @@ DOCS = ("COMPOSANTS.fr.md", "COMPOSANTS.en.md", "DEVELOPPEMENT.fr.md",
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
-def members():
+def members(distribution=False):
     result = {}
     paths = [ROOT / "LICENSE", *(ROOT / "Documentation" / n for n in DOCS)]
     for directory, suffixes in FOLDERS.items():
+        if distribution and directory == "Demo": continue
         paths.extend(p for p in (ROOT / directory).rglob("*")
                      if p.is_file() and p.suffix.lower() in suffixes)
     for path in sorted(paths, key=lambda p: p.relative_to(ROOT).as_posix()):
@@ -23,22 +24,39 @@ def members():
         result[path.relative_to(ROOT).as_posix()] = path.read_bytes()
     return result
 
-def package(output):
-    files = members()
-    manifest = {"version": json.loads((ROOT / "package.json").read_text())["version"],
-                "scope": "local-recipe-only", "files": {p: sha(b) for p,b in files.items()}}
+def archive_bytes(files, version, profile):
+    files = dict(files)
+    manifest = {"version": version, "scope": "local-recipe-only", "profile": profile,
+                "files": {p: sha(b) for p,b in files.items()}}
     files["MANIFEST.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
         for path, data in sorted(files.items()):
             info = zipfile.ZipInfo(path, date_time=(2026, 12, 28, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
+    return buffer.getvalue(), len(files)
+
+def package(output, distribution=False):
+    version = json.loads((ROOT / "package.json").read_text())["version"]
+    if distribution:
+        data,count=archive_bytes(members(True),version,"distribution")
+    else:
+        files=members()
+        # The full local recipe contains the independent distribution ZIP so
+        # the download button still works after extraction. No recursive ZIP.
+        name=f"EnderStyle-{version}-local.zip"
+        runtime,_=archive_bytes(members(True),version,"distribution")
+        files["Livraisons/"+name]=runtime
+        files["Livraisons/"+name+".sha256"]=(sha(runtime)+"  "+name+"\n").encode("ascii")
+        data,count=archive_bytes(files,version,"full-recipe")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(data)
     verify(output)
-    digest = sha(output.read_bytes())
+    digest = sha(data)
     output.with_suffix(output.suffix + ".sha256").write_text(digest + "  " + output.name + "\n", encoding="ascii")
-    print(f"{output.name}: {len(files)} entries, SHA-256 {digest}")
+    print(f"{output.name}: {count} entries, SHA-256 {digest}")
 
 def verify(path, extract=None):
     with zipfile.ZipFile(path, "r") as archive:
@@ -69,9 +87,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--distribution", action="store_true", help="Dist and sources only; no demos or nested archives")
     parser.add_argument("--extract", type=Path)
     args = parser.parse_args()
     if args.verify or args.extract:
         verify(args.archive, args.extract)
     else:
-        package(args.archive)
+        package(args.archive, args.distribution)
