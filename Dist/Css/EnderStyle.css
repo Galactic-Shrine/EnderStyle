@@ -3378,6 +3378,12 @@ body {
   clip-path: polygon(29.289% 0, 70.711% 0, 100% 29.289%, 100% 70.711%, 70.711% 100%, 29.289% 100%, 0 70.711%, 0 29.289%);
 }
 
+.es-avatar--hexagon {
+  --es-avatar-radius:0;
+  border: 0;
+  clip-path: polygon(50% 0, 93.301% 25%, 93.301% 75%, 50% 100%, 6.699% 75%, 6.699% 25%);
+}
+
 .es-avatar img {
   display: block;
   inline-size: 100%;

@@ -28,6 +28,7 @@
 .es-avatar--sm {--es-avatar-size:1.75rem;}.es-avatar--lg {--es-avatar-size:3.5rem;}.es-avatar--xl {--es-avatar-size:5rem;}
 .es-avatar--square {--es-avatar-radius:0;}.es-avatar--rounded {--es-avatar-radius:.6rem;}
 .es-avatar--octagon {--es-avatar-radius:0; border:0; clip-path:polygon(29.289% 0,70.711% 0,100% 29.289%,100% 70.711%,70.711% 100%,29.289% 100%,0 70.711%,0 29.289%);}
+.es-avatar--hexagon {--es-avatar-radius:0; border:0; clip-path:polygon(50% 0,93.301% 25%,93.301% 75%,50% 100%,6.699% 75%,6.699% 25%);}
 .es-avatar img {display:block; inline-size:100%; block-size:100%;object-fit:cover;}
 .es-avatar .es-icon {inline-size:58%;block-size:58%;}
 .es-avatar-group {display:inline-flex; align-items:center; flex-wrap:wrap; gap:.25rem; isolation:isolate;}
