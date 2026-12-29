@@ -99,7 +99,10 @@
       "mail",
       "chat",
       "phone",
-      "send"
+      "send",
+      "paperclip",
+      "inbox",
+      "reply"
     ]
   },
   {
@@ -125,6 +128,55 @@
       "location",
       "compass",
       "flag"
+    ]
+  },
+  {
+    "id": "technology",
+    "label": "Développement et systèmes",
+    "icons": [
+      "terminal",
+      "code",
+      "database",
+      "server",
+      "cpu",
+      "laptop",
+      "smartphone",
+      "keyboard",
+      "mouse",
+      "battery",
+      "power",
+      "plug",
+      "wifi",
+      "cloud",
+      "hard-drive"
+    ]
+  },
+  {
+    "id": "commerce",
+    "label": "Commerce et livraison",
+    "icons": [
+      "shopping-cart",
+      "shopping-bag",
+      "wallet",
+      "credit-card",
+      "coin",
+      "receipt",
+      "tag",
+      "gift",
+      "package",
+      "truck",
+      "store"
+    ]
+  },
+  {
+    "id": "weather",
+    "label": "Météo",
+    "icons": [
+      "cloud-rain",
+      "thermometer",
+      "umbrella",
+      "lightning",
+      "wind"
     ]
   }
 ]
