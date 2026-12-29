@@ -16,7 +16,7 @@ EXAMPLES=[
   <li class="es-list__item"><button type="button" class="es-list__action" disabled>Option indisponible</button></li>
 </ul>''','Listes'),
  ('compact-list','03','Liste compacte et sans cadre','Modificateurs indépendants : compact pour réduire les espacements, flush pour retirer le cadre.','''<div class="es-card es-p-3"><ul class="es-list es-list--compact es-list--flush" role="list" aria-label="Options"><li class="es-list__item">Général</li><li class="es-list__item">Réseau</li><li class="es-list__item">Avancé</li></ul></div>''','Listes'),
- ('avatar-sizes','04','Avatars : tailles et formes','Initiales avec nom accessible, image réelle avec alt, rond, carré et arrondi. Les dimensions sont configurables.','''<div class="es-flex es-flex-wrap es-gap-3 es-align-center">
+ ('avatar-sizes','04','Avatars : tailles et formes','Initiales avec nom accessible, image réelle avec alt, rond, carré et arrondi. Les dimensions sont configurables.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center">
  <span class="es-avatar es-avatar--sm" role="img" aria-label="Mila R.">MR</span>
  <span class="es-avatar" role="img" aria-label="Nora K.">NK</span>
  <span class="es-avatar es-avatar--lg es-avatar--rounded"><img src="Assets/Ender-emblem.png" alt="Ender" width="1254" height="1254"></span>

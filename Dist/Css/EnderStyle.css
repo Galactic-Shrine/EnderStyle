@@ -2399,6 +2399,95 @@ body {
   display: none !important;
 }
 
+.es-button--success {
+  --es-button-tone:var(--Es-Theme-Success);
+  --es-button-surface:var(--Es-Theme-Success-Surface);
+  color: var(--es-button-tone);
+  background: var(--es-button-surface);
+  border-color: currentColor;
+}
+
+.es-button--warning {
+  --es-button-tone:var(--Es-Theme-Warning);
+  --es-button-surface:var(--Es-Theme-Warning-Surface);
+  color: var(--es-button-tone);
+  background: var(--es-button-surface);
+  border-color: currentColor;
+}
+
+.es-button--danger {
+  --es-button-tone:var(--Es-Theme-Danger);
+  --es-button-surface:var(--Es-Theme-Danger-Surface);
+  color: var(--es-button-tone);
+  background: var(--es-button-surface);
+  border-color: currentColor;
+}
+
+.es-button--info {
+  --es-button-tone:var(--Es-Theme-Info);
+  --es-button-surface:var(--Es-Theme-Info-Surface);
+  color: var(--es-button-tone);
+  background: var(--es-button-surface);
+  border-color: currentColor;
+}
+
+.es-button--outline {
+  background: transparent;
+  color: var(--es-button-tone, var(--Es-Theme-Accent));
+  border-color: currentColor;
+}
+
+.es-button--ghost {
+  background: transparent;
+  color: var(--es-button-tone, var(--Es-Theme-Accent));
+  border-color: transparent;
+}
+
+.es-button--ghost:not(:disabled):hover, .es-button--outline:not(:disabled):hover {
+  background: var(--es-button-surface, var(--Es-Theme-Surface));
+  filter: none;
+}
+
+.es-button--sm {
+  min-block-size: 2rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.es-button--lg {
+  min-block-size: 3.25rem;
+  padding: 0.8rem 1.4rem;
+  font-size: 1.125rem;
+}
+
+.es-button--pill {
+  border-radius: 100vw;
+}
+
+.es-button--square {
+  border-radius: 0;
+}
+
+.es-button--block {
+  display: flex;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.es-button--icon {
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  padding: 0;
+}
+
+.es-button--icon.es-button--sm {
+  inline-size: 2rem;
+}
+
+.es-button--icon.es-button--lg {
+  inline-size: 3.25rem;
+}
+
 .es-field {
   display: grid;
   gap: 0.45rem;

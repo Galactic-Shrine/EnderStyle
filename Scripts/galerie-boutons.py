@@ -1,0 +1,25 @@
+"""Button gallery with native, independently composable variants."""
+from pathlib import Path
+from importlib import import_module
+from gabarit_demo import apply_shell
+from html import escape
+import argparse
+base=import_module('galerie-composants');ROOT=Path(__file__).resolve().parents[1]
+EXAMPLES=[
+ ('button-appearance','01','Apparences','Principal, secondaire, contour et discret. Chaque variante conserve le focus natif.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button">Principal</button><button type="button" class="es-button es-button--secondary">Secondaire</button><button type="button" class="es-button es-button--outline">Contour</button><button type="button" class="es-button es-button--ghost">Discret</button></div>''','Apparence'),
+ ('button-tones','02','Tons sémantiques','Succès, avertissement, danger et information. Ne transmettez jamais un état uniquement par sa couleur.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button es-button--success">Valider</button><button type="button" class="es-button es-button--warning">Vérifier</button><button type="button" class="es-button es-button--danger">Supprimer</button><button type="button" class="es-button es-button--info">Informations</button></div>''','Apparence'),
+ ('button-tone-outline','03','Tons et contours','Les modificateurs sont composables : ton sémantique et contour ou discret.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button es-button--outline es-button--success">Approuver</button><button type="button" class="es-button es-button--outline es-button--danger">Refuser</button><button type="button" class="es-button es-button--ghost es-button--info">Aide</button></div>''','Apparence'),
+ ('button-sizes','04','Trois tailles','Compact, standard et grand ; la taille est indépendante du ton.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button es-button--sm">Compact</button><button type="button" class="es-button">Standard</button><button type="button" class="es-button es-button--lg">Grand</button></div>''','Dimensions'),
+ ('button-shapes','05','Trois formes','Angles habituels, carrés et pilule.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button">Standard</button><button type="button" class="es-button es-button--square">Carré</button><button type="button" class="es-button es-button--pill">Pilule</button></div>''','Dimensions'),
+ ('button-block','06','Pleine largeur','Le bouton de bloc utilise la largeur disponible sans dépasser son conteneur.','''<div class="es-card es-p-3"><button type="button" class="es-button es-button--block">Continuer</button></div>''','Dimensions'),
+ ('button-icons','07','Icônes et libellés','Une icône seule reçoit un nom accessible. Les SVG décoratifs restent aria-hidden.','''<div class="es-flex es-flex-wrap es-gap-3 es-items-center"><button type="button" class="es-button es-button--icon es-button--pill" aria-label="Ajouter"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="es-button es-button--outline es-button--icon es-button--lg" aria-label="Rechercher"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></button><button type="button" class="es-button es-button--secondary"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger</button></div>''','Actions'),
+ ('button-native','08','Actions et états natifs','Boutons de formulaire, lien réellement navigable et désactivation native.','''<form class="es-flex es-flex-wrap es-gap-3 es-items-center" action="#button-native"><button type="submit" class="es-button">Envoyer</button><button type="reset" class="es-button es-button--secondary">Réinitialiser</button><button type="button" class="es-button es-button--outline" disabled>Indisponible</button><a href="#button-appearance" class="es-button es-button--ghost">Voir les apparences</a></form>''','Actions')]
+def generate():
+ index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {escape(title)}</a>' for slug,num,title,*_ in EXAMPLES)+'</nav>'
+ return apply_shell(base.page('Boutons','Variantes de boutons HTML natifs, composables sans dépendance JavaScript.',index+'\n'+'\n'.join(base.card(*x) for x in EXAMPLES)),'buttons.html')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');args=p.parse_args();target=ROOT/'Demo/buttons.html';data=generate().encode('utf-8')
+ if args.check:
+  if target.read_bytes()!=data:raise RuntimeError('Buttons stale')
+ else:target.write_bytes(data)
+ print('Buttons:',len(EXAMPLES))
