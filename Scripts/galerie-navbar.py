@@ -35,14 +35,20 @@ def search(slug):
   <button type="submit" class="es-button es-button--secondary" aria-label="Lancer la recherche">{icon("search")}</button>
 </form>'''
 
-def navbar(slug,brand,classes="",attrs="",items=("Accueil","Fonctionnalités","À propos"),extra="",sub=""):
+def navbar(slug,brand,classes="",attrs="",items=("Accueil","Fonctionnalités","À propos"),extra="",sub="",brand_mode="text"):
     panel=f"panel-{slug}"
+    text=html.escape(brand)
+    brand_html=f'<span class="es-navbar__brand-text">{text}</span>'
+    if brand_mode=="logo":
+        brand_html=f'<img class="es-navbar__logo" src="Assets/Ender-logo.png" width="2172" height="724" alt="{text}">'
+    elif brand_mode=="both":
+        brand_html=f'<img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">{text}</span>' 
     content=links(slug,items)
     if extra: content+="\n"+extra
     if sub: content+="\n"+sub
     return f'''<nav class="es-navbar{(" "+classes) if classes else ""}" data-es-navbar aria-label="{html.escape(brand)}"{(" "+attrs) if attrs else ""}>
   <div class="es-navbar__inner">
-    <a class="es-navbar__brand" href="#{slug}">◆ {html.escape(brand)}</a>
+    <a class="es-navbar__brand" href="#{slug}">{brand_html}</a>
     <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="{panel}" aria-expanded="true" hidden>{icon("menu")} Menu</button>
     <div class="es-navbar__panel" id="{panel}">
 {chr(10).join("      "+line for line in content.splitlines())}
@@ -65,6 +71,8 @@ EXAMPLES=[
 ("gold","12","Or","Palette claire à texte sombre pour une lecture confortable.","Couleur",navbar("gold","Organisation","es-navbar--rounded",'data-es-navbar-tone="gold"',items=("Accueil","Équipes","Offres"),extra=action("gold","Compte","user"))),
 ("gradient","13","Dégradé","Couleurs de départ et de fin personnalisables ; état actif et leur contraste sont conservés.","Apparence",navbar("gradient","Experience","es-navbar--gradient es-navbar--rounded es-navbar--shadow",items=("Explorer","Galerie","À propos"),extra=action("gradient","En savoir plus","external"))),
 ("ender","14","Identité Ender","Le thème Ender est appliqué uniquement à cette navbar par un attribut data-es-theme.","Thème",navbar("ender","Ender","es-navbar--opaque es-navbar--shadow es-navbar--rounded",'data-es-theme="ender" id="theme-ender-example"',items=("Framework","Odyssey","EnderStyle"),extra=menu("ender"))),
+("logo-only","15","Logo image seul","Le vrai logo Ender est une image HTML avec texte alternatif, seul dans la marque.","Marque",navbar("logo-only","Ender","es-navbar--opaque",items=("Accueil","Framework","Documentation"),brand_mode="logo")),
+("logo-text","16","Logo et nom","Emblème authentique Ender à côté du nom ; le texte reste le nom accessible.","Marque",navbar("logo-text","Ender","es-navbar--opaque es-navbar--rounded",items=("Accueil","Projets","Documentation"),extra=action("logo-text","Compte","user"),brand_mode="both")),
 ]
 def controls(target=None):
     attr=f' data-es-theme-target="{target}"' if target else ''
@@ -105,7 +113,7 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <body class="es-surface"><main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
-<h1>Barres de navigation</h1><p>Quatorze variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<h1>Barres de navigation</h1><p>Seize variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
 <p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a></p></div>'''+controls()+'''</header>
 '''
     index='<nav class="gallery-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{number}. {html.escape(title)}</a>' for slug,number,title,*_ in EXAMPLES)+'</nav>\n'

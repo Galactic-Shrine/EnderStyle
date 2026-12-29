@@ -4,7 +4,7 @@ import {fixture} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
-test('fourteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
+test('sixteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
  try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
   const check=await p.evaluate(()=>{
@@ -20,7 +20,7 @@ test('fourteen examples have exact selectable HTML, unique panels, accessible to
     return {slug,height:nav.getBoundingClientRect().height,markup:parsed.className===nav.className&&parsed.querySelector('[aria-controls]').getAttribute('aria-controls')===nav.querySelector('[aria-controls]').getAttribute('aria-controls')&&parsed.querySelectorAll('a,button,input,summary').length===nav.querySelectorAll('a,button,input,summary').length,contrast:colored?(Math.max(l,b)+.05)/(Math.min(l,b)+.05):10};
    });
   });
-  assert.equal(check.length,14);
+  assert.equal(check.length,16);
   for(const x of check){assert.ok(x.markup,x.slug);assert.ok(x.contrast>=4.5,x.slug+': '+x.contrast);if(x.slug!=='double-level')assert.ok(x.height>=50&&x.height<=55,x.slug+': '+x.height);}
   const centered=await p.locator('#center-brand nav').evaluate(nav=>{const a=nav.getBoundingClientRect(),b=nav.querySelector('.es-navbar__brand').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});assert.ok(centered<2);
   assert.equal(await p.locator('#double-level .es-navbar__subnav').isVisible(),true);
@@ -48,5 +48,23 @@ test('copy control passes exact displayed source to browser clipboard',async()=>
   await p.locator('#simple button[data-copy-code]').click();await p.locator('#simple [role=status]').waitFor({state:'visible'});
   await p.waitForFunction(()=>document.querySelector('#simple [role=status]').textContent==='Code copié.');
   assert.equal((await p.evaluate(()=>navigator.clipboard.readText())).replaceAll('\r\n','\n'),code);
+ }finally{await p.close();}
+});
+test('text only, logo only and combined brand remain inside the navbar with accessible names',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});
+ try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  assert.equal(await p.locator('#simple .es-navbar__brand img').count(),0);
+  assert.equal(await p.locator('#simple .es-navbar__brand').textContent(),'EnderStyle');
+  for(const slug of ['logo-only','logo-text']){
+   const nav=p.locator('#'+slug+' nav'),brand=nav.locator('.es-navbar__brand'),img=brand.locator('img');
+   await img.evaluate(e=>e.decode());assert.ok(await img.evaluate(e=>e.naturalWidth>0));
+   assert.equal(await brand.evaluate(e=>e.closest('nav')!==null),true);
+   assert.equal(await brand.getAttribute('href'),'#'+slug);
+   assert.equal(await nav.getByRole('link',{name:'Ender',exact:true}).count(),1);
+   const a=await nav.boundingBox(),b=await img.boundingBox();assert.ok(a.height>=50&&a.height<=54);
+   assert.ok(b.y>=a.y && b.y+b.height<=a.y+a.height);assert.ok(b.height<=44);
+   const distortion=await img.evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-e.naturalWidth/e.naturalHeight);});assert.ok(distortion<.05);
+  }
+  await p.setViewportSize({width:320,height:780});for(const slug of ['logo-only','logo-text']){const nav=p.locator('#'+slug+' nav');await nav.locator('[data-es-navbar-toggle]').waitFor({state:'visible'});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await nav.locator('.es-navbar__brand').isVisible(),true);}
  }finally{await p.close();}
 });

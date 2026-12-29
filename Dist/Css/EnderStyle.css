@@ -2867,6 +2867,8 @@ body {
   --es-navbar-padding-block:.18rem;
   --es-navbar-padding-inline:1rem;
   --es-navbar-control-height:2.75rem;
+  --es-navbar-logo-height:2.25rem;
+  --es-navbar-logo-max-width:11rem;
   background: var(--es-navbar-background);
   border-block-end: 1px solid var(--Es-Theme-Border);
   z-index: 40;
@@ -2918,10 +2920,17 @@ body {
   white-space: nowrap;
 }
 
-.es-navbar__brand img {
-  max-block-size: 2rem;
-  max-inline-size: 8rem;
+.es-navbar__brand img, .es-navbar__logo {
+  display: block;
+  block-size: min(var(--es-navbar-logo-height), var(--es-navbar-control-height));
+  inline-size: auto;
+  max-inline-size: var(--es-navbar-logo-max-width);
   object-fit: contain;
+  flex: 0 1 auto;
+}
+
+.es-navbar__brand-text {
+  white-space: nowrap;
 }
 
 .es-navbar__panel {

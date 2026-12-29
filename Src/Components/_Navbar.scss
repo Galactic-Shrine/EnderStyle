@@ -5,7 +5,7 @@
   --es-navbar-background:var(--#{vars.$prefix}Theme-Panel); --es-navbar-text:var(--#{vars.$prefix}Theme-Text);
   --es-navbar-hover:var(--#{vars.$prefix}Theme-Surface); --es-navbar-active-bg:var(--#{vars.$prefix}Theme-Accent);
   --es-navbar-active-text:var(--#{vars.$prefix}Theme-On-Accent); --es-navbar-focus:var(--#{vars.$prefix}Theme-Focus);
-  --es-navbar-padding-block:.18rem; --es-navbar-padding-inline:1rem; --es-navbar-control-height:2.75rem;
+  --es-navbar-padding-block:.18rem; --es-navbar-padding-inline:1rem; --es-navbar-control-height:2.75rem; --es-navbar-logo-height:2.25rem; --es-navbar-logo-max-width:11rem;
   background:var(--es-navbar-background); border-block-end:1px solid var(--#{vars.$prefix}Theme-Border);
   z-index:40;
   @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
@@ -19,7 +19,8 @@
 .es-navbar--fixed[data-es-navbar-fixed] { position:fixed; inset-block-start:0; inset-inline:0; }
 .es-navbar__inner { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; inline-size:100%; padding:var(--es-navbar-padding-block) var(--es-navbar-padding-inline); box-sizing:border-box; }
 .es-navbar__brand { min-block-size:var(--es-navbar-control-height); color:inherit; font-weight:700; font-size:1.15rem; display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; white-space:nowrap; }
-.es-navbar__brand img { max-block-size:2rem; max-inline-size:8rem; object-fit:contain; }
+.es-navbar__brand img,.es-navbar__logo { display:block; block-size:min(var(--es-navbar-logo-height),var(--es-navbar-control-height)); inline-size:auto; max-inline-size:var(--es-navbar-logo-max-width); object-fit:contain; flex:0 1 auto; }
+.es-navbar__brand-text { white-space:nowrap; }
 .es-navbar__panel { flex:1 1 0; min-inline-size:0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
 .es-navbar__links,.es-navbar__actions { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem; margin:0; padding:0; list-style:none; min-inline-size:0; }
 .es-navbar__actions { margin-inline-start:auto; }
