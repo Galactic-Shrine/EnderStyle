@@ -36,4 +36,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .es-button { transition: none; }
-}
+}.es-button[hidden] { display:none !important; }

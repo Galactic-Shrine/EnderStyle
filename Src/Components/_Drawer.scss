@@ -1,0 +1,26 @@
+@use "../Configuration/Variables" as vars;
+.es-drawer {
+  --es-drawer-width:24rem; --es-drawer-height:24rem; --es-drawer-duration:180ms;
+  position:fixed; box-sizing:border-box; margin:0; padding:0; border:0;
+  background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
+  inset:0 auto 0 0; inline-size:min(var(--es-drawer-width),100%); max-inline-size:100%;
+  block-size:100%; max-block-size:100%; overflow:auto; overscroll-behavior:contain;
+  box-shadow:0 0 1.8rem #0005;
+  &[open] { animation:es-drawer-enter-left var(--es-drawer-duration) ease-out; }
+  &:not([open]) { display:none; }
+  &::backdrop { background:#0009; }
+}
+.es-drawer--right { inset:0 0 0 auto; &[open] { animation-name:es-drawer-enter-right; } }
+.es-drawer--top,.es-drawer--bottom { inline-size:100%; block-size:min(var(--es-drawer-height),90vh); block-size:min(var(--es-drawer-height),90dvh); }
+.es-drawer--top { inset:0 0 auto 0; &[open] { animation-name:es-drawer-enter-top; } }
+.es-drawer--bottom { inset:auto 0 0 0; &[open] { animation-name:es-drawer-enter-bottom; } }
+.es-drawer__header { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:1rem; border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-drawer__header h2 { margin:0; font-size:1.15rem; }
+.es-drawer__body { padding:1rem; }
+.es-drawer__footer { padding:1rem; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); display:flex; justify-content:flex-end; gap:.5rem; flex-wrap:wrap; }
+html[data-es-drawer-lock] { overflow:hidden; }
+@keyframes es-drawer-enter-left { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+@keyframes es-drawer-enter-right { from { transform:translateX(100%); } to { transform:translateX(0); } }
+@keyframes es-drawer-enter-top { from { transform:translateY(-100%); } to { transform:translateY(0); } }
+@keyframes es-drawer-enter-bottom { from { transform:translateY(100%); } to { transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) { .es-drawer[open] { animation:none; } }
