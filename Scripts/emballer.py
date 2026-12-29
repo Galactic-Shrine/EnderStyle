@@ -6,14 +6,12 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {"Dist": {".css", ".map", ".js", ".mjs", ".svg", ".woff2", ".txt"},
            "Src": {".scss", ".js", ".md", ".json", ".svg", ".txt"},
            "Demo": {".html", ".odyssey", ".png", ".css", ".js"}}
-DOCS = ("COMPOSANTS.fr.md", "COMPOSANTS.en.md", "DEVELOPPEMENT.fr.md",
-        "DEVELOPPEMENT.en.md", "LIVRAISON.fr.md", "LIVRAISON.en.md")
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def members(distribution=False):
     result = {}
-    paths = [ROOT / "LICENSE", *(ROOT / "Documentation" / n for n in DOCS)]
+    paths = [ROOT / "LICENSE"]
     for directory, suffixes in FOLDERS.items():
         if distribution and directory == "Demo": continue
         paths.extend(p for p in (ROOT / directory).rglob("*")

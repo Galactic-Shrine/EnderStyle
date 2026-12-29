@@ -5,3 +5,6 @@
 /HISTORIQUE-RECONSTRUIT.md
 /.env*.local
 /auth.json
+
+# Internal development documentation stays local
+/Documentation/

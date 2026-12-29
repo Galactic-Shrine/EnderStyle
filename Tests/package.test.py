@@ -27,6 +27,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(len(list((extracted / "Dist/Images/Flags").rglob("*.svg"))), 556)
             self.assertFalse((extracted / "node_modules").exists())
             self.assertFalse((extracted / "Historique").exists())
+            self.assertFalse((extracted / "Documentation").exists())
             version=json.loads((emballer.ROOT / "package.json").read_text())["version"]
             nested=extracted / "Livraisons" / f"EnderStyle-{version}-local.zip"
             self.assertTrue(nested.is_file()); emballer.verify(nested)
