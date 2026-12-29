@@ -49,3 +49,11 @@ test('demo theme persists across reload and navigation on HTTP and local file pa
   }finally{await p.close();}
  }
 });
+
+test('theme icon strokes contrast against the navbar surface in all themes',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});try{await p.goto(f.url.replace('index.html','catalogue.html'));
+ for(const name of ['Clair','Sombre','Ender','Système']){await p.locator('#doc-theme-menu').getByRole('button',{name}).click();const ratios=await p.evaluate(()=>{
+  function l(rgb){return rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
+  const probe=document.createElement('span');probe.style.color='var(--Es-Theme-Panel)';document.body.append(probe);const panel=getComputedStyle(probe).color;probe.remove();return [...document.querySelectorAll('#doc-theme-menu button:has(svg)')].map(b=>{const s=getComputedStyle(b),x=l(s.color),y=l(b.getAttribute('aria-pressed')==='true'?s.backgroundColor:panel);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);});
+ });assert.ok(ratios.every(x=>x>=3),name+' '+ratios);} }finally{await p.close();}
+});

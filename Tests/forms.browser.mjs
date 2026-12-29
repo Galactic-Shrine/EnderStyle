@@ -25,7 +25,7 @@ test('form cards fit mobile and desktop, text contrast and field border meet thr
    const colors=await page.evaluate(()=>{
     function luminance(rgb){const c=rgb.match(/[\d.]+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
     function ratio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
-    const result=[];for(const el of document.querySelectorAll('.es-badge,.es-alert,.es-button,.es-input,.es-select,.es-textarea')){const st=getComputedStyle(el);result.push({selector:el.className,text:ratio(st.color,st.backgroundColor)});}
+    const result=[];for(const el of document.querySelector('main').querySelectorAll('.es-badge,.es-alert,.es-button,.es-input,.es-select,.es-textarea')){const st=getComputedStyle(el);result.push({selector:el.className,text:ratio(st.color,st.backgroundColor)});}
     const field=getComputedStyle(document.querySelector('.es-input'));result.push({selector:'field border',border:ratio(field.borderTopColor,field.backgroundColor)});
     const help=getComputedStyle(document.querySelector('.es-help')),panel=getComputedStyle(document.querySelector('.es-card'));result.push({selector:'help',text:ratio(help.color,panel.backgroundColor)});return result;
    });

@@ -59,3 +59,9 @@ test('all icon pairs render distinct, nonempty alpha silhouettes at 16 and 24 pi
   assert.equal(await p.locator('[data-icon-name]').count(),names.length);assert.equal(await p.locator('[data-icon-name] svg').count(),names.length*2);
  }finally{await p.close();}
 });
+
+test('key variants have matching head and shaft, with a transparent hole in the filled one',async()=>{
+ const p=await f.browser.newPage();try{await p.goto(f.url.replace('index.html','icons.html'));const result=await p.evaluate(async()=>{
+  const img=new Image();img.src='../Dist/Images/Icons/key-solid.svg';await img.decode();const c=document.createElement('canvas');c.width=c.height=240;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,240,240);const a=(x,y)=>ctx.getImageData(x,y,1,1).data[3];return {head:a(35,120),hole:a(75,120),shaft:a(205,120),tooth:a(175,160),outside:a(210,160)};
+ });assert.deepEqual(result,{head:255,hole:0,shaft:255,tooth:255,outside:0});}finally{await p.close();}
+});
