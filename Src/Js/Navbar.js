@@ -16,7 +16,7 @@
     const spacerId=nav.getAttribute('data-es-navbar-spacer');
     const spacer=spacerId?document.getElementById(spacerId):null;
     const fixed=nav.classList.contains('es-navbar--fixed')&&spacer?.classList.contains('es-navbar__spacer')&&!nav.contains(spacer);
-    function size(){if(fixed)spacer.style.setProperty('--es-navbar-offset',nav.getBoundingClientRect().height+'px');}
+    function size(){if(fixed){const style=getComputedStyle(nav);const edge=nav.classList.contains('es-navbar--bottom')?style.insetBlockEnd:style.insetBlockStart;const gap=Number.parseFloat(edge)||0;spacer.style.setProperty('--es-navbar-offset',(nav.getBoundingClientRect().height+Math.max(0,gap))+'px');}}
     function apply(){
       const inside=panel.contains(document.activeElement), onToggle=document.activeElement===toggle;
       toggle.hidden=!mobile.matches;panel.hidden=mobile.matches&&!open;toggle.setAttribute('aria-expanded',String(!panel.hidden));

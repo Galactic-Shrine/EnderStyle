@@ -73,6 +73,9 @@ EXAMPLES=[
 ("ender","14","Identité Ender","Le thème Ender est appliqué uniquement à cette navbar par un attribut data-es-theme.","Thème",navbar("ender","Ender","es-navbar--opaque es-navbar--shadow es-navbar--rounded",'data-es-theme="ender" id="theme-ender-example"',items=("Framework","Odyssey","EnderStyle"),extra=menu("ender"))),
 ("logo-only","15","Logo image seul","Le vrai logo Ender est une image HTML avec texte alternatif, seul dans la marque.","Marque",navbar("logo-only","Ender","es-navbar--opaque",items=("Accueil","Framework","Documentation"),brand_mode="logo")),
 ("logo-text","16","Logo et nom","Emblème authentique Ender à côté du nom ; le texte reste le nom accessible.","Marque",navbar("logo-text","Ender","es-navbar--opaque es-navbar--rounded",items=("Accueil","Projets","Documentation"),extra=action("logo-text","Compte","user"),brand_mode="both")),
+("edge-top","17","Bord supérieur : arrondi en bas","Barre collée en haut ; les deux coins supérieurs restent carrés, les deux inférieurs sont arrondis.","Forme",navbar("edge-top","Ender","es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-bottom",items=("Accueil","Framework","Documentation"),brand_mode="both")),
+("edge-bottom","18","Bord inférieur : arrondi en haut","Barre collée en bas ; arrondi limité aux deux coins supérieurs. Essai fixe réel sur la page dédiée.","Forme",navbar("edge-bottom","Ender","es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-top",items=("Accueil","Framework","Documentation"),brand_mode="both")),
+("square","19","Coins carrés","Finition carrée explicite, indépendamment du positionnement ou de la couleur.","Forme",navbar("square","EnderStyle","es-navbar--opaque es-navbar--square",items=("Accueil","Composants","Démos"))),
 ]
 def controls(target=None):
     attr=f' data-es-theme-target="{target}"' if target else ''
@@ -113,8 +116,8 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <body class="es-surface"><main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
-<h1>Barres de navigation</h1><p>Seize variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
-<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a></p></div>'''+controls()+'''</header>
+<h1>Barres de navigation</h1><p>Dix-neuf variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="navbar-edges.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div>'''+controls()+'''</header>
 '''
     index='<nav class="gallery-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{number}. {html.escape(title)}</a>' for slug,number,title,*_ in EXAMPLES)+'</nav>\n'
     cards=[]

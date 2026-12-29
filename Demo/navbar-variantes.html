@@ -32,9 +32,9 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <body class="es-surface"><main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
-<h1>Barres de navigation</h1><p>Seize variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
-<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a></p></div><div data-es-theme-switcher class="gallery-theme" role="group" aria-label="Thème de la page"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
-<nav class="gallery-index" aria-label="Exemples"><a href="#simple">01. Navigation standard</a><a href="#center-links">02. Navigation centrée</a><a href="#center-brand">03. Marque au centre</a><a href="#search-account">04. Portail avec recherche</a><a href="#double-level">05. Deux niveaux</a><a href="#glass">06. Verre translucide</a><a href="#floating">07. Barre arrondie et ombrée</a><a href="#primary">08. Violet principal</a><a href="#green">09. Vert</a><a href="#danger">10. Rouge profond</a><a href="#blue">11. Bleu</a><a href="#gold">12. Or</a><a href="#gradient">13. Dégradé</a><a href="#ender">14. Identité Ender</a><a href="#logo-only">15. Logo image seul</a><a href="#logo-text">16. Logo et nom</a></nav>
+<h1>Barres de navigation</h1><p>Dix-neuf variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<p><a href="navbar.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="navbar-edges.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div><div data-es-theme-switcher class="gallery-theme" role="group" aria-label="Thème de la page"><button class="es-button es-button--secondary" type="button" data-es-theme-control="dark">Sombre</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button><button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
+<nav class="gallery-index" aria-label="Exemples"><a href="#simple">01. Navigation standard</a><a href="#center-links">02. Navigation centrée</a><a href="#center-brand">03. Marque au centre</a><a href="#search-account">04. Portail avec recherche</a><a href="#double-level">05. Deux niveaux</a><a href="#glass">06. Verre translucide</a><a href="#floating">07. Barre arrondie et ombrée</a><a href="#primary">08. Violet principal</a><a href="#green">09. Vert</a><a href="#danger">10. Rouge profond</a><a href="#blue">11. Bleu</a><a href="#gold">12. Or</a><a href="#gradient">13. Dégradé</a><a href="#ender">14. Identité Ender</a><a href="#logo-only">15. Logo image seul</a><a href="#logo-text">16. Logo et nom</a><a href="#edge-top">17. Bord supérieur : arrondi en bas</a><a href="#edge-bottom">18. Bord inférieur : arrondi en haut</a><a href="#square">19. Coins carrés</a></nav>
 <section class="gallery-card" id="simple">
   <header class="gallery-meta"><div><h2>01 · Navigation standard</h2><p>Une marque et des liens ; la structure de base, en pleine largeur.</p></div><span class="es-badge es-badge--info">Composition</span></header>
   
@@ -689,6 +689,111 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
   &lt;/div&gt;
 &lt;/nav&gt;</textarea>
     <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-logo-text">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="edge-top">
+  <header class="gallery-meta"><div><h2>17 · Bord supérieur : arrondi en bas</h2><p>Barre collée en haut ; les deux coins supérieurs restent carrés, les deux inférieurs sont arrondis.</p></div><span class="es-badge es-badge--info">Forme</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="edge-top">
+<nav class="es-navbar es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-bottom" data-es-navbar aria-label="Ender">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#edge-top"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">Ender</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-edge-top" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-edge-top">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#edge-top" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#edge-top">Framework</a></li>
+        <li><a class="es-navbar__link" href="#edge-top">Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-edge-top" aria-label="HTML Bord supérieur : arrondi en bas">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-bottom&quot; data-es-navbar aria-label=&quot;Ender&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#edge-top&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;Ender&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-edge-top&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-edge-top&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-top&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-top&quot;&gt;Framework&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-top&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-edge-top">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="edge-bottom">
+  <header class="gallery-meta"><div><h2>18 · Bord inférieur : arrondi en haut</h2><p>Barre collée en bas ; arrondi limité aux deux coins supérieurs. Essai fixe réel sur la page dédiée.</p></div><span class="es-badge es-badge--info">Forme</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="edge-bottom">
+<nav class="es-navbar es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-top" data-es-navbar aria-label="Ender">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#edge-bottom"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">Ender</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-edge-bottom" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-edge-bottom">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#edge-bottom" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#edge-bottom">Framework</a></li>
+        <li><a class="es-navbar__link" href="#edge-bottom">Documentation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-edge-bottom" aria-label="HTML Bord inférieur : arrondi en haut">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-top&quot; data-es-navbar aria-label=&quot;Ender&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#edge-bottom&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;Ender&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-edge-bottom&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-edge-bottom&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-bottom&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-bottom&quot;&gt;Framework&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#edge-bottom&quot;&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-edge-bottom">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="square">
+  <header class="gallery-meta"><div><h2>19 · Coins carrés</h2><p>Finition carrée explicite, indépendamment du positionnement ou de la couleur.</p></div><span class="es-badge es-badge--info">Forme</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="square">
+<nav class="es-navbar es-navbar--opaque es-navbar--square" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#square"><span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-square" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-square">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#square" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#square">Composants</a></li>
+        <li><a class="es-navbar__link" href="#square">Démos</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <textarea readonly class="es-textarea" id="code-square" aria-label="HTML Coins carrés">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--square&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#square&quot;&gt;&lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-square&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-square&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#square&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#square&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#square&quot;&gt;Démos&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-square">Copier le code</button><span role="status" aria-live="polite"></span>
   </details>
 </section>
 </main><script>

@@ -4,7 +4,7 @@ import {fixture} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
-test('sixteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
+test('nineteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
  try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
   const check=await p.evaluate(()=>{
@@ -20,7 +20,7 @@ test('sixteen examples have exact selectable HTML, unique panels, accessible ton
     return {slug,height:nav.getBoundingClientRect().height,markup:parsed.className===nav.className&&parsed.querySelector('[aria-controls]').getAttribute('aria-controls')===nav.querySelector('[aria-controls]').getAttribute('aria-controls')&&parsed.querySelectorAll('a,button,input,summary').length===nav.querySelectorAll('a,button,input,summary').length,contrast:colored?(Math.max(l,b)+.05)/(Math.min(l,b)+.05):10};
    });
   });
-  assert.equal(check.length,16);
+  assert.equal(check.length,19);
   for(const x of check){assert.ok(x.markup,x.slug);assert.ok(x.contrast>=4.5,x.slug+': '+x.contrast);if(x.slug!=='double-level')assert.ok(x.height>=50&&x.height<=55,x.slug+': '+x.height);}
   const centered=await p.locator('#center-brand nav').evaluate(nav=>{const a=nav.getBoundingClientRect(),b=nav.querySelector('.es-navbar__brand').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});assert.ok(centered<2);
   assert.equal(await p.locator('#double-level .es-navbar__subnav').isVisible(),true);
