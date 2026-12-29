@@ -1,26 +1,42 @@
-"""Build the paired icon gallery from the original authoring catalogues."""
+"""Build the categorized icon gallery from original authoring catalogues."""
 from pathlib import Path
 from gabarit_demo import apply_shell
 import html,json,argparse
 ROOT=Path(__file__).resolve().parents[1]
 outline=json.loads((ROOT/"Src/Icons/catalogue.json").read_text(encoding="utf-8-sig"))
 solid=json.loads((ROOT/"Src/Icons/solid.json").read_text(encoding="utf-8-sig"))
+categories=json.loads((ROOT/"Src/Icons/categories.json").read_text(encoding="utf-8-sig"))
+names=[n for category in categories for n in category["icons"]]
+if len(names)!=len(set(names)) or set(names)!=set(outline) or set(outline)!=set(solid):raise ValueError("Each motif must be categorized exactly once and paired")
 def svg(paths,filled=False):
     style='fill="currentColor" fill-rule="evenodd"' if filled else 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
     return f'<svg class="es-icon" viewBox="0 0 24 24" {style} aria-hidden="true">'+''.join(f'<path d="{d}"/>' for d in paths)+'</svg>'
+def variants(name):
+    return [("Contour",name,outline[name],False),("Plein",name+"-solid",solid[name],True)]
 def render():
-    cards=[]
-    for name in sorted(outline):
-        cards.append(f'''<article class="es-card es-p-3" data-icon-name="{name}"><h3>{name}</h3><div class="icon-pair"><div><span class="demo-icon">{svg(outline[name])}</span><code>{name}</code><small>Contour</small></div><div><span class="demo-icon">{svg(solid[name],True)}</span><code>{name}-solid</code><small>Plein</small></div></div></article>''')
+    groups=[];index=[]
+    for category in categories:
+        cid=category["id"];label=category["label"];cards=[]
+        for name in sorted(category["icons"]):
+            versions=variants(name)
+            cells=''.join(f'<div><span class="demo-icon">{svg(paths,filled)}</span><code>{filename}</code><small>{style}</small></div>' for style,filename,paths,filled in versions)
+            cards.append(f'<article class="es-card es-p-3" data-icon-name="{name}" data-icon-variants="{len(versions)}"><h3>{name}</h3><div class="icon-pair">{cells}</div></article>')
+        count=sum(len(variants(n)) for n in category["icons"])
+        index.append(f'<a href="#icons-{cid}">{html.escape(label)} · {count}</a>')
+        groups.append(f'<section class="doc-section" id="icons-{cid}" data-icon-category="{cid}" data-icon-label="{html.escape(label)}"><h2>{html.escape(label)} <span class="es-badge es-badge--info">{count} SVG</span></h2><div class="demo-grid">{"".join(cards)}</div></section>')
+    total=sum(len(variants(n)) for n in outline)
     return '''<!doctype html>
-<html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Icônes</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><style>
-body.es-surface{margin:0}.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}.demo-grid article{min-width:0}.demo-grid h3{margin:0 0 .65rem;font-size:.95rem;text-transform:capitalize}.icon-pair{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.icon-pair>div{display:grid;place-items:center;gap:.5rem;min-height:6rem;text-align:center;border:1px solid var(--Es-Theme-Border);border-radius:.5rem;padding:.5rem;min-width:0}.demo-icon{font-size:2rem;color:var(--Es-Theme-Accent)}.demo-grid code{font-size:.72rem;overflow-wrap:anywhere;word-break:break-word}.icon-pair small{color:var(--Es-Theme-Muted)}.demo-grid article[hidden]{display:none!important}.catalog-search{max-width:28rem;margin:1rem 0}.catalog-toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem}
+<html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Icônes</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><link rel="stylesheet" href="Assets/catalogue.css"><style>
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem}.demo-grid article{min-width:0}.demo-grid h3{margin:0 0 .65rem;font-size:.95rem;text-transform:capitalize}.icon-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:.45rem}.icon-pair>div{display:grid;place-items:center;gap:.5rem;min-height:6rem;text-align:center;border:1px solid var(--Es-Theme-Border);border-radius:.5rem;padding:.5rem;min-width:0}.demo-icon{font-size:2rem;color:var(--Es-Theme-Accent)}.demo-grid code{font-size:.72rem;overflow-wrap:anywhere;word-break:break-word}.icon-pair small{color:var(--Es-Theme-Muted)}.demo-grid article[hidden],[data-icon-category][hidden]{display:none!important}.catalog-search{max-width:28rem;margin:1rem 0}.catalog-toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem}
 </style></head>
-<body class="es-surface"><main class="es-container es-p-4"><nav class="es-breadcrumb es-breadcrumb--slash" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="components.html">Composants</a></li><li aria-current="page">Icônes SVG</li></ol></nav><h1>Icônes EnderStyle</h1>
-<p>Objectif : 2 100 fichiers SVG de motifs utiles, en paires contour et plein. Les évidements restent transparents sur tous les fonds. Aucun pictogramme du catalogue n'est compté deux fois comme alias.</p>
-<div class="catalog-toolbar"><div data-es-theme-switcher role="group" aria-label="Apparence"><button class="es-button" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button></div><span id="icon-count" role="status">'''+str(len(outline)*2)+''' SVG / 2 100 · '''+str(len(outline))+''' motifs</span></div>
-<div class="catalog-search" hidden id="catalog-search"><label for="icon-query">Rechercher un motif</label><input class="es-input" type="search" id="icon-query" placeholder="info, search, folder…" autocomplete="off"></div><h2>Catalogue</h2><section class="demo-grid" aria-label="Catalogue des icônes">'''+"\n".join(cards)+'''</section><h2>Utilisation</h2><p>Le nom historique désigne la variante contour. Ajouter -solid pour la version pleine. SVG inline ou sprite EnderStyle.svg via use href sur serveur HTTP ; fichiers individuels. Icône décorative : aria-hidden=true ; bouton sans texte : aria-label.</p></main>
-<script>const search=document.querySelector('#icon-query');document.querySelector('#catalog-search').hidden=false;search.addEventListener('input',()=>{let n=0;document.querySelectorAll('[data-icon-name]').forEach(card=>{card.hidden=!card.dataset.iconName.includes(search.value.trim().toLowerCase());if(!card.hidden)n++;});document.querySelector('#icon-count').textContent=(n*2)+' SVG affichés · '+n+' motifs';});</script></body></html>
+<body class="es-surface"><main class="doc-shell"><nav class="es-breadcrumb es-breadcrumb--slash" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">Icônes SVG</li></ol></nav><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE D’ICÔNES</p><h1>Icônes EnderStyle</h1>
+<p>Objectif : 2 100 fichiers SVG classés par catégorie, avec au moins deux variantes par motif. Les évidements restent réellement transparents sur tous les fonds. Les alias et le sprite ne comptent pas.</p></div>
+<div data-es-theme-switcher role="group" aria-label="Apparence" class="doc-theme"><button class="es-button es-button--secondary" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
+<div class="catalog-toolbar"><span id="icon-count" role="status">'''+str(total)+''' SVG / 2 100 · '''+str(len(outline))+''' motifs</span></div>
+<div class="catalog-search" hidden id="catalog-search"><label for="icon-query">Rechercher un motif ou une catégorie</label><input class="es-input" type="search" id="icon-query" placeholder="info, search, fichiers…" autocomplete="off"></div>
+<nav class="doc-index" aria-label="Catégories des icônes">'''+''.join(index)+'''</nav>'''+''.join(groups)+'''
+<h2>Utilisation</h2><p>Le nom historique désigne la variante contour. Ajouter -solid pour la version pleine. SVG inline ou sprite EnderStyle.svg via use href sur serveur HTTP ; fichiers individuels. Icône décorative : aria-hidden=true ; bouton sans texte : aria-label.</p></main>
+<script>const search=document.querySelector('#icon-query');document.querySelector('#catalog-search').hidden=false;search.addEventListener('input',()=>{let n=0,total=0;const q=search.value.trim().toLowerCase();document.querySelectorAll('[data-icon-category]').forEach(group=>{let count=0;group.querySelectorAll('[data-icon-name]').forEach(card=>{card.hidden=!(card.dataset.iconName.includes(q)||group.dataset.iconLabel.toLowerCase().includes(q));if(!card.hidden){n++;count++;total+=Number(card.dataset.iconVariants);}});group.hidden=count===0;});document.querySelector('#icon-count').textContent=total+' SVG affichés · '+n+' motif'+(n===1?'':'s');});</script></body></html>
 '''
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
@@ -28,4 +44,4 @@ if __name__=="__main__":
     if args.check:
         if data!=target.read_bytes():raise SystemExit("Gallery out of sync")
     else:target.write_bytes(data)
-    print(f"{len(outline)} concept pairs, {2*len(outline)} SVG icons.")
+    print(f"{len(categories)} categories, {len(outline)} concepts, {sum(len(variants(n)) for n in outline)} SVG icons.")

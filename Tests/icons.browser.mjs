@@ -29,3 +29,16 @@ test('info solid has genuine transparent i, not an overpainted background',async
  assert.equal(await p.locator('[data-icon-name=info] svg').count(),2);
  }finally{await p.close();}
 });
+test('magnifying glass solid has continuous circular ring, transparent center and diagonal handle',async()=>{
+ const p=await f.browser.newPage();
+ try{await p.goto(f.url.replace('index.html','icons.html'));
+ const measured=await p.evaluate(async()=>{
+  const svg=await(await fetch('../Dist/Images/Icons/search-solid.svg')).text();const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const c=document.createElement('canvas');c.width=c.height=240;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,240,240);
+  const px=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
+  return {top:px(100,30),left:px(30,100),right:px(170,100),bottom:px(100,170),center:px(100,100),handle:px(190,190),outside:px(1,1)};
+ });assert.deepEqual(measured,{top:255,left:255,right:255,bottom:255,center:0,handle:255,outside:0});
+ assert.equal(await p.locator('[data-icon-category]').count(),6);
+ await p.locator('#icon-query').fill('fichiers');assert.equal(await p.locator('[data-icon-category]:visible').count(),1);assert.equal(await p.locator('[data-icon-name]:visible').count(),4);
+ }finally{await p.close();}
+});

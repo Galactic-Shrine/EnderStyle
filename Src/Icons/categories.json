@@ -1,0 +1,71 @@
+[
+  {
+    "id": "navigation",
+    "label": "Navigation",
+    "icons": [
+      "menu",
+      "home",
+      "arrow-left",
+      "arrow-right",
+      "chevron-left",
+      "chevron-right",
+      "chevron-up",
+      "chevron-down",
+      "external",
+      "link"
+    ]
+  },
+  {
+    "id": "actions",
+    "label": "Actions et édition",
+    "icons": [
+      "close",
+      "plus",
+      "minus",
+      "check",
+      "search",
+      "edit",
+      "trash",
+      "refresh"
+    ]
+  },
+  {
+    "id": "files",
+    "label": "Fichiers et transfert",
+    "icons": [
+      "file",
+      "folder",
+      "upload",
+      "download"
+    ]
+  },
+  {
+    "id": "identity",
+    "label": "Identité et sécurité",
+    "icons": [
+      "user",
+      "lock",
+      "eye",
+      "settings"
+    ]
+  },
+  {
+    "id": "feedback",
+    "label": "Statuts et notifications",
+    "icons": [
+      "info",
+      "warning",
+      "error",
+      "bell"
+    ]
+  },
+  {
+    "id": "time",
+    "label": "Temps et apparence",
+    "icons": [
+      "calendar",
+      "sun",
+      "moon"
+    ]
+  }
+]
