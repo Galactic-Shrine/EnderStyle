@@ -24,7 +24,7 @@
       ],
       [
         "Une première alpha",
-        "La version 1.0.0-alpha.0 est en développement. Les API peuvent évoluer avant la version stable."
+        "La version 1.0.0-alpha.1 est en développement. Les API peuvent évoluer avant la version stable."
       ]
     ]
   },
@@ -158,13 +158,13 @@
   "npm.html": {
     "title": "npm",
     "group": "Guides",
-    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.0.",
+    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.1.",
     "sections": [
       [
         "Paquet officiel prévu",
         "La commande suivante correspond au nom et à la version prévus. Elle sera utilisable après publication officielle sur npm ; la disponibilité est annoncée sur l’accueil.",
         "text",
-        "npm install @galactic-shrine/ender-style@1.0.0-alpha.0"
+        "npm install @galactic-shrine/ender-style@1.0.0-alpha.1"
       ],
       [
         "Compiler depuis les sources",

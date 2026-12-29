@@ -58,6 +58,8 @@ def compose(current, archives, distribution=None):
                     if channels.get('npm'):
                         npm_url=f'https://www.npmjs.com/package/@galactic-shrine/ender-style/v/{version}'
                         enable('npm',f'<a class="es-button es-button--secondary" href="{npm_url}">'+('View package' if en else 'Voir le paquet')+'</a>')
+                    if channels.get('composer'):
+                        enable('composer','<a class="es-button es-button--secondary" href="https://packagist.org/packages/galactic-shrine/ender-style">'+('View package' if en else 'Voir le paquet')+'</a>')
                     if channels.get('cdn'):
                         base=f'https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@{version}/Dist/'
                         enable('cdn',f'<a class="es-button es-button--secondary" href="{base}Css/EnderStyle.min.css">CSS</a> <a class="es-button es-button--secondary" href="{base}Js/EnderStyle.min.js">JavaScript</a>')

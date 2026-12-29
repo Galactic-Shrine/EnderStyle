@@ -2,6 +2,13 @@
 
 Ce document résume les évolutions d’EnderStyle depuis sa création. Les premiers commits ont été reconstruits à partir des sauvegardes de développement et envoyés ensemble. Les changements sont regroupés par domaine, sans date de modification individuelle. Les entrées de développement ne constituent pas des versions publiées.
 
+## [1.0.0-alpha.1]
+
+### Corrigé
+- Archives GitHub et Composer allégées : exclusion des sources du site, des exemples et des outils de développement.
+- Reconstruction de la documentation versionnée depuis les sources Git exactes, indépendamment des archives de distribution.
+- Accès npm et CDN vérifiés et pilotés par version.
+
 ## [1.0.0-alpha.0] — Première préversion
 
 ### Ajouté
