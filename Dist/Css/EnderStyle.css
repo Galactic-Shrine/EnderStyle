@@ -2526,6 +2526,299 @@ body {
     outline-offset: -2px;
   }
 }
+.es-button-group, .es-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--es-group-gap, 0.5rem);
+  min-inline-size: 0;
+}
+
+.es-button-group--vertical {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.es-button-group--joined {
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+.es-button-group--joined > .es-button {
+  border-radius: 0;
+  min-inline-size: 0;
+}
+
+.es-button-group--joined > .es-button:first-child {
+  border-start-start-radius: 0.45rem;
+  border-end-start-radius: 0.45rem;
+}
+
+.es-button-group--joined > .es-button:last-child {
+  border-start-end-radius: 0.45rem;
+  border-end-end-radius: 0.45rem;
+}
+
+.es-button-group--joined > .es-button + .es-button {
+  border-inline-start-color: var(--Es-Theme-Border);
+}
+
+.es-button-group--joined > .es-button:focus-visible {
+  z-index: 1;
+  position: relative;
+}
+
+.es-button-group--vertical.es-button-group--joined > .es-button:first-child {
+  border-radius: 0.45rem 0.45rem 0 0;
+}
+
+.es-button-group--vertical.es-button-group--joined > .es-button:last-child {
+  border-radius: 0 0 0.45rem 0.45rem;
+}
+
+.es-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 0.65rem;
+  background: var(--Es-Theme-Panel);
+  min-inline-size: 0;
+}
+
+.es-segmented__option {
+  display: flex;
+  flex: 1 1 auto;
+  position: relative;
+  min-inline-size: 0;
+}
+
+.es-segmented__option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.es-segmented__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-block-size: 2.5rem;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.es-segmented__label:hover {
+  background: var(--Es-Theme-Surface);
+}
+
+.es-segmented__option input:checked + .es-segmented__label {
+  color: var(--Es-Theme-On-Accent);
+  background: var(--Es-Theme-Accent);
+}
+
+.es-segmented__option input:focus-visible + .es-segmented__label {
+  outline: 3px solid var(--Es-Theme-Focus);
+  outline-offset: 2px;
+}
+
+.es-segmented__option input:disabled + .es-segmented__label {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.es-input-group {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  gap: 0;
+}
+
+.es-input-group > .es-input, .es-input-group > .es-select {
+  flex: 1 1 auto;
+  inline-size: 0;
+}
+
+.es-input-group > * {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.es-input-group > :first-child {
+  border-start-start-radius: 0.45rem;
+  border-end-start-radius: 0.45rem;
+}
+
+.es-input-group > :last-child {
+  border-start-end-radius: 0.45rem;
+  border-end-end-radius: 0.45rem;
+}
+
+.es-input-group > :focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.es-input-group__addon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.65rem;
+  background: var(--Es-Theme-Surface);
+  color: var(--Es-Theme-Muted);
+  border: 1px solid var(--Es-Theme-Field-Border);
+  min-block-size: 2.75rem;
+}
+
+.es-input-group > :not(:first-child) {
+  margin-inline-start: -1px;
+}
+
+@media (forced-colors: active) {
+  .es-segmented__option input:checked + .es-segmented__label {
+    outline: 2px solid Highlight;
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+.es-switch {
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.es-switch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  margin: 0;
+  inline-size: 2.8rem;
+  block-size: 1.55rem;
+  background: var(--Es-Theme-Panel);
+  border: 2px solid var(--Es-Theme-Field-Border);
+  border-radius: 99rem;
+  cursor: pointer;
+}
+
+.es-switch input::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0.18rem;
+  transform: translateY(-50%);
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  background: var(--Es-Theme-Muted);
+  border-radius: 50%;
+}
+
+.es-switch input:checked {
+  background: var(--Es-Theme-Accent);
+  border-color: var(--Es-Theme-Accent);
+}
+
+.es-switch input:checked::before {
+  inset-inline-start: auto;
+  inset-inline-end: 0.18rem;
+  background: var(--Es-Theme-On-Accent);
+}
+
+.es-switch input:focus-visible, .es-range:focus-visible, .es-file:focus-visible {
+  outline: 3px solid var(--Es-Theme-Focus);
+  outline-offset: 3px;
+}
+
+.es-switch:has(input:disabled) {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.es-range {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  margin: 0;
+  accent-color: var(--Es-Theme-Accent);
+  cursor: pointer;
+}
+
+.es-range:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.es-range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--Es-Theme-Muted);
+  font-size: 0.8rem;
+}
+
+.es-range-value {
+  color: var(--Es-Theme-Accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.es-file {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  color: var(--Es-Theme-Text);
+  background: var(--Es-Theme-Panel);
+  border: 1px solid var(--Es-Theme-Field-Border);
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+.es-file::file-selector-button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--Es-Theme-Surface);
+  color: var(--Es-Theme-Text);
+  border: 0;
+  border-inline-end: 1px solid var(--Es-Theme-Field-Border);
+  padding: 0.65rem 0.8rem;
+  margin-inline-end: 0.6rem;
+  cursor: pointer;
+  min-block-size: 2.65rem;
+}
+
+.es-file:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.es-form-validation :is(.es-input, .es-select, .es-textarea, .es-file):user-invalid {
+  border-color: var(--Es-Theme-Danger);
+  border-width: 2px;
+}
+
+.es-form-validation :is(.es-input, .es-select, .es-textarea, .es-file):user-valid {
+  border-color: var(--Es-Theme-Success);
+}
+
+@media (forced-colors: active) {
+  .es-switch input {
+    appearance: auto;
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+  }
+  .es-switch input::before {
+    display: none;
+  }
+}
 .es-card {
   box-sizing: border-box;
   min-inline-size: 0;
