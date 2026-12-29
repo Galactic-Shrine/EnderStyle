@@ -1,0 +1,77 @@
+{
+  "grid.html": {
+    "title": "Grille responsive",
+    "intro": "La grille EnderStyle repose sur CSS Grid et douze colonnes configurables. Les classes de taille s’appliquent aux enfants directs.",
+    "cards": [
+      {
+        "id": "grid-base",
+        "title": "01 · Grille de base",
+        "description": "Sans classe de taille, chaque enfant occupe toutes les colonnes.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-card es-p-3\">12/12</div>\n  <div class=\"es-card es-p-3\">12/12</div>\n</div>"
+      },
+      {
+        "id": "grid-spans",
+        "title": "02 · Largeurs explicites",
+        "description": "Les classes es-span-1 à es-span-12 définissent la largeur de chaque élément dans la grille.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-card es-p-3 es-span-8\">8/12</div>\n  <div class=\"es-card es-p-3 es-span-4\">4/12</div>\n</div>"
+      },
+      {
+        "id": "grid-responsive",
+        "title": "03 · Colonnes responsives",
+        "description": "Une colonne sur mobile, huit et quatre unités à partir de 48 rem (md). Le seuil lg commence à 64 rem.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-card es-p-3 es-span-md-8\">8/12</div>\n  <div class=\"es-card es-p-3 es-span-md-4\">4/12</div>\n</div>"
+      },
+      {
+        "id": "grid-gap",
+        "title": "04 · Espacement et conteneur",
+        "description": "es-container centre un contenu de largeur maximale 76 rem. La variable --es-grid-gap règle les espaces entre colonnes.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-container\">\n  <div class=\"es-grid\" style=\"--es-grid-gap: .5rem\">\n    <div class=\"es-card es-p-2 es-span-6\">6/12</div>\n    <div class=\"es-card es-p-2 es-span-6\">6/12</div>\n  </div>\n</div>"
+      }
+    ]
+  },
+  "utilities.html": {
+    "title": "Typographie et utilitaires",
+    "intro": "Composez des interfaces en associant des classes natives EnderStyle pour les espacements, la disposition, le texte et l’accessibilité.",
+    "cards": [
+      {
+        "id": "util-spacing",
+        "title": "01 · Espacements",
+        "description": "Les classes es-p-* et es-m-* gèrent les marges internes et externes, avec une échelle de 0 à 6. Les variantes es-px-* et es-py-* agissent sur les axes.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-card es-p-5\">\n  <div class=\"es-card es-p-2 es-mb-4\">es-p-2 · es-mb-4</div>\n  <div class=\"es-card es-p-4\">es-p-4</div>\n</div>"
+      },
+      {
+        "id": "util-flex",
+        "title": "02 · Disposition Flexbox",
+        "description": "Combinez la direction, les alignements et les espaces. Les suffixes -md et -lg adaptent la disposition au viewport.",
+        "category": "Mise en page",
+        "html": "<div id=\"utility-spacing\" class=\"es-flex es-flex-column es-flex-row-md es-items-center es-gap-2 es-gap-md-4 es-p-2 es-p-md-4\">\n  <span class=\"es-badge\">A</span>\n  <span class=\"es-badge es-badge--info\">B</span>\n  <span class=\"es-badge es-badge--success\">C</span>\n</div>"
+      },
+      {
+        "id": "util-display",
+        "title": "03 · Visibilité responsive",
+        "description": "es-hidden-md masque un élément à partir de 48 rem. es-hidden es-block-md fait l’inverse.",
+        "category": "Mise en page",
+        "html": "<p class=\"es-hidden-md\">Affiché sur mobile.</p>\n<p class=\"es-hidden es-block-md\">Affiché sur tablette et ordinateur.</p>"
+      },
+      {
+        "id": "util-prose",
+        "title": "04 · Typographie et prose",
+        "description": "es-prose améliore la lisibilité des contenus HTML, tout en préservant leur sémantique. Les classes de texte restent utilisables individuellement.",
+        "category": "Mise en page",
+        "html": "<article class=\"es-prose\">\n  <h3>Un article lisible</h3>\n  <p class=\"es-text-lead\">Une interface cohérente commence par une typographie lisible et des espacements réutilisables.</p>\n  <p class=\"es-text-muted\">Les titres conservent leur niveau HTML.</p>\n</article>"
+      },
+      {
+        "id": "util-accessibility",
+        "title": "05 · Accessibilité",
+        "description": "es-sr-only masque visuellement un texte tout en le laissant disponible aux technologies d’assistance. Le bouton conserve son nom accessible.",
+        "category": "Mise en page",
+        "html": "<button class=\"es-button\" type=\"button\">\n  <span aria-hidden=\"true\">✓</span>\n  <span class=\"es-sr-only\">Valider la démonstration</span>\n</button>"
+      }
+    ]
+  }
+}

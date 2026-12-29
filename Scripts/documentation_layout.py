@@ -3,7 +3,7 @@ from html import escape
 import re
 from pathlib import Path
 GROUPS = (
-    ('Démarrage',(('index.html','Accueil'),('installation.html','Installation'),('catalogue.html','Catalogue'),('examples.html','Exemples'),('construction.html','Construction'),('odyssey.html','Odyssey'))),
+    ('Démarrage',(('index.html','Accueil'),('installation.html','Installation'),('examples.html','Exemples'),('construction.html','Construction'),('odyssey.html','Odyssey'))),
     ('Mise en page',(('grid.html','Grille'),('utilities.html','Utilitaires'))),
     ('Navigation',(('navbar-variantes.html','Navbars'),('positionnement.html','Positionnement'),('navigation.html','Navigation'),('dropdown.html','Menus déroulants'),('overlays.html','Infobulles et popovers'),('sidebar.html','Navigation latérale'))),
     ('Composants',(('components.html','Composants'),('buttons.html','Boutons'),('media.html','Médias et carrousels'),('lists.html','Listes et avatars'),('loading.html','Chargement'),('controls.html','Contrôles avancés'),('interactions.html','Interactions'),('spoilers.html','Spoilers'),('syntax.html','Coloration syntaxique'))),

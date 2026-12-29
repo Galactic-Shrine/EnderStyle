@@ -21,3 +21,26 @@
 
 /* Full-window documentation, including the footer; home and autonomous examples remain unchanged. */
 .es-doc-layout~.es-demo-footer{max-width:none;margin-inline:clamp(.8rem,2vw,2rem);}
+
+/* Independent category cards in the public navigation, matching the page outline. */
+.es-doc-sidebar .es-doc-nav-group{margin:.5rem 0;padding:.35rem;}
+.es-doc-sidebar .es-doc-nav-group>summary>.es-sidebar__title{display:inline;margin:0;font:inherit;color:inherit;}
+
+.es-doc-sidebar .es-doc-nav-group>summary{display:flex;align-items:center;gap:.45rem;list-style:none;}
+.es-doc-sidebar .es-doc-nav-group>summary::marker{content:"";}
+.es-doc-sidebar .es-doc-nav-group>summary::after{flex:none;}
+.es-doc-sidebar .es-doc-nav-group>summary>.es-sidebar__title{min-inline-size:0;}
+
+.es-public-breadcrumb{margin-block:0 .75rem;}
+
+/* Documentation landing page: shared category data and direct topic links. */
+.es-doc-index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;align-items:start;}
+.es-doc-index-grid>.doc-card{margin:0;}
+.es-doc-index-links{display:grid;gap:.15rem;}
+.es-doc-index-links .es-sidebar__link{color:var(--Es-Theme-Accent);font-weight:600;}
+
+/* Compact demonstration headers and code disclosures; the preview itself is unchanged. */
+.es-doc-layout .doc-meta,.es-doc-layout .gallery-meta{padding-block:.65rem .6rem;}
+.es-doc-layout .doc-meta h2,.es-doc-layout .gallery-meta h2{margin-block:0 .25rem;}
+.es-doc-layout .doc-code,.es-doc-layout .gallery-code{padding-block:.375rem;}
+.es-doc-layout .doc-code>summary,.es-doc-layout .gallery-code>summary{min-height:1.75rem;line-height:1.5;}

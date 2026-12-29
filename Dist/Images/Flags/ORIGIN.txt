@@ -1,0 +1,8 @@
+Flag icons — source / provenance
+Upstream: https://github.com/lipis/flag-icons
+Version: v7.10.0
+Commit: a5c42303493da4afb43613011795c7910e115e0e
+556 SVG files (1x1 and 4x3); verified against official tag, differing only in line endings.
+Historical SVG files were also matched against official 7.x releases (through 7.2.4).
+Copyright (c) 2013 Panayiotis Lipiridis. See LICENSE.flag-icons.txt.
+Only the SVG assets and accompanying license are incorporated. The EnderStyle styles and site generator are independent.

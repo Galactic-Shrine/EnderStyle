@@ -10,8 +10,8 @@ from standalone_demo import standalone, PAGES as STANDALONE_PAGES
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("media.html","buttons.html","overlays.html","loading.html","lists.html","installation.html","grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html","brands.html","spoilers.html")
-LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
+NORMAL=("media.html","buttons.html","overlays.html","loading.html","lists.html","installation.html","grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","construction.html","positionnement.html","examples.html","brands.html","spoilers.html")
+LINKS=[("installation.html","Docs"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"
 FSTART="<!-- es-demo-footer:start -->"
@@ -45,7 +45,7 @@ def common_nav(page):
       <ul class="es-navbar__links">
 {links}
       </ul>
-      <ul class="es-navbar__actions">{theme_menu()}<li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+      <ul class="es-navbar__actions">{theme_menu()}</ul>
     </div>
   </div>
 </nav>
@@ -53,7 +53,7 @@ def common_nav(page):
 {END}'''
 def footer():
     return f'''{FSTART}
-<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
+<footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="installation.html">Docs</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
 {FEND}'''
 def base_styles(source):
     source=source.replace(CSS+"\n","").replace(CSS,"").replace(PREF+"\n","").replace(PREF,"")

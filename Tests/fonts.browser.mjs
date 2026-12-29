@@ -13,7 +13,7 @@ test('framework typography is independent; official docs explicitly load Shrine 
     assert.ok(!requests.some(url=>url.includes('ShrineSans')));
     await page.addStyleTag({content:':root { --Es-Font-Family: Georgia, serif; }'});
     assert.match(await page.evaluate(()=>getComputedStyle(document.body).fontFamily),/Georgia/);
-    for(const name of ['index.html','catalogue.html','installation.html']) {
+    for(const name of ['index.html','installation.html','components.html']) {
       requests.length=0; await page.goto(f.url.replace('index.html',name));
       const loaded=await page.evaluate(async()=>{const faces=await document.fonts.load('400 16px "Shrine Sans"');return {family:getComputedStyle(document.body).fontFamily,faces:faces.length,valid:faces.every(f=>f.status==='loaded')};});
       assert.match(loaded.family,/Shrine Sans/); assert.ok(loaded.faces>0&&loaded.valid);

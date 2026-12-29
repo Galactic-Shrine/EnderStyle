@@ -10,7 +10,7 @@ test('homepage presents the framework, local downloads, documentation and planne
  await p.getByRole('link',{name:'Télécharger EnderStyle',exact:true}).click();assert.ok(p.url().endsWith('#telechargements'));
  assert.equal(await p.locator('[data-channel]').count(),4);assert.equal(await p.locator('[data-channel][data-status=planned]').count(),4);assert.equal(await p.locator('[data-channel=github-zip] a').getAttribute('href'),'https://github.com/Galactic-Shrine/EnderStyle/releases');
  assert.ok(await p.locator('#local-download').getAttribute('download')!==null);assert.ok(await p.locator('a[href="grid.html"]').isVisible());
- await p.getByRole('link',{name:'Documentation',exact:true}).click();assert.ok(p.url().endsWith('catalogue.html'));await p.locator('#doc-shell-navbar .es-navbar__brand').click();assert.ok(p.url().endsWith('index.html'));
+ await p.getByRole('link',{name:'Documentation',exact:true}).click();assert.ok(p.url().endsWith('installation.html'));await p.locator('#doc-shell-navbar .es-navbar__brand').click();assert.ok(p.url().endsWith('index.html'));
  }finally{await p.close();}
 });
 test('local ZIP downloads valid bytes with matching checksum in HTTP; raw file URL works as well',async()=>{

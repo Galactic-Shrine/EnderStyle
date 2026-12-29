@@ -8,3 +8,11 @@
 
 # Internal development documentation stays local
 /Documentation/
+
+# Generated site and private local reference material
+/Site/Public/
+/Historique/
+/Livraisons/
+/Photoshop/
+/A Fini d'integre/
+__pycache__/

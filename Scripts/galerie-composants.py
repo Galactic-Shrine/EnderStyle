@@ -10,10 +10,10 @@ def page(title,desc,body,crumb=True):
 <html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — {html.escape(title)}</title>
 <link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script></head>
 <body class="es-surface es-doc"><main class="doc-shell">
-{('<nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">'+html.escape(title)+'</li></ol></nav>') if crumb else ''}
+{('<nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="installation.html">Docs</a></li><li aria-current="page">'+html.escape(title)+'</li></ol></nav>') if crumb else ''}
 <header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p></div>{theme()}</header>
 {body}
-<footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span><a href="catalogue.html">Tous les composants →</a></footer>
+<footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span></footer>
 </main></body></html>
 '''
 FORM='''<article class="es-card">
@@ -204,32 +204,9 @@ def navigation():
  index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
  return page("Navigation et tableaux","Navigations, tableaux et composants HTML natifs. Tous les exemples sont réutilisables.",index+"\n"+"\n".join(card(*x) for x in examples))
 
-# Decorative previews inside links are inert and do not contain nested interactive controls.
-def tile(url,title,desc,preview):
- return f'''<a href="{url}" class="doc-tile" data-doc-tile>
-<div class="doc-tile__preview" aria-hidden="true">{preview}</div>
-<div class="doc-tile__info"><h3>{html.escape(title)}</h3><p>{html.escape(desc)}</p><span class="doc-tile__link">Ouvrir les exemples →</span></div></a>'''
-bar='<div style="width:95%;background:var(--Es-Theme-Panel);border:1px solid var(--Es-Theme-Border);padding:.5rem;border-radius:.4rem;display:flex;justify-content:space-between;gap:.3rem"><strong>◆ Ender</strong><span style="color:var(--Es-Theme-Accent)">Accueil · Menu</span></div>'
-form='<div style="width:90%;display:grid;gap:.35rem"><span style="font-size:.7rem">Champ</span><span style="border:1px solid var(--Es-Theme-Field-Border);border-radius:.3rem;padding:.3rem .6rem;color:var(--Es-Theme-Muted)">Valeur…</span></div>'
-code='<pre class="es-code-block" style="margin:0;width:95%;font-size:.75rem"><code data-es-language="html">&lt;nav class="es-navbar"&gt;\\n  &lt;a href="/"&gt;Accueil&lt;/a&gt;\\n&lt;/nav&gt;</code></pre>'.replace('\\n','\n')
-def catalog():
- categories=[
- ("Navigation",[
-  ("navbar-variantes.html","Navbars","19 variantes en code et aperçu.",bar),("positionnement.html","Positionnement","Fixe, sticky, flottante, haut et bas.",bar),
-  ("dropdown.html","Menus déroulants","Quatre directions et deux modes de placement.",'<span class="es-badge es-badge--info">Menu ▾</span>'),("overlays.html","Infobulles et popovers","Aide au survol ou au focus, panneau natif.",'<span class="es-badge es-badge--info">Aide ?</span>'),("sidebar.html","Sidebar et panneaux","Navigation latérale et offcanvas.",'<div style="display:grid;grid-template-columns:1fr 2fr;gap:.4rem;width:90%"><span class="es-card es-p-2">Menu</span><span class="es-card es-p-2">Contenu</span></div>')]),
- ("Composants et mise en page",[
- ("components.html","Formulaires et présentation","Cartes, boutons, badges, alertes et champs.",form),("buttons.html","Boutons","Tons, contours, tailles, formes et icônes.",'<span class="es-button es-button--outline">Action</span>'),("media.html","Médias et carrousels","Figures, ratios, galerie et navigation manuelle.",'<span class="es-badge es-badge--info">◀ Média ▶</span>'),("lists.html","Listes et avatars","Listes simples, actions, profils et groupes.",'<span class="es-avatar es-avatar--sm">ES</span> <span>Profil</span>'),("loading.html","Chargement","Spinners, points et squelettes de chargement.",'<span class="es-spinner es-spinner--accent" aria-hidden="true"></span>'),("controls.html","Contrôles avancés","Groupes, radio, switch, curseur et fichiers.",'<span class="es-badge es-badge--success">Actif</span>'),("interactions.html","Interactions","Onglets, progression, pagination et messages.",'<span class="es-badge es-badge--info">Onglets · 1 2 3</span>'),("spoilers.html","Spoilers","Révélation au survol ou par activation.",'<span class="es-spoiler es-spoiler--hover" tabindex="0"><span class="es-spoiler__content">Aperçu masqué</span></span>'),("navigation.html","Navigation et tableaux","Tableaux responsives et dialogue natif.",'<div class="es-card es-p-2" style="width:90%;text-align:center">Nom · État<br>Module · Validé</div>'),
- ("grid.html","Grille responsive","12 colonnes configurables et premiers éléments.",'<div class="es-grid" style="width:90%"><span class="es-card es-span-8 es-p-2">8</span><span class="es-card es-span-4 es-p-2">4</span></div>'),("utilities.html","Utilitaires","Typographie, espacements et mise en page.",'<strong style="font-size:2rem">Aa</strong>')]),
- ("Ressources",[
- ("syntax.html","Coloration syntaxique","HTML, CSS, SCSS, JavaScript, PHP et JSON.",code),("icons.html","Icônes SVG","Contour/plein, sans dépendance de police.",'<span style="font-size:2rem;color:var(--Es-Theme-Accent)">◇ ◆ ◉</span>'),("brands.html","Marques et technologies","Logos d’origine et licences.",'<span class="es-badge es-badge--info">Marques</span>'),("flags.html","Drapeaux","Formats 4:3 et 1:1.",'<span class="flag flag-fr"></span>'),("odyssey.html","Exemple Odyssey","La bibliothèque fonctionne avec tout moteur HTML.",'<span class="es-badge es-badge--success">HTML5</span>'),("construction.html","Thème Construction","Feuille historique autonome.",'<span class="es-badge es-badge--warning">En construction</span>')])]
- sections=[]
- for category,items in categories:
-  sections.append('<section class="doc-section" data-doc-section><h2>'+category+'</h2><div class="doc-catalogue">'+''.join(tile(*x) for x in items)+'</div></section>')
- search='<div class="doc-filter" hidden><label class="es-label" for="doc-search">Rechercher un composant</label><input id="doc-search" data-doc-search class="es-input" type="search" placeholder="Navbar, formulaire, icônes…"><p role="status" data-doc-count>22 pages</p></div>'
- return page("Catalogue EnderStyle","Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.",search+"\n<div id=\"catalogue-sections\">"+"\n".join(sections)+"</div>",crumb=False)
 if __name__=="__main__":
  parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
- for name,render in [("components.html",components),("controls.html",controls),("interactions.html",interactions),("navigation.html",navigation),("catalogue.html",catalog)]:
+ for name,render in [("components.html",components),("controls.html",controls),("interactions.html",interactions),("navigation.html",navigation)]:
   target=ROOT/"Demo"/name;data=apply_shell(render(),target.name).encode()
   if args.check:
    if target.read_bytes()!=data:raise SystemExit(name+" mismatch")

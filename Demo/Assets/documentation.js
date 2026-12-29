@@ -8,7 +8,7 @@
  function target(heading){if(!heading.id){let id='doc-heading-'+(++serial);while(document.getElementById(id))id='doc-heading-'+(++serial);heading.id=id;}return heading.id;}
  function item(heading,groupName){if(seen.has(heading))return;seen.add(heading);if(groupName){let group=groups.get(groupName);if(!group){group={name:groupName,headings:[]};groups.set(groupName,group);entries.push(group);}group.headings.push(heading);}else entries.push({heading});}
  for(const heading of headings){
-  const meta=heading.closest('.gallery-meta,.doc-meta'),badge=meta?.querySelector('.es-badge');const category=badge?.textContent.trim();
+  const meta=heading.closest('.gallery-meta,.doc-meta'),badge=meta?.querySelector('.es-badge');const category=meta?.dataset.docCategory??badge?.textContent.trim();
   if(category){item(heading,category);continue;}
   const section=heading.closest('section[data-icon-category],section[data-doc-section],section[data-brand-flat-category],section[data-brand-category]');
   if(section&&section.querySelector('h2')===heading){const children=[...section.querySelectorAll('h3')].filter(visibleHeading);if(children.length){const name=label(heading,true);target(heading);children.forEach(child=>item(child,name));continue;}}

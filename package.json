@@ -7,7 +7,10 @@
   "scripts": {
     "build": "node Scripts/build.mjs",
     "test": "node --test Tests/*.test.mjs",
-    "test:browser": "node --test Tests/*.browser.mjs"
+    "test:browser": "node --test Tests/*.browser.mjs",
+    "site:build": "node Scripts/build.mjs && node Scripts/site.mjs build",
+    "site:check": "node Scripts/site.mjs check",
+    "site:serve": "node Scripts/site.mjs serve"
   },
   "devDependencies": {
     "playwright": "1.65.0",

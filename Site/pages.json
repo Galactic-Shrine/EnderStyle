@@ -1,0 +1,235 @@
+{
+  "docs.html": {
+    "title": "Documentation",
+    "group": "Documentation",
+    "intro": "Retrouvez les guides et références EnderStyle, organisés par catégorie.",
+    "sections": []
+  },
+  "about.html": {
+    "title": "À propos",
+    "group": "Démarrage",
+    "intro": "Découvrez la philosophie et le périmètre d’EnderStyle.",
+    "sections": [
+      [
+        "Un framework indépendant",
+        "EnderStyle est une bibliothèque HTML5, SCSS, CSS et JavaScript natif de Galactic-Shrine. Le moteur de rendu HTML est libre : Odyssey, PHP, Twig ou une page statique."
+      ],
+      [
+        "Une base modulaire",
+        "La grille, les utilitaires et les composants sont séparés. Les styles restent utilisables sans le JavaScript quand aucune interaction dynamique n’est nécessaire."
+      ],
+      [
+        "Une identité configurable",
+        "Quatre thèmes sont disponibles : clair, sombre, Ender et système. La police, les couleurs et les options SCSS peuvent être adaptées à chaque projet."
+      ],
+      [
+        "Une première alpha",
+        "La version 1.0.0-alpha.0 est en développement. Les API peuvent évoluer avant la version stable."
+      ]
+    ]
+  },
+  "css-variables.html": {
+    "title": "Variables CSS",
+    "group": "Démarrage",
+    "intro": "Personnalisez le rendu sans recompiler l’intégralité du framework.",
+    "sections": [
+      [
+        "Couleurs et surfaces",
+        "Les variables de thème permettent de changer les surfaces, le texte, les accents et les états.",
+        "css",
+        ":root { --Es-Theme-Accent: #6f42c1; --Es-Theme-On-Accent: #fff; }"
+      ],
+      [
+        "Police de caractères",
+        "La pile de polices est indépendante de Shrine Sans.",
+        "css",
+        ":root { --Es-Font-Family: Georgia, serif; }"
+      ],
+      [
+        "Thème local",
+        "Appliquez le thème sur l’élément racine ou une zone spécifique.",
+        "html",
+        "<section data-es-theme=\"ender\" class=\"es-surface\">Contenu Ender</section>"
+      ],
+      [
+        "Variables de composant",
+        "Certains composants exposent leurs propres options CSS. Ici, le rayon de la navbar.",
+        "css",
+        ".ma-navbar { --es-navbar-radius: 0.5rem; }"
+      ]
+    ]
+  },
+  "javascript.html": {
+    "title": "JavaScript",
+    "group": "Démarrage",
+    "intro": "Des interactions natives et des modules indépendants, sans jQuery.",
+    "sections": [
+      [
+        "Bundle classique",
+        "Chargez le fichier compilé en différé. Les composants déclaratifs sont activés automatiquement.",
+        "html",
+        "<script defer src=\"./Dist/Js/EnderStyle.min.js\"></script>"
+      ],
+      [
+        "Modules ES",
+        "Chargez seulement les modules nécessaires avec un import natif via HTTP ou HTTPS.",
+        "js",
+        "import Dropdown from './Dist/Js/Modules/Dropdown.mjs';"
+      ],
+      [
+        "HTML sémantique",
+        "Les API s’appuient sur les éléments et attributs HTML natifs. Par exemple, un menu details reste accessible sans JavaScript.",
+        "html",
+        "<details class=\"es-dropdown\" data-es-dropdown><summary>Menu</summary><div class=\"es-dropdown__panel\">Contenu</div></details>"
+      ]
+    ]
+  },
+  "browsers.html": {
+    "title": "Navigateurs et appareils",
+    "group": "Démarrage",
+    "intro": "Compatibilité documentée et validée sans prétendre prendre en charge des versions non testées.",
+    "sections": [
+      [
+        "Environnements vérifiés",
+        "Les recettes couvrent Edge et Chrome sous Windows, Chromium sous Ubuntu et des essais Firefox et WebKit isolés. WebKit ne remplace pas un test sur Safari réel."
+      ],
+      [
+        "Responsive",
+        "La grille et les composants adaptent leur contenu au viewport. Les tests incluent navigation mobile, débordements horizontaux et écrans ultralarges."
+      ],
+      [
+        "Dégradation progressive",
+        "Les composants utilisent les fonctionnalités natives disponibles. Par exemple, le select classique reste utilisable quand le panneau de sélection personnalisable n’est pas pris en charge."
+      ],
+      [
+        "Chargement local",
+        "Le bundle classique fonctionne depuis le disque. Les modules JavaScript et import maps nécessitent un serveur HTTP ou HTTPS."
+      ]
+    ]
+  },
+  "accessibility.html": {
+    "title": "Accessibilité",
+    "group": "Démarrage",
+    "intro": "Construire des interfaces utilisables au clavier, lisibles et respectueuses des préférences.",
+    "sections": [
+      [
+        "HTML et libellés",
+        "Utilisez les éléments natifs, étiquettes de formulaire et noms accessibles. Ne remplacez pas un bouton par un élément purement visuel.",
+        "html",
+        "<label class=\"es-label\" for=\"email\">Courriel</label>\n<input id=\"email\" type=\"email\" class=\"es-input\">"
+      ],
+      [
+        "Navigation et focus",
+        "Les composants interactifs gèrent le clavier, les fermetures avec Échap et le retour du focus selon leur comportement."
+      ],
+      [
+        "Contraste et animations",
+        "Contrôlez le contraste des thèmes personnalisés ; respectez la préférence de mouvement réduit et proposez des commandes de pause pour les animations."
+      ],
+      [
+        "Responsabilité de l’intégration",
+        "Les recettes automatisées vérifient les comportements d’EnderStyle. Chaque application doit également vérifier le contenu, les libellés et les usages réels."
+      ]
+    ]
+  },
+  "quickstart.html": {
+    "title": "Quick start",
+    "group": "Guides",
+    "intro": "Votre première page HTML avec EnderStyle.",
+    "sections": [
+      [
+        "Préparer les fichiers",
+        "Récupérez la distribution officielle lorsqu’elle est disponible et conservez son dossier Dist."
+      ],
+      [
+        "Page minimale",
+        "Ajoutez la feuille CSS, puis le JavaScript uniquement si vous avez besoin des interactions.",
+        "html",
+        "<!doctype html>\n<html lang=\"fr\" data-es-theme=\"auto\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" href=\"./Dist/Css/EnderStyle.min.css\">\n  <script defer src=\"./Dist/Js/EnderStyle.min.js\"></script>\n</head>\n<body class=\"es-surface\"><main class=\"es-container\"><h1>Bonjour EnderStyle</h1><button class=\"es-button\">Continuer</button></main></body>\n</html>"
+      ],
+      [
+        "Servir votre page",
+        "Pour les modules natifs et les import maps, servez votre projet via HTTP plutôt que file://.",
+        "text",
+        "python -m http.server 8000 --bind 127.0.0.1"
+      ]
+    ]
+  },
+  "npm.html": {
+    "title": "npm",
+    "group": "Guides",
+    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.0.",
+    "sections": [
+      [
+        "Paquet officiel prévu",
+        "La commande suivante correspond au nom et à la version prévus. Elle sera utilisable après publication officielle sur npm ; la disponibilité est annoncée sur l’accueil.",
+        "text",
+        "npm install @galactic-shrine/ender-style@1.0.0-alpha.0"
+      ],
+      [
+        "Compiler depuis les sources",
+        "Si vous disposez du dépôt, ces commandes installent les dépendances de développement verrouillées, puis compilent et testent EnderStyle.",
+        "text",
+        "npm ci\nnpm run build\nnpm test"
+      ],
+      [
+        "Importer les styles",
+        "Conservez les actifs liés au CSS (images et polices facultatives) lors de la copie ou de l’intégration des fichiers compilés."
+      ]
+    ]
+  },
+  "import-maps.html": {
+    "title": "Import maps",
+    "group": "Guides",
+    "intro": "Chargez les modules EnderStyle directement dans un navigateur moderne, sans bundleur.",
+    "sections": [
+      [
+        "Déclarer la carte",
+        "Placez cette carte avant tout script qui importe un module EnderStyle. Adaptez les chemins à votre arborescence.",
+        "html",
+        "<script type=\"importmap\">\n{\"imports\":{\"enderstyle/\":\"./Dist/Js/Modules/\"}}\n</script>"
+      ],
+      [
+        "Charger un composant",
+        "L’import résout le module à partir de la carte. Ne chargez pas en même temps le bundle classique.",
+        "html",
+        "<script type=\"module\">\nimport Dropdown from \"enderstyle/Dropdown.mjs\";\n</script>"
+      ],
+      [
+        "Utiliser un serveur",
+        "Les import maps sont prévues pour des pages servies via HTTP ou HTTPS."
+      ]
+    ]
+  },
+  "scss-guide.html": {
+    "title": "Personnalisation SCSS",
+    "group": "Guides",
+    "intro": "Modifiez les options de construction, sans toucher au cœur d’EnderStyle.",
+    "sections": [
+      [
+        "Choisir la grille",
+        "Configurez les colonnes au moment de l’import des sources SCSS.",
+        "scss",
+        "@use \"EnderStyle\" with ($grid-columns: 24);"
+      ],
+      [
+        "Choisir une police",
+        "Configurez une pile de polices personnalisée ou laissez la valeur système.",
+        "scss",
+        "@use \"EnderStyle\" with ($config-font-family: (Georgia, serif));"
+      ],
+      [
+        "Sélection de drapeaux",
+        "Générez uniquement les drapeaux utilisés dans votre projet.",
+        "scss",
+        "@use \"EnderStyle\" with ($config-flags-included-countries: (\"fr\", \"nato\"), $config-flag-use-square: false);"
+      ],
+      [
+        "Compiler",
+        "Le dépôt utilise Sass et les scripts de construction npm. Les imports Sass doivent être résolus avec Src/Scss comme chemin de recherche.",
+        "text",
+        "npx sass --load-path=Src/Scss mon-theme.scss mon-theme.css"
+      ]
+    ]
+  }
+}

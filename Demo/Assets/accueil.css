@@ -1,6 +1,6 @@
 /* EnderStyle showcase — original product page, same theme tokens as the documentation. */
 .home-shell{width:min(calc(100% - 2rem),1240px);margin-inline:auto;padding-block:0 4rem}
-.home-hero{position:relative;text-align:center;padding:clamp(2rem,4vw,4.4rem) 1rem clamp(2.5rem,5vw,4.5rem);isolation:isolate}
+.home-hero{position:relative;text-align:center;padding:clamp(.75rem,1.25vw,1.5rem) 1rem clamp(2.5rem,5vw,4.5rem);isolation:isolate}
 .home-emblem{display:block;width:clamp(4rem,7vw,6.2rem);height:auto;object-fit:contain;margin:0 auto .65rem;filter:drop-shadow(0 0 1.25rem #9762df44)}
 .home-kicker{font-size:.76rem;letter-spacing:.14em;font-weight:700;color:var(--Es-Theme-Accent);margin:0 0 .6rem}
 .home-version{display:inline-flex;align-items:center;gap:.45rem;max-width:100%;border:1px solid var(--Es-Theme-Border);border-radius:999px;background:var(--Es-Theme-Panel);color:var(--Es-Theme-Muted);font-size:.84rem;padding:.38rem .8rem;margin:.5rem 0 1.25rem;overflow-wrap:anywhere}

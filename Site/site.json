@@ -1,0 +1,42 @@
+{
+  "title": "EnderStyle",
+  "custom_domain": "enderstyle.galactic-shrine.com",
+  "pages": [
+    "brands.html",
+    "buttons.html",
+    "components.html",
+    "construction-exemple.html",
+    "construction.html",
+    "controls.html",
+    "dropdown.html",
+    "examples.html",
+    "flags.html",
+    "grid.html",
+    "icons.html",
+    "importmap-exemple.html",
+    "index.html",
+    "installation.html",
+    "interactions.html",
+    "lists.html",
+    "loading.html",
+    "media.html",
+    "navbar-bottom.html",
+    "navbar-top.html",
+    "navbar-variantes.html",
+    "navbar.html",
+    "navigation.html",
+    "overlays.html",
+    "positionnement.html",
+    "sidebar.html",
+    "spoilers.html",
+    "syntax.html",
+    "utilities.html"
+  ],
+  "excluded": {
+    "odyssey.html": "Recette interne d’intégration au moteur Odyssey, indépendante du framework.",
+    "navbar-edges.html": "Ancienne recette combinée, remplacée par navbar-top et navbar-bottom."
+  },
+  "private_assets": [
+    "Examples/positionnement.png"
+  ]
+}

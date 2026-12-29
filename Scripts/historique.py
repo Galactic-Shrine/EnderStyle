@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "Historique"
 BASE = HISTORY / "Base-Transfert"
 TRACKED_DIRS = ("Src", "Demo", "Scripts", "Tests", "Dist/Css", "Dist/Js", "Dist/Images/Icons", "Dist/Images/Brands", "Dist/Fonts/ShrineSans")
-TRACKED_FILES = ("README.md", "README.en.md", "README.es.md", "README.it.md", "README.ja.md", "package.json", "package-lock.json", "Dist/Images/Flags/LICENSE.flag-icons.txt", "Documentation/LIVRAISON.fr.md", "Documentation/LIVRAISON.en.md", "Documentation/COMPOSANTS.fr.md", "Documentation/COMPOSANTS.en.md")
+TRACKED_FILES = (".gitignore", ".github/workflows/pages.yml", "Site/build.py", "Site/localize.py", "Site/layout.json", "Site/serve.py", "Site/Locales/EnderSite.fr.json", "Site/Locales/EnderSite.en.json", "Site/site.json", "Site/README.md", "Site/pages.json", "Site/Assets/flags.css", "Site/Assets/flags.js", "Site/Assets/search.css", "Site/Assets/search.js", "Site/Assets/flag-names.js", "CHANGELOG.md", "Dist/Images/Flags/ORIGIN.txt", "README.md", "README.en.md", "README.es.md", "README.it.md", "README.ja.md", "package.json", "package-lock.json", "Dist/Images/Flags/LICENSE.flag-icons.txt", "Documentation/LIVRAISON.fr.md", "Documentation/LIVRAISON.en.md", "Documentation/COMPOSANTS.fr.md", "Documentation/COMPOSANTS.en.md")
 
 def manifest(path):
     return {f.relative_to(path).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()

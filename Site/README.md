@@ -1,0 +1,24 @@
+# Site officiel EnderStyle
+
+Le générateur statique maison utilise uniquement la bibliothèque standard de Python. Les pages HTML et gabarits de référence restent dans Demo/ ; Site/site.json déclare les pages effectivement publiées. Les variantes d’accueil, de documentation et les exemples restent distincts. Aucune dépendance Astro, Jekyll ou Bootstrap.
+
+## Construire et valider
+
+- npm ci
+- npm run site:build
+- npm run site:check
+- npm run site:serve (http://127.0.0.1:8000/)
+
+Le dossier Site/Public est généré, non versionné et peut être consulté séparément. La génération vérifie les URL locales, filtre l’index de recherche et exclut les anciennes recettes Odyssey et navbar haut/bas, les documents internes et les ZIP de recette. Les exemples restent fonctionnels sous un sous-chemin GitHub Pages et sur un domaine personnalisé.
+
+## Déploiement GitHub Pages
+
+Après accord de publication, activer GitHub Pages pour le dépôt et choisir GitHub Actions comme source. Le workflow EnderStyle Pages se lance manuellement ; son entrée publish vaut false par défaut, et doit être explicitement activée pour un déploiement depuis master. Le domaine personnalisé enderstyle.galactic-shrine.com est à vérifier et configurer dans les paramètres GitHub Pages, puis activer HTTPS. Aucun tag, release ou publication de paquet n’est effectué par ce workflow.
+
+Les canaux de distribution restent indiqués comme prévus tant qu’aucune version officielle n’est publiée. Les conditions de redistribution des ressources sont conservées dans les notices correspondantes.
+
+## Internationalisation
+
+Les versions française et anglaise utilisent les mêmes gabarits et ressources. Les dictionnaires JSON `Site/Locales/EnderSite.fr.json` et `EnderSite.en.json` contiennent les clés stables. Pour ajouter des textes, construire le site puis lancer `python Site/localize.py --extract` et compléter la traduction anglaise. `python Site/localize.py --strict` vérifie la couverture avant publication. Les blocs de code et aperçus associés restent identiques.
+
+Le serveur local `npm run site:serve -- 8123` fixe le type MIME des modules `.mjs` et n’écoute que sur 127.0.0.1.

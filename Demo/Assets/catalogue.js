@@ -8,8 +8,8 @@
    if(!code||!status)return;
    button.hidden=false;
    button.addEventListener('click',async()=>{
-    if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(code.textContent);status.textContent='Code copié.';return;}catch{}}
-    const selection=globalThis.getSelection(),range=document.createRange();range.selectNodeContents(code);selection?.removeAllRanges();selection?.addRange(range);status.textContent='Code sélectionné. Copiez avec Ctrl+C.';
+    if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(code.textContent);status.textContent=document.documentElement.lang==='en'?'Code copied.':'Code copié.';return;}catch{}}
+    const selection=globalThis.getSelection(),range=document.createRange();range.selectNodeContents(code);selection?.removeAllRanges();selection?.addRange(range);status.textContent=document.documentElement.lang==='en'?'Code selected. Copy with Ctrl+C.':'Code sélectionné. Copiez avec Ctrl+C.';
    });
   });
   const input=document.querySelector('[data-doc-search]');

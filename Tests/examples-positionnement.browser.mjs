@@ -6,7 +6,7 @@ test('standalone example directory links to real demos without documentation lay
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
  try{await p.goto(f.url.replace('index.html','examples.html'));assert.equal(await p.locator('.es-doc-layout').count(),0);assert.equal(await p.locator('main article').count(),5);for(const img of await p.locator('main img').all())assert.ok(await img.evaluate(async e=>{await e.decode();return e.naturalWidth===960;}));
  for(const demo of ['navbar.html','navbar-top.html','navbar-bottom.html']){await p.goto(f.url.replace('index.html',demo));assert.equal(await p.locator('.es-doc-layout').count(),0);assert.equal(await p.locator('body > main').count(),1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
- await p.goto(f.url.replace('index.html','catalogue.html'));const link=p.locator('main a.doc-tile').filter({hasText:'Positionnement'});assert.equal(await link.getAttribute('href'),'positionnement.html');await link.click();assert.equal(await p.locator('.es-doc-layout').count(),1);assert.equal(await p.locator('.doc-card').count(),7);
+ await p.goto(f.url.replace('index.html','installation.html'));const link=p.locator('.es-doc-sidebar a[href="positionnement.html"]');assert.equal(await link.getAttribute('href'),'positionnement.html');await link.click();assert.equal(await p.locator('.es-doc-layout').count(),1);assert.equal(await p.locator('.doc-card').count(),7);
  }finally{await p.close();}
 });
 test('positioning page has seven genuine isolated previews with exact HTML and responsive bounds',async()=>{
