@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HISTORY = ROOT / "Historique"
 BASE = HISTORY / "Base-Transfert"
 TRACKED_DIRS = ("Src", "Demo", "Scripts", "Tests", "Dist/Css", "Dist/Js", "Dist/Images/Icons", "Dist/Images/Brands")
-TRACKED_FILES = ("README.md", "README.en.md", "README.es.md", "README.it.md", "README.ja.md", "package.json", "package-lock.json", "Dist/Images/Flags/LICENSE.flag-icons.txt", "Documentation/LIVRAISON.fr.md", "Documentation/LIVRAISON.en.md")
+TRACKED_FILES = ("README.md", "README.en.md", "README.es.md", "README.it.md", "README.ja.md", "package.json", "package-lock.json", "Dist/Images/Flags/LICENSE.flag-icons.txt", "Documentation/LIVRAISON.fr.md", "Documentation/LIVRAISON.en.md", "Documentation/COMPOSANTS.fr.md", "Documentation/COMPOSANTS.en.md")
 
 def manifest(path):
     return {f.relative_to(path).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()

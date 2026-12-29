@@ -4702,6 +4702,156 @@ html[data-es-drawer-lock] {
     animation: none;
   }
 }
+.es-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-inline-size: 100%;
+  color: var(--Es-Theme-Text);
+  overflow-wrap: anywhere;
+}
+
+.es-spinner {
+  --es-spinner-size:1.75rem;
+  --es-spinner-stroke:.18rem;
+  --es-spinner-duration:.85s;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--es-spinner-size);
+  block-size: var(--es-spinner-size);
+  color: inherit;
+  border: var(--es-spinner-stroke) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: es-spinner-turn var(--es-spinner-duration) linear infinite;
+}
+
+.es-spinner--sm {
+  --es-spinner-size:1rem;
+  --es-spinner-stroke:.125rem;
+}
+
+.es-spinner--lg {
+  --es-spinner-size:3rem;
+  --es-spinner-stroke:.25rem;
+}
+
+.es-spinner--accent {
+  color: var(--Es-Theme-Accent);
+}
+
+@keyframes es-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.es-loading-dots {
+  --es-dot-size:.45rem;
+  --es-dot-gap:.3rem;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--es-dot-gap);
+  color: inherit;
+}
+
+.es-loading-dots > span {
+  inline-size: var(--es-dot-size);
+  block-size: var(--es-dot-size);
+  border-radius: 50%;
+  background: currentColor;
+  animation: es-loading-beat 1.15s ease-in-out infinite;
+}
+
+.es-loading-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.es-loading-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes es-loading-beat {
+  0%, 75%, 100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.es-skeleton {
+  --es-skeleton-size:1rem;
+  --es-skeleton-width:100%;
+  --es-skeleton-radius:.35rem;
+  --es-skeleton-base:color-mix(in srgb,var(--Es-Theme-Muted) 24%,var(--Es-Theme-Panel));
+  --es-skeleton-highlight:color-mix(in srgb,var(--Es-Theme-Muted) 42%,var(--Es-Theme-Panel));
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  inline-size: var(--es-skeleton-width);
+  block-size: var(--es-skeleton-size);
+  border-radius: var(--es-skeleton-radius);
+  background: var(--es-skeleton-base);
+}
+
+.es-skeleton--animate {
+  background: linear-gradient(100deg, var(--es-skeleton-base) 20%, var(--es-skeleton-highlight) 50%, var(--es-skeleton-base) 80%);
+  background-size: 220% 100%;
+  animation: es-skeleton-glide 1.65s ease-in-out infinite;
+}
+
+@keyframes es-skeleton-glide {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.es-skeleton--circle {
+  --es-skeleton-size:3rem;
+  --es-skeleton-width:var(--es-skeleton-size);
+  --es-skeleton-radius:50%;
+  flex: none;
+}
+
+.es-skeleton--block {
+  --es-skeleton-size:8rem;
+}
+
+.es-skeleton--line-short {
+  --es-skeleton-width:45%;
+}
+
+.es-skeleton--line-medium {
+  --es-skeleton-width:70%;
+}
+
+.es-skeleton-group {
+  display: grid;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+
+.es-skeleton-group[hidden], .es-loading[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-spinner, .es-loading-dots > span, .es-skeleton--animate {
+    animation: none;
+  }
+  .es-loading-dots > span {
+    opacity: 1;
+    transform: none;
+  }
+  .es-skeleton--animate {
+    background: var(--es-skeleton-base);
+  }
+}
 .es-pagination {
   display: flex;
   flex-wrap: wrap;
