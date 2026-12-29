@@ -208,5 +208,31 @@
       "school",
       "telescope"
     ]
+  },
+  {
+    "id": "people",
+    "label": "Personnes et accessibilité",
+    "icons": [
+      "users",
+      "user-circle",
+      "user-square",
+      "person",
+      "person-walking",
+      "person-running",
+      "child",
+      "accessibility",
+      "wheelchair",
+      "ear",
+      "ear-off",
+      "eye-off",
+      "glasses",
+      "hand",
+      "fingerprint",
+      "id-card",
+      "user-add",
+      "user-remove",
+      "user-check",
+      "user-close"
+    ]
   }
 ]
