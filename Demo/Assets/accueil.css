@@ -31,3 +31,5 @@ body.es-demo-page.es-home{background-image:radial-gradient(ellipse min(43vw,46re
 html[data-es-theme="ender"] body.es-demo-page.es-home{background-image:radial-gradient(ellipse min(43vw,46rem) 29rem at 50% 4rem,color-mix(in srgb,var(--Es-Theme-Accent) 15%,transparent),transparent 82%),linear-gradient(125deg,#2c124a,#100b19 55%,#381852)}
 html[data-es-theme="light"] body.es-demo-page.es-home{background-image:radial-gradient(ellipse min(43vw,46rem) 29rem at 50% 4rem,color-mix(in srgb,var(--Es-Theme-Accent) 13%,transparent),transparent 82%),linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4)}
 @media(prefers-color-scheme:light){html[data-es-theme="auto"] body.es-demo-page.es-home{background-image:radial-gradient(ellipse min(43vw,46rem) 29rem at 50% 4rem,color-mix(in srgb,var(--Es-Theme-Accent) 13%,transparent),transparent 82%),linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4)}}
+/* The hero halo scrolls with the document; the diagonal theme remains fixed. */
+html:root body.es-demo-page.es-home{background-attachment:scroll,fixed;background-repeat:no-repeat,no-repeat}

@@ -22,3 +22,7 @@ test('local ZIP downloads valid bytes with matching checksum in HTTP; raw file U
 test('quickstart code is inert, colorized and copyable',async()=>{
  const p=await f.browser.newPage({viewport:{width:375,height:900}});try{await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{globalThis.__copy=text;}}}));await p.goto(f.url);const code=p.locator('#home-quickstart');assert.ok(await code.locator('.es-syntax-tag').count()>0);assert.equal(await code.locator('script,link').count(),0);await p.locator('[data-doc-copy=home-quickstart]').click();await p.waitForFunction(()=>globalThis.__copy!==undefined);assert.equal(await p.evaluate(()=>globalThis.__copy),await code.textContent());}finally{await p.close();}
 });
+
+test('homepage halo scrolls away while the diagonal theme and navbar stay fixed',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});try{await p.goto(f.url);for(const theme of ['Clair','Sombre','Ender','Système']){await p.locator('#doc-theme-menu').getByRole('button',{name:theme}).click();const style=await p.locator('body').evaluate(e=>({layers:getComputedStyle(e).backgroundImage,attachment:getComputedStyle(e).backgroundAttachment}));assert.match(style.layers,/radial-gradient/);assert.match(style.layers,/linear-gradient/);assert.equal(style.attachment,'scroll, fixed');}await p.evaluate(()=>scrollTo(0,800));assert.ok(await p.evaluate(()=>scrollY>500));assert.equal((await p.locator('#doc-shell-navbar').boundingBox()).y,0);}finally{await p.close();}
+});
