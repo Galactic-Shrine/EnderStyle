@@ -8,7 +8,7 @@ SITE=Path(__file__).resolve().parent
 LOCALES=SITE/'Locales'
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 EXCLUDED={'script','style','pre','code','svg','textarea'}
-SAMPLE_CLASSES={'doc-preview','gallery-preview','es-example-preview','es-site-language'}
+SAMPLE_CLASSES={'doc-preview','gallery-preview','es-example-preview','es-site-language','es-site-version'}
 ATTRS={'aria-label','title','placeholder','alt','data-doc-category'}
 
 def key(text):return 'text.'+hashlib.sha256(text.encode()).hexdigest()[:20]

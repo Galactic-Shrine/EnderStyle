@@ -340,7 +340,7 @@ def public_index(files,pages,generated,old_entries):
     return entries
 
 
-def build_files():
+def build_files(standalone=False):
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     generated=json.loads((SITE/"pages.json").read_text(encoding="utf-8"))
     pages = cfg["pages"]+list(generated)
@@ -353,7 +353,7 @@ def build_files():
     for page in pages:
         if not re.fullmatch(r"[a-z0-9-]+\.html",page):raise ValueError(page)
         source=generated_source(page,generated[page]) if page in generated else read_asset(DEMO/page).decode("utf-8-sig")
-        write(files,page,render(page,source,excluded))
+        write(files,page,render(page,source,excluded).replace("</head>",'<link rel="icon" type="image/png" sizes="64x64" href="Assets/favicon.png"></head>',1))
     for p in sorted((DEMO/"Assets").rglob("*")):
         if not p.is_file(): continue
         rel = p.relative_to(DEMO/"Assets").as_posix()
@@ -389,23 +389,27 @@ def build_files():
             if original not in data:raise ValueError("Search activation consumer changed")
             data=data.replace(original,replacement,1)
         write(files,"Assets/"+rel,data)
-    for name in ("flags.js","flags.css","search.js","search.css","flag-names.js"):
+    for name in ("flags.js","flags.css","search.js","search.css","flag-names.js","favicon.png"):
         write(files,"Assets/"+name,read_asset(SITE/"Assets"/name))
     for p in sorted((ROOT/"Dist").rglob("*")):
         if not p.is_file():continue
         if p.suffix.lower() not in (".css",".map",".js",".mjs",".svg",".woff2",".txt"):raise ValueError(f"Unknown distribution asset: {p}")
         write(files,p.relative_to(ROOT).as_posix(),read_asset(p))
+    write(files,"favicon.ico",read_asset(SITE/"Assets"/"favicon.ico"))
     write(files,"LICENSE.txt",read_asset(ROOT/"LICENSE"))
     write(files,".nojekyll",b"")
     apply_languages(files,write)
+    if not standalone:
+        from versions import assemble
+        files=assemble(ROOT,files)
     # Keep domain association in GitHub settings, not a local deployment side effect.
     validate(files)
     hashes={n:hashlib.sha256(b).hexdigest() for n,b in sorted(files.items())}
     write(files,MARKER,json.dumps(hashes,sort_keys=True,indent=2)+"\n")
     return files
 
-def generate(check=False):
-    files=build_files()
+def generate(check=False,standalone=False):
+    files=build_files(standalone)
     target=OUTPUT.resolve()
     if target.parent!=SITE.resolve() or target.name!="Public":
         raise ValueError("Unexpected output directory")
@@ -432,4 +436,4 @@ def generate(check=False):
     print(f"{len(files)} public files, {sum(name.endswith('.html') for name in files)} pages; {'verified' if check else target}")
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--check",action="store_true");generate(parser.parse_args().check)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--check",action="store_true");parser.add_argument("--standalone",action="store_true");args=parser.parse_args();generate(args.check,args.standalone)
