@@ -1,6 +1,6 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {fixture} from './browser-fixture.mjs';
+import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
@@ -15,6 +15,7 @@ test('all documentation pages use the approved shared shell and navigation links
    assert.equal(await nav.count(),1,slug);assert.equal(await nav.getByRole('link',{name:'Catalogue',exact:true}).isVisible(),true,slug);assert.equal(await nav.getByRole('link',{name:'Syntaxe',exact:true}).isVisible(),true,slug);
    assert.ok(await nav.locator('img').first().evaluate(async e=>{await e.decode();return e.naturalWidth>0;}),slug);
    assert.equal(await p.locator('.es-demo-footer').count(),1,slug);
+   assert.equal(await p.locator('[data-es-theme-switcher]:not([data-es-theme-target])').count(),1,slug);assert.equal(await nav.locator('#doc-theme-menu [data-es-theme-control]').count(),4,slug);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),slug);
   }}finally{await p.close();}
 });
@@ -23,5 +24,16 @@ test('common mobile header opens and navigation links reach catalogue and syntax
  try{await p.goto(f.url.replace('index.html','controls.html'));const n=p.locator('#doc-shell-navbar'),toggle=n.locator('[data-es-navbar-toggle]');
   await toggle.click();await n.getByRole('link',{name:'Catalogue',exact:true}).click();assert.ok(p.url().endsWith('catalogue.html'));
   await p.locator('#doc-shell-navbar [data-es-navbar-toggle]').click();await p.locator('#doc-shell-navbar').getByRole('link',{name:'Syntaxe',exact:true}).click();assert.ok(p.url().endsWith('syntax.html'));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }finally{await p.close();}
+});
+
+test('theme icons in navbar support all four options and keyboard, including mobile',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780},colorScheme:'dark'});
+ try{await p.goto(f.url.replace('index.html','catalogue.html'));const theme=await openDemoTheme(p);
+  for(const [name,value] of [['Clair','light'],['Ender','ender'],['Système','auto'],['Sombre','dark']]){
+   const b=theme.getByRole('button',{name,exact:true});await b.click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),value);assert.equal(await b.getAttribute('aria-pressed'),'true');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await theme.getByRole('button',{name:'Clair'}).focus();await p.keyboard.press('Enter');assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await theme.locator('button[aria-pressed=true]').count(),1);assert.equal(await theme.locator('svg').count(),3);assert.equal(await theme.locator('img').count(),1);
+  await closeDemoTheme(p);await p.setViewportSize({width:1024,height:780});await p.goto(f.url.replace('index.html','navbar.html'));assert.ok((await p.locator('#main-navbar').boundingBox()).height<=54);await openDemoTheme(p);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });

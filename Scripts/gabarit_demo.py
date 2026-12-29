@@ -14,6 +14,17 @@ END="<!-- es-demo-shell:end -->"
 FSTART="<!-- es-demo-footer:start -->"
 FEND="<!-- es-demo-footer:end -->"
 CSS='<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>'
+def theme_menu():
+    icons={"light":"M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2", "dark":"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z", "auto":"M3 4h18v13H3zM12 17v4M7 21h10"}
+    controls=[]
+    for key,label in (("light","Clair"),("dark","Sombre"),("auto","Système"),("ender","Ender")):
+        icon='<img src="Assets/Ender-emblem.png" alt="" width="1254" height="1254">' if key=="ender" else '<svg class="es-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+icons[key]+'"/></svg>'
+        controls.append(f'<button type="button" class="es-button es-button--secondary es-demo-theme-button" data-es-theme-control="{key}" aria-label="{label}" title="{label}">{icon}</button>')
+    return '<li data-es-demo-theme><div data-es-theme-switcher role="group" aria-label="Thème de la page" id="doc-theme-menu">'+"".join(controls)+'</div></li>'
+def remove_global_theme(source):
+    # The existing page-level switches are simple divs containing only buttons.
+    # Retain any example explicitly targeting a local component.
+    return re.sub(r'<div\b(?=[^>]*\bdata-es-theme-switcher\b)(?![^>]*\bdata-es-theme-target\b)[^>]*>\s*(?:<button\b[^>]*>[^<]*</button>\s*)+</div>', '', source)
 def common_nav(page):
     links="\n".join(f'    <li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if page==href else '')+f'>{label}</a></li>' for href,label in LINKS)
     return f'''{START}
@@ -25,7 +36,7 @@ def common_nav(page):
       <ul class="es-navbar__links">
 {links}
       </ul>
-      <ul class="es-navbar__actions"><li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
+      <ul class="es-navbar__actions">{theme_menu()}<li><a class="es-navbar__link" href="catalogue.html#catalogue-sections">Tous les composants</a></li></ul>
     </div>
   </div>
 </nav>
@@ -50,7 +61,7 @@ def strip_markers(source):
         source=re.sub(re.escape(a)+r".*?"+re.escape(b)+r"\n?","",source,flags=re.S)
     return source
 def apply_shell(source,page):
-    source=base_styles(strip_markers(source))
+    source=base_styles(remove_global_theme(strip_markers(source)))
     body=re.search(r"<body(?:\s[^>]*)?>",source)
     if body is None:raise ValueError("No body: "+page)
     at=body.end()
@@ -60,9 +71,18 @@ def apply_shell(source,page):
     source=source[:at]+"\n"+common_nav(page)+"\n"+source[at:].lstrip("\r\n")
     return source.replace("</body>",footer()+"\n</body>",1)
 def special_nav(source,edge=False):
-    source=base_styles(strip_markers(source))
+    source=base_styles(remove_global_theme(strip_markers(source)))
+    source=re.sub(r'<li data-es-demo-theme>.*?</li>','',source,flags=re.S)
+    if edge:
+        source=source.replace('<!-- es-demo-theme-actions -->','')
+        source=re.sub(r'<ul class="es-navbar__actions" data-es-demo-theme-actions>.*?</ul>','',source,flags=re.S)
+        at=source.index('</ul>',source.index('id="edge-top-panel"'))+len('</ul>')
+        source=source[:at]+'<ul class="es-navbar__actions" data-es-demo-theme-actions>'+theme_menu()+'</ul>'+source[at:]
+    else:
+        source=source.replace('<ul class="es-navbar__actions">','<ul class="es-navbar__actions">'+theme_menu(),1)
     # Preserve the actual interactive navbar(s) that these dedicated pages demonstrate.
-    source=source.replace('class="es-navbar es-navbar--fixed" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
+    source=source.replace('class="es-navbar es-navbar--fixed" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-navbar--expand-xl es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
+    source=source.replace('class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"','class="es-navbar es-navbar--fixed es-navbar--expand-xl es-demo-navbar" data-es-navbar data-es-navbar-spacer="navbar-offset"')
     source=source.replace('id="edge-top-nav"', 'id="edge-top-nav"')  # no second fixed header
     if 'data-es-demo-link="catalogue"' not in source:
         anchor='<li data-es-demo-link="catalogue"><a class="es-navbar__link" href="catalogue.html">Catalogue</a></li><li data-es-demo-link="syntax"><a class="es-navbar__link" href="syntax.html">Syntaxe</a></li>'

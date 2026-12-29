@@ -1,6 +1,6 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {fixture} from './browser-fixture.mjs';
+import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
@@ -32,7 +32,7 @@ test('nineteen examples have exact selectable HTML, unique panels, accessible to
 test('global and scoped themes remain independent and navbars work on narrow screens',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:780}});
  try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
-  await p.getByRole('group',{name:'Thème de la page'}).getByRole('button',{name:'Clair'}).click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await p.locator('#theme-ender-example').getAttribute('data-es-theme'),'ender');
+  await openDemoTheme(p);await p.getByRole('group',{name:'Thème de la page'}).getByRole('button',{name:'Clair'}).click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');assert.equal(await p.locator('#theme-ender-example').getAttribute('data-es-theme'),'ender');await closeDemoTheme(p);
   await p.getByRole('group',{name:'Thème local'}).getByRole('button',{name:'Sombre'}).click();assert.equal(await p.locator('#theme-ender-example').getAttribute('data-es-theme'),'dark');assert.equal(await p.locator('html').getAttribute('data-es-theme'),'light');
   for(const slug of ['center-brand','glass','double-level','gold','ender']){
    const n=p.locator('#'+slug+' nav').first(),toggle=n.locator('[data-es-navbar-toggle]');

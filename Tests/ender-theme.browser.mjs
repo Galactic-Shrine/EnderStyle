@@ -1,12 +1,12 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {fixture} from './browser-fixture.mjs';
+import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
 test('Ender theme uses distinct violet/silver tokens and accessible contrast',async()=>{
  const p=await f.browser.newPage();
- try{await p.goto(f.url.replace('index.html','navbar.html'));await p.getByRole('button',{name:'Ender',exact:true}).click();
+ try{await p.goto(f.url.replace('index.html','navbar.html'));await openDemoTheme(p);await p.getByRole('button',{name:'Ender',exact:true}).click();
   assert.equal(await p.locator('html').getAttribute('data-es-theme'),'ender');
   const metrics=await p.evaluate(()=>{
    const c=getComputedStyle(document.documentElement);

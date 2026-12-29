@@ -3,10 +3,6 @@
 <header class="es-mb-6">
   <h1 class="es-mb-2">{{ title }}</h1>
   <p class="es-text-lead es-text-muted">{{ introduction }}</p>
-  <div role="group" aria-label="Apparence" data-es-theme-switcher class="es-flex es-gap-2">
-    <button class="es-button" type="button" data-es-theme-control="dark">Sombre</button>
-    <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button>
-  </div>
 </header>
 <section class="es-grid" aria-label="Modules générés par Odyssey">
   {% for module in modules %}

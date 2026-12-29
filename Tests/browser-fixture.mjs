@@ -29,3 +29,16 @@ export async function fixture(rootOverride = process.env.ENDERSTYLE_RECIPE_ROOT 
       close: async () => { try { await browser.close(); } finally { await new Promise(ok => server.close(ok)); } } };
   } catch (error) { await new Promise(ok => server.close(ok)); throw error; }
 }
+// Page-level theme controls live in the shared navbar, separate from scoped examples.
+export async function openDemoTheme(page) {
+  const menu=page.locator('#doc-theme-menu');
+  const nav=page.locator('nav').filter({has:menu});
+  const toggle=nav.locator('[data-es-navbar-toggle]');
+  if(await toggle.isVisible() && await toggle.getAttribute('aria-expanded')==='false') await toggle.click();
+  return menu;
+}
+export async function closeDemoTheme(page) {
+  const menu=page.locator('#doc-theme-menu');
+  const nav=page.locator('nav').filter({has:menu}),toggle=nav.locator('[data-es-navbar-toggle]');
+  if(await toggle.isVisible() && await toggle.getAttribute('aria-expanded')==='true') await toggle.click();
+}

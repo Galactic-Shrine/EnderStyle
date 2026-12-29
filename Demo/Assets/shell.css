@@ -24,3 +24,12 @@ html[data-es-theme="light"] body.es-demo-page {background:linear-gradient(125deg
 /* Demo-only: keep anchors and focused controls clear of the common fixed header. */
 html:has(body.es-demo-page){scroll-padding-block-start:4rem}
 html:has(body.es-demo-page #edge-bottom-nav){scroll-padding-block-end:4rem}
+
+/* Compact icon-only theme controls. Names and pressed states remain accessible. */
+#doc-theme-menu{display:flex;align-items:center;gap:.2rem;flex-wrap:nowrap}
+#doc-theme-menu .es-demo-theme-button{display:grid;place-items:center;min-inline-size:0;inline-size:2rem;block-size:2rem;min-block-size:0;padding:0;border-color:transparent;background:transparent;color:inherit}
+#doc-theme-menu .es-demo-theme-button:hover{background:var(--Es-Theme-Surface)}
+#doc-theme-menu .es-demo-theme-button[aria-pressed=true]{background:var(--Es-Theme-Accent);color:var(--Es-Theme-On-Accent);border-color:var(--Es-Theme-Accent)}
+#doc-theme-menu .es-demo-theme-button img,#doc-theme-menu .es-demo-theme-button svg{inline-size:1.15rem;block-size:1.15rem;object-fit:contain;display:block}
+#doc-theme-menu button:focus-visible{outline-offset:1px}
+@media (max-width:61.99rem){#doc-theme-menu .es-demo-theme-button{inline-size:2.75rem;block-size:2.75rem}}

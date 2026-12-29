@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { fixture } from './browser-fixture.mjs';
+import { fixture,openDemoTheme,closeDemoTheme } from './browser-fixture.mjs';
 
 let f;
 before(async () => { f = await fixture(); });
@@ -29,7 +29,7 @@ test('theme buttons update computed color scheme and native keyboard focus', asy
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Action');
     assert.ok(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
     await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Secondaire');
-    await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Sombre');
+    const theme=await openDemoTheme(page);await theme.getByRole('button',{name:'Clair'}).focus();await page.keyboard.press('Enter');assert.equal(await page.locator('html').getAttribute('data-es-theme'),'light');
     await page.getByRole('button', { name: 'Clair' }).click();
     assert.equal(await page.getByRole('button', { name: 'Clair' }).getAttribute('aria-pressed'), 'true');
     assert.equal(await page.getByRole('button', { name: 'Sombre' }).getAttribute('aria-pressed'), 'false');

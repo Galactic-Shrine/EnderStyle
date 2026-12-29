@@ -1,6 +1,6 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {fixture} from './browser-fixture.mjs';
+import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
@@ -21,7 +21,7 @@ test('theme changes syntax palette while local theme retains its own palette',as
  const p=await f.browser.newPage();
  try{await p.goto(f.url.replace('index.html','syntax.html'));const normal=p.locator('#html-code .es-syntax-tag').first(),local=p.locator('#syntax-local .es-syntax-tag').first();
  const a=await normal.evaluate(e=>getComputedStyle(e).color),b=await local.evaluate(e=>getComputedStyle(e).color);assert.equal(a,b);
- await p.getByRole('button',{name:'Clair',exact:true}).click();
+ await openDemoTheme(p);await p.getByRole('button',{name:'Clair',exact:true}).click();await closeDemoTheme(p);
  assert.notEqual(await normal.evaluate(e=>getComputedStyle(e).color),a);assert.equal(await local.evaluate(e=>getComputedStyle(e).color),b);
  }finally{await p.close();}
 });
