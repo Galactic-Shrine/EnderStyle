@@ -9,7 +9,6 @@
 @use "Configuration/Variables" as vars;
 
 // Layout & components
-@use "Font-Face";
 @use "root";
 @use "Flags";
 @use "Body";
@@ -45,7 +44,7 @@
 @include banner.Banner("Dev Test", "1.0.0-alpha", 2026);
 
 .GsMember {
-  font-family: 'Shrine Sans', sans-serif;
+  font-family: var(--#{vars.$prefix}Font-Family);
 }
 
 .active {

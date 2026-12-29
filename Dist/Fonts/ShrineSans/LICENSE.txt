@@ -1,0 +1,6 @@
+Shrine Sans — Licence d’utilisation / Use-only license
+Copyright © Galactic-Shrine — Projet Sanctuary SE. Tous droits réservés / All rights reserved.
+
+FR : L’utilisation des polices Shrine Sans fournies officiellement avec EnderStyle est autorisée, y compris leur intégration et leur chargement pour afficher les textes d’un site ou d’une application. La modification et la redistribution des fichiers de police sont interdites. Leur chargement par un navigateur pour le seul affichage du contenu d’un site ne constitue pas une autorisation de republier ou de distribuer les fichiers de police comme ressources autonomes ou dans un autre paquet. La licence MIT d’EnderStyle ne s’applique pas aux fichiers Shrine Sans.
+
+EN: Use of Shrine Sans fonts officially supplied with EnderStyle is permitted, including embedding and loading them to display text on a website or in an application. Modification and redistribution of the font files are prohibited. Loading the fonts in a browser solely to display website content does not grant permission to republish or distribute the font files as standalone resources or in another package. EnderStyle’s MIT license does not apply to Shrine Sans font files.

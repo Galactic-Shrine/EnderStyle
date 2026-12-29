@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = resolve(root, 'Dist/Css');
 await mkdir(output, { recursive: true });
 
-for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
+for (const name of ['EnderStyle', 'EnderStyle-Construction', 'EnderStyle-ShrineSans']) {
   for (const [style, suffix] of [['expanded', ''], ['compressed', '.min']]) {
     const target = resolve(output, name + suffix + '.css');
     const result = compile(resolve(root, 'Src', 'Scss', name + '.scss'), {

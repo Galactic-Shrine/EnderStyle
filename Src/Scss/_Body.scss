@@ -3,6 +3,12 @@
 // This software is released under the MIT License.
 // https://opensource.org/licenses/MIT
 
+@use "Configuration/Variables" as vars;
+
+:root {
+  --#{vars.$prefix}Font-Family: #{vars.$font-family};
+}
+
 body {
-  font-family: 'Shrine Sans', sans-serif;
+  font-family: var(--#{vars.$prefix}Font-Family);
 }

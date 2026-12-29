@@ -141,62 +141,6 @@
     grid-column: span 12;
   }
 }
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-LightItalic.woff2") format("woff2");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-SemiBoldItalic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Shrine Sans";
-  src: url("../Fonts/ShrineSans/ShrineSans-BoldItalic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
 :root {
   --Es-Color-Blue: #0d6efd;
   --Es-Color-Indigo: #6610f2;
@@ -2243,8 +2187,12 @@
   background-image: url(../Images/Flags/1x1/xk.svg);
 }
 
+:root {
+  --Es-Font-Family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
 body {
-  font-family: "Shrine Sans", sans-serif;
+  font-family: var(--Es-Font-Family);
 }
 
 :root, [data-es-theme=light], [data-es-theme=auto] {
@@ -6500,7 +6448,7 @@ html[data-es-drawer-lock] {
  * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
  */
 .GsMember {
-  font-family: "Shrine Sans", sans-serif;
+  font-family: var(--Es-Font-Family);
 }
 
 .active {
