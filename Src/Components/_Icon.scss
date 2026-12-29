@@ -1,0 +1,6 @@
+@use "../Configuration/Variables" as vars;
+.es-icon { display:inline-block; flex:none; inline-size:var(--es-icon-size,1em); block-size:var(--es-icon-size,1em); vertical-align:-.125em; color:inherit; }
+.es-icon--sm { --es-icon-size:.875em; }
+.es-icon--lg { --es-icon-size:1.5em; }
+.es-icon--xl { --es-icon-size:2em; }
+.es-button--icon { padding:.55rem; min-inline-size:2.75rem; }
