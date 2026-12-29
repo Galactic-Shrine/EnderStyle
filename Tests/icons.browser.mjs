@@ -1,5 +1,7 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const categories=JSON.parse(await readFile(new URL('../Src/Icons/categories.json',import.meta.url),'utf8'));
 import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
@@ -38,7 +40,22 @@ test('magnifying glass solid has continuous circular ring, transparent center an
   const px=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
   return {top:px(100,30),left:px(30,100),right:px(170,100),bottom:px(100,170),center:px(100,100),handle:px(190,190),outside:px(1,1)};
  });assert.deepEqual(measured,{top:255,left:255,right:255,bottom:255,center:0,handle:255,outside:0});
- assert.equal(await p.locator('[data-icon-category]').count(),6);
- await p.locator('#icon-query').fill('fichiers');assert.equal(await p.locator('[data-icon-category]:visible').count(),1);assert.equal(await p.locator('[data-icon-name]:visible').count(),4);
+ assert.equal(await p.locator('[data-icon-category]').count(),categories.length);
+ await p.locator('#icon-query').fill('fichiers');assert.equal(await p.locator('[data-icon-category]:visible').count(),1);assert.equal(await p.locator('[data-icon-name]:visible').count(),categories.find(x=>x.id==='files').icons.length);
+ }finally{await p.close();}
+});
+
+test('all icon pairs render distinct, nonempty alpha silhouettes at 16 and 24 pixels',async()=>{
+ const p=await f.browser.newPage();
+ try{await p.goto(f.url.replace('index.html','icons.html'));const names=categories.flatMap(c=>c.icons);
+  const results=await p.evaluate(async(names)=>{
+   const canvas=document.createElement('canvas'),result=[];
+   for(const name of names){const pair=[];
+    for(const suffix of ['','-solid']){const img=new Image();img.src='../Dist/Images/Icons/'+name+suffix+'.svg';await img.decode();const metrics=[];
+     for(const size of [16,24]){canvas.width=canvas.height=size;const c=canvas.getContext('2d');c.drawImage(img,0,0,size,size);const alpha=Array.from(c.getImageData(0,0,size,size).data).filter((_,i)=>i%4===3);metrics.push({ink:alpha.filter(a=>a>30).length,clear:alpha.filter(a=>a===0).length,shape:alpha.join(',')});}pair.push(metrics);
+    }result.push({name,valid:pair.every(m=>m.every(x=>x.ink>=3&&x.clear>=3)),distinct:pair[0][1].shape!==pair[1][1].shape});
+   }return result;
+  },names);assert.equal(results.length,names.length);assert.deepEqual(results.filter(x=>!x.valid||!x.distinct),[]);
+  assert.equal(await p.locator('[data-icon-name]').count(),names.length);assert.equal(await p.locator('[data-icon-name] svg').count(),names.length*2);
  }finally{await p.close();}
 });

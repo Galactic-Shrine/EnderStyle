@@ -12,7 +12,15 @@
       "chevron-up",
       "chevron-down",
       "external",
-      "link"
+      "link",
+      "arrow-up",
+      "arrow-down",
+      "chevrons-left",
+      "chevrons-right",
+      "grid",
+      "list",
+      "more-horizontal",
+      "more-vertical"
     ]
   },
   {
@@ -26,7 +34,13 @@
       "search",
       "edit",
       "trash",
-      "refresh"
+      "refresh",
+      "filter",
+      "copy",
+      "clipboard",
+      "bookmark",
+      "star",
+      "heart"
     ]
   },
   {
@@ -36,7 +50,10 @@
       "file",
       "folder",
       "upload",
-      "download"
+      "download",
+      "printer",
+      "archive",
+      "save"
     ]
   },
   {
@@ -46,7 +63,10 @@
       "user",
       "lock",
       "eye",
-      "settings"
+      "settings",
+      "shield",
+      "unlock",
+      "key"
     ]
   },
   {
@@ -56,7 +76,9 @@
       "info",
       "warning",
       "error",
-      "bell"
+      "bell",
+      "check-circle",
+      "help-circle"
     ]
   },
   {
@@ -65,7 +87,44 @@
     "icons": [
       "calendar",
       "sun",
-      "moon"
+      "moon",
+      "clock",
+      "monitor"
+    ]
+  },
+  {
+    "id": "communication",
+    "label": "Communication",
+    "icons": [
+      "mail",
+      "chat",
+      "phone",
+      "send"
+    ]
+  },
+  {
+    "id": "media",
+    "label": "Multimédia",
+    "icons": [
+      "play",
+      "pause",
+      "stop",
+      "record",
+      "camera",
+      "image",
+      "video",
+      "microphone",
+      "volume",
+      "mute"
+    ]
+  },
+  {
+    "id": "places",
+    "label": "Cartes et lieux",
+    "icons": [
+      "location",
+      "compass",
+      "flag"
     ]
   }
 ]
