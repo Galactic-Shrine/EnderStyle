@@ -12,7 +12,7 @@
   &[open] > summary::after { transform:rotate(225deg); }
 }
 .es-dropdown__panel {
-  box-sizing:border-box; inline-size:max-content; min-inline-size:min(12rem,100%); max-inline-size:min(24rem,calc(100vw - 1rem));
+  box-sizing:border-box; inline-size:max-content; min-inline-size:min(12rem,100%,var(--es-dropdown-width,100%)); max-inline-size:min(24rem,calc(100vw - 1rem),var(--es-dropdown-width,100vw));
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
   border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.65rem; padding:.35rem; margin-block-start:.3rem;
   box-shadow:0 .6rem 1.6rem #0003; overflow:auto;
@@ -23,7 +23,7 @@
 }
 .es-dropdown--end[data-es-dropdown-ready] > .es-dropdown__panel { inset-inline-start:auto; inset-inline-end:0; }
 .es-dropdown[data-es-dropdown-placement="above"] > .es-dropdown__panel { inset-block-start:auto; inset-block-end:100%; margin-block-start:0; margin-block-end:.3rem; }
-.es-dropdown[data-es-dropdown-placement="right"] > .es-dropdown__panel { inset:0 auto auto 100%; margin:.0rem 0 0 .3rem; }
+.es-dropdown[data-es-dropdown-placement="right"] > .es-dropdown__panel { inset:0 auto auto 100%; margin:0 0 0 .3rem; }
 .es-dropdown[data-es-dropdown-placement="left"] > .es-dropdown__panel { inset:0 100% auto auto; margin:0 .3rem 0 0; }
 .es-dropdown__list { list-style:none; padding:0; margin:0; }
 .es-dropdown__item {

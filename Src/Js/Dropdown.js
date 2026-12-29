@@ -13,7 +13,7 @@
     function place() {
       if (!root.open) return;
       root.style.removeProperty('--es-dropdown-shift');
-      root.style.removeProperty('--es-dropdown-shift-y');
+      root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-width');
       root.style.removeProperty('--es-dropdown-max');
       root.removeAttribute('data-es-dropdown-placement');
       if (getComputedStyle(panel).position !== 'absolute') return;
@@ -27,13 +27,15 @@
       const order = [preferred,opposite[preferred], ...['below','above','right','left'].filter(p=>p!==preferred&&p!==opposite[preferred])];
       const vertical = p => p === 'below' || p === 'above';
       // First fit in design-supplied direction; then its opposite; then perpendicular sides.
-      let direction = order.find(p => vertical(p) ? spaces[p]>=height : spaces[p]>=width && innerHeight-16>=height);
+      const fixed = root.dataset.esDropdownMode === 'fixed';
+      let direction = fixed ? preferred : order.find(p => vertical(p) ? spaces[p]>=height : spaces[p]>=width && innerHeight-16>=height);
       // A long menu still needs a scrollable panel when no full fit exists.
       if (!direction) direction = spaces.below>=spaces.above ? 'below':'above';
       root.dataset.esDropdownPlacement = direction;
       root.style.setProperty('--es-dropdown-max', Math.max(24, Math.min(vertical(direction)?spaces[direction]:innerHeight-16,448))+'px');
+      if(fixed && !vertical(direction)) root.style.setProperty('--es-dropdown-width',Math.max(24,spaces[direction])+'px');
       const menu = panel.getBoundingClientRect();
-      const shift = Math.min(0, innerWidth-8-menu.right) + Math.max(0,8-menu.left);
+      const shift = fixed && !vertical(direction) ? 0 : Math.min(0, innerWidth-8-menu.right) + Math.max(0,8-menu.left);
       const shiftY = vertical(direction)?0:Math.min(0,innerHeight-8-menu.bottom)+Math.max(0,8-menu.top);
       root.style.setProperty('--es-dropdown-shift', shift+'px');
       root.style.setProperty('--es-dropdown-shift-y',shiftY+'px');
@@ -65,7 +67,7 @@
       document.removeEventListener('click',closeOutside);
       window.removeEventListener('resize',place);window.removeEventListener('scroll',place,true);
       root.removeAttribute('data-es-dropdown-ready');root.removeAttribute('data-es-dropdown-placement');
-      root.style.removeProperty('--es-dropdown-shift');root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-max');
+      root.style.removeProperty('--es-dropdown-shift');root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-width');root.style.removeProperty('--es-dropdown-max');
       initialized.delete(root);
     };
     initialized.set(root,dispose);sync();return dispose;

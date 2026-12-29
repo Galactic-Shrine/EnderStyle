@@ -298,7 +298,7 @@
     function place() {
       if (!root.open) return;
       root.style.removeProperty('--es-dropdown-shift');
-      root.style.removeProperty('--es-dropdown-shift-y');
+      root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-width');
       root.style.removeProperty('--es-dropdown-max');
       root.removeAttribute('data-es-dropdown-placement');
       if (getComputedStyle(panel).position !== 'absolute') return;
@@ -312,13 +312,15 @@
       const order = [preferred,opposite[preferred], ...['below','above','right','left'].filter(p=>p!==preferred&&p!==opposite[preferred])];
       const vertical = p => p === 'below' || p === 'above';
       // First fit in design-supplied direction; then its opposite; then perpendicular sides.
-      let direction = order.find(p => vertical(p) ? spaces[p]>=height : spaces[p]>=width && innerHeight-16>=height);
+      const fixed = root.dataset.esDropdownMode === 'fixed';
+      let direction = fixed ? preferred : order.find(p => vertical(p) ? spaces[p]>=height : spaces[p]>=width && innerHeight-16>=height);
       // A long menu still needs a scrollable panel when no full fit exists.
       if (!direction) direction = spaces.below>=spaces.above ? 'below':'above';
       root.dataset.esDropdownPlacement = direction;
       root.style.setProperty('--es-dropdown-max', Math.max(24, Math.min(vertical(direction)?spaces[direction]:innerHeight-16,448))+'px');
+      if(fixed && !vertical(direction)) root.style.setProperty('--es-dropdown-width',Math.max(24,spaces[direction])+'px');
       const menu = panel.getBoundingClientRect();
-      const shift = Math.min(0, innerWidth-8-menu.right) + Math.max(0,8-menu.left);
+      const shift = fixed && !vertical(direction) ? 0 : Math.min(0, innerWidth-8-menu.right) + Math.max(0,8-menu.left);
       const shiftY = vertical(direction)?0:Math.min(0,innerHeight-8-menu.bottom)+Math.max(0,8-menu.top);
       root.style.setProperty('--es-dropdown-shift', shift+'px');
       root.style.setProperty('--es-dropdown-shift-y',shiftY+'px');
@@ -350,13 +352,63 @@
       document.removeEventListener('click',closeOutside);
       window.removeEventListener('resize',place);window.removeEventListener('scroll',place,true);
       root.removeAttribute('data-es-dropdown-ready');root.removeAttribute('data-es-dropdown-placement');
-      root.style.removeProperty('--es-dropdown-shift');root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-max');
+      root.style.removeProperty('--es-dropdown-shift');root.style.removeProperty('--es-dropdown-shift-y');root.style.removeProperty('--es-dropdown-width');root.style.removeProperty('--es-dropdown-max');
       initialized.delete(root);
     };
     initialized.set(root,dispose);sync();return dispose;
   }
   ns.dropdown = Object.freeze({init});
   const boot=()=>document.querySelectorAll('details[data-es-dropdown]').forEach(init);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+
+;
+/*! EnderStyle — Galactic-Shrine — MIT License */
+(() => {
+  'use strict';
+  const ns=globalThis.EnderStyle ??= {};
+  if(ns.navbar)return;
+  const initialized=new WeakMap();
+  function init(nav) {
+    if(!(nav instanceof Element))throw new TypeError('Expected navbar element.');
+    if(initialized.has(nav))return initialized.get(nav);
+    const toggle=nav.querySelector('button[data-es-navbar-toggle]');
+    const panel=toggle?.getAttribute('aria-controls') ? document.getElementById(toggle.getAttribute('aria-controls')):null;
+    if(!toggle||!panel||!nav.contains(panel))return()=>{};
+    const breakpoint=nav.classList.contains('es-navbar--expand-md')?'47.999rem':nav.classList.contains('es-navbar--expand-xl')?'74.999rem':'61.999rem';
+    const mobile=matchMedia('(max-width:'+breakpoint+')');
+    let open=false;
+    const spacerId=nav.getAttribute('data-es-navbar-spacer');
+    const spacer=spacerId?document.getElementById(spacerId):null;
+    const fixed=nav.classList.contains('es-navbar--fixed')&&spacer?.classList.contains('es-navbar__spacer')&&!nav.contains(spacer);
+    function size(){if(fixed)spacer.style.setProperty('--es-navbar-offset',nav.getBoundingClientRect().height+'px');}
+    function apply(){
+      const inside=panel.contains(document.activeElement), onToggle=document.activeElement===toggle;
+      toggle.hidden=!mobile.matches;panel.hidden=mobile.matches&&!open;toggle.setAttribute('aria-expanded',String(!panel.hidden));
+      if(panel.hidden){
+        panel.querySelectorAll('details[data-es-dropdown][open]').forEach(x=>x.open=false);
+        if(inside)toggle.focus();
+      }
+      if(toggle.hidden&&onToggle)panel.querySelector('a[href],summary,button:not(:disabled),input:not(:disabled)')?.focus();
+      size();
+    }
+    function click(){if(mobile.matches){open=!open;apply();}}
+    function key(e){if(e.key==='Escape'&&mobile.matches&&open){e.preventDefault();open=false;apply();toggle.focus();}}
+    function outside(e){if(mobile.matches&&open&&!nav.contains(e.target)){open=false;apply();}}
+    function resize(){open=false;apply();}
+    nav.setAttribute('data-es-navbar-ready','');
+    if(fixed)nav.setAttribute('data-es-navbar-fixed','');
+    const observer=fixed&&typeof ResizeObserver==='function'?new ResizeObserver(size):null;
+    observer?.observe(nav);toggle.addEventListener('click',click);nav.addEventListener('keydown',key);document.addEventListener('click',outside);mobile.addEventListener('change',resize);window.addEventListener('resize',size);
+    const dispose=()=>{
+      observer?.disconnect();toggle.removeEventListener('click',click);nav.removeEventListener('keydown',key);document.removeEventListener('click',outside);mobile.removeEventListener('change',resize);window.removeEventListener('resize',size);
+      nav.removeAttribute('data-es-navbar-ready');nav.removeAttribute('data-es-navbar-fixed');if(fixed)spacer.style.removeProperty('--es-navbar-offset');
+      toggle.hidden=true;panel.hidden=false;toggle.setAttribute('aria-expanded','true');initialized.delete(nav);
+    };
+    initialized.set(nav,dispose);apply();return dispose;
+  }
+  ns.navbar=Object.freeze({init});
+  const boot=()=>document.querySelectorAll('[data-es-navbar]').forEach(init);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 

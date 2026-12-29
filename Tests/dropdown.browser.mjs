@@ -54,3 +54,7 @@ test('four explicit directions and default below; side placement when vertical f
   await trigger.click();await p.waitForFunction(()=>document.querySelector('#start').dataset.esDropdownPlacement==='right');
  }finally{await p.close();}
 });
+test('fixed right direction does not flip when room is insufficient',async()=>{
+ const p=await f.browser.newPage({viewport:{width:500,height:600}});
+ try{await p.goto(f.url.replace('index.html','dropdown.html'));const root=p.locator('#start');await root.evaluate(e=>{e.style.position='fixed';e.style.right='40px';e.style.width='110px';e.style.top='130px';e.dataset.esDropdownDirection='right';e.dataset.esDropdownMode='fixed';});await root.locator('summary').click();await p.waitForFunction(()=>document.querySelector('#start').dataset.esDropdownPlacement==='right');const a=await root.locator('summary').boundingBox(),b=await root.locator('.es-dropdown__panel').boundingBox();assert.ok(b.x>=a.x+a.width-1);}finally{await p.close();}
+});
