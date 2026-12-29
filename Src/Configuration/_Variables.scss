@@ -3,8 +3,7 @@ $prefix:                    Es- !default;
 $spolier-blur:              3px;
 
 // Flags variables
-$flag-path:                 "../Images/Flags" !default;
+$flag-path:                 "/Images/Flags" !default;
 $flag-rectangle-path:            "/4x3" !default;
 $flag-square-path:          "/1x1" !default;
 $flag-use-square:           true !default;
-$flag-included-countries:   null !default;

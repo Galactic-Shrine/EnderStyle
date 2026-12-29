@@ -1,0 +1,20 @@
+// Famille de polices créée par Galactic-Shrine.
+// Font family created by Galactic-Shrine.
+@each $style, $weight, $slant in (
+    ("Light", 300, normal),
+    ("LightItalic", 300, italic),
+    ("Regular", 400, normal),
+    ("Italic", 400, italic),
+    ("SemiBold", 600, normal),
+    ("SemiBoldItalic", 600, italic),
+    ("Bold", 700, normal),
+    ("BoldItalic", 700, italic)
+) {
+    @font-face {
+        font-family: "Shrine Sans";
+        src: url("../../Fonts/ShrineSans/ShrineSans-#{$style}.woff2") format("woff2");
+        font-weight: $weight;
+        font-style: $slant;
+        font-display: swap;
+    }
+}

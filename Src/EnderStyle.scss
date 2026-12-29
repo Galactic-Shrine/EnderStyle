@@ -1,47 +1,47 @@
 @charset "UTF-8";
+@import "Mixins/Banner";
+@include Banner("Dev Test", "1.0.0-alpha");
 
-/*
- * EnderStyle v1.0.0-alpha Dev
- * https://Galactic-Shrine.com/Project/EnderStyle
- * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
- * Licensed (https://github.com/Galactic-Shrine/EnderStyle/blob/main/LICENSE)
- * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
- */
+@import "Configuration/Colors";
+@import "Configuration/Colors-Map";
+@import "Configuration/Variables";
 
-@use "Configuration/Colors";
-@use "Configuration/Colors-Map";
-@use "Configuration/Variables" as vars;
-@use "root";
-//@use "Mixins/Flags";
-@use "Flags";
+// Layout & components
+@import "Font-Face";
+@import "root";
+@import "Mixins/Flags";
 
+.GsMember {
+  font-family: 'Shrine Sans', sans-serif;
+}
 
 .active {
-  color: var(--#{vars.$prefix}Color-White);
+    color: var(--#{$prefix}Color-White);
 }
-
+  
 spolier {
-  filter: blur(#{vars.$spolier-blur});
-  position: absolute;
-  width: 100%;
-  -webkit-filter: blur(#{vars.$spolier-blur});
+    filter: blur(#{$spolier-blur});
+    position: absolute;
+    width: 100%;
+    -webkit-filter: blur(#{$spolier-blur});
 }
-
-spolier:hover {
-  filter: blur(0px);
-  position: absolute;
-  width: 100%;
+spolier:hover  {
+    filter: blur(0px);
+    position: absolute;
+    width: 100%;
 }
 
 .spolier {
-  filter: blur(#{vars.$spolier-blur});
-  position: absolute;
-  width: 100%;
-  -webkit-filter: blur(#{vars.$spolier-blur});
+    filter: blur(#{$spolier-blur});
+    position: absolute;
+    width: 100%;
+    -webkit-filter: blur(#{$spolier-blur});
+}
+.spolier:hover  {
+    filter: blur(0px);
+    position: absolute;
+    width: 100%;
 }
 
-.spolier:hover {
-  filter: blur(0px);
-  position: absolute;
-  width: 100%;
-}
+@import "Body";
+@import "Flags";
