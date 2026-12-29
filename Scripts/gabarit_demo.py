@@ -10,7 +10,7 @@ from standalone_demo import standalone, PAGES as STANDALONE_PAGES
 from documentation_layout import apply_layout, strip_layout, before_main, after_main, STYLE, SCRIPT
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=ROOT/"Demo"
-NORMAL=("grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html","brands.html","spoilers.html")
+NORMAL=("installation.html","grid.html","components.html","controls.html","dropdown.html","flags.html","icons.html","interactions.html","navbar-variantes.html","navigation.html","sidebar.html","syntax.html","utilities.html","catalogue.html","construction.html","positionnement.html","examples.html","brands.html","spoilers.html")
 LINKS=[("catalogue.html","Catalogue"),("navbar-variantes.html","Navbars"),("components.html","Composants"),("syntax.html","Syntaxe"),("icons.html","Icônes")]
 START="<!-- es-demo-shell:start -->"
 END="<!-- es-demo-shell:end -->"

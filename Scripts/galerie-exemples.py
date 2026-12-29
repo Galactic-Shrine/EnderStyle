@@ -7,7 +7,7 @@ GROUPS=[('Navigation',[
  ('Navbar fixe','Une barre de navigation complète, avec marque, recherche et menus.','navbar.html','navbar-variantes.html','navbar.png'),
  ('Positionnement Navbar Top','Barre flottante fixée en haut avec coins inférieurs arrondis.','navbar-top.html','positionnement.html','navbar-top.png'),
  ('Positionnement Navbar Bottom','Barre flottante fixée en bas avec coins supérieurs arrondis.','navbar-bottom.html','positionnement.html','navbar-bottom.png')]),('Pages complètes',[
- ('Construction','Exemple autonome du thème de construction historique.','construction-exemple.html','construction.html','construction.png')])]
+ ('Construction','Exemple autonome du thème de construction historique.','construction-exemple.html','construction.html','construction.png')]),('Intégration',[('Import map native (HTTP)','Chargement de deux modules JavaScript natifs sans bundle. À ouvrir via HTTP.','importmap-exemple.html','installation.html','importmap.png')])]
 def generate():
  sections=[]
  for category,examples in GROUPS:

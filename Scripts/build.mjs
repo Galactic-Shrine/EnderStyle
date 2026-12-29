@@ -26,7 +26,20 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction']) {
 }
 const jsOutput = resolve(root, 'Dist/Js');
 await mkdir(jsOutput, { recursive: true });
-const modules = await Promise.all(['Theme.js', 'Navigation.js', 'Dialog.js', 'Tabs.js', 'Status.js', 'Dropdown.js', 'Navbar.js', 'Drawer.js', 'Range.js', 'Syntax.js', 'Table.js', 'Spoiler.js'].map(file => readFile(resolve(root, 'Src/Js', file), 'utf8')));
+const moduleNames = ['Theme', 'Navigation', 'Dialog', 'Tabs', 'Status', 'Dropdown', 'Navbar', 'Drawer', 'Range', 'Syntax', 'Table', 'Spoiler'];
+const modules = await Promise.all(moduleNames.map(name => readFile(resolve(root, 'Src/Js', name + '.js'), 'utf8')));
+// Both formats use the same guarded browser implementations. ES modules expose
+// their public API, and can be loaded independently without the classic bundle.
+const moduleOutput = resolve(jsOutput, 'Modules');
+await mkdir(moduleOutput,{recursive:true});
+const methods = {Theme:['set','init'], Status:['announce','initDismiss','initShow','initAnnounce'], Syntax:['tokenize','highlight','register']};
+for (const [i,name] of moduleNames.entries()) {
+  const api = 'globalThis.EnderStyle.' + name.toLowerCase();
+  const exports = (methods[name] ?? ['init']).map(key => 'export const ' + key + ' = api.' + key + ';').join('\n');
+  await writeFile(resolve(moduleOutput,name+'.mjs'),modules[i]+'\n;\nconst api = '+api+';\nexport default api;\n'+exports+'\n');
+}
+await writeFile(resolve(moduleOutput,'EnderStyle.mjs'),moduleNames.map(name=>`export { default as ${name} } from './${name}.mjs';`).join('\n')+'\n');
+console.log('Built '+moduleNames.length+' independent ES modules and aggregate entrypoint');
 const bundle = modules.join('\n;\n') + '\n';
 await writeFile(resolve(jsOutput, 'EnderStyle.js'), bundle);
 const compact = await minify(bundle, { ecma: 2020, compress: true, mangle: true, format: { comments: /^!/ } });

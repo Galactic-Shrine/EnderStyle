@@ -4,7 +4,7 @@ from documentation_layout import strip_layout
 RETURN='<p class="es-demo-return"><a href="examples.html" class="es-button es-button--secondary" data-es-demo-return>← Retour à EnderStyle</a></p>'
 SCRIPT='<script defer src="Assets/standalone-demo.js" data-es-standalone-script></script>'
 STYLE='<link rel="stylesheet" href="Assets/standalone-demo.css" data-es-standalone-style>'
-PAGES=frozenset(('navbar.html','navbar-edges.html','navbar-top.html','navbar-bottom.html','construction-exemple.html'))
+PAGES=frozenset(('navbar.html','navbar-edges.html','navbar-top.html','navbar-bottom.html','construction-exemple.html','importmap-exemple.html'))
 
 def standalone(source,page):
     if page not in PAGES:raise ValueError(page)

@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr" data-es-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Import map native</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script type="importmap">
+{
+  "imports": {
+    "enderstyle": "../Dist/Js/Modules/EnderStyle.mjs",
+    "enderstyle/": "../Dist/Js/Modules/"
+  }
+}
+</script><script type="module">
+import Dropdown, { init } from 'enderstyle/Dropdown.mjs';
+import Theme, { set } from 'enderstyle/Theme.mjs';
+const ready = init === Dropdown.init && set === Theme.set;
+document.querySelector('#module-status').hidden = !ready;
+document.documentElement.dataset.importmapReady = String(ready);
+</script><link rel="stylesheet" href="Assets/standalone-demo.css" data-es-standalone-style>
+<script defer src="Assets/standalone-demo.js" data-es-standalone-script></script>
+</head><body class="es-surface"><main class="es-container es-p-4" id="demo">
+<p class="es-demo-return"><a href="examples.html" class="es-button es-button--secondary" data-es-demo-return>← Retour à EnderStyle</a></p>
+<header><p>ENDERSTYLE / EXEMPLE AUTONOME</p><h1>Import map native</h1><p>Deux modules JavaScript autonomes, aucun bundle ni dépendance externe.</p><p id="module-status" class="es-badge es-badge--success" hidden>Modules ES actifs</p></header><div class="es-grid es-mt-4"><article class="es-card es-span-md-6 es-p-4"><h2>Thème</h2><div data-es-theme-switcher role="group" aria-label="Thème de la démo"><button class="es-button" data-es-theme-control="light" type="button">Clair</button> <button class="es-button" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button" data-es-theme-control="ender" type="button">Ender</button></div></article><article class="es-card es-span-md-6 es-p-4"><h2>Menu déroulant</h2><details class="es-dropdown" data-es-dropdown id="module-dropdown"><summary class="es-button">Menu</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="#demo">Option fictive</a></div></details><p>Ouvrez le menu puis appuyez sur Échap.</p></article></div><p id="outside">Cette page doit être ouverte via un serveur HTTP pour exécuter les imports natifs.</p></main></body></html>
