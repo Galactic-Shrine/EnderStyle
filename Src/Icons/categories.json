@@ -178,5 +178,23 @@
       "lightning",
       "wind"
     ]
+  },
+  {
+    "id": "education",
+    "label": "Éducation et sciences",
+    "icons": [
+      "book-open",
+      "graduation-cap",
+      "flask",
+      "test-tube",
+      "ruler",
+      "globe",
+      "magnet",
+      "lightbulb",
+      "calculator",
+      "atom",
+      "school",
+      "telescope"
+    ]
   }
 ]
