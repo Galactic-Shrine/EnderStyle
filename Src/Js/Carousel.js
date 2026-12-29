@@ -17,7 +17,7 @@
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');let playing=auto&&!motion.matches,hovered=false,focusBlocked=false,inView=!('IntersectionObserver' in window),timer=null,disposed=false,observer=null;
   function select(requested){if(!Number.isInteger(requested))return false;const i=loop?(requested+slides.length)%slides.length:Math.max(0,Math.min(slides.length-1,requested));if(i<0||i>=slides.length)return false;index=i;slides.forEach((s,j)=>{s.hidden=j!==index;});prev.setAttribute('aria-disabled',String(!loop&&index===0));next.setAttribute('aria-disabled',String(!loop&&index===slides.length-1));indicators.forEach(b=>{if(Number(b.dataset.esCarouselGo)===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});if(status)status.textContent=slides[index].getAttribute('aria-label')??slides[index].dataset.esCarouselLabel??'';return true;}
   function sync(){if(!auto||disposed)return;if(timer!==null){clearTimeout(timer);timer=null;}if(!loop&&index===slides.length-1)playing=false;
-   root.setAttribute('data-es-carousel-playing',String(playing));toggle.textContent=playing?pauseLabel:playLabel;
+   root.setAttribute('data-es-carousel-playing',String(playing));const label=playing?pauseLabel:playLabel;if(toggle.textContent!==label)toggle.textContent=label;
    const rotate=playing&&!hovered&&!focusBlocked&&inView&&!document.hidden;
    root.setAttribute('data-es-carousel-rotating',String(rotate));if(status)status.setAttribute('aria-live',rotate?'off':'polite');
    if(rotate)timer=setTimeout(()=>{timer=null;if(!disposed){select(index+1);sync();}},interval);
