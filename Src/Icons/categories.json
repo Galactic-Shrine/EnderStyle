@@ -118,7 +118,27 @@
       "video",
       "microphone",
       "volume",
-      "mute"
+      "mute",
+      "headphones",
+      "headset",
+      "music-note",
+      "music-notes",
+      "film",
+      "microphone-off",
+      "video-off",
+      "speaker",
+      "radio",
+      "broadcast",
+      "cast",
+      "subtitles",
+      "equalizer",
+      "playlist",
+      "shuffle",
+      "repeat",
+      "fast-forward",
+      "rewind",
+      "skip-next",
+      "skip-previous"
     ]
   },
   {
