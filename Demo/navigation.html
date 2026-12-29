@@ -1,14 +1,9 @@
 <!doctype html>
-<html lang="fr" data-es-theme="dark">
-<head><script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>
-
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EnderStyle — Navigation et tableaux</title>
-  <link rel="stylesheet" href="../Dist/Css/EnderStyle.css"><script defer src="../Dist/Js/EnderStyle.js"></script>
-  <style>body{margin:0;min-height:100vh}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.5rem 0}.demo-muted{color:var(--Es-Theme-Muted)}.es-button[hidden]{display:none}</style>
-<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
+<html lang="fr" data-es-theme="dark"><head><script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Navigation et tableaux</title>
+<link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><link rel="stylesheet" href="Assets/catalogue.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script><script defer src="Assets/catalogue.js"></script><link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>
 </head>
-<body class="es-surface es-demo-page">
+<body class="es-surface es-doc es-demo-page">
 <!-- es-demo-shell:start -->
 <nav class="es-navbar es-navbar--fixed es-demo-navbar" data-es-navbar data-es-navbar-spacer="doc-shell-offset" id="doc-shell-navbar" aria-label="Navigation du catalogue">
   <div class="es-navbar__inner">
@@ -28,9 +23,13 @@
 </nav>
 <div class="es-navbar__spacer" id="doc-shell-offset" aria-hidden="true"></div>
 <!-- es-demo-shell:end -->
-<main class="es-container es-p-4">
-<header class="es-mb-5">
-  <nav class="es-nav" data-es-nav aria-label="Navigation principale">
+<main class="doc-shell">
+<nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">Navigation et tableaux</li></ol></nav>
+<header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Navigation et tableaux</h1><p>Navigations, tableaux et composants HTML natifs. Tous les exemples sont réutilisables.</p></div></header>
+<nav class="doc-index" aria-label="Exemples"><a href="#simple-navigation">01. Navigation simple</a><a href="#responsive-table">02. Tableau responsive</a><a href="#sortable-table">03. Tableau triable</a><a href="#table-density">04. Densité et bordures</a><a href="#empty-table">05. État vide</a><a href="#accordion">06. Accordéon natif</a><a href="#native-modal">07. Dialogue natif</a></nav>
+<section class="doc-card" id="simple-navigation">
+<header class="doc-meta"><div><h2>01 · Navigation simple</h2><p>Liens natifs, menu mobile accessible et sans JavaScript en repli.</p></div><span class="es-badge es-badge--info">Navigation</span></header>
+<div class="doc-preview" data-doc-preview="simple-navigation"><nav class="es-nav" data-es-nav aria-label="Navigation principale">
     <a class="es-nav__brand" href="./index.html">EnderStyle</a>
     <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="primary-nav" aria-expanded="true" type="button" hidden>Menu</button>
     <ul class="es-nav__links" id="primary-nav">
@@ -38,14 +37,20 @@
       <li><a href="./components.html">Formulaires</a></li>
       <li><a href="./navigation.html" aria-current="page">Navigation</a></li>
     </ul>
-  </nav>
-  <h1>Navigation et tableaux</h1><p class="demo-muted">Composants natifs et interactions progressives.</p>
-  
-</header>
-<section class="es-grid" aria-label="Composants">
-  <article class="es-card es-span-lg-8">
-    <header class="es-card__header"><h2 class="es-card__title">Tableau responsive</h2></header>
-    <div class="es-card__body"><div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau des composants, défilement horizontal">
+  </nav></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-simple-navigation" data-es-language="html">&lt;nav class=&quot;es-nav&quot; data-es-nav aria-label=&quot;Navigation principale&quot;&gt;
+    &lt;a class=&quot;es-nav__brand&quot; href=&quot;./index.html&quot;&gt;EnderStyle&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-nav__toggle&quot; data-es-nav-toggle aria-controls=&quot;primary-nav&quot; aria-expanded=&quot;true&quot; type=&quot;button&quot; hidden&gt;Menu&lt;/button&gt;
+    &lt;ul class=&quot;es-nav__links&quot; id=&quot;primary-nav&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;./index.html&quot;&gt;Grille et thèmes&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;./components.html&quot;&gt;Formulaires&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;./navigation.html&quot; aria-current=&quot;page&quot;&gt;Navigation&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-simple-navigation" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="responsive-table">
+<header class="doc-meta"><div><h2>02 · Tableau responsive</h2><p>Lignes alternées, défilement horizontal accessible et légende.</p></div><span class="es-badge es-badge--info">Tableaux</span></header>
+<div class="doc-preview" data-doc-preview="responsive-table"><div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau des composants, défilement horizontal">
       <table class="es-table es-table--striped es-table--nowrap">
         <caption>Modules fictifs et état local</caption>
         <thead><tr><th scope="col">Composant</th><th scope="col">Catégorie</th><th scope="col">Version</th><th scope="col">Statut</th></tr></thead>
@@ -56,23 +61,88 @@
         </tbody>
       </table>
     </div></div>
-  </article>
-  <article class="es-card es-span-lg-4">
-    <header class="es-card__header"><h2 class="es-card__title">Sections et dialogue</h2></header>
-    <div class="es-card__body">
-      <details class="es-disclosure" name="faq" open><summary>Fonctionnalités</summary><div class="es-disclosure__body">Le contenu reste disponible sans JavaScript.</div></details>
-      <details class="es-disclosure" name="faq"><summary>Accessibilité</summary><div class="es-disclosure__body">Les éléments HTML natifs préservent les commandes clavier.</div></details>
-      <button class="es-button" type="button" data-es-dialog-open="demo-dialog" hidden>Ouvrir le dialogue</button>
-      <noscript><p>Le dialogue modal nécessite JavaScript, les sections et la navigation restent disponibles.</p></noscript>
-    </div>
-  </article>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-responsive-table" data-es-language="html">&lt;div class=&quot;es-table-scroll&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Tableau des composants, défilement horizontal&quot;&gt;
+      &lt;table class=&quot;es-table es-table--striped es-table--nowrap&quot;&gt;
+        &lt;caption&gt;Modules fictifs et état local&lt;/caption&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Composant&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Catégorie&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Version&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Statut&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Thèmes&lt;/th&gt;&lt;td&gt;Apparence&lt;/td&gt;&lt;td&gt;1.0.0-alpha&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;es-badge es-badge--success&quot;&gt;Validé&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Formulaires natifs&lt;/th&gt;&lt;td&gt;Interaction&lt;/td&gt;&lt;td&gt;1.0.0-alpha&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;es-badge es-badge--success&quot;&gt;Validé&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Navigation responsive&lt;/th&gt;&lt;td&gt;Disposition&lt;/td&gt;&lt;td&gt;1.0.0-alpha&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;es-badge es-badge--info&quot;&gt;Recette&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-responsive-table" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
 </section>
+<section class="doc-card" id="sortable-table">
+<header class="doc-meta"><div><h2>03 · Tableau triable</h2><p>Cliquer ou presser Entrée sur un en-tête : texte, nombre et date. Les valeurs vides restent à la fin.</p></div><span class="es-badge es-badge--info">Tableaux</span></header>
+<div class="doc-preview" data-doc-preview="sortable-table"><div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau triable de projets">
+  <table class="es-table es-table--striped es-table--hover" id="projects-sort" data-es-table-sort>
+    <caption>Projets fictifs · cliquer sur un titre pour trier</caption>
+    <thead><tr><th scope="col" data-es-sort-type="text">Projet</th><th scope="col" data-es-sort-type="number">Tâches</th><th scope="col" data-es-sort-type="date">Date</th></tr></thead>
+    <tbody>
+      <tr data-project="apollo"><th scope="row">Apollo</th><td data-es-sort-value="12">12</td><td data-es-sort-value="2026-03-10">10/03/2026</td></tr>
+      <tr data-project="nova"><th scope="row">Nova</th><td data-es-sort-value="3">3</td><td data-es-sort-value="2026-04-04">04/04/2026</td></tr>
+      <tr data-project="vega"><th scope="row">Vega</th><td data-es-sort-value="12">12</td><td data-es-sort-value="2026-02-01">01/02/2026</td></tr>
+      <tr data-project="orion"><th scope="row">Orion</th><td data-es-sort-value="">—</td><td data-es-sort-value="">—</td></tr>
+      <tr data-project="atlas"><th scope="row">Atlas</th><td data-es-sort-value="1">1</td><td data-es-sort-value="2026-01-03">03/01/2026</td></tr>
+    </tbody>
+  </table>
+</div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-sortable-table" data-es-language="html">&lt;div class=&quot;es-table-scroll&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Tableau triable de projets&quot;&gt;
+  &lt;table class=&quot;es-table es-table--striped es-table--hover&quot; id=&quot;projects-sort&quot; data-es-table-sort&gt;
+    &lt;caption&gt;Projets fictifs · cliquer sur un titre pour trier&lt;/caption&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot; data-es-sort-type=&quot;text&quot;&gt;Projet&lt;/th&gt;&lt;th scope=&quot;col&quot; data-es-sort-type=&quot;number&quot;&gt;Tâches&lt;/th&gt;&lt;th scope=&quot;col&quot; data-es-sort-type=&quot;date&quot;&gt;Date&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr data-project=&quot;apollo&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Apollo&lt;/th&gt;&lt;td data-es-sort-value=&quot;12&quot;&gt;12&lt;/td&gt;&lt;td data-es-sort-value=&quot;2026-03-10&quot;&gt;10/03/2026&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr data-project=&quot;nova&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Nova&lt;/th&gt;&lt;td data-es-sort-value=&quot;3&quot;&gt;3&lt;/td&gt;&lt;td data-es-sort-value=&quot;2026-04-04&quot;&gt;04/04/2026&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr data-project=&quot;vega&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Vega&lt;/th&gt;&lt;td data-es-sort-value=&quot;12&quot;&gt;12&lt;/td&gt;&lt;td data-es-sort-value=&quot;2026-02-01&quot;&gt;01/02/2026&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr data-project=&quot;orion&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Orion&lt;/th&gt;&lt;td data-es-sort-value=&quot;&quot;&gt;—&lt;/td&gt;&lt;td data-es-sort-value=&quot;&quot;&gt;—&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr data-project=&quot;atlas&quot;&gt;&lt;th scope=&quot;row&quot;&gt;Atlas&lt;/th&gt;&lt;td data-es-sort-value=&quot;1&quot;&gt;1&lt;/td&gt;&lt;td data-es-sort-value=&quot;2026-01-03&quot;&gt;03/01/2026&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-sortable-table" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="table-density">
+<header class="doc-meta"><div><h2>04 · Densité et bordures</h2><p>Compact, spacieux, bordures et survol : modificateurs indépendants.</p></div><span class="es-badge es-badge--info">Tableaux</span></header>
+<div class="doc-preview" data-doc-preview="table-density"><div class="es-grid">
+  <div class="es-span-lg-6 es-table-scroll" role="region" aria-label="Tableau compact" tabindex="0"><table class="es-table es-table--compact es-table--bordered"><caption>Compact · avec bordures</caption><thead><tr><th scope="col">Module</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row">Socle</th><td>1.0</td></tr><tr><th scope="row">Thèmes</th><td>1.0</td></tr></tbody></table></div>
+  <div class="es-span-lg-6 es-table-scroll" role="region" aria-label="Tableau spacieux" tabindex="0"><table class="es-table es-table--spacious es-table--hover"><caption>Spacieux · survol</caption><thead><tr><th scope="col">Module</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row">Socle</th><td>1.0</td></tr><tr><th scope="row">Thèmes</th><td>1.0</td></tr></tbody></table></div>
+</div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-table-density" data-es-language="html">&lt;div class=&quot;es-grid&quot;&gt;
+  &lt;div class=&quot;es-span-lg-6 es-table-scroll&quot; role=&quot;region&quot; aria-label=&quot;Tableau compact&quot; tabindex=&quot;0&quot;&gt;&lt;table class=&quot;es-table es-table--compact es-table--bordered&quot;&gt;&lt;caption&gt;Compact · avec bordures&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Module&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Version&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Socle&lt;/th&gt;&lt;td&gt;1.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Thèmes&lt;/th&gt;&lt;td&gt;1.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;div class=&quot;es-span-lg-6 es-table-scroll&quot; role=&quot;region&quot; aria-label=&quot;Tableau spacieux&quot; tabindex=&quot;0&quot;&gt;&lt;table class=&quot;es-table es-table--spacious es-table--hover&quot;&gt;&lt;caption&gt;Spacieux · survol&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Module&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Version&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Socle&lt;/th&gt;&lt;td&gt;1.0&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Thèmes&lt;/th&gt;&lt;td&gt;1.0&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-table-density" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="empty-table">
+<header class="doc-meta"><div><h2>05 · État vide</h2><p>Légende et ligne explicite ; aucun résultat n’est simulé par une ligne fictive.</p></div><span class="es-badge es-badge--info">Tableaux</span></header>
+<div class="doc-preview" data-doc-preview="empty-table"><div class="es-table-scroll" role="region" aria-label="Tableau vide" tabindex="0"><table class="es-table"><caption>Résultats de recherche</caption><thead><tr><th scope="col">Élément</th><th scope="col">État</th></tr></thead><tbody><tr><td colspan="2" class="es-text-center es-text-muted">Aucun résultat pour cette recherche.</td></tr></tbody></table></div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-empty-table" data-es-language="html">&lt;div class=&quot;es-table-scroll&quot; role=&quot;region&quot; aria-label=&quot;Tableau vide&quot; tabindex=&quot;0&quot;&gt;&lt;table class=&quot;es-table&quot;&gt;&lt;caption&gt;Résultats de recherche&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Élément&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;État&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; class=&quot;es-text-center es-text-muted&quot;&gt;Aucun résultat pour cette recherche.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-empty-table" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="accordion">
+<header class="doc-meta"><div><h2>06 · Accordéon natif</h2><p>Deux sections details partageant le même name ; contenu indépendant du JavaScript.</p></div><span class="es-badge es-badge--info">Interactions</span></header>
+<div class="doc-preview" data-doc-preview="accordion"><details class="es-disclosure" name="faq" open><summary>Fonctionnalités</summary><div class="es-disclosure__body">Le contenu reste disponible sans JavaScript.</div></details>
+<details class="es-disclosure" name="faq"><summary>Accessibilité</summary><div class="es-disclosure__body">Les éléments HTML natifs préservent les commandes clavier.</div></details></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-accordion" data-es-language="html">&lt;details class=&quot;es-disclosure&quot; name=&quot;faq&quot; open&gt;&lt;summary&gt;Fonctionnalités&lt;/summary&gt;&lt;div class=&quot;es-disclosure__body&quot;&gt;Le contenu reste disponible sans JavaScript.&lt;/div&gt;&lt;/details&gt;
+&lt;details class=&quot;es-disclosure&quot; name=&quot;faq&quot;&gt;&lt;summary&gt;Accessibilité&lt;/summary&gt;&lt;div class=&quot;es-disclosure__body&quot;&gt;Les éléments HTML natifs préservent les commandes clavier.&lt;/div&gt;&lt;/details&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-accordion" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<section class="doc-card" id="native-modal">
+<header class="doc-meta"><div><h2>07 · Dialogue natif</h2><p>Dialogue modal, fermeture par Échap, confirmation et restitution du focus.</p></div><span class="es-badge es-badge--info">Interactions</span></header>
+<div class="doc-preview" data-doc-preview="native-modal"><button class="es-button" type="button" data-es-dialog-open="demo-dialog" hidden>Ouvrir le dialogue</button>
+<noscript><p>Le dialogue modal nécessite JavaScript.</p></noscript>
 <dialog class="es-dialog" id="demo-dialog" aria-labelledby="dialog-title">
   <header class="es-dialog__header"><h2 class="es-dialog__title" id="dialog-title">Dialogue de démonstration</h2></header>
   <div class="es-dialog__body"><p>Cette boîte modale utilise le dialogue HTML natif. Aucun envoi de données.</p></div>
   <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary" value="cancel" autofocus>Annuler</button><button class="es-button" value="ok">Confirmer</button></form>
-</dialog>
-<p><a style="color:var(--Es-Theme-Accent)" href="./utilities.html">Voir la typographie et les utilitaires.</a></p>
+</dialog></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-native-modal" data-es-language="html">&lt;button class=&quot;es-button&quot; type=&quot;button&quot; data-es-dialog-open=&quot;demo-dialog&quot; hidden&gt;Ouvrir le dialogue&lt;/button&gt;
+&lt;noscript&gt;&lt;p&gt;Le dialogue modal nécessite JavaScript.&lt;/p&gt;&lt;/noscript&gt;
+&lt;dialog class=&quot;es-dialog&quot; id=&quot;demo-dialog&quot; aria-labelledby=&quot;dialog-title&quot;&gt;
+  &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;dialog-title&quot;&gt;Dialogue de démonstration&lt;/h2&gt;&lt;/header&gt;
+  &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;p&gt;Cette boîte modale utilise le dialogue HTML natif. Aucun envoi de données.&lt;/p&gt;&lt;/div&gt;
+  &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot; value=&quot;cancel&quot; autofocus&gt;Annuler&lt;/button&gt;&lt;button class=&quot;es-button&quot; value=&quot;ok&quot;&gt;Confirmer&lt;/button&gt;&lt;/form&gt;
+&lt;/dialog&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-native-modal" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
+<footer class="doc-footer"><span>EnderStyle · bibliothèque indépendante HTML5/SCSS/JavaScript natif · recette locale</span><a href="catalogue.html">Tous les composants →</a></footer>
 </main><!-- es-demo-footer:start -->
 <footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
 <!-- es-demo-footer:end -->

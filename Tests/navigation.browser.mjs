@@ -23,8 +23,8 @@ test('navigation and details remain useful without JavaScript',async()=>{
   try{
     await page.goto(url());assert.equal(await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('link',{name:'Formulaires'}).isVisible(),true);
     assert.equal(await page.getByRole('button',{name:'Menu',exact:true}).isVisible(),false);
-    await page.locator('summary').nth(1).click();assert.equal(await page.locator('details').nth(1).getAttribute('open'),'');
-    assert.equal(await page.locator('details').nth(0).getAttribute('open'),null);
+    await page.locator('.es-disclosure summary').nth(1).click();assert.equal(await page.locator('.es-disclosure').nth(1).getAttribute('open'),'');
+    assert.equal(await page.locator('.es-disclosure').nth(0).getAttribute('open'),null);
   }finally{await page.close();}
 });
 test('table scrolls inside its region on mobile without overflowing document',async()=>{

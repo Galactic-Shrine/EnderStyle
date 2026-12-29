@@ -4165,6 +4165,80 @@ html[data-es-drawer-lock] {
   white-space: nowrap;
 }
 
+/* Optional density and presentation modifiers, independent of scrolling/sorting. */
+.es-table {
+  --es-table-cell-padding-block:.75rem;
+  --es-table-cell-padding-inline:.75rem;
+}
+
+.es-table th, .es-table td {
+  padding: var(--es-table-cell-padding-block) var(--es-table-cell-padding-inline);
+}
+
+.es-table--compact {
+  --es-table-cell-padding-block:.35rem;
+  --es-table-cell-padding-inline:.55rem;
+}
+
+.es-table--spacious {
+  --es-table-cell-padding-block:1.15rem;
+  --es-table-cell-padding-inline:1rem;
+}
+
+.es-table--bordered th, .es-table--bordered td {
+  border: 1px solid var(--Es-Theme-Border);
+}
+
+.es-table--hover tbody tr:hover, .es-table--hover tbody tr:focus-within {
+  background: color-mix(in srgb, var(--Es-Theme-Accent) 12%, var(--Es-Theme-Panel));
+}
+
+.es-table__sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2rem;
+  border: 0;
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.2rem;
+  font: inherit;
+  font-weight: inherit;
+  text-align: start;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.es-table__sort:hover {
+  background: var(--Es-Theme-Panel);
+}
+
+.es-table__sort:focus-visible {
+  outline: 3px solid var(--Es-Theme-Focus);
+  outline-offset: 2px;
+}
+
+.es-table__sort-indicator {
+  color: var(--Es-Theme-Muted);
+  flex: none;
+}
+
+.es-table__sort-indicator::after {
+  content: "↕";
+}
+
+.es-table__sort[data-es-sort-direction=ascending] .es-table__sort-indicator::after {
+  content: "↑";
+  color: var(--Es-Theme-Accent);
+}
+
+.es-table__sort[data-es-sort-direction=descending] .es-table__sort-indicator::after {
+  content: "↓";
+  color: var(--Es-Theme-Accent);
+}
+
 .es-disclosure {
   border: 1px solid var(--Es-Theme-Border);
   border-radius: 0.55rem;

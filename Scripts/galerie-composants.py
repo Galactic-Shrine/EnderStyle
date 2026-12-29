@@ -144,6 +144,66 @@ def interactions():
  index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
  return page('Composants interactifs','Onglets, progression, pagination et notifications : exemples fonctionnels et code exact.',index+"\n"+"\n".join(card(*x) for x in examples))
 
+def navigation():
+ examples=[
+  ('simple-navigation','01','Navigation simple','Liens natifs, menu mobile accessible et sans JavaScript en repli.',
+   '''<nav class="es-nav" data-es-nav aria-label="Navigation principale">
+    <a class="es-nav__brand" href="./index.html">EnderStyle</a>
+    <button class="es-button es-button--secondary es-nav__toggle" data-es-nav-toggle aria-controls="primary-nav" aria-expanded="true" type="button" hidden>Menu</button>
+    <ul class="es-nav__links" id="primary-nav">
+      <li><a href="./index.html">Grille et thèmes</a></li>
+      <li><a href="./components.html">Formulaires</a></li>
+      <li><a href="./navigation.html" aria-current="page">Navigation</a></li>
+    </ul>
+  </nav>''','Navigation'),
+  ('responsive-table','02','Tableau responsive','Lignes alternées, défilement horizontal accessible et légende.',
+   '''<div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau des composants, défilement horizontal">
+      <table class="es-table es-table--striped es-table--nowrap">
+        <caption>Modules fictifs et état local</caption>
+        <thead><tr><th scope="col">Composant</th><th scope="col">Catégorie</th><th scope="col">Version</th><th scope="col">Statut</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Thèmes</th><td>Apparence</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--success">Validé</span></td></tr>
+          <tr><th scope="row">Formulaires natifs</th><td>Interaction</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--success">Validé</span></td></tr>
+          <tr><th scope="row">Navigation responsive</th><td>Disposition</td><td>1.0.0-alpha</td><td><span class="es-badge es-badge--info">Recette</span></td></tr>
+        </tbody>
+      </table>
+    </div>''','Tableaux'),
+  ('sortable-table','03','Tableau triable','Cliquer ou presser Entrée sur un en-tête : texte, nombre et date. Les valeurs vides restent à la fin.',
+   '''<div class="es-table-scroll" tabindex="0" role="region" aria-label="Tableau triable de projets">
+  <table class="es-table es-table--striped es-table--hover" id="projects-sort" data-es-table-sort>
+    <caption>Projets fictifs · cliquer sur un titre pour trier</caption>
+    <thead><tr><th scope="col" data-es-sort-type="text">Projet</th><th scope="col" data-es-sort-type="number">Tâches</th><th scope="col" data-es-sort-type="date">Date</th></tr></thead>
+    <tbody>
+      <tr data-project="apollo"><th scope="row">Apollo</th><td data-es-sort-value="12">12</td><td data-es-sort-value="2026-03-10">10/03/2026</td></tr>
+      <tr data-project="nova"><th scope="row">Nova</th><td data-es-sort-value="3">3</td><td data-es-sort-value="2026-04-04">04/04/2026</td></tr>
+      <tr data-project="vega"><th scope="row">Vega</th><td data-es-sort-value="12">12</td><td data-es-sort-value="2026-02-01">01/02/2026</td></tr>
+      <tr data-project="orion"><th scope="row">Orion</th><td data-es-sort-value="">—</td><td data-es-sort-value="">—</td></tr>
+      <tr data-project="atlas"><th scope="row">Atlas</th><td data-es-sort-value="1">1</td><td data-es-sort-value="2026-01-03">03/01/2026</td></tr>
+    </tbody>
+  </table>
+</div>''','Tableaux'),
+  ('table-density','04','Densité et bordures','Compact, spacieux, bordures et survol : modificateurs indépendants.',
+   '''<div class="es-grid">
+  <div class="es-span-lg-6 es-table-scroll" role="region" aria-label="Tableau compact" tabindex="0"><table class="es-table es-table--compact es-table--bordered"><caption>Compact · avec bordures</caption><thead><tr><th scope="col">Module</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row">Socle</th><td>1.0</td></tr><tr><th scope="row">Thèmes</th><td>1.0</td></tr></tbody></table></div>
+  <div class="es-span-lg-6 es-table-scroll" role="region" aria-label="Tableau spacieux" tabindex="0"><table class="es-table es-table--spacious es-table--hover"><caption>Spacieux · survol</caption><thead><tr><th scope="col">Module</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row">Socle</th><td>1.0</td></tr><tr><th scope="row">Thèmes</th><td>1.0</td></tr></tbody></table></div>
+</div>''','Tableaux'),
+  ('empty-table','05','État vide','Légende et ligne explicite ; aucun résultat n’est simulé par une ligne fictive.',
+   '''<div class="es-table-scroll" role="region" aria-label="Tableau vide" tabindex="0"><table class="es-table"><caption>Résultats de recherche</caption><thead><tr><th scope="col">Élément</th><th scope="col">État</th></tr></thead><tbody><tr><td colspan="2" class="es-text-center es-text-muted">Aucun résultat pour cette recherche.</td></tr></tbody></table></div>''','Tableaux'),
+  ('accordion','06','Accordéon natif','Deux sections details partageant le même name ; contenu indépendant du JavaScript.',
+   '''<details class="es-disclosure" name="faq" open><summary>Fonctionnalités</summary><div class="es-disclosure__body">Le contenu reste disponible sans JavaScript.</div></details>
+<details class="es-disclosure" name="faq"><summary>Accessibilité</summary><div class="es-disclosure__body">Les éléments HTML natifs préservent les commandes clavier.</div></details>''','Interactions'),
+  ('native-modal','07','Dialogue natif','Dialogue modal, fermeture par Échap, confirmation et restitution du focus.',
+   '''<button class="es-button" type="button" data-es-dialog-open="demo-dialog" hidden>Ouvrir le dialogue</button>
+<noscript><p>Le dialogue modal nécessite JavaScript.</p></noscript>
+<dialog class="es-dialog" id="demo-dialog" aria-labelledby="dialog-title">
+  <header class="es-dialog__header"><h2 class="es-dialog__title" id="dialog-title">Dialogue de démonstration</h2></header>
+  <div class="es-dialog__body"><p>Cette boîte modale utilise le dialogue HTML natif. Aucun envoi de données.</p></div>
+  <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary" value="cancel" autofocus>Annuler</button><button class="es-button" value="ok">Confirmer</button></form>
+</dialog>''','Interactions'),
+]
+ index='<nav class="doc-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{num}. {title}</a>' for slug,num,title,*_ in examples)+'</nav>'
+ return page("Navigation et tableaux","Navigations, tableaux et composants HTML natifs. Tous les exemples sont réutilisables.",index+"\n"+"\n".join(card(*x) for x in examples))
+
 # Decorative previews inside links are inert and do not contain nested interactive controls.
 def tile(url,title,desc,preview):
  return f'''<a href="{url}" class="doc-tile" data-doc-tile>
@@ -169,7 +229,7 @@ def catalog():
  return page("Catalogue EnderStyle","Explore les composants et leurs variantes. Les pages de galerie incluent le rendu et le HTML ; les autres recettes seront progressivement harmonisées.",search+"\n<div id=\"catalogue-sections\">"+"\n".join(sections)+"</div>",crumb=False)
 if __name__=="__main__":
  parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");args=parser.parse_args()
- for name,render in [("components.html",components),("controls.html",controls),("interactions.html",interactions),("catalogue.html",catalog)]:
+ for name,render in [("components.html",components),("controls.html",controls),("interactions.html",interactions),("navigation.html",navigation),("catalogue.html",catalog)]:
   target=ROOT/"Demo"/name;data=apply_shell(render(),target.name).encode()
   if args.check:
    if target.read_bytes()!=data:raise SystemExit(name+" mismatch")
