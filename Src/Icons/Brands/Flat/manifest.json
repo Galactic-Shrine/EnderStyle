@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "android",
+    "title": "Android",
+    "file": "android-flat.svg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "creator": "Google LLC",
+    "source": "https://developer.android.com/static/images/brand/android-head_flat.svg",
+    "sourceSha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb",
+    "sha256": "b37adf95a6f54dbfe7bceeea53fcfb772d85952848ab149db321bbbfd30e2bec"
+  },
+  {
+    "slug": "css",
+    "title": "CSS",
+    "file": "css-flat.svg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "creator": "CSS-Next Community Group",
+    "source": "https://raw.githubusercontent.com/CSS-Next/logo.css/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg",
+    "sourceSha256": "7a38fe2adfbd214adb92ac08fd26b382ad9e890bd4f6b249424d7931c4b2846b",
+    "sha256": "510585afc414fa10966b5cb782792f454b15aa03d63972b65fd5c086f6d0a2ed"
+  },
+  {
+    "slug": "git",
+    "title": "Git",
+    "file": "git-flat.svg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "creator": "Jason Long",
+    "source": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.svg",
+    "sourceSha256": "1080a5430edb6278dc03e4b04efc16c8bed5b943408d648ad721a28836814220",
+    "sha256": "2db5a7dc79041b9bdf633b0efda5dc1ee8772800332597424f26a5c9731d3872"
+  },
+  {
+    "slug": "godot",
+    "title": "Godot Engine",
+    "file": "godot-flat.svg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": "Andrea Calabró (2017)",
+    "source": "https://godotengine.org/assets/press/icon_monochrome_light.svg",
+    "sourceSha256": "3f412a38ea3ee3388f99657d0f5bc36a325e19f4679e9cc5263de3894e5c3290",
+    "sha256": "d56bbe19a08a3b144590f0f9220d4a167d9c00ac430d522c89fa49a0259b5bd7"
+  },
+  {
+    "slug": "html5",
+    "title": "HTML5",
+    "file": "html5-flat.svg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "creator": "World Wide Web Consortium (W3C)",
+    "source": "https://www.w3.org/html/logo/downloads/HTML5_Badge.svg",
+    "sourceSha256": "c62bf88b08aabe3f04950aa858e45201453c67095df4a1c23fe1166f1249aa38",
+    "sha256": "7a446d9da17ef3f3c778d37bd93feea05f10797dfe25c1db71bef56d3a40307d"
+  },
+  {
+    "slug": "javascript",
+    "title": "JavaScript",
+    "file": "javascript-flat.svg",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE",
+    "creator": "Christopher Williams (2011)",
+    "source": "https://raw.githubusercontent.com/voodootikigod/logo.js/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg",
+    "sourceSha256": "a70a3d8d36ea6b0e614a04ec30d5a4fb2bf36d515492cb84050ded2b84d14393",
+    "sha256": "6fb7ecbcb2b4df979301f656d69ac398472abd3ecfd59a0858f8f20c486364e7"
+  },
+  {
+    "slug": "php",
+    "title": "PHP",
+    "file": "php-flat.svg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "creator": "Colin Viebrock",
+    "source": "https://www.php.net/images/logos/new-php-logo.svg",
+    "sourceSha256": "2132ce6951ad588f001d6e17d7b8d6389de2f64d659c5eeb2615551ade79a9aa",
+    "sha256": "98346a76da253c1998c37e98a0f21718ea00b1ec2f025f4648abf4a4c16a3ed3"
+  },
+  {
+    "slug": "yarn",
+    "title": "Yarn",
+    "file": "yarn-flat.svg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": "Yarn project contributors",
+    "source": "https://raw.githubusercontent.com/yarnpkg/assets/76d30ca2aebed5b73ea8131d972218fb860bd32d/yarn-kitten-circle.svg",
+    "sourceSha256": "683406caba9c47fb2ea29e6ffe7fc951da41e6678e40100acb7d62073a7c64a3",
+    "sha256": "806281d3d6d329a02be9dc3fa0c8c200b56d6e46ff05f5dec68e719ac1bc67e2"
+  }
+]

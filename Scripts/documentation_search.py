@@ -15,17 +15,20 @@ def generate_search(check=False):
         if check:
             if not path.exists() or path.read_bytes()!=data:raise RuntimeError('Stale '+str(path))
         elif not path.exists() or path.read_bytes()!=data:path.write_bytes(data)
-    packs=sorted(SRC.glob('EnderDocSearch.*.json'))
-    fallback=json.loads((SRC/'EnderDocSearch.en.json').read_text(encoding='utf-8-sig'))
-    for path in packs:
-        locale=path.stem.split('.')[-1]
-        if not re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]+)*',locale):raise ValueError(locale)
-        data=json.loads(path.read_text(encoding='utf-8-sig'))
-        if set(data)!=set(fallback) or any(not isinstance(v,str) or not v for v in data.values()):raise ValueError('Translation keys differ: '+locale)
-        for k,v in data.items():
-            if sorted(re.findall(r'\{(\w+)\}',v))!=sorted(re.findall(r'\{(\w+)\}',fallback[k])):raise ValueError('Translation parameters differ: '+locale+'/'+k)
-        write(OUT/(path.stem+'.js'),'globalThis.EnderDocSearchLocales ??= {};\nglobalThis.EnderDocSearchLocales['+json.dumps(locale)+'] = '+json.dumps(data,ensure_ascii=False,sort_keys=True)+';\n')
-    write(OUT/'EnderDocSearch.js',(SRC/'EnderDocSearch.js').read_bytes())
+    pack_count=0
+    for module in ('EnderDocSearch','EnderIconSearch'):
+        packs=sorted(SRC.glob(module+'.*.json'))
+        fallback=json.loads((SRC/(module+'.en.json')).read_text(encoding='utf-8-sig'))
+        for path in packs:
+            locale=path.stem.split('.')[-1]
+            if not re.fullmatch(r'[a-z]{2,3}(?:-[A-Za-z0-9]+)*',locale):raise ValueError(locale)
+            data=json.loads(path.read_text(encoding='utf-8-sig'))
+            if set(data)!=set(fallback) or any(not isinstance(v,str) or not v for v in data.values()):raise ValueError('Translation keys differ: '+locale)
+            for k,v in data.items():
+                if sorted(re.findall(r'\{(\w+)\}',v))!=sorted(re.findall(r'\{(\w+)\}',fallback[k])):raise ValueError('Translation parameters differ: '+locale+'/'+k)
+            write(OUT/(path.stem+'.js'),'globalThis.'+module+'Locales ??= {};\nglobalThis.'+module+'Locales['+json.dumps(locale)+'] = '+json.dumps(data,ensure_ascii=False,sort_keys=True)+';\n')
+            pack_count+=1
+        write(OUT/(module+'.js'),(SRC/(module+'.js')).read_bytes())
     write(OUT/'standalone-demo.js',(SRC/'EnderDemo.js').read_bytes())
     write(OUT/'documentation.js',(SRC/'EnderDocToc.js').read_bytes())
     entries=[]
@@ -49,7 +52,7 @@ def generate_search(check=False):
             # Index cannot promise a deep link into the approved unchanged home page.
             entries.append(dict(href=page.name,page=label,title=value,heading=page.name!='index.html',aliases=aliases))
     write(OUT/'EnderDocSearch.index.js','globalThis.EnderDocSearchIndex = '+json.dumps(entries,ensure_ascii=False,separators=(',',':'))+';\n')
-    print(f'Documentation search: {len(entries)} entries, {len(packs)} language packs')
+    print(f'Documentation search: {len(entries)} entries, {pack_count} language packs')
 
 if __name__=='__main__':
     import argparse

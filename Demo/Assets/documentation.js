@@ -10,7 +10,7 @@
  for(const heading of headings){
   const meta=heading.closest('.gallery-meta,.doc-meta'),badge=meta?.querySelector('.es-badge');const category=badge?.textContent.trim();
   if(category){item(heading,category);continue;}
-  const section=heading.closest('section[data-icon-category],section[data-doc-section]');
+  const section=heading.closest('section[data-icon-category],section[data-doc-section],section[data-brand-flat-category],section[data-brand-category]');
   if(section&&section.querySelector('h2')===heading){const children=[...section.querySelectorAll('h3')].filter(visibleHeading);if(children.length){const name=label(heading,true);target(heading);children.forEach(child=>item(child,name));continue;}}
   item(heading,null);
  }

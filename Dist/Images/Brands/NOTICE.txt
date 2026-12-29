@@ -1,5 +1,5 @@
 ENDERSTYLE — MARQUES ET TECHNOLOGIES
-Les SVG tiers sont redistribués sans modification sous leurs propres licences, indépendamment de la licence EnderStyle. Les marques restent la propriété de leurs titulaires ; aucune affiliation ou approbation n’est implied.
+Les SVG tiers sont redistribués sans modification sous leurs propres licences, indépendamment de la licence EnderStyle. Les marques restent la propriété de leurs titulaires ; aucune affiliation ou approbation n’est sous-entendue.
 Ender : pictogramme original Galactic-Shrine, variantes contour et plein, distinct des images officielles.
 
 Android (android.svg) — Google LLC — CC BY 3.0

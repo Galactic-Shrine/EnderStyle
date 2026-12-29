@@ -77,3 +77,9 @@ for(const brand of brands.assets){
 }
 await writeFile(resolve(brandOutput,'NOTICE.txt'),await readFile(resolve(root,'Src/Icons/Brands/NOTICE.txt')));
 console.log('Brand assets: '+brandNames.size+' SVG, independent from ordinary icons');
+
+const flatSource=resolve(root,'Src/Icons/Brands/Flat'),flatOutput=resolve(brandOutput,'Flat');await mkdir(flatOutput,{recursive:true});
+const flatRecords=JSON.parse(await readFile(resolve(flatSource,'manifest.json'),'utf8'));
+for(const brand of flatRecords){if(!/^[a-z][a-z0-9-]+-flat\.svg$/.test(brand.file))throw new Error('Invalid flat brand filename');const data=await readFile(resolve(flatSource,brand.file));if(createHash('sha256').update(data).digest('hex')!==brand.sha256)throw new Error('Flat brand hash differs: '+brand.file);await writeFile(resolve(flatOutput,brand.file),data);}
+await writeFile(resolve(flatOutput,'NOTICE.txt'),await readFile(resolve(flatSource,'NOTICE.txt')));
+console.log('Flat brand assets: '+flatRecords.length+' SVG separate from originals');
