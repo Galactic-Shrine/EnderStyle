@@ -11,3 +11,4 @@ export { default as Syntax } from './Syntax.mjs';
 export { default as Table } from './Table.mjs';
 export { default as Spoiler } from './Spoiler.mjs';
 export { default as Overlay } from './Overlay.mjs';
+export { default as Carousel } from './Carousel.mjs';
