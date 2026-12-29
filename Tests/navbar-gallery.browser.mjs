@@ -25,7 +25,7 @@ test('nineteen examples have exact selectable HTML, unique panels, accessible to
   const centered=await p.locator('#center-brand nav').evaluate(nav=>{const a=nav.getBoundingClientRect(),b=nav.querySelector('.es-navbar__brand').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});assert.ok(centered<2);
   assert.equal(await p.locator('#double-level .es-navbar__subnav').isVisible(),true);
   await p.locator('#search-account .es-dropdown summary').click();assert.equal(await p.locator('#search-account .es-dropdown__panel').isVisible(),true);
-  await p.locator('#simple .gallery-code summary').click();assert.ok((await p.locator('#code-simple').inputValue()).includes('panel-simple'));
+  await p.locator('#simple .gallery-code summary').click();assert.ok((await p.locator('#code-simple').inputValue()).includes('panel-simple'));assert.equal(await p.locator('#highlight-simple code').textContent(),await p.locator('#code-simple').inputValue());assert.ok(await p.locator('#highlight-simple .es-syntax-tag').count()>0);
   const ids=await p.evaluate(()=>[...document.querySelectorAll('[id]')].map(e=>e.id));assert.equal(ids.length,new Set(ids).size);
  }finally{await p.close();}
 });
@@ -38,7 +38,7 @@ test('global and scoped themes remain independent and navbars work on narrow scr
    const n=p.locator('#'+slug+' nav').first(),toggle=n.locator('[data-es-navbar-toggle]');
    await toggle.click();await n.locator('.es-navbar__panel').waitFor({state:'visible'});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+slug);await toggle.click();
   }
-  await p.locator('#simple .gallery-code summary').click();assert.ok(await p.locator('#code-simple').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.locator('#simple .gallery-code summary').click();assert.ok(await p.locator('#highlight-simple').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });
 test('copy control passes exact displayed source to browser clipboard',async()=>{
@@ -67,4 +67,8 @@ test('text only, logo only and combined brand remain inside the navbar with acce
   }
   await p.setViewportSize({width:320,height:780});for(const slug of ['logo-only','logo-text']){const nav=p.locator('#'+slug+' nav');await nav.locator('[data-es-navbar-toggle]').waitFor({state:'visible'});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await nav.locator('.es-navbar__brand').isVisible(),true);}
  }finally{await p.close();}
+});
+test('gallery preserves source textbox in native no-JS mode',async()=>{
+ const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:800}});
+ try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));await p.locator('#simple .gallery-code summary').click();assert.equal(await p.locator('#code-simple').isVisible(),true);assert.equal(await p.locator('#highlight-simple').isVisible(),false);assert.ok((await p.locator('#code-simple').inputValue()).includes('<nav class="es-navbar'));}finally{await p.close();}
 });

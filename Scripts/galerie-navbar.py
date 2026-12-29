@@ -108,7 +108,7 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 .gallery-preview .es-navbar{max-inline-size:100%}.gallery-preview .es-navbar__subnav{list-style:none;padding-inline-start:0;margin:0}
 .gallery-code{padding:.75rem 1.25rem}.gallery-code summary{cursor:pointer;color:var(--Es-Theme-Accent);font-weight:600;min-height:2rem}
 .gallery-code textarea{font:13px/1.5 Consolas,monospace;width:100%;min-height:15rem;resize:vertical;box-sizing:border-box;margin:.35rem 0 .7rem;tab-size:2}
-.gallery-code [role=status]{color:var(--Es-Theme-Muted);font-size:.85rem;margin-inline-start:.5rem}
+.gallery-code .es-code-block{margin:.35rem 0 .7rem;max-block-size:22rem}.gallery-code [hidden]{display:none!important}.gallery-code [role=status]{color:var(--Es-Theme-Muted);font-size:.85rem;margin-inline-start:.5rem}
 .gallery-card .gallery-local-controls{padding:0 1.25rem 1rem}
 @media(max-width:48rem){.gallery-shell{width:calc(100% - 1rem)}.gallery-preview{padding:.65rem}.gallery-meta,.gallery-code{padding-inline:.75rem}.gallery-header{gap:.4rem}}
 </style>
@@ -130,12 +130,19 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 {markup}
   </div>
   <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-{slug}"><code data-es-language="html">{html.escape(markup)}</code></pre>
     <textarea readonly class="es-textarea" id="code-{slug}" aria-label="HTML {html.escape(title)}">{html.escape(markup)}</textarea>
     <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-{slug}">Copier le code</button><span role="status" aria-live="polite"></span>
   </details>
 </section>''')
     script='''<script>
-/* Demo-only code copy; the library itself has no clipboard dependency. */
+/* Demo-only copy and syntax view; native source remains selectable with JS disabled. */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.gallery-code').forEach(section=>{
+    const pre=section.querySelector('pre'),code=pre?.querySelector('code'),field=section.querySelector('textarea');
+    if(code&&field&&globalThis.EnderStyle?.syntax){code.textContent=field.value;EnderStyle.syntax.highlight(code,'html');pre.hidden=false;field.hidden=true;}
+  });
+});
 document.querySelectorAll('button[data-copy-code]').forEach(button=>{
   button.hidden=false;
   button.addEventListener('click',async()=>{
@@ -144,7 +151,7 @@ document.querySelectorAll('button[data-copy-code]').forEach(button=>{
     if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
       try{await navigator.clipboard.writeText(field.value);status.textContent='Code copié.';return;}catch{}
     }
-    field.focus();field.select();status.textContent='Code sélectionné. Copiez avec Ctrl+C.';
+    field.hidden=false;field.focus();field.select();status.textContent='Code sélectionné. Copiez avec Ctrl+C.';
   });
 });
 </script>'''
