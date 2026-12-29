@@ -26,6 +26,13 @@
 .es-sidebar__section > summary::-webkit-details-marker { display:none; }
 .es-sidebar__section > summary::after { content:""; inline-size:.45em; block-size:.45em; border-inline-end:2px solid currentColor; border-block-end:2px solid currentColor; transform:rotate(45deg); margin-inline-start:auto; }
 .es-sidebar__section[open] > summary::after { transform:rotate(225deg); }
+// Compact density is opt-in and does not change the native link or disclosure behavior.
+.es-sidebar.es-sidebar--compact { padding:.4rem; font-size:.875rem; }
+.es-sidebar.es-sidebar--compact .es-sidebar__title { margin:.35rem .3rem; font-size:.75rem; }
+.es-sidebar.es-sidebar--compact .es-sidebar__link,
+.es-sidebar.es-sidebar--compact .es-sidebar__section > summary { padding:.3rem .4rem; gap:.4rem; font-size:.8rem; }
+.es-sidebar.es-sidebar--compact .es-sidebar__list ul { padding-inline-start:.55rem; margin:.15rem 0; }
+
 .es-sidebar-content { min-inline-size:0; }
 @media (max-width:47.999rem) {
   .es-sidebar-layout,.es-sidebar-layout--end { grid-template-columns:minmax(0,1fr); }

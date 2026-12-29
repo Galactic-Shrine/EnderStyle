@@ -10,5 +10,11 @@
   "local.label": "Filtrer les exemples de cette page",
   "local.placeholder": "Rechercher dans cette page…",
   "local.count": "{count} exemple(s)",
-  "local.empty": "Aucun exemple correspondant."
+  "local.empty": "Aucun exemple correspondant.",
+  "copy.success": "Code copié.",
+  "copy.fallback": "Code sélectionné. Copiez avec Ctrl+C.",
+  "catalogue.one": "{count} page",
+  "catalogue.many": "{count} pages",
+  "flags.one": "{count} drapeau sur {total}",
+  "flags.many": "{count} drapeaux sur {total}"
 }

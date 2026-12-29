@@ -35,14 +35,19 @@ def write(files, name, data):
 
 
 START_LINKS=(("installation.html","Installation"),("about.html","À propos"),("css-variables.html","Variables CSS"),("javascript.html","JavaScript"),("browsers.html","Navigateurs et appareils"),("accessibility.html","Accessibilité"))
-GUIDE_LINKS=(("quickstart.html","Quick start"),("npm.html","npm"),("import-maps.html","Import maps"),("scss-guide.html","Personnalisation SCSS"))
+GUIDE_LINKS=(("quickstart.html","Quick start"),("npm.html","npm"),("composer.html","Composer"),("webpack.html","Webpack"),("import-maps.html","Import maps"),("migration.html","Migration"))
 DOC_GROUPS=(
     ("Démarrage",START_LINKS,"Installer EnderStyle et découvrir ses principes."),
-    ("Guides",GUIDE_LINKS,"Intégrer, configurer et personnaliser le framework."),
-    ("Mise en page",(("grid.html","Grille"),("utilities.html","Utilitaires")),"Structurer les pages et ajuster leur présentation."),
-    ("Navigation",(("navbar-variantes.html","Navbars"),("positionnement.html","Positionnement"),("navigation.html","Navigation"),("dropdown.html","Menus déroulants"),("overlays.html","Infobulles et popovers"),("sidebar.html","Navigation latérale")),"Construire les menus, barres de navigation et panneaux."),
-    ("Composants",(("components.html","Composants"),("buttons.html","Boutons"),("media.html","Médias et carrousels"),("lists.html","Listes et avatars"),("loading.html","Chargement"),("controls.html","Contrôles avancés"),("interactions.html","Interactions"),("spoilers.html","Spoilers"),("construction.html","Construction"),("syntax.html","Coloration syntaxique")),"Explorer les composants interactifs, les styles et les exemples de code."),
+    ("Guides",GUIDE_LINKS,"Intégrer EnderStyle à vos projets."),
+    ("Personnalisation",(("scss-guide.html","Personnalisation SCSS"),("themes.html","Thèmes et polices")),"Adapter les thèmes, les polices et la compilation."),
+    ("Mise en page",(("grid.html","Grille"),),"Organiser les conteneurs et colonnes responsives."),
+    ("Contenu",(("typography.html","Typographie"),("prose.html","Prose"),("images.html","Images et figures"),("tables.html","Tableaux"),("syntax.html","Coloration syntaxique")),"Mettre en forme les contenus HTML, les images et les tableaux."),
+    ("Formulaires",(("forms-advanced.html","Formulaires"),("floating-labels.html","Libellés flottants"),("password.html","Mots de passe")),"Construire des champs et formulaires accessibles."),
+    ("Composants",(("accordions.html","Accordéons"),("alerts.html","Alertes"),("badges.html","Badges"),("buttons.html","Boutons"),("cards.html","Cartes"),("media.html","Carrousels"),("loading.html","Chargement"),("chips.html","Chips"),("construction.html","Construction"),("dialogs.html","Dialogues"),("overlays.html","Infobulles et popovers"),("lists.html","Listes et avatars"),("dropdown.html","Menus déroulants"),("navbar-variantes.html","Navbars"),("navigation.html","Navigation"),("sidebar.html","Navigation latérale"),("notifications.html","Notifications"),("tabs.html","Onglets"),("pagination.html","Pagination"),("drawers.html","Panneaux coulissants"),("positionnement.html","Positionnement des navbars"),("progress.html","Progression"),("spoilers.html","Spoilers")),"Explorer les composants interactifs et leurs variantes."),
+    ("Assistants",(("helpers.html","Accessibilité visuelle"),),"Utiliser les aides de composition et d’accessibilité."),
+    ("Utilitaires",(("utilities.html","Utilitaires"),),"Ajuster les espacements, la visibilité et la disposition."),
 )
+
 def group(label, links, page):
     children="".join(f'<li><a class="es-sidebar__link" href="{href}"'+(' aria-current="page"' if href==page else '')+f'>{escape(text)}</a></li>' for href,text in links)
     return '<section><h2 class="es-sidebar__title">'+escape(label)+'</h2><ul class="es-sidebar__list">'+children+'</ul></section>'
@@ -140,13 +145,18 @@ def flag_catalogue(source):
     return source.replace('</head>','<link rel="stylesheet" href="Assets/flags.css"><script defer src="Assets/flags.js"></script></head>',1)
 
 
-def layout_documentation(name,source):
-    entry=json.loads((SITE/"layout.json").read_text(encoding="utf-8"))[name]
+def layout_cards(entries):
     cards=[]
-    for item in entry["cards"]:
+    for item in entries:
         ident=item["id"];code=item["html"];codeid="source-"+ident
         cards.append(f'<section class="doc-card" id="{ident}"><header class="doc-meta"><div><h2>{escape(item["title"])}</h2><p>{escape(item["description"])}</p></div><span class="es-badge es-badge--info">{escape(item["category"])}</span></header><div class="doc-preview" data-doc-preview="{ident}">{code}</div><details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="{codeid}" data-es-language="html">{escape(code)}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="{codeid}" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details></section>')
-    main='<main class="doc-shell" id="main-content" tabindex="-1"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>'+escape(entry["title"])+'</h1><p>'+escape(entry["intro"])+'</p></div></header>'+''.join(cards)+'</main>'
+    return cards
+
+def layout_documentation(name,source):
+    entry=json.loads((SITE/"layout.json").read_text(encoding="utf-8"))[name]
+    category=next((label for label,links,_ in DOC_GROUPS if any(href==name for href,_ in links)),"Composants")
+    cards=layout_cards(entry["cards"])
+    main='<main class="doc-shell" id="main-content" tabindex="-1"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / '+escape(category.upper())+'</p><h1>'+escape(entry["title"])+'</h1><p>'+escape(entry["intro"])+'</p></div></header>'+''.join(cards)+'</main>'
     source=re.sub(r'<main\b[^>]*>.*?</main>',lambda _:main,source,count=1,flags=re.S)
     source=source.replace('</head>','<link rel="stylesheet" href="Assets/catalogue.css"><script defer src="Assets/catalogue.js"></script></head>',1)
     return source
@@ -166,12 +176,16 @@ def dropdown_documentation(source):
         return (f'<section class="doc-card" id="dropdown-{key}"><header class="doc-meta"><div><h2>{escape(title)}</h2><p>{escape(description)}</p></div><span class="es-badge es-badge--info">{escape(category)}</span></header>'
                 f'<div class="doc-preview" data-doc-preview="dropdown-{key}">{example}{extra}</div><details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="{code}" data-es-language="html">{escape(example)}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="{code}" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details></section>')
     cards=[card("start","01 · Menu de liens","Un menu natif de liens, accessible au clavier. Échap ferme le panneau et rend le focus au déclencheur.",samples[0],"Contenu"),
-           card("end","02 · Menu avec formulaire","Un panneau large aligné en fin de déclencheur, contenant un formulaire et des actions.",samples[1],"Contenu",'<button class="es-button es-button--secondary es-mt-3" type="button" id="outside">Action externe</button>'),
+           card("end","02 · Menu avec formulaire","Un panneau large aligné en fin de déclencheur, contenant un formulaire et des actions.",samples[1],"Contenu"),
            card("bottom","03 · Menu adaptatif","Le panneau choisit une position adaptée à l’espace disponible dans la fenêtre.",samples[2],"Positionnement")]
     for i,(direction,label) in enumerate((("below","Bas"),("above","Haut"),("left","Gauche"),("right","Droite")),4):
         example=f'<details class="es-dropdown" data-es-dropdown data-es-dropdown-direction="{direction}" style="display:table;margin-inline:auto"><summary>Vers {label.lower()}</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="#">Action</a><a class="es-dropdown__item" href="#">Autre action</a></div></details>'
         # Explicit preference, with adaptive fallback when the viewport is too narrow.
         cards.append(card(direction,f"{i:02} · Ouverture vers {label.lower()}",f"Définissez la direction préférée avec data-es-dropdown-direction=\"{direction}\". Le composant adapte la position si l’espace manque.",example,"Positionnement"))
+    for i,(direction,horizontal,label) in enumerate((("above","left","Haut gauche"),("above","right","Haut droite"),("below","left","Bas gauche"),("below","right","Bas droite")),8):
+        example=f'<details class="es-dropdown" data-es-dropdown data-es-dropdown-direction="{direction}" data-es-dropdown-corner="{horizontal}" data-es-dropdown-mode="fixed" style="display:table;margin-inline:auto"><summary>{label}</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="#">Première action</a><a class="es-dropdown__item" href="#">Deuxième action</a></div></details>'
+        description="Le panneau entier part du coin supérieur gauche du déclencheur." if direction=="above" and horizontal=="left" else "Le panneau entier part du coin supérieur droit du déclencheur." if direction=="above" else "Le panneau entier part du coin inférieur gauche du déclencheur." if horizontal=="left" else "Le panneau entier part du coin inférieur droit du déclencheur."
+        cards.append(card(direction+"-"+horizontal,f"{i:02} · {label}",description,example,"Positionnement"))
     replacement='<main class="doc-shell"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Menus déroulants</h1><p>Menus à liens, formulaires et actions, avec navigation au clavier et positionnement adaptatif. Chaque exemple fournit son code HTML réutilisable.</p></div></header>'+''.join(cards)+'</main>'
     source=source[:main.start()]+replacement+source[main.end():]
     source=re.sub(r'<style>body\{margin:0;min-height:100vh\}\.demo-row.*?</style>','',source,count=1,flags=re.S)
@@ -187,6 +201,8 @@ def render(name, source, excluded):
     # The public pages live at the root rather than inside Demo/.
     # ./ is required for URL-like native import-map specifiers.
     source = source.replace("../Dist/", "./Dist/")
+    if 'components.html' in excluded:
+        source=source.replace('./components.html','./forms-advanced.html')
     source = navigation(name,source)
     if 'id="doc-shell-navbar"' in source:
         source=source.replace("</head>",'<link rel="stylesheet" href="Assets/search.css"><script defer src="Assets/search.js"></script></head>',1)
@@ -203,9 +219,31 @@ def render(name, source, excluded):
                 main=re.sub(r'<p><a href="navbar\.html\?from=navbar-variantes\.html"[^>]*>.*?</a> · <a href="positionnement\.html"[^>]*>.*?</a></p>','',main,count=1,flags=re.S)
             return main
         source=re.sub(r'<main\b[^>]*>.*?</main>',simplify_main,source,count=1,flags=re.S)
+    if name=="buttons.html":
+        entry=json.loads((SITE/"layout.json").read_text(encoding="utf-8"))["button-examples"]
+        cards="".join(layout_cards(entry["cards"]))
+        source=re.sub(r'</main>',lambda _:cards+'</main>',source,count=1)
     if name=="flags.html": source=flag_catalogue(source)
     if name=="dropdown.html": source=dropdown_documentation(source)
-    if name in ("grid.html","utilities.html"): source=layout_documentation(name,source)
+    if name=="sidebar.html":
+        source=re.sub(r'<dialog\b[^>]*class="es-drawer[^"]*"[^>]*>.*?</dialog>','',source,flags=re.S)
+        source=source.replace('<style>body{margin:0;min-height:180vh}.demo-demo{min-height:60vh}</style>','',1)
+        source=source.replace('class="es-surface es-demo-page"','class="es-surface es-doc es-demo-page"',1)
+    if name in ("grid.html","utilities.html","notifications.html","accordions.html","forms-advanced.html","tabs.html","progress.html","pagination.html","cards.html","badges.html","typography.html","prose.html","images.html","tables.html","dialogs.html","helpers.html","themes.html","floating-labels.html","chips.html","password.html","alerts.html","sidebar.html","drawers.html"): source=layout_documentation(name,source)
+    # The raw recipes stay available for local regression tests; public content is classified once.
+    if name in ("navigation.html","media.html"):
+        moved=("responsive-table","sortable-table","table-density","empty-table","native-modal","accordion") if name=="navigation.html" else ("media-figure","media-ratios","media-gallery")
+        for ident in moved:
+            source=re.sub(r'<section\b[^>]*id="'+ident+r'"[^>]*>.*?</section>','',source,count=1,flags=re.S)
+        if name=="media.html":
+            source=source.replace("Médias et carrousels","Carrousels").replace("Médias responsives, galerie et navigation manuelle accessible, sans dépendance.","Carrousels accessibles, manuels ou automatiques, sans dépendance.")
+        if name=="navigation.html":
+            source=re.sub(r'(<header class="doc-header">.*?<h1>).*?(</h1>)',r'\1Navigation\2',source,count=1,flags=re.S)
+
+    if name=="navigation.html":
+        entry=json.loads((SITE/"layout.json").read_text(encoding="utf-8"))["navigation-examples"]
+        source=re.sub(r'</main>',lambda _:''.join(layout_cards(entry["cards"]))+'</main>',source,count=1)
+        source=source.replace("Navigations, tableaux et composants HTML natifs. Tous les exemples sont réutilisables.","Liens de navigation natifs, avec variantes adaptatives et états de lien courant.")
     source = source.replace("documentation locale", "documentation")
     source = source.replace(" · recette locale", "")
     source = source.replace("http://127.0.0.1:8000/Demo/importmap-exemple.html", "http://127.0.0.1:8000/importmap-exemple.html")

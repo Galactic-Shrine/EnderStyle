@@ -1,0 +1,55 @@
+@use "../Configuration/Variables" as vars;
+.es-toast-stack { display:grid; gap:.65rem; inline-size:min(24rem,100%); }
+.es-toast-stack--fixed { position:fixed; z-index:1100; inset-block-end:1rem; inset-inline-end:1rem; inline-size:min(24rem,calc(100% - 2rem)); }
+.es-toast {
+  --es-toast-tone:var(--#{vars.$prefix}Theme-Accent);
+  --es-toast-tone-surface:var(--#{vars.$prefix}Theme-Surface);
+  --es-toast-on-tone:var(--#{vars.$prefix}Theme-On-Accent);
+  position:relative; display:flex; align-items:flex-start; gap:.75rem;
+  background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
+  border:1px solid var(--#{vars.$prefix}Theme-Border); border-inline-start:.25rem solid var(--es-toast-tone);
+  border-radius:.6rem; padding:.85rem 1rem; overflow-wrap:anywhere; box-shadow:0 .35rem 1.25rem #0002;
+}
+.es-toast[hidden] { display:none !important; }
+.es-toast__body { flex:1; min-inline-size:0; }
+.es-toast__title { display:block; font-weight:700; margin-block-end:.25rem; }
+.es-toast:has(> .es-toast__close) { padding-inline-end:2.5rem; }
+.es-toast__close {
+  position:absolute; inset-block-start:.25rem; inset-inline-end:.25rem;
+  appearance:none; padding:0; border:0; border-radius:.25rem;
+  display:grid; place-items:center; background:transparent; color:inherit;
+  inline-size:1.75rem; block-size:1.75rem; font:inherit; font-size:1.2rem; line-height:1; cursor:pointer;
+}
+.es-toast__close:hover { background:var(--#{vars.$prefix}Theme-Surface); }
+.es-toast__close:focus-visible { outline:2px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:1px; }
+.es-toast:has(> .es-toast__icon) { padding-inline-start:3.65rem; }
+.es-toast__icon {
+  position:absolute; inset-block:0; inset-inline-start:0; inline-size:2.65rem;
+  display:grid; place-items:center; color:var(--es-toast-tone); background:var(--es-toast-tone-surface);
+  border-start-start-radius:.32rem; border-end-start-radius:.32rem; pointer-events:none;
+}
+.es-toast__icon .es-icon { inline-size:1.25rem; block-size:1.25rem; }
+@each $state,$token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+  .es-toast--#{$state} {
+    --es-toast-tone:var(--#{vars.$prefix}Theme-#{$token});
+    --es-toast-tone-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    --es-toast-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+  }
+}
+
+// Fully colored, semantic toast; the original panel variant stays the default.
+.es-toast--filled {
+  background:var(--es-toast-tone); color:var(--es-toast-on-tone); border-color:var(--es-toast-tone);
+}
+.es-toast--filled:has(> .es-toast__icon) { border-inline-start-color:var(--#{vars.$prefix}Theme-Border); }
+.es-toast--filled .es-toast__icon {
+  // Cover the outer top/bottom edges of the icon zone rather than letting the semantic border bleed across it.
+  box-sizing:border-box; inset-block:-1px; inset-inline-start:-.25rem;
+  inline-size:calc(2.65rem + .25rem);
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-inline-start-width:.25rem; border-inline-end:0;
+  border-start-start-radius:.6rem; border-end-start-radius:.6rem;
+  background:var(--#{vars.$prefix}Theme-Panel); color:var(--es-toast-tone);
+}
+.es-toast--filled .es-toast__close:hover { background:color-mix(in srgb,currentColor 12%,transparent); }
+.es-toast--filled .es-toast__close:focus-visible { outline-color:currentColor; }

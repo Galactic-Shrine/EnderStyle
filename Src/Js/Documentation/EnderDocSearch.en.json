@@ -10,5 +10,11 @@
   "local.label": "Filter examples on this page",
   "local.placeholder": "Search this page…",
   "local.count": "{count} example(s)",
-  "local.empty": "No matching examples."
+  "local.empty": "No matching examples.",
+  "copy.success": "Code copied.",
+  "copy.fallback": "Code selected. Copy with Ctrl+C.",
+  "catalogue.one": "{count} page",
+  "catalogue.many": "{count} pages",
+  "flags.one": "{count} flag of {total}",
+  "flags.many": "{count} flags of {total}"
 }

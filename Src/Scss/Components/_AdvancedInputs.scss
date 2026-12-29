@@ -1,0 +1,8 @@
+@use "../Configuration/Variables" as vars;
+.es-select-search { display:grid; gap:.5rem; min-inline-size:0; }
+.es-select-search .es-select { min-block-size:7rem; }
+.es-dropzone { display:grid; gap:.65rem; padding:1.25rem; border:2px dashed var(--#{vars.$prefix}Theme-Field-Border); border-radius:.65rem; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); overflow-wrap:anywhere; }
+.es-dropzone[data-es-dragover] { border-color:var(--#{vars.$prefix}Theme-Accent); background:var(--#{vars.$prefix}Theme-Surface); }
+.es-dropzone:focus-within { outline:2px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
+.es-date-range { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:.75rem; }
+.es-date-range > * { min-inline-size:0; }

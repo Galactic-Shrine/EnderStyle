@@ -8,8 +8,8 @@ body.es-demo-page {
   color:var(--Es-Theme-Text);
 }
 html[data-es-theme="ender"] body.es-demo-page {background:linear-gradient(125deg,#2c124a,#100b19 55%,#381852);background-attachment:fixed}
-html[data-es-theme="light"] body.es-demo-page {background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}
-@media(prefers-color-scheme:light){html[data-es-theme="auto"] body.es-demo-page{background:linear-gradient(125deg,#ede5fc,#f7f7fa 55%,#ded0f4);background-attachment:fixed}}
+html[data-es-theme="light"] body.es-demo-page {background:linear-gradient(125deg,#ede5fc,var(--Es-Theme-Surface) 55%,#ded0f4);background-attachment:fixed}
+@media(prefers-color-scheme:light){html[data-es-theme="auto"] body.es-demo-page{background:linear-gradient(125deg,#ede5fc,var(--Es-Theme-Surface) 55%,#ded0f4);background-attachment:fixed}}
 .es-demo-page .es-demo-navbar { color:var(--Es-Theme-Text); border-block-start-color:transparent; }
 .es-demo-page .es-demo-navbar .es-navbar__brand,
 .es-demo-page .es-demo-navbar .es-navbar__link { color:inherit; }
@@ -34,3 +34,35 @@ html:has(body.es-demo-page #edge-bottom-nav){scroll-padding-block-end:4rem}
 #doc-theme-menu .es-demo-theme-button img,#doc-theme-menu .es-demo-theme-button svg{inline-size:1.15rem;block-size:1.15rem;object-fit:contain;display:block}
 #doc-theme-menu button:focus-visible{outline-offset:1px}
 @media (max-width:61.99rem){#doc-theme-menu .es-demo-theme-button{inline-size:2.75rem;block-size:2.75rem}}
+
+/* Shared site navbar: keep the glass surface visible through every top-level control. */
+#doc-shell-navbar {
+  --es-navbar-hover:transparent;
+  --es-navbar-active-bg:transparent;
+  --es-navbar-active-text:var(--Es-Theme-Accent);
+}
+#doc-shell-navbar .es-navbar__link,
+#doc-shell-navbar .es-navbar__toggle,
+#doc-shell-navbar .es-navbar__actions > li > .es-dropdown > summary,
+#doc-shell-navbar #doc-theme-menu .es-demo-theme-button {
+  background:transparent;
+}
+#doc-shell-navbar .es-navbar__link:hover,
+#doc-shell-navbar .es-navbar__toggle:hover,
+#doc-shell-navbar .es-navbar__actions > li > .es-dropdown > summary:hover,
+#doc-shell-navbar #doc-theme-menu .es-demo-theme-button:hover {
+  background:transparent;
+  color:var(--Es-Theme-Accent);
+}
+#doc-shell-navbar .es-navbar__link[aria-current="page"],
+#doc-shell-navbar .es-navbar__link[aria-current="location"],
+#doc-shell-navbar #doc-theme-menu .es-demo-theme-button[aria-pressed=true] {
+  background:transparent;
+  color:var(--Es-Theme-Accent);
+}
+#doc-shell-navbar #doc-theme-menu .es-demo-theme-button[aria-pressed=true] {
+  border-color:transparent;
+  box-shadow:inset 0 -2px 0 var(--Es-Theme-Accent);
+}
+#doc-shell-navbar .es-navbar__toggle:active,
+#doc-shell-navbar .es-navbar__toggle:focus-visible { background:transparent; }

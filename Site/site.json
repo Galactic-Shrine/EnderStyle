@@ -4,10 +4,8 @@
   "pages": [
     "brands.html",
     "buttons.html",
-    "components.html",
     "construction-exemple.html",
     "construction.html",
-    "controls.html",
     "dropdown.html",
     "examples.html",
     "flags.html",
@@ -16,7 +14,6 @@
     "importmap-exemple.html",
     "index.html",
     "installation.html",
-    "interactions.html",
     "lists.html",
     "loading.html",
     "media.html",
@@ -34,7 +31,10 @@
   ],
   "excluded": {
     "odyssey.html": "Recette interne d’intégration au moteur Odyssey, indépendante du framework.",
-    "navbar-edges.html": "Ancienne recette combinée, remplacée par navbar-top et navbar-bottom."
+    "navbar-edges.html": "Ancienne recette combinée, remplacée par navbar-top et navbar-bottom.",
+    "controls.html": "Recette interne des contrôles, documentés dans Boutons et Formulaires.",
+    "interactions.html": "Recette locale ; onglets, progression, pagination et notifications documentés séparément.",
+    "components.html": "Recette locale ; composants documentés dans leurs rubriques dédiées."
   },
   "private_assets": [
     "Examples/positionnement.png"

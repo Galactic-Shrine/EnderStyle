@@ -34,7 +34,9 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <script defer src="Assets/documentation.js" data-es-doc-layout-script></script>
 <link rel="stylesheet" href="Assets/documentation-search.css" data-es-doc-search-style>
 <script defer src="Assets/EnderDocSearch.en.js" data-es-doc-search-script></script>
+<script defer src="Assets/EnderDocSearch.es.js" data-es-doc-search-script></script>
 <script defer src="Assets/EnderDocSearch.fr.js" data-es-doc-search-script></script>
+<script defer src="Assets/EnderDocSearch.pt.js" data-es-doc-search-script></script>
 <script defer src="Assets/EnderDocSearch.index.js" data-es-doc-search-script></script>
 <script defer src="Assets/EnderDocSearch.js" data-es-doc-search-script></script>
 </head>
@@ -67,9 +69,9 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
-<h1>Barres de navigation</h1><p>Dix-neuf variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<h1>Barres de navigation</h1><p>Vingt-cinq variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
 <p><a href="navbar.html?from=navbar-variantes.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="positionnement.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div></header>
-<nav class="gallery-index" aria-label="Exemples"><a href="#simple">01. Navigation standard</a><a href="#center-links">02. Navigation centrée</a><a href="#center-brand">03. Marque au centre</a><a href="#search-account">04. Portail avec recherche</a><a href="#double-level">05. Deux niveaux</a><a href="#glass">06. Verre translucide</a><a href="#floating">07. Barre arrondie et ombrée</a><a href="#primary">08. Violet principal</a><a href="#green">09. Vert</a><a href="#danger">10. Rouge profond</a><a href="#blue">11. Bleu</a><a href="#gold">12. Or</a><a href="#gradient">13. Dégradé</a><a href="#ender">14. Identité Ender</a><a href="#logo-only">15. Logo image seul</a><a href="#logo-text">16. Logo et nom</a><a href="#edge-top">17. Bord supérieur : arrondi en bas</a><a href="#edge-bottom">18. Bord inférieur : arrondi en haut</a><a href="#square">19. Coins carrés</a></nav>
+<nav class="gallery-index" aria-label="Exemples"><a href="#simple">01. Navigation standard</a><a href="#center-links">02. Navigation centrée</a><a href="#center-brand">03. Marque au centre</a><a href="#search-account">04. Portail avec recherche</a><a href="#double-level">05. Deux niveaux</a><a href="#glass">06. Verre translucide</a><a href="#floating">07. Barre arrondie et ombrée</a><a href="#primary">08. Violet principal</a><a href="#green">09. Vert</a><a href="#danger">10. Rouge profond</a><a href="#blue">11. Bleu</a><a href="#gold">12. Or</a><a href="#gradient">13. Dégradé</a><a href="#ender">14. Identité Ender</a><a href="#logo-only">15. Logo image seul</a><a href="#logo-text">16. Logo et nom</a><a href="#edge-top">17. Bord supérieur : arrondi en bas</a><a href="#edge-bottom">18. Bord inférieur : arrondi en haut</a><a href="#square">19. Coins carrés</a><a href="#clear-glass">20. Verre et boutons transparents</a><a href="#clear-opaque">21. Barre opaque et boutons transparents</a><a href="#clear-rounded">22. Verre arrondi et boutons transparents</a><a href="#clear-glass-key">23. Verre : raccourci de recherche</a><a href="#clear-opaque-key">24. Opaque : raccourci de recherche</a><a href="#clear-rounded-key">25. Arrondie : raccourci de recherche</a></nav>
 <section class="gallery-card" id="simple">
   <header class="gallery-meta"><div><h2>01 · Navigation standard</h2><p>Une marque et des liens ; la structure de base, en pleine largeur.</p></div><span class="es-badge es-badge--info">Composition</span></header>
   
@@ -1124,6 +1126,546 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
   &lt;/div&gt;
 &lt;/nav&gt;</textarea>
     <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-square">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-glass">
+  <header class="gallery-meta"><div><h2>20 · Verre et boutons transparents</h2><p>Liens sans fond, texte actif coloré et recherche dans un dialogue natif.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-glass">
+<nav class="es-navbar es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-glass"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-glass" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-glass">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-glass" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-glass">Docs</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-glass" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span></button>
+        <dialog class="es-dialog" id="search-clear-glass" aria-labelledby="search-title-clear-glass">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-glass">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-glass">Rechercher</label><input id="query-clear-glass" class="es-input" type="search" list="suggestions-clear-glass" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-glass"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#clear-glass">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#clear-glass">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-glass"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-glass&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-glass&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-glass&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-glass&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-glass&quot; aria-labelledby=&quot;search-title-clear-glass&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-glass&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-glass&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-glass&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-glass&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-glass&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-glass" aria-label="HTML Verre et boutons transparents">&lt;nav class=&quot;es-navbar es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-glass&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-glass&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-glass&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-glass&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-glass&quot; aria-labelledby=&quot;search-title-clear-glass&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-glass&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-glass&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-glass&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-glass&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-glass&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-glass">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-opaque">
+  <header class="gallery-meta"><div><h2>21 · Barre opaque et boutons transparents</h2><p>Même traitement des boutons sur une barre opaque, avec recherche et action.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-opaque">
+<nav class="es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-opaque"><span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-opaque" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-opaque">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-opaque" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-opaque">Composants</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-opaque" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span></button>
+        <dialog class="es-dialog" id="search-clear-opaque" aria-labelledby="search-title-clear-opaque">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-opaque">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-opaque">Rechercher</label><input id="query-clear-opaque" class="es-input" type="search" list="suggestions-clear-opaque" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-opaque"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#clear-opaque"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Compte</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-opaque"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-opaque&quot;&gt;&lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-opaque&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-opaque&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-opaque&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-opaque&quot; aria-labelledby=&quot;search-title-clear-opaque&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-opaque&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-opaque&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-opaque&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-opaque&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-opaque&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#clear-opaque&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-opaque" aria-label="HTML Barre opaque et boutons transparents">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-opaque&quot;&gt;&lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-opaque&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-opaque&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-opaque&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-opaque&quot; aria-labelledby=&quot;search-title-clear-opaque&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-opaque&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-opaque&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-opaque&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-opaque&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-opaque&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#clear-opaque&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-opaque">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-rounded">
+  <header class="gallery-meta"><div><h2>22 · Verre arrondi et boutons transparents</h2><p>Barre translucide arrondie, recherche compacte et liens actifs sans aplat de couleur.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-rounded">
+<nav class="es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-rounded"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-rounded" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-rounded">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-rounded" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-rounded">Docs</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-rounded" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span></button>
+        <dialog class="es-dialog" id="search-clear-rounded" aria-labelledby="search-title-clear-rounded">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-rounded">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-rounded">Rechercher</label><input id="query-clear-rounded" class="es-input" type="search" list="suggestions-clear-rounded" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-rounded"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#clear-rounded">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#clear-rounded">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-rounded"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-rounded&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-rounded&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-rounded&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-rounded&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-rounded&quot; aria-labelledby=&quot;search-title-clear-rounded&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-rounded&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-rounded&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-rounded&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-rounded&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-rounded&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-rounded" aria-label="HTML Verre arrondi et boutons transparents">&lt;nav class=&quot;es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-rounded&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-rounded&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-rounded&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-rounded&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-rounded&quot; aria-labelledby=&quot;search-title-clear-rounded&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-rounded&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-rounded&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-rounded&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-rounded&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-rounded&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-rounded">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-glass-key">
+  <header class="gallery-meta"><div><h2>23 · Verre : raccourci de recherche</h2><p>Recherche centrée et repère Alt S ; le raccourci fonctionne lorsque la navbar reçoit le focus.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-glass-key">
+<nav class="es-navbar es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-glass-key"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-glass-key" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-glass-key">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-glass-key" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-glass-key">Docs</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-glass-key" data-es-dialog-shortcut="Alt+S" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span><kbd class="es-navbar__search-shortcut" aria-hidden="true">Alt S</kbd></button>
+        <dialog class="es-dialog" id="search-clear-glass-key" aria-labelledby="search-title-clear-glass-key">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-glass-key">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-glass-key">Rechercher</label><input id="query-clear-glass-key" class="es-input" type="search" list="suggestions-clear-glass-key" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-glass-key"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#clear-glass-key">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#clear-glass-key">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-glass-key"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-glass-key&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-glass-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-glass-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass-key&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-glass-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-glass-key&quot; aria-labelledby=&quot;search-title-clear-glass-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-glass-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-glass-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-glass-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-glass-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-glass-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass-key&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass-key&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-glass-key" aria-label="HTML Verre : raccourci de recherche">&lt;nav class=&quot;es-navbar es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-glass-key&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-glass-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-glass-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-glass-key&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-glass-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-glass-key&quot; aria-labelledby=&quot;search-title-clear-glass-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-glass-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-glass-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-glass-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-glass-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-glass-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass-key&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-glass-key&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-glass-key">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-opaque-key">
+  <header class="gallery-meta"><div><h2>24 · Opaque : raccourci de recherche</h2><p>Même recherche centrée et repère Alt S sur une barre opaque.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-opaque-key">
+<nav class="es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-opaque-key"><span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-opaque-key" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-opaque-key">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-opaque-key" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-opaque-key">Composants</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-opaque-key" data-es-dialog-shortcut="Alt+S" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span><kbd class="es-navbar__search-shortcut" aria-hidden="true">Alt S</kbd></button>
+        <dialog class="es-dialog" id="search-clear-opaque-key" aria-labelledby="search-title-clear-opaque-key">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-opaque-key">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-opaque-key">Rechercher</label><input id="query-clear-opaque-key" class="es-input" type="search" list="suggestions-clear-opaque-key" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-opaque-key"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions"><li><a class="es-button es-button--secondary" href="#clear-opaque-key"><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Compte</a></li></ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-opaque-key"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-opaque-key&quot;&gt;&lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-opaque-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-opaque-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque-key&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-opaque-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-opaque-key&quot; aria-labelledby=&quot;search-title-clear-opaque-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-opaque-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-opaque-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-opaque-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-opaque-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-opaque-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#clear-opaque-key&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-opaque-key" aria-label="HTML Opaque : raccourci de recherche">&lt;nav class=&quot;es-navbar es-navbar--opaque es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-opaque-key&quot;&gt;&lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-opaque-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-opaque-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-opaque-key&quot;&gt;Composants&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-opaque-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-opaque-key&quot; aria-labelledby=&quot;search-title-clear-opaque-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-opaque-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-opaque-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-opaque-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-opaque-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-opaque-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;&lt;li&gt;&lt;a class=&quot;es-button es-button--secondary&quot; href=&quot;#clear-opaque-key&quot;&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Compte&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-opaque-key">Copier le code</button><span role="status" aria-live="polite"></span>
+  </details>
+</section>
+<section class="gallery-card" id="clear-rounded-key">
+  <header class="gallery-meta"><div><h2>25 · Arrondie : raccourci de recherche</h2><p>Variante arrondie avec recherche centrée et indication du raccourci clavier.</p></div><span class="es-badge es-badge--info">Apparence</span></header>
+  
+  <div class="gallery-preview" data-gallery-preview="clear-rounded-key">
+<nav class="es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search" data-es-navbar aria-label="EnderStyle">
+  <div class="es-navbar__inner">
+    <a class="es-navbar__brand" href="#clear-rounded-key"><img class="es-navbar__logo" src="Assets/Ender-emblem.png" width="1254" height="1254" alt=""> <span class="es-navbar__brand-text">EnderStyle</span></a>
+    <button class="es-button es-button--secondary es-navbar__toggle" type="button" data-es-navbar-toggle aria-controls="panel-clear-rounded-key" aria-expanded="true" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <div class="es-navbar__panel" id="panel-clear-rounded-key">
+      <ul class="es-navbar__links">
+        <li><a class="es-navbar__link" href="#clear-rounded-key" aria-current="page">Accueil</a></li>
+        <li><a class="es-navbar__link" href="#clear-rounded-key">Docs</a></li>
+      </ul>
+      <div class="es-navbar__search" role="search">
+        <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-clear-rounded-key" data-es-dialog-shortcut="Alt+S" hidden><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/><path d="M15 15l6 6"/></svg><span class="es-navbar__search-label">Rechercher…</span><kbd class="es-navbar__search-shortcut" aria-hidden="true">Alt S</kbd></button>
+        <dialog class="es-dialog" id="search-clear-rounded-key" aria-labelledby="search-title-clear-rounded-key">
+          <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-clear-rounded-key">Recherche de démonstration</h2></header>
+          <div class="es-dialog__body"><label for="query-clear-rounded-key">Rechercher</label><input id="query-clear-rounded-key" class="es-input" type="search" list="suggestions-clear-rounded-key" placeholder="Rechercher…" autofocus><datalist id="suggestions-clear-rounded-key"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+          <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+        </dialog>
+      </div>
+      <ul class="es-navbar__actions">
+        <li><details class="es-dropdown es-dropdown--end" data-es-dropdown>
+          <summary><svg class="es-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/><path d="M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2"/></svg> Mon compte</summary>
+          <div class="es-dropdown__panel">
+            <h3 class="es-dropdown__heading">Espace personnel</h3>
+            <a class="es-dropdown__item" href="#clear-rounded-key">Tableau de bord</a>
+            <a class="es-dropdown__item" href="#clear-rounded-key">Paramètres</a>
+          </div>
+        </details></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </div>
+  <details class="gallery-code"><summary>Afficher le code HTML</summary>
+    <pre class="es-code-block" hidden id="highlight-clear-rounded-key"><code data-es-language="html">&lt;nav class=&quot;es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-rounded-key&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-rounded-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-rounded-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded-key&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-rounded-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-rounded-key&quot; aria-labelledby=&quot;search-title-clear-rounded-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-rounded-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-rounded-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-rounded-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-rounded-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-rounded-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded-key&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded-key&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+    <textarea readonly class="es-textarea" id="code-clear-rounded-key" aria-label="HTML Arrondie : raccourci de recherche">&lt;nav class=&quot;es-navbar es-navbar--rounded es-navbar--clear-controls es-navbar--center-search&quot; data-es-navbar aria-label=&quot;EnderStyle&quot;&gt;
+  &lt;div class=&quot;es-navbar__inner&quot;&gt;
+    &lt;a class=&quot;es-navbar__brand&quot; href=&quot;#clear-rounded-key&quot;&gt;&lt;img class=&quot;es-navbar__logo&quot; src=&quot;Assets/Ender-emblem.png&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot;&gt; &lt;span class=&quot;es-navbar__brand-text&quot;&gt;EnderStyle&lt;/span&gt;&lt;/a&gt;
+    &lt;button class=&quot;es-button es-button--secondary es-navbar__toggle&quot; type=&quot;button&quot; data-es-navbar-toggle aria-controls=&quot;panel-clear-rounded-key&quot; aria-expanded=&quot;true&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18M3 12h18M3 18h18&quot;/&gt;&lt;/svg&gt; Menu&lt;/button&gt;
+    &lt;div class=&quot;es-navbar__panel&quot; id=&quot;panel-clear-rounded-key&quot;&gt;
+      &lt;ul class=&quot;es-navbar__links&quot;&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded-key&quot; aria-current=&quot;page&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a class=&quot;es-navbar__link&quot; href=&quot;#clear-rounded-key&quot;&gt;Docs&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;es-navbar__search&quot; role=&quot;search&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;es-button es-navbar__search-trigger&quot; data-es-dialog-open=&quot;search-clear-rounded-key&quot; data-es-dialog-shortcut=&quot;Alt+S&quot; hidden&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z&quot;/&gt;&lt;path d=&quot;M15 15l6 6&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;es-navbar__search-label&quot;&gt;Rechercher…&lt;/span&gt;&lt;kbd class=&quot;es-navbar__search-shortcut&quot; aria-hidden=&quot;true&quot;&gt;Alt S&lt;/kbd&gt;&lt;/button&gt;
+        &lt;dialog class=&quot;es-dialog&quot; id=&quot;search-clear-rounded-key&quot; aria-labelledby=&quot;search-title-clear-rounded-key&quot;&gt;
+          &lt;header class=&quot;es-dialog__header&quot;&gt;&lt;h2 class=&quot;es-dialog__title&quot; id=&quot;search-title-clear-rounded-key&quot;&gt;Recherche de démonstration&lt;/h2&gt;&lt;/header&gt;
+          &lt;div class=&quot;es-dialog__body&quot;&gt;&lt;label for=&quot;query-clear-rounded-key&quot;&gt;Rechercher&lt;/label&gt;&lt;input id=&quot;query-clear-rounded-key&quot; class=&quot;es-input&quot; type=&quot;search&quot; list=&quot;suggestions-clear-rounded-key&quot; placeholder=&quot;Rechercher…&quot; autofocus&gt;&lt;datalist id=&quot;suggestions-clear-rounded-key&quot;&gt;&lt;option value=&quot;Accueil&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Documentation&quot;&gt;&lt;/option&gt;&lt;option value=&quot;Composants&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;&lt;/div&gt;
+          &lt;form method=&quot;dialog&quot; class=&quot;es-dialog__footer&quot;&gt;&lt;button class=&quot;es-button es-button--secondary&quot;&gt;Fermer&lt;/button&gt;&lt;/form&gt;
+        &lt;/dialog&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;es-navbar__actions&quot;&gt;
+        &lt;li&gt;&lt;details class=&quot;es-dropdown es-dropdown--end&quot; data-es-dropdown&gt;
+          &lt;summary&gt;&lt;svg class=&quot;es-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z&quot;/&gt;&lt;path d=&quot;M4 20v-2a7 5 0 0 1 7-5h2a7 5 0 0 1 7 5v2&quot;/&gt;&lt;/svg&gt; Mon compte&lt;/summary&gt;
+          &lt;div class=&quot;es-dropdown__panel&quot;&gt;
+            &lt;h3 class=&quot;es-dropdown__heading&quot;&gt;Espace personnel&lt;/h3&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded-key&quot;&gt;Tableau de bord&lt;/a&gt;
+            &lt;a class=&quot;es-dropdown__item&quot; href=&quot;#clear-rounded-key&quot;&gt;Paramètres&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</textarea>
+    <button type="button" class="es-button es-button--secondary" hidden data-copy-code="code-clear-rounded-key">Copier le code</button><span role="status" aria-live="polite"></span>
   </details>
 </section>
 </main>

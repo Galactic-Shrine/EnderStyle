@@ -1,7 +1,7 @@
 {
   "grid.html": {
     "title": "Grille responsive",
-    "intro": "La grille EnderStyle repose sur CSS Grid et douze colonnes configurables. Les classes de taille s’appliquent aux enfants directs.",
+    "intro": "La grille EnderStyle repose sur CSS Grid et douze colonnes configurables. Les classes de taille s’appliquent aux enfants directs. Six niveaux responsives sont disponibles : XS par défaut, SM à 36 rem, MD à 48 rem, LG à 64 rem, XL à 80 rem et XXL à 96 rem.",
     "cards": [
       {
         "id": "grid-base",
@@ -30,12 +30,96 @@
         "description": "es-container centre un contenu de largeur maximale 76 rem. La variable --es-grid-gap règle les espaces entre colonnes.",
         "category": "Mise en page",
         "html": "<div class=\"es-container\">\n  <div class=\"es-grid\" style=\"--es-grid-gap: .5rem\">\n    <div class=\"es-card es-p-2 es-span-6\">6/12</div>\n    <div class=\"es-card es-p-2 es-span-6\">6/12</div>\n  </div>\n</div>"
+      },
+      {
+        "id": "grid-equal-2",
+        "title": "05 · Deux colonnes égales",
+        "description": "Le nombre de colonnes peut être défini sur la grille, sans classes de largeur sur les enfants.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-2\">\n  <div class=\"es-card es-p-3\">1/2</div>\n  <div class=\"es-card es-p-3\">2/2</div>\n</div>"
+      },
+      {
+        "id": "grid-equal-3",
+        "title": "06 · Trois colonnes égales",
+        "description": "Les enfants se répartissent automatiquement sur trois colonnes et passent à la ligne suivante.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-3\">\n  <div class=\"es-card es-p-3\">A</div>\n  <div class=\"es-card es-p-3\">B</div>\n  <div class=\"es-card es-p-3\">C</div>\n  <div class=\"es-card es-p-3\">D</div>\n  <div class=\"es-card es-p-3\">E</div>\n  <div class=\"es-card es-p-3\">F</div>\n</div>"
+      },
+      {
+        "id": "grid-row-responsive",
+        "title": "07 · Nombre de colonnes responsive",
+        "description": "Une colonne par défaut, deux à SM, trois à MD et quatre à XL. Aucune largeur individuelle nécessaire.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-1 es-grid--cols-sm-2 es-grid--cols-md-3 es-grid--cols-xl-4\">\n  <div class=\"es-card es-p-3\">1</div>\n  <div class=\"es-card es-p-3\">2</div>\n  <div class=\"es-card es-p-3\">3</div>\n  <div class=\"es-card es-p-3\">4</div>\n  <div class=\"es-card es-p-3\">5</div>\n  <div class=\"es-card es-p-3\">6</div>\n  <div class=\"es-card es-p-3\">7</div>\n  <div class=\"es-card es-p-3\">8</div>\n</div>"
+      },
+      {
+        "id": "grid-auto",
+        "title": "08 · Colonnes automatiques",
+        "description": "La grille adapte le nombre de colonnes à la largeur réellement disponible, avec une largeur minimale de 12 rem par défaut.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--auto\">\n  <div class=\"es-card es-p-3\">1</div>\n  <div class=\"es-card es-p-3\">2</div>\n  <div class=\"es-card es-p-3\">3</div>\n  <div class=\"es-card es-p-3\">4</div>\n  <div class=\"es-card es-p-3\">5</div>\n  <div class=\"es-card es-p-3\">6</div>\n</div>"
+      },
+      {
+        "id": "grid-auto-min",
+        "title": "09 · Largeur minimale personnalisée",
+        "description": "La variable --es-grid-auto-min permet une grille plus compacte sans modifier les points de rupture.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--auto\" style=\"--es-grid-auto-min: 8rem\">\n  <div class=\"es-card es-p-3\">1</div>\n  <div class=\"es-card es-p-3\">2</div>\n  <div class=\"es-card es-p-3\">3</div>\n  <div class=\"es-card es-p-3\">4</div>\n  <div class=\"es-card es-p-3\">5</div>\n  <div class=\"es-card es-p-3\">6</div>\n</div>"
+      },
+      {
+        "id": "grid-tiers",
+        "title": "10 · Tailles combinées",
+        "description": "Combinez les six niveaux de largeur, du mobile au très grand écran, en conservant les seuils MD et LG historiques.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-card es-p-3 es-span-12 es-span-sm-6 es-span-md-4 es-span-lg-3 es-span-xl-2 es-span-xxl-6\">XS 12 · SM 6 · MD 4 · LG 3 · XL 2 · XXL 6</div>\n  <div class=\"es-card es-p-3 es-span-12 es-span-sm-6 es-span-md-4 es-span-lg-3 es-span-xl-2 es-span-xxl-6\">XS 12 · SM 6 · MD 4 · LG 3 · XL 2 · XXL 6</div>\n  <div class=\"es-card es-p-3 es-span-12 es-span-sm-6 es-span-md-4 es-span-lg-3 es-span-xl-2 es-span-xxl-6\">XS 12 · SM 6 · MD 4 · LG 3 · XL 2 · XXL 6</div>\n  <div class=\"es-card es-p-3 es-span-12 es-span-sm-6 es-span-md-4 es-span-lg-3 es-span-xl-2 es-span-xxl-6\">XS 12 · SM 6 · MD 4 · LG 3 · XL 2 · XXL 6</div>\n</div>"
+      },
+      {
+        "id": "grid-full",
+        "title": "11 · Élément pleine largeur",
+        "description": "es-span-full occupe toutes les colonnes, même dans une grille à nombre de colonnes réduit.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-3\">\n  <div class=\"es-card es-p-3 es-span-full\">Pleine largeur</div>\n  <div class=\"es-card es-p-3\">A</div>\n  <div class=\"es-card es-p-3\">B</div>\n  <div class=\"es-card es-p-3\">C</div>\n</div>"
+      },
+      {
+        "id": "grid-axis-gap",
+        "title": "12 · Espacements par axe",
+        "description": "es-gap-x-* règle les espaces horizontaux et es-gap-y-* les espaces verticaux, de 0 à 6.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-2 es-gap-x-1 es-gap-y-5\">\n  <div class=\"es-card es-p-3\">A</div>\n  <div class=\"es-card es-p-3\">B</div>\n  <div class=\"es-card es-p-3\">C</div>\n  <div class=\"es-card es-p-3\">D</div>\n</div>"
+      },
+      {
+        "id": "grid-responsive-gap",
+        "title": "13 · Espacements responsives",
+        "description": "Les espacements s’adaptent aussi aux tailles d’écran : rapprochés sur mobile, plus espacés à partir de MD.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid es-grid--cols-2 es-gap-1 es-gap-md-4\">\n  <div class=\"es-card es-p-3\">A</div>\n  <div class=\"es-card es-p-3\">B</div>\n  <div class=\"es-card es-p-3\">C</div>\n  <div class=\"es-card es-p-3\">D</div>\n</div>"
+      },
+      {
+        "id": "grid-nested",
+        "title": "14 · Grille imbriquée",
+        "description": "Une grille intérieure conserve ses propres colonnes indépendamment de la largeur de son parent.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-card es-p-3 es-span-md-4\">4/12</div>\n  <div class=\"es-card es-p-3 es-span-md-8\">\n    <p>8/12</p>\n    <div class=\"es-grid es-grid--cols-2 es-gap-2\">\n      <div class=\"es-card es-p-3\">1/2</div>\n      <div class=\"es-card es-p-3\">1/2</div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "id": "grid-container-fluid",
+        "title": "15 · Conteneur fluide",
+        "description": "es-container-fluid occupe toute la largeur disponible, avec une marge intérieure configurable.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-container-fluid\">\n  <div class=\"es-grid es-grid--cols-2\">\n    <div class=\"es-card es-p-3\">A</div>\n    <div class=\"es-card es-p-3\">B</div>\n  </div>\n</div>"
+      },
+      {
+        "id": "grid-container-adaptive",
+        "title": "16 · Conteneur adaptatif",
+        "description": "es-container-adaptive se centre et adapte sa largeur maximale aux cinq points de rupture configurables.",
+        "category": "Mise en page",
+        "html": "<div class=\"es-container-adaptive\">\n  <div class=\"es-grid es-grid--cols-2\">\n    <div class=\"es-card es-p-3\">A</div>\n    <div class=\"es-card es-p-3\">B</div>\n  </div>\n</div>"
       }
     ]
   },
   "utilities.html": {
-    "title": "Typographie et utilitaires",
-    "intro": "Composez des interfaces en associant des classes natives EnderStyle pour les espacements, la disposition, le texte et l’accessibilité.",
+    "title": "Utilitaires",
+    "intro": "Ajustez les espacements, la flexibilité et la visibilité avec les classes utilitaires.",
     "cards": [
       {
         "id": "util-spacing",
@@ -57,20 +141,1218 @@
         "description": "es-hidden-md masque un élément à partir de 48 rem. es-hidden es-block-md fait l’inverse.",
         "category": "Mise en page",
         "html": "<p class=\"es-hidden-md\">Affiché sur mobile.</p>\n<p class=\"es-hidden es-block-md\">Affiché sur tablette et ordinateur.</p>"
+      }
+    ]
+  },
+  "notifications.html": {
+    "title": "Notifications",
+    "intro": "Notifications non modales et messages de confirmation.",
+    "cards": [
+      {
+        "id": "toast",
+        "title": "01 · Succès",
+        "description": "Une notification de réussite non modale, refermable au clavier, avec une icône décorative dans la bande colorée.",
+        "html": "<button class=\"es-button\" type=\"button\" data-es-toast-show=\"example-toast\" hidden>Afficher une notification</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"example-toast\" class=\"es-toast es-toast--success\" data-es-toast data-es-toast-live=\"toast-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l4 4L19 6\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Enregistré</strong><span data-es-toast-message>Vos paramètres ont été enregistrés.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>",
+        "category": "Composants"
       },
+      {
+        "id": "toast-info",
+        "title": "02 · Information",
+        "description": "Une notification d’information reste visible jusqu’à sa fermeture.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-info-demo\" hidden>Afficher une information</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-info-demo\" class=\"es-toast es-toast--info\" data-es-toast data-es-toast-live=\"toast-info-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 11v5M12 7v.2\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Information</strong><span data-es-toast-message>Une nouvelle mise à jour est disponible.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-info-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-warning",
+        "title": "03 · Avertissement",
+        "description": "La couleur et une icône d’avertissement attirent l’attention sans interrompre la navigation.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-warning-demo\" hidden>Afficher un avertissement</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-warning-demo\" class=\"es-toast es-toast--warning\" data-es-toast data-es-toast-live=\"toast-warning-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 9v4M12 17v.2M12 3 2 21h20L12 3Z\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Attention</strong><span data-es-toast-message>Ton espace de stockage est presque plein.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-warning-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-danger",
+        "title": "04 · Erreur",
+        "description": "Le texte décrit l’erreur ; l’icône et la couleur renforcent le sens.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-danger-demo\" hidden>Afficher une erreur</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-danger-demo\" class=\"es-toast es-toast--danger\" data-es-toast data-es-toast-live=\"toast-danger-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8l8 8M16 8l-8 8M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Erreur</strong><span data-es-toast-message>Impossible d’enregistrer les paramètres.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-danger-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-simple",
+        "title": "05 · Sans icône",
+        "description": "L’icône est facultative. Sans zone d’icône, le bord coloré et la croix discrète sont conservés.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-simple-demo\" hidden>Afficher une notification simple</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-simple-demo\" class=\"es-toast\" data-es-toast data-es-toast-live=\"toast-simple-announcement\" hidden>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Notification</strong><span data-es-toast-message>Une nouvelle activité est disponible.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-simple-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-timed",
+        "title": "06 · Fermeture automatique",
+        "description": "Une durée facultative de huit secondes. Le compteur est suspendu au survol ou lorsque la notification reçoit le focus.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary es-mt-3\" type=\"button\" data-es-toast-show=\"timed-toast\" hidden>Notification temporaire</button>\n<div class=\"es-toast-stack es-mt-3\"><div class=\"es-toast es-toast--info\" id=\"timed-toast\" data-es-toast data-es-toast-duration=\"8000\" data-es-toast-live=\"timed-announcement\" hidden><span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 7v.2\"/></svg></span><div class=\"es-toast__body\"><span data-es-toast-message>Synchronisation terminée.</span></div><button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button></div></div><span class=\"es-sr-only\" id=\"timed-announcement\" role=\"status\"></span>"
+      },
+      {
+        "id": "toast-filled-success",
+        "title": "07 · Fond coloré : succès",
+        "description": "Vert avec texte contrasté, bande d’icône et croix discrète.",
+        "category": "Composants",
+        "html": "<button class=\"es-button\" type=\"button\" data-es-toast-show=\"toast-filled-success-demo\" hidden>Afficher une notification</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-filled-success-demo\" class=\"es-toast es-toast--filled es-toast--success\" data-es-toast data-es-toast-live=\"toast-filled-success-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12l4 4L19 6\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Enregistré</strong><span data-es-toast-message>Vos paramètres ont été enregistrés.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-filled-success-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-filled-info",
+        "title": "08 · Fond coloré : information",
+        "description": "Surface bleue pour une information non bloquante.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-filled-info-demo\" hidden>Afficher une information</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-filled-info-demo\" class=\"es-toast es-toast--filled es-toast--info\" data-es-toast data-es-toast-live=\"toast-filled-info-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 11v5M12 7v.2\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Information</strong><span data-es-toast-message>Une nouvelle mise à jour est disponible.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-filled-info-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-filled-warning",
+        "title": "09 · Fond coloré : avertissement",
+        "description": "Surface ambrée pour attirer l’attention.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-filled-warning-demo\" hidden>Afficher un avertissement</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-filled-warning-demo\" class=\"es-toast es-toast--filled es-toast--warning\" data-es-toast data-es-toast-live=\"toast-filled-warning-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 9v4M12 17v.2M12 3 2 21h20L12 3Z\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Attention</strong><span data-es-toast-message>Ton espace de stockage est presque plein.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-filled-warning-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      },
+      {
+        "id": "toast-filled-danger",
+        "title": "10 · Fond coloré : erreur",
+        "description": "Surface rouge pour signaler une erreur.",
+        "category": "Composants",
+        "html": "<button class=\"es-button es-button--secondary\" type=\"button\" data-es-toast-show=\"toast-filled-danger-demo\" hidden>Afficher une erreur</button>\n<div class=\"es-toast-stack es-mt-3\">\n  <div id=\"toast-filled-danger-demo\" class=\"es-toast es-toast--filled es-toast--danger\" data-es-toast data-es-toast-live=\"toast-filled-danger-announcement\" hidden>\n    <span class=\"es-toast__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8l8 8M16 8l-8 8M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18\"/></svg></span>\n    <div class=\"es-toast__body\"><strong class=\"es-toast__title\">Erreur</strong><span data-es-toast-message>Impossible d’enregistrer les paramètres.</span></div>\n    <button class=\"es-toast__close\" type=\"button\" data-es-toast-close aria-label=\"Fermer\">×</button>\n  </div>\n</div>\n<span id=\"toast-filled-danger-announcement\" class=\"es-sr-only\" role=\"status\" aria-live=\"polite\"></span>"
+      }
+    ]
+  },
+  "accordions.html": {
+    "title": "Accordéons",
+    "intro": "Groupez les sections repliables avec des comportements exclusifs ou indépendants.",
+    "cards": [
+      {
+        "id": "accordion",
+        "title": "01 · Accordéons",
+        "description": "Utilisez les éléments details natifs. Le mode single ne laisse qu'une section ouverte ; le mode multiple autorise plusieurs sections. Les flèches déplacent le focus.",
+        "html": "<div class=\"es-accordion es-accordion--joined\" data-es-accordion=\"single\">\n  <details class=\"es-disclosure\" name=\"demo-accordion\" open><summary>Présentation</summary><div class=\"es-disclosure__body\">Bienvenue sur EnderStyle.</div></details>\n  <details class=\"es-disclosure\" name=\"demo-accordion\"><summary>Configuration</summary><div class=\"es-disclosure__body\">Personnalisez votre interface.</div></details>\n  <details class=\"es-disclosure\" name=\"demo-accordion\"><summary>Assistance</summary><div class=\"es-disclosure__body\">Explorez les guides.</div></details>\n</div>\n<div class=\"es-accordion es-mt-3\" data-es-accordion=\"multiple\"><details class=\"es-disclosure\" open><summary>Options générales</summary><div class=\"es-disclosure__body\">Première section.</div></details><details class=\"es-disclosure\" open><summary>Options avancées</summary><div class=\"es-disclosure__body\">Deuxième section.</div></details></div>",
+        "category": "Composants"
+      },
+      {
+        "id": "accordion-native",
+        "title": "06 · Accordéon natif",
+        "description": "Deux sections details partageant le même name ; contenu indépendant du JavaScript.",
+        "category": "Interactions",
+        "html": "<details class=\"es-disclosure\" name=\"faq\" open><summary>Fonctionnalités</summary><div class=\"es-disclosure__body\">Le contenu reste disponible sans JavaScript.</div></details>\n<details class=\"es-disclosure\" name=\"faq\"><summary>Accessibilité</summary><div class=\"es-disclosure__body\">Les éléments HTML natifs préservent les commandes clavier.</div></details>"
+      }
+    ]
+  },
+  "forms-advanced.html": {
+    "title": "Formulaires",
+    "intro": "Formulaires par étapes, suggestions, sélections, fichiers et périodes.",
+    "cards": [
+      {
+        "id": "forms",
+        "title": "01 · Formulaire natif",
+        "description": "Champs, validation, sélection, case à cocher et carte composée ; aucun envoi réel.",
+        "category": "Formulaires",
+        "html": "<article class=\"es-card\">\n  <header class=\"es-card__header\"><h3 class=\"es-card__title\">Profil de démonstration</h3></header>\n  <div class=\"es-card__body\"><form>\n    <div class=\"es-field\"><label class=\"es-label\" for=\"display-name\">Nom d’affichage</label><input id=\"display-name\" class=\"es-input\" type=\"text\" autocomplete=\"nickname\" aria-describedby=\"name-help\" placeholder=\"Nom public\"><span id=\"name-help\" class=\"es-help\">Visible publiquement.</span></div>\n    <div class=\"es-field\"><label class=\"es-label\" for=\"profile-email\">Courriel</label><input id=\"profile-email\" type=\"email\" class=\"es-input\" value=\"exemple\" aria-invalid=\"true\" aria-describedby=\"email-error\"><span id=\"email-error\" class=\"es-error\">Saisissez une adresse électronique valide.</span></div>\n    <div class=\"es-field\"><label for=\"language\" class=\"es-label\">Langue</label><select class=\"es-select\" id=\"language\"><option>Français</option><option>English</option></select></div>\n    <div class=\"es-field\"><label for=\"bio\" class=\"es-label\">Présentation</label><textarea class=\"es-textarea\" id=\"bio\" placeholder=\"Votre présentation\"></textarea></div>\n    <fieldset class=\"es-fieldset\"><legend>Préférences</legend><label class=\"es-check\"><input type=\"checkbox\" checked> Recevoir les nouvelles</label><label class=\"es-check\"><input type=\"checkbox\" disabled> Option indisponible</label></fieldset>\n  </form></div>\n  <footer class=\"es-card__footer\"><button type=\"button\" class=\"es-button\">Enregistrer (démo)</button></footer>\n</article>"
+      },
+      {
+        "id": "segmented",
+        "title": "02 · Sélection segmentée",
+        "description": "Vrais boutons radio : choix unique, clavier et valeur de formulaire.",
+        "category": "Formulaires",
+        "html": "<fieldset class=\"es-fieldset es-mt-4\"><legend>Choix segmenté natif</legend><div class=\"es-segmented\"><label class=\"es-segmented__option\"><input type=\"radio\" name=\"density\" value=\"compact\"><span class=\"es-segmented__label\">Compact</span></label><label class=\"es-segmented__option\"><input type=\"radio\" name=\"density\" value=\"standard\" checked><span class=\"es-segmented__label\">Standard</span></label><label class=\"es-segmented__option\"><input type=\"radio\" name=\"density\" value=\"large\"><span class=\"es-segmented__label\">Large</span></label></div></fieldset>"
+      },
+      {
+        "id": "input-groups",
+        "title": "03 · Champs composés",
+        "description": "Préfixe, suffixe, bouton associé et nombre. Les libellés restent visibles.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"domain\">Domaine</label><div class=\"es-input-group\"><span class=\"es-input-group__addon\">https://</span><input id=\"domain\" class=\"es-input\" type=\"text\" placeholder=\"exemple\"><span class=\"es-input-group__addon\">.com</span></div></div>\n<div class=\"es-field\"><label class=\"es-label\" for=\"search\">Recherche</label><div class=\"es-input-group\"><input id=\"search\" class=\"es-input\" type=\"search\" placeholder=\"Mot-clé\"><button class=\"es-button es-button--secondary\" type=\"button\">Lancer</button></div></div>\n<div class=\"es-field\"><label class=\"es-label\" for=\"price\">Montant fictif</label><div class=\"es-input-group\"><span class=\"es-input-group__addon\">€</span><input id=\"price\" class=\"es-input\" type=\"number\" min=\"0\" step=\".01\" value=\"0\"></div></div>"
+      },
+      {
+        "id": "preferences",
+        "title": "04 · Interrupteurs et curseur",
+        "description": "Case native présentée en switch, indicateur de valeur et remise à zéro.",
+        "category": "Formulaires",
+        "html": "<form id=\"preferences\"><label class=\"es-switch\"><input type=\"checkbox\" role=\"switch\" name=\"notifications\" checked> Notifications</label><br><label class=\"es-switch\"><input type=\"checkbox\" role=\"switch\" name=\"preview\"> Aperçu automatique</label><br><label class=\"es-switch\"><input type=\"checkbox\" role=\"switch\" disabled> Réservé</label>\n<div class=\"es-field es-mt-3\"><label class=\"es-label\" for=\"volume\">Volume <output class=\"es-range-value\" for=\"volume\" id=\"volume-value\">50%</output></label><input class=\"es-range\" id=\"volume\" name=\"volume\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"50\" data-es-range-output=\"volume-value\" data-es-range-suffix=\"%\"><div class=\"es-range-labels\"><span>0%</span><span>100%</span></div></div><button class=\"es-button es-button--secondary\" type=\"reset\">Réinitialiser</button></form>"
+      },
+      {
+        "id": "native-validation",
+        "title": "05 · Fichier et validation",
+        "description": "Sélection de fichier locale, e-mail validé par le navigateur ; aucun transfert.",
+        "category": "Formulaires",
+        "html": "<form class=\"es-form-validation\" action=\"#validation\" id=\"validation\"><div class=\"es-field\"><label class=\"es-label\" for=\"email\">Adresse fictive</label><input type=\"email\" class=\"es-input\" name=\"email\" id=\"email\" placeholder=\"nom@exemple.test\" required><span class=\"es-help\">La validation HTML native contrôle ce champ.</span></div><div class=\"es-field\"><label for=\"attachment\" class=\"es-label\">Document local</label><input type=\"file\" id=\"attachment\" class=\"es-file\" accept=\".txt,.pdf\"><span class=\"es-help\">Aucun envoi de fichier par EnderStyle.</span></div><button type=\"submit\" class=\"es-button\">Vérifier</button></form>"
+      },
+      {
+        "id": "stepper",
+        "title": "06 · Étapes de progression",
+        "description": "Un formulaire en plusieurs étapes, avec validation native avant de progresser, boutons Précédent et Suivant et navigation accessible. Sans JavaScript, toutes les étapes restent accessibles.",
+        "html": "<form data-es-stepper class=\"es-stepper\" onsubmit=\"return false\">\n  <ol class=\"es-stepper__steps\"><li>Compte</li><li>Préférences</li><li>Résumé</li></ol>\n  <section data-es-step><h3>Compte</h3><div class=\"es-field\"><label class=\"es-label\" for=\"step-name\">Nom</label><input id=\"step-name\" class=\"es-input\" name=\"name\" required></div></section>\n  <section data-es-step><h3>Préférences</h3><label class=\"es-check\"><input name=\"newsletter\" type=\"checkbox\">Recevoir les actualités</label></section>\n  <section data-es-step><h3>Résumé</h3><p>Vérifiez votre choix.</p></section>\n  <div class=\"es-stepper__actions\"><button class=\"es-button es-button--secondary\" type=\"button\" data-es-step-prev hidden>Précédent</button><button class=\"es-button\" type=\"button\" data-es-step-next hidden>Suivant</button><button class=\"es-button\" type=\"submit\" data-es-step-complete>Terminer</button></div>\n</form>",
+        "category": "Composants"
+      },
+      {
+        "id": "autocomplete",
+        "title": "07 · Autocomplétion native",
+        "description": "L'élément datalist propose des suggestions tout en conservant un véritable champ HTML de formulaire. Aucun JavaScript supplémentaire n'est nécessaire.",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"auto-city\">Ville</label><input id=\"auto-city\" class=\"es-input\" type=\"text\" name=\"city\" list=\"auto-cities\"><datalist id=\"auto-cities\"><option value=\"Paris\"><option value=\"Lyon\"><option value=\"Genève\"><option value=\"Tokyo\"></datalist></div>",
+        "category": "Composants"
+      },
+      {
+        "id": "multi-select",
+        "title": "08 · Sélection multiple avec recherche",
+        "description": "La recherche filtre les options sans effacer les sélections. Le select natif reste utilisable au clavier et conserve les valeurs pour le formulaire.",
+        "html": "<div class=\"es-select-search\">\n  <label class=\"es-label\" for=\"filter-skills\">Rechercher une compétence</label><input id=\"filter-skills\" class=\"es-input\" type=\"search\" data-es-select-search=\"skill-options\" hidden>\n  <label class=\"es-label\" for=\"skill-options\">Compétences</label><select class=\"es-select\" id=\"skill-options\" name=\"skills\" multiple size=\"5\"><option value=\"html\">HTML</option><option value=\"css\">CSS</option><option value=\"js\">JavaScript</option><option value=\"php\">PHP</option><option value=\"csharp\">C#</option></select>\n</div>",
+        "category": "Composants"
+      },
+      {
+        "id": "dropzone",
+        "title": "09 · Dépôt de fichiers",
+        "description": "Déposez un fichier ou utilisez le sélecteur natif. Les contraintes de type et de sélection sont respectées ; aucun fichier n'est envoyé automatiquement.",
+        "html": "<div class=\"es-dropzone\" data-es-dropzone><label class=\"es-label\" for=\"drop-file\">Déposer des images ou parcourir</label><input id=\"drop-file\" class=\"es-file\" name=\"images\" type=\"file\" accept=\"image/*\" multiple><p class=\"es-help\" role=\"status\" data-es-dropzone-files></p><p class=\"es-error\" role=\"alert\" data-es-dropzone-error hidden>Type de fichier ou quantité non autorisés.</p></div>",
+        "category": "Composants"
+      },
+      {
+        "id": "daterange",
+        "title": "10 · Sélection de dates",
+        "description": "Deux champs date natifs synchronisent les limites de début et de fin. Un intervalle inversé est refusé par la validation native du formulaire.",
+        "html": "<div class=\"es-date-range\" data-es-date-range><div class=\"es-field\"><label class=\"es-label\" for=\"date-from\">Date de début</label><input class=\"es-input\" id=\"date-from\" type=\"date\" name=\"start\" data-es-date-start></div><div class=\"es-field\"><label class=\"es-label\" for=\"date-to\">Date de fin</label><input class=\"es-input\" id=\"date-to\" type=\"date\" name=\"end\" data-es-date-end></div></div>",
+        "category": "Composants"
+      }
+    ]
+  },
+  "button-examples": {
+    "cards": [
+      {
+        "id": "joined",
+        "title": "09 · Groupe horizontal",
+        "description": "Actions liées, bordures jointes et états secondaires.",
+        "category": "Actions",
+        "html": "<div class=\"es-button-group es-button-group--joined\" role=\"group\" aria-label=\"Actions\"><button type=\"button\" class=\"es-button es-button--secondary\">Précédent</button><button type=\"button\" class=\"es-button\">Suivant</button></div>"
+      },
+      {
+        "id": "vertical",
+        "title": "10 · Groupe vertical",
+        "description": "Disposition verticale avec état désactivé natif.",
+        "category": "Actions",
+        "html": "<div class=\"es-button-group es-button-group--vertical es-button-group--joined\" role=\"group\" aria-label=\"Outils\"><button type=\"button\" class=\"es-button es-button--secondary\">Modifier</button><button type=\"button\" class=\"es-button es-button--secondary\">Dupliquer</button><button type=\"button\" class=\"es-button es-button--secondary\" disabled>Supprimer</button></div>"
+      },
+      {
+        "id": "toolbar",
+        "title": "11 · Barre d’outils avec SVG",
+        "description": "Pictogrammes autonomes avec noms accessibles ; groupes d’actions composables.",
+        "category": "Actions",
+        "html": "<div class=\"es-toolbar\" role=\"group\" aria-label=\"Outils de document\">\n  <div class=\"es-button-group es-button-group--joined\" role=\"group\" aria-label=\"Édition\">\n    <button class=\"es-button es-button--secondary\" type=\"button\" aria-label=\"Modifier\" title=\"Modifier\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 16l12-12 4 4L8 20H4v-4ZM13 7l4 4\"/></svg></button>\n    <button class=\"es-button es-button--secondary\" type=\"button\" aria-label=\"Copier\" title=\"Copier\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 7h12v14H8zM16 7V3H4v14h4\"/></svg></button>\n    <button class=\"es-button es-button--secondary\" type=\"button\" aria-label=\"Supprimer\" title=\"Supprimer\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7\"/></svg></button>\n  </div>\n  <button class=\"es-button\" type=\"button\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 3h13l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8\"/></svg> Enregistrer</button>\n</div>"
+      }
+    ]
+  },
+  "tabs.html": {
+    "title": "Onglets",
+    "intro": "Navigation par onglets, avec panneaux associés et comportement natif de repli.",
+    "cards": [
+      {
+        "id": "tabs",
+        "title": "01 · Onglets progressifs",
+        "description": "Navigation au clavier, liens natifs de repli et panneaux associés.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs\" data-es-tabs>\n        <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n          <a class=\"es-tabs__tab\" data-es-tab href=\"#tab-apercu\">Aperçu</a>\n          <a class=\"es-tabs__tab\" data-es-tab href=\"#tab-composants\">Composants</a>\n          <a class=\"es-tabs__tab\" data-es-tab href=\"#tab-details\">Détails</a>\n        </div>\n        <section class=\"es-tabs__panel\" id=\"tab-apercu\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Une bibliothèque HTML, SCSS et JavaScript natif.</p></section>\n        <section class=\"es-tabs__panel\" id=\"tab-composants\" data-es-tabpanel><h3>Catalogue des composants</h3><p>Les onglets sont compatibles avec la navigation clavier.</p></section>\n        <section class=\"es-tabs__panel\" id=\"tab-details\" data-es-tabpanel><h3>Détails techniques</h3><p>Sans JavaScript, les trois sections et leurs liens restent présents.</p></section>\n      </div>"
+      },
+      {
+        "id": "tabs-underline",
+        "title": "02 · Onglets soulignés",
+        "description": "Le trait d’accent souligne l’onglet actif sans remplir son arrière-plan.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--underline\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-underline-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-underline-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-underline-details\">Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-underline-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-underline-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-underline-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-pills",
+        "title": "03 · Onglets en pilules",
+        "description": "Une présentation arrondie, sans bordure sous la liste.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--pills\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-pills-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-pills-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-pills-details\">Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-pills-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-pills-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-pills-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-joined",
+        "title": "04 · Onglets groupés",
+        "description": "Les onglets partagent un cadre continu, comme un contrôle segmenté.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--joined\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-joined-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-joined-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-joined-details\">Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-joined-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-joined-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-joined-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-centered",
+        "title": "05 · Onglets centrés",
+        "description": "Le modificateur de centrage peut être associé à une autre apparence.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--centered es-tabs--underline\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-centered-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-centered-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-centered-details\">Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-centered-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-centered-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-centered-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-full",
+        "title": "06 · Onglets pleine largeur",
+        "description": "Les onglets occupent des espaces équivalents, quelle que soit la largeur disponible.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--full es-tabs--pills\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-full-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-full-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-full-details\">Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-full-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-full-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-full-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-vertical",
+        "title": "07 · Onglets verticaux responsives",
+        "description": "La liste s’affiche à côté des panneaux sur un espace large et au-dessus sur un espace étroit. Les flèches Haut et Bas pilotent cette orientation.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--vertical es-tabs--pills\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist data-es-orientation=\"vertical\" aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-vertical-overview\">Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-vertical-components\">Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-vertical-details\">Détails</a>\n  </div>\n  <div class=\"es-tabs__panels\">\n    <section class=\"es-tabs__panel\" id=\"tabs-vertical-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n    <section class=\"es-tabs__panel\" id=\"tabs-vertical-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n    <section class=\"es-tabs__panel\" id=\"tabs-vertical-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n  </div>\n</div>"
+      },
+      {
+        "id": "tabs-icons",
+        "title": "08 · Onglets avec icônes et texte",
+        "description": "Les icônes sont décoratives et le texte demeure le nom accessible de chaque onglet.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--pills\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icons-overview\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"M3 3h8v8H3zm10 0h8v8h-8zm-10 10h8v8H3zm10 0h8v8h-8z\"/></svg> Aperçu</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icons-components\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"m12 2 10 5.5V16L12 22 2 16V7.5zm0 2.3L5.1 8 12 12l6.9-4zM4 10v4.8l7 4.2v-5zm9 4v5l7-4.2V10z\"/></svg> Composants</a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icons-details\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16v18H4zM6 5v14h12V5zm2 3h8v2H8zm0 4h8v2H8zm0 4h5v2H8z\"/></svg> Détails</a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-icons-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-icons-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-icons-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      },
+      {
+        "id": "tabs-icon-only",
+        "title": "09 · Onglets avec icônes seules",
+        "description": "Les icônes sans texte visible disposent chacune d’un nom accessible explicite.",
+        "category": "Navigation",
+        "html": "<div class=\"es-tabs es-tabs--centered es-tabs--underline\" data-es-tabs>\n  <div class=\"es-tabs__list\" data-es-tablist aria-label=\"Présentation du framework\">\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icon-only-overview\" aria-label=\"Aperçu\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"M3 3h8v8H3zm10 0h8v8h-8zm-10 10h8v8H3zm10 0h8v8h-8z\"/></svg></a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icon-only-components\" aria-label=\"Composants\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"m12 2 10 5.5V16L12 22 2 16V7.5zm0 2.3L5.1 8 12 12l6.9-4zM4 10v4.8l7 4.2v-5zm9 4v5l7-4.2V10z\"/></svg></a>\n    <a class=\"es-tabs__tab\" data-es-tab href=\"#tabs-icon-only-details\" aria-label=\"Détails\"><svg class=\"es-tabs__icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16v18H4zM6 5v14h12V5zm2 3h8v2H8zm0 4h8v2H8zm0 4h5v2H8z\"/></svg></a>\n  </div>\n  <section class=\"es-tabs__panel\" id=\"tabs-icon-only-overview\" data-es-tabpanel><h3>Aperçu du projet</h3><p>Le contenu de présentation est accessible directement.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-icon-only-components\" data-es-tabpanel><h3>Composants disponibles</h3><p>Les variantes sont construites avec les mêmes éléments natifs.</p></section>\n  <section class=\"es-tabs__panel\" id=\"tabs-icon-only-details\" data-es-tabpanel><h3>Informations complémentaires</h3><p>Le contenu reste disponible sans JavaScript.</p></section>\n</div>"
+      }
+    ]
+  },
+  "progress.html": {
+    "title": "Progression",
+    "intro": "Indiquez un avancement déterminé ou indéterminé avec les éléments HTML natifs.",
+    "cards": [
+      {
+        "id": "progress",
+        "title": "01 · Progression et chargement",
+        "description": "Progression déterminée, indéterminée et indicateur respectant le mouvement réduit.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-card__body\">\n        <label for=\"download-progress\" class=\"es-label\">Téléchargement : 65 %</label>\n        <progress id=\"download-progress\" class=\"es-progress es-mt-2 es-mb-4\" max=\"100\" value=\"65\">65 %</progress>\n        <label for=\"success-progress\" class=\"es-label\">Validation : 100 %</label>\n        <progress id=\"success-progress\" class=\"es-progress es-progress--success es-mt-2 es-mb-4\" max=\"100\" value=\"100\">100 %</progress>\n        <label for=\"pending-progress\" class=\"es-label\">Analyse en cours</label>\n        <progress id=\"pending-progress\" class=\"es-progress es-mt-2 es-mb-4\" max=\"100\">En cours</progress>\n        <p class=\"es-flex es-items-center es-gap-2\"><span class=\"es-spinner\" aria-hidden=\"true\"></span><span role=\"status\">Chargement fictif</span></p>\n      </div>"
+      },
+      {
+        "id": "progress-colors",
+        "title": "02 · Tons sémantiques",
+        "description": "Associez la couleur à un état et conservez un libellé explicite.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"progress-color-default\">Avancement : 35 %</label><progress class=\"es-progress \" id=\"progress-color-default\" max=\"100\" value=\"35\">35 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-color-info\">Information : 50 %</label><progress class=\"es-progress es-progress--info\" id=\"progress-color-info\" max=\"100\" value=\"50\">50 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-color-success\">Succès : 100 %</label><progress class=\"es-progress es-progress--success\" id=\"progress-color-success\" max=\"100\" value=\"100\">100 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-color-warning\">Attention : 75 %</label><progress class=\"es-progress es-progress--warning\" id=\"progress-color-warning\" max=\"100\" value=\"75\">75 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-color-danger\">Erreur : 25 %</label><progress class=\"es-progress es-progress--danger\" id=\"progress-color-danger\" max=\"100\" value=\"25\">25 %</progress></div>"
+      },
+      {
+        "id": "progress-sizes",
+        "title": "03 · Trois épaisseurs",
+        "description": "Utilisez une barre compacte, standard ou épaisse selon la densité de votre interface.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"progress-size-sm\">Compacte : 65 %</label><progress class=\"es-progress es-progress--sm\" id=\"progress-size-sm\" max=\"100\" value=\"65\">65 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-size-md\">Standard : 65 %</label><progress class=\"es-progress \" id=\"progress-size-md\" max=\"100\" value=\"65\">65 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-size-lg\">Épaisse : 65 %</label><progress class=\"es-progress es-progress--lg\" id=\"progress-size-lg\" max=\"100\" value=\"65\">65 %</progress></div>"
+      },
+      {
+        "id": "progress-shapes",
+        "title": "04 · Trois formes",
+        "description": "Combinez librement les coins carrés, légèrement arrondis ou en pilule avec les couleurs et les tailles.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"progress-shape-square\">Coins carrés : 65 %</label><progress class=\"es-progress es-progress--square es-progress--lg\" id=\"progress-shape-square\" max=\"100\" value=\"65\">65 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-shape-rounded\">Coins arrondis : 65 %</label><progress class=\"es-progress es-progress--rounded es-progress--lg\" id=\"progress-shape-rounded\" max=\"100\" value=\"65\">65 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-shape-pill\">Pilule : 65 %</label><progress class=\"es-progress es-progress--lg\" id=\"progress-shape-pill\" max=\"100\" value=\"65\">65 %</progress></div>"
+      },
+      {
+        "id": "progress-stripes",
+        "title": "05 · Hachures statiques",
+        "description": "Une progression déterminée peut être hachurée sans animation.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"progress-striped-default\">Transfert : 45 %</label><progress class=\"es-progress es-progress--striped es-progress--lg\" id=\"progress-striped-default\" max=\"100\" value=\"45\">45 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-striped-success\">Vérification : 80 %</label><progress class=\"es-progress es-progress--striped es-progress--success es-progress--lg\" id=\"progress-striped-success\" max=\"100\" value=\"80\">80 %</progress></div>"
+      },
+      {
+        "id": "progress-animated",
+        "title": "06 · Hachures animées",
+        "description": "Activez le mouvement sur une barre déterminée. La préférence de mouvement réduit est toujours respectée.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-field\"><label class=\"es-label\" for=\"progress-striped-animated\">Traitement : 60 %</label><progress class=\"es-progress es-progress--striped es-progress--animated es-progress--lg es-progress--info\" id=\"progress-striped-animated\" max=\"100\" value=\"60\">60 %</progress></div><div class=\"es-field\"><label class=\"es-label\" for=\"progress-waiting\">En attente</label><progress class=\"es-progress es-progress--warning es-progress--lg\" id=\"progress-waiting\" max=\"100\">En cours</progress></div>"
+      }
+    ]
+  },
+  "pagination.html": {
+    "title": "Pagination",
+    "intro": "Composez une navigation paginée adaptée à la taille et à la présentation de vos listes.",
+    "cards": [
+      {
+        "id": "pagination-standard-arrows",
+        "title": "01 · Pagination avec flèches",
+        "description": "Page courante, liens explicites et état désactivé non interactif.",
+        "category": "Navigation",
+        "html": "<div class=\"es-card__body\" id=\"pagination-standard-arrows-list\">\n        <p class=\"es-text-muted\">Le composant présente les liens d’une pagination fournie par l’application.</p>\n        <nav aria-label=\"Pagination avec flèches\"><ul class=\"es-pagination\">\n          <li><span aria-disabled=\"true\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></span></li>\n          <li><a href=\"#pagination-standard-arrows-list\" aria-current=\"page\" aria-label=\"Page 1\">1</a></li>\n          <li><a href=\"#pagination-standard-arrows-list\" aria-label=\"Page 2\">2</a></li>\n          <li><a href=\"#pagination-standard-arrows-list\" aria-label=\"Page 3\">3</a></li>\n          <li><a href=\"#pagination-standard-arrows-list\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n        </ul></nav>\n      </div>"
+      },
+      {
+        "id": "pagination-standard-icon-text",
+        "title": "02 · Pagination avec flèches et texte",
+        "description": "Page courante, liens explicites et état désactivé non interactif.",
+        "category": "Navigation",
+        "html": "<div class=\"es-card__body\" id=\"pagination-standard-icon-text-list\">\n        <p class=\"es-text-muted\">Le composant présente les liens d’une pagination fournie par l’application.</p>\n        <nav aria-label=\"Pagination avec flèches et texte\"><ul class=\"es-pagination\">\n          <li><span aria-disabled=\"true\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</span></li>\n          <li><a href=\"#pagination-standard-icon-text-list\" aria-current=\"page\" aria-label=\"Page 1\">1</a></li>\n          <li><a href=\"#pagination-standard-icon-text-list\" aria-label=\"Page 2\">2</a></li>\n          <li><a href=\"#pagination-standard-icon-text-list\" aria-label=\"Page 3\">3</a></li>\n          <li><a href=\"#pagination-standard-icon-text-list\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n        </ul></nav>\n      </div>"
+      },
+      {
+        "id": "pagination",
+        "title": "03 · Pagination avec texte",
+        "description": "Page courante, liens explicites et état désactivé non interactif.",
+        "category": "Navigation",
+        "html": "<div class=\"es-card__body\" id=\"list-page\">\n        <p class=\"es-text-muted\">Le composant présente les liens d’une pagination fournie par l’application.</p>\n        <nav aria-label=\"Pagination avec texte\"><ul class=\"es-pagination\">\n          <li><span aria-disabled=\"true\" aria-label=\"Page précédente\">Précédent</span></li>\n          <li><a href=\"#list-page\" aria-current=\"page\" aria-label=\"Page 1\">1</a></li>\n          <li><a href=\"#list-page\" aria-label=\"Page 2\">2</a></li>\n          <li><a href=\"#list-page\" aria-label=\"Page 3\">3</a></li>\n          <li><a href=\"#list-page\" aria-label=\"Page suivante\">Suivant</a></li>\n        </ul></nav>\n      </div>"
+      },
+      {
+        "id": "pagination-compact-arrows",
+        "title": "04 · Pagination compacte avec flèches",
+        "description": "Une pagination de petite taille pour les listes denses, sans sacrifier les noms accessibles.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Pagination compacte avec flèches\"><ul class=\"es-pagination es-pagination--sm\">\n  <li><a href=\"#pagination-compact-arrows\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-compact-arrows\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-compact-arrows\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-compact-arrows\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-compact-arrows\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-compact-icon-text",
+        "title": "05 · Pagination compacte avec flèches et texte",
+        "description": "Une pagination de petite taille pour les listes denses, sans sacrifier les noms accessibles.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Pagination compacte avec flèches et texte\"><ul class=\"es-pagination es-pagination--sm\">\n  <li><a href=\"#pagination-compact-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-compact-icon-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-compact-icon-text\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-compact-icon-text\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-compact-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-compact",
+        "title": "06 · Pagination compacte avec texte",
+        "description": "Une pagination de petite taille pour les listes denses, sans sacrifier les noms accessibles.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Pagination compacte avec texte\"><ul class=\"es-pagination es-pagination--sm\">\n  <li><a href=\"#pagination-compact\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-compact\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-compact\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-compact\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-compact\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-arrows",
+        "title": "07 · Navigation précédente/suivante avec flèches",
+        "description": "Limitez la navigation aux commandes Précédent et Suivant, sans liste de numéros.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Navigation précédente/suivante avec flèches\"><ul class=\"es-pagination\">\n  <li><a href=\"#pagination-arrows\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-arrows\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-simple-icon-text",
+        "title": "08 · Navigation précédente/suivante avec flèches et texte",
+        "description": "Limitez la navigation aux commandes Précédent et Suivant, sans liste de numéros.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Navigation précédente/suivante avec flèches et texte\"><ul class=\"es-pagination\">\n  <li><a href=\"#pagination-simple-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-simple-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-simple-text",
+        "title": "09 · Navigation précédente/suivante avec texte",
+        "description": "Limitez la navigation aux commandes Précédent et Suivant, sans liste de numéros.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Navigation précédente/suivante avec texte\"><ul class=\"es-pagination\">\n  <li><a href=\"#pagination-simple-text\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-simple-text\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-joined-arrows",
+        "title": "10 · Boutons joints avec flèches",
+        "description": "Les boutons de pagination peuvent être regroupés en une barre continue.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Boutons joints avec flèches\"><ul class=\"es-pagination es-pagination--joined\">\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page 4\">4</a></li>\n  <li><a href=\"#pagination-joined-arrows\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-joined-icon-text",
+        "title": "11 · Boutons joints avec flèches et texte",
+        "description": "Les boutons de pagination peuvent être regroupés en une barre continue.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Boutons joints avec flèches et texte\"><ul class=\"es-pagination es-pagination--joined\">\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page 4\">4</a></li>\n  <li><a href=\"#pagination-joined-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-joined",
+        "title": "12 · Boutons joints avec texte",
+        "description": "Les boutons de pagination peuvent être regroupés en une barre continue.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Boutons joints avec texte\"><ul class=\"es-pagination es-pagination--joined\">\n  <li><a href=\"#pagination-joined\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-joined\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-joined\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-joined\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-joined\" aria-label=\"Page 4\">4</a></li>\n  <li><a href=\"#pagination-joined\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-pill",
+        "title": "13 · Coins arrondis avec flèches",
+        "description": "Des boutons en forme de pilule, avec l’indicateur de page active inchangé.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Coins arrondis avec flèches\"><ul class=\"es-pagination es-pagination--pill\">\n  <li><a href=\"#pagination-pill\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-pill\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-pill\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-pill\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-pill\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-pill-icon-text",
+        "title": "14 · Coins arrondis avec flèches et texte",
+        "description": "Des boutons en forme de pilule, avec l’indicateur de page active inchangé.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Coins arrondis avec flèches et texte\"><ul class=\"es-pagination es-pagination--pill\">\n  <li><a href=\"#pagination-pill-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-pill-icon-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-pill-icon-text\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-pill-icon-text\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-pill-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-pill-text",
+        "title": "15 · Coins arrondis avec texte",
+        "description": "Des boutons en forme de pilule, avec l’indicateur de page active inchangé.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Coins arrondis avec texte\"><ul class=\"es-pagination es-pagination--pill\">\n  <li><a href=\"#pagination-pill-text\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-pill-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-pill-text\" aria-label=\"Page 2\" aria-current=\"page\">2</a></li>\n  <li><a href=\"#pagination-pill-text\" aria-label=\"Page 3\">3</a></li>\n  <li><a href=\"#pagination-pill-text\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-ghost",
+        "title": "16 · Sans contours avec flèches",
+        "description": "Une présentation légère pour les listes et tableaux, centrée sur la page.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Sans contours avec flèches\"><ul class=\"es-pagination es-pagination--ghost es-pagination--center\">\n  <li><a href=\"#pagination-ghost\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-ghost\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-ghost\" aria-label=\"Page 2\">2</a></li>\n  <li><a href=\"#pagination-ghost\" aria-label=\"Page 3\" aria-current=\"page\">3</a></li>\n  <li><a href=\"#pagination-ghost\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-ghost-icon-text",
+        "title": "17 · Sans contours avec flèches et texte",
+        "description": "Une présentation légère pour les listes et tableaux, centrée sur la page.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Sans contours avec flèches et texte\"><ul class=\"es-pagination es-pagination--ghost es-pagination--center\">\n  <li><a href=\"#pagination-ghost-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-ghost-icon-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-ghost-icon-text\" aria-label=\"Page 2\">2</a></li>\n  <li><a href=\"#pagination-ghost-icon-text\" aria-label=\"Page 3\" aria-current=\"page\">3</a></li>\n  <li><a href=\"#pagination-ghost-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-ghost-text",
+        "title": "18 · Sans contours avec texte",
+        "description": "Une présentation légère pour les listes et tableaux, centrée sur la page.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Sans contours avec texte\"><ul class=\"es-pagination es-pagination--ghost es-pagination--center\">\n  <li><a href=\"#pagination-ghost-text\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-ghost-text\" aria-label=\"Page 1\">1</a></li>\n  <li><a href=\"#pagination-ghost-text\" aria-label=\"Page 2\">2</a></li>\n  <li><a href=\"#pagination-ghost-text\" aria-label=\"Page 3\" aria-current=\"page\">3</a></li>\n  <li><a href=\"#pagination-ghost-text\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-long-arrows",
+        "title": "19 · Beaucoup de pages avec flèches",
+        "description": "Utilisez une ellipse statique pour les plages omises ; elle n’est ni un lien ni un bouton.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Beaucoup de pages avec flèches\"><ul class=\"es-pagination es-pagination--end\">\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span></a></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page 1\">1</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page 8\">8</a></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page 9\" aria-current=\"page\">9</a></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page 10\">10</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page 24\">24</a></li>\n  <li><a href=\"#pagination-long-arrows\" aria-label=\"Page suivante\"><span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-long-icon-text",
+        "title": "20 · Beaucoup de pages avec flèches et texte",
+        "description": "Utilisez une ellipse statique pour les plages omises ; elle n’est ni un lien ni un bouton.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Beaucoup de pages avec flèches et texte\"><ul class=\"es-pagination es-pagination--end\">\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page précédente\"><span aria-hidden=\"true\">‹</span> Précédent</a></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page 1\">1</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page 8\">8</a></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page 9\" aria-current=\"page\">9</a></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page 10\">10</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page 24\">24</a></li>\n  <li><a href=\"#pagination-long-icon-text\" aria-label=\"Page suivante\">Suivant <span aria-hidden=\"true\">›</span></a></li>\n</ul></nav>"
+      },
+      {
+        "id": "pagination-long",
+        "title": "21 · Beaucoup de pages avec texte",
+        "description": "Utilisez une ellipse statique pour les plages omises ; elle n’est ni un lien ni un bouton.",
+        "category": "Navigation",
+        "html": "<nav aria-label=\"Beaucoup de pages avec texte\"><ul class=\"es-pagination es-pagination--end\">\n  <li><a href=\"#pagination-long\" aria-label=\"Page précédente\">Précédent</a></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page 1\">1</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page 8\">8</a></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page 9\" aria-current=\"page\">9</a></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page 10\">10</a></li>\n  <li><span class=\"es-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page 24\">24</a></li>\n  <li><a href=\"#pagination-long\" aria-label=\"Page suivante\">Suivant</a></li>\n</ul></nav>"
+      }
+    ]
+  },
+  "cards.html": {
+    "title": "Cartes",
+    "intro": "Structurez vos contenus avec des cartes modulaires et responsives.",
+    "cards": [
+      {
+        "id": "cards",
+        "title": "01 · Cartes modulaires",
+        "description": "Avec en-tête et pied ou contenu seul ; mises en page responsives.",
+        "category": "Présentation",
+        "html": "<div class=\"es-grid\">\n  <article class=\"es-card es-span-lg-6\"><header class=\"es-card__header\"><h3 class=\"es-card__title\">Carte avec en-tête</h3></header><div class=\"es-card__body\"><p>Contenu et hiérarchie modulaires.</p></div><footer class=\"es-card__footer\"><button type=\"button\" class=\"es-button\">Continuer</button></footer></article>\n  <article class=\"es-card es-span-lg-6\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Carte simple</h3><p>Un panneau autonome, sans en-tête ni pied de carte.</p></div></article>\n</div>"
+      },
+      {
+        "id": "card-media",
+        "title": "02 · Cartes avec média",
+        "description": "Une image ou une illustration peut précéder ou suivre le contenu. Le média garde son ratio et se redimensionne avec la carte.",
+        "category": "Présentation",
+        "html": "<div class=\"es-card-group\">\n  <article class=\"es-card\"><div class=\"es-card__media\"><svg viewBox=\"0 0 640 360\" role=\"img\" aria-labelledby=\"card-landscape-title\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"card-landscape-title\">Paysage nocturne stylisé</title><rect width=\"640\" height=\"360\" fill=\"#21153d\"/><circle cx=\"470\" cy=\"90\" r=\"44\" fill=\"#e1c8ff\"/><path d=\"M0 245 170 110 320 258 435 160 640 275V360H0Z\" fill=\"#604491\"/><path d=\"M0 278 145 210 300 310 460 235 640 295V360H0Z\" fill=\"#3c295d\"/></svg></div><div class=\"es-card__body\"><h3 class=\"es-card__title\">Illustration en tête</h3><p>Une présentation mettant en avant le visuel.</p></div></article>\n  <article class=\"es-card\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Média en bas</h3><p>Le contenu précède ici le média, qui conserve son intégralité.</p></div><div class=\"es-card__media es-card__media--contain\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"Emblème Ender\"></div></article>\n</div>"
+      },
+      {
+        "id": "card-actions",
+        "title": "03 · En-tête et pied avec actions",
+        "description": "Les zones de titre, de contenu et d’actions sont indépendantes. Les boutons reviennent à la ligne si nécessaire.",
+        "category": "Présentation",
+        "html": "<article class=\"es-card\">\n  <header class=\"es-card__header\"><h3 class=\"es-card__title\">Options du projet</h3></header>\n  <div class=\"es-card__body\"><p>Présentez les informations et séparez les actions de la lecture.</p></div>\n  <footer class=\"es-card__footer\">\n    <div class=\"es-card__actions\">\n      <button class=\"es-button\" type=\"button\">Enregistrer</button>\n      <button class=\"es-button es-button--secondary\" type=\"button\">Annuler</button>\n    </div>\n  </footer>\n</article>"
+      },
+      {
+        "id": "card-outline",
+        "title": "04 · Cartes à contour contextuel",
+        "description": "Le contour et le titre indiquent l’état, sans modifier le fond de la carte. Chaque état conserve son libellé explicite.",
+        "category": "Présentation",
+        "html": "<div class=\"es-card-group\">\n  <article class=\"es-card es-card--outline es-card--success\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Succès</h3><p>Opération terminée.</p></div></article>\n  <article class=\"es-card es-card--outline es-card--info\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Information</h3><p>Une mise à jour est disponible.</p></div></article>\n  <article class=\"es-card es-card--outline es-card--warning\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Attention</h3><p>Vérifiez les paramètres.</p></div></article>\n  <article class=\"es-card es-card--outline es-card--danger\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Erreur</h3><p>Une action est requise.</p></div></article>\n</div>"
+      },
+      {
+        "id": "card-filled",
+        "title": "05 · Cartes à fond coloré",
+        "description": "Associez le fond coloré à la couleur d’accent ou à un état contextuel. Les couleurs de texte et de fond s’adaptent au thème.",
+        "category": "Présentation",
+        "html": "<div class=\"es-card-group\">\n  <article class=\"es-card es-card--filled\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Accent</h3><p>Mettez en avant un contenu important.</p></div></article>\n  <article class=\"es-card es-card--filled es-card--success\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Succès</h3><p>Opération terminée.</p></div></article>\n  <article class=\"es-card es-card--filled es-card--info\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Information</h3><p>Une mise à jour est disponible.</p></div></article>\n  <article class=\"es-card es-card--filled es-card--warning\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Attention</h3><p>Vérifiez les paramètres.</p></div></article>\n  <article class=\"es-card es-card--filled es-card--danger\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Erreur</h3><p>Une action est requise.</p></div></article>\n</div>"
+      },
+      {
+        "id": "card-horizontal",
+        "title": "06 · Carte horizontale responsive",
+        "description": "Le média et le contenu occupent deux colonnes lorsque la carte est assez large. Ils s’empilent automatiquement dans un espace étroit.",
+        "category": "Présentation",
+        "html": "<article class=\"es-card es-card--horizontal\">\n  <div class=\"es-card__media es-card__media--contain\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"Emblème Ender\"></div>\n  <div class=\"es-card__content\">\n  <header class=\"es-card__header\"><h3 class=\"es-card__title\">Découvrir EnderStyle</h3></header>\n  <div class=\"es-card__body\"><p>Le média est placé à côté du contenu lorsque l’espace est suffisant, sinon les éléments s’empilent naturellement.</p></div>\n  <footer class=\"es-card__footer\"><div class=\"es-card__actions\"><button type=\"button\" class=\"es-button\">Découvrir</button></div></footer>\n</div>\n</article>"
+      },
+      {
+        "id": "card-horizontal-end",
+        "title": "07 · Carte horizontale avec média en fin",
+        "description": "L’ordre du contenu et du média vient du document HTML. La présentation se réorganise sans changer cet ordre sur un petit écran.",
+        "category": "Présentation",
+        "html": "<article class=\"es-card es-card--horizontal\">\n  <div class=\"es-card__content\">\n  <header class=\"es-card__header\"><h3 class=\"es-card__title\">Découvrir EnderStyle</h3></header>\n  <div class=\"es-card__body\"><p>Le média est placé à côté du contenu lorsque l’espace est suffisant, sinon les éléments s’empilent naturellement.</p></div>\n  <footer class=\"es-card__footer\"><div class=\"es-card__actions\"><button type=\"button\" class=\"es-button\">Découvrir</button></div></footer>\n</div>\n  <div class=\"es-card__media es-card__media--contain\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"Emblème Ender\"></div>\n</article>"
+      },
+      {
+        "id": "card-group",
+        "title": "08 · Groupe adaptatif à pieds alignés",
+        "description": "Le groupe de cartes calcule automatiquement le nombre de colonnes disponibles et aligne les pieds des cartes dont les contenus ont des longueurs différentes.",
+        "category": "Présentation",
+        "html": "<div class=\"es-card-group es-card-group--equal\">\n  <article class=\"es-card\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Essentiel</h3><p>Les fonctions de base.</p></div><footer class=\"es-card__footer\"><button class=\"es-button es-button--secondary\" type=\"button\">Choisir</button></footer></article>\n  <article class=\"es-card\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Standard</h3><p>Un ensemble complet de fonctions permettant de commencer et de personnaliser le projet.</p></div><footer class=\"es-card__footer\"><button class=\"es-button es-button--secondary\" type=\"button\">Choisir</button></footer></article>\n  <article class=\"es-card\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Avancé</h3><p>Des fonctions supplémentaires pour les interfaces les plus riches.</p></div><footer class=\"es-card__footer\"><button class=\"es-button es-button--secondary\" type=\"button\">Choisir</button></footer></article>\n</div>"
+      },
+      {
+        "id": "card-density",
+        "title": "09 · Cartes compactes et aérées",
+        "description": "Les variantes de densité ajustent les espacements intérieurs de toutes les zones de la carte, sans modifier sa structure.",
+        "category": "Présentation",
+        "html": "<div class=\"es-card-group\">\n  <article class=\"es-card es-card--compact\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Compacte</h3><p>Des espacements réduits.</p></div></article>\n  <article class=\"es-card\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Standard</h3><p>Les espacements habituels.</p></div></article>\n  <article class=\"es-card es-card--spacious\"><div class=\"es-card__body\"><h3 class=\"es-card__title\">Aérée</h3><p>Des espacements plus généreux.</p></div></article>\n</div>"
+      }
+    ]
+  },
+  "badges.html": {
+    "title": "Badges",
+    "intro": "Affichez des états et des informations compactes avec une sémantique explicite.",
+    "cards": [
+      {
+        "id": "badges",
+        "title": "01 · Badges d’état",
+        "description": "Cinq états, lisibles en clair, sombre ou Ender.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-gap-2 es-p-3\">\n  <span class=\"es-badge\">Brouillon</span>\n  <span class=\"es-badge es-badge--success\">Validé</span>\n  <span class=\"es-badge es-badge--warning\">À vérifier</span>\n  <span class=\"es-badge es-badge--danger\">Refusé</span>\n  <span class=\"es-badge es-badge--info\">Information</span>\n</div>"
+      },
+      {
+        "id": "badge-accent",
+        "title": "02 · Couleur d’accent",
+        "description": "Utilisez la couleur principale du thème pour signaler une information mise en avant.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge\">Standard</span>\n  <span class=\"es-badge es-badge--accent\">Accent</span>\n  <span class=\"es-badge es-badge--outline\">Accent · Contour</span>\n  <span class=\"es-badge es-badge--filled\">Accent · Rempli</span>\n</div>"
+      },
+      {
+        "id": "badge-sizes",
+        "title": "03 · Tailles",
+        "description": "Trois tailles disponibles : petite, standard et grande, avec la même sémantique.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge es-badge--sm\">Petite</span>\n  <span class=\"es-badge\">Standard</span>\n  <span class=\"es-badge es-badge--lg\">Grande</span>\n</div>"
+      },
+      {
+        "id": "badge-shapes",
+        "title": "04 · Formes",
+        "description": "Choisissez une pastille, des coins arrondis ou des angles droits, indépendamment de la couleur.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge es-badge--info es-badge--pill\">Pastille</span>\n  <span class=\"es-badge es-badge--info es-badge--rounded\">Arrondi</span>\n  <span class=\"es-badge es-badge--info es-badge--square\">Carré</span>\n</div>"
+      },
+      {
+        "id": "badge-outlined",
+        "title": "05 · Badges à contour",
+        "description": "Le contour conserve la couleur de l’état sans remplir le fond du badge.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge es-badge--accent es-badge--outline\">Accent</span>\n  <span class=\"es-badge es-badge--success es-badge--outline\">Succès</span>\n  <span class=\"es-badge es-badge--warning es-badge--outline\">Avertissement</span>\n  <span class=\"es-badge es-badge--danger es-badge--outline\">Erreur</span>\n  <span class=\"es-badge es-badge--info es-badge--outline\">Information</span>\n</div>"
+      },
+      {
+        "id": "badge-filled",
+        "title": "06 · Badges à fond coloré",
+        "description": "Le fond reprend la couleur de l’état et le texte utilise une couleur contrastée du thème.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge es-badge--accent es-badge--filled\">Accent</span>\n  <span class=\"es-badge es-badge--success es-badge--filled\">Succès</span>\n  <span class=\"es-badge es-badge--warning es-badge--filled\">Avertissement</span>\n  <span class=\"es-badge es-badge--danger es-badge--filled\">Erreur</span>\n  <span class=\"es-badge es-badge--info es-badge--filled\">Information</span>\n</div>"
+      },
+      {
+        "id": "badge-icons",
+        "title": "07 · Badges avec icônes",
+        "description": "Associez une icône décorative à un texte explicite : l’information ne dépend pas de la couleur ou de l’icône seule.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <span class=\"es-badge es-badge--success\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-check-circle\"/></svg> Validé</span>\n  <span class=\"es-badge es-badge--warning\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-clock\"/></svg> En attente</span>\n  <span class=\"es-badge es-badge--danger\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-close\"/></svg> Refusé</span>\n  <span class=\"es-badge es-badge--info\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-info\"/></svg> Information</span>\n</div>"
+      },
+      {
+        "id": "badge-counts",
+        "title": "08 · Compteurs contextuels",
+        "description": "Ajoutez un compteur lisible à un bouton ou un libellé, en précisant sa signification dans le nom accessible du contrôle.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <button type=\"button\" class=\"es-button es-button--secondary\" aria-label=\"Messages : 8 non lus\">Messages <span class=\"es-badge es-badge--count es-badge--info\" aria-hidden=\"true\">8</span></button>\n  <button type=\"button\" class=\"es-button\" aria-label=\"Notifications : 12 non lues\">Notifications <span class=\"es-badge es-badge--count es-badge--danger es-badge--filled\" aria-hidden=\"true\">12</span></button>\n</div>"
+      },
+      {
+        "id": "badge-overlay",
+        "title": "09 · Compteurs superposés",
+        "description": "Placez le compteur au-dessus d’un bouton, dans son coin supérieur extérieur. Le bouton conserve son activation et son accès au clavier.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-flex es-flex-wrap es-items-center es-gap-2 es-p-3\">\n  <button type=\"button\" class=\"es-button es-button--secondary es-button--icon es-badge-anchor\" aria-label=\"Messages : 8 non lus\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-mail\"/></svg><span class=\"es-badge es-badge--count es-badge--info es-badge--filled es-badge--overlay\" aria-hidden=\"true\">8</span></button>\n  <button type=\"button\" class=\"es-button es-button--secondary es-badge-anchor\" aria-label=\"Notifications : 12 non lues\"><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-bell\"/></svg> Notifications<span class=\"es-badge es-badge--count es-badge--danger es-badge--filled es-badge--overlay\" aria-hidden=\"true\">12</span></button>\n</div>"
+      }
+    ]
+  },
+  "prose.html": {
+    "title": "Prose",
+    "intro": "Présentez les articles et textes longs avec la classe es-prose.",
+    "cards": [
       {
         "id": "util-prose",
         "title": "04 · Typographie et prose",
         "description": "es-prose améliore la lisibilité des contenus HTML, tout en préservant leur sémantique. Les classes de texte restent utilisables individuellement.",
         "category": "Mise en page",
         "html": "<article class=\"es-prose\">\n  <h3>Un article lisible</h3>\n  <p class=\"es-text-lead\">Une interface cohérente commence par une typographie lisible et des espacements réutilisables.</p>\n  <p class=\"es-text-muted\">Les titres conservent leur niveau HTML.</p>\n</article>"
-      },
+      }
+    ]
+  },
+  "helpers.html": {
+    "title": "Accessibilité visuelle",
+    "intro": "Les aides de visibilité rendent le contenu accessible sans modifier sa présentation.",
+    "cards": [
       {
         "id": "util-accessibility",
         "title": "05 · Accessibilité",
         "description": "es-sr-only masque visuellement un texte tout en le laissant disponible aux technologies d’assistance. Le bouton conserve son nom accessible.",
         "category": "Mise en page",
         "html": "<button class=\"es-button\" type=\"button\">\n  <span aria-hidden=\"true\">✓</span>\n  <span class=\"es-sr-only\">Valider la démonstration</span>\n</button>"
+      }
+    ]
+  },
+  "images.html": {
+    "title": "Images et figures",
+    "intro": "Utilisez les figures, ratios et galeries responsives du framework.",
+    "cards": [
+      {
+        "id": "media-figure",
+        "title": "01 · Figure et légende",
+        "description": "L’image locale garde son ratio et un texte alternatif adapté ; la légende est un figcaption natif.",
+        "category": "Médias",
+        "html": "<figure class=\"es-figure\"><div class=\"es-media es-media--4x3\"><img width=\"1254\" height=\"1254\" src=\"Assets/Ender-emblem.png\" alt=\"Emblème Ender\"></div><figcaption>Emblème Ender, conservé dans son intégralité.</figcaption></figure>"
+      },
+      {
+        "id": "media-ratios",
+        "title": "02 · Ratios et ajustement",
+        "description": "16:9, 4:3 et carré ; cover recadre et contain conserve l’image entière.",
+        "category": "Médias",
+        "html": "<div class=\"es-gallery\"><figure class=\"es-figure\"><div class=\"es-media es-media--cover\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"\"/></div><figcaption>16:9 / cover</figcaption></figure><figure class=\"es-figure\"><div class=\"es-media es-media--4x3 es-media--contain\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"\"/></div><figcaption>4:3 / contain</figcaption></figure><figure class=\"es-figure\"><div class=\"es-media es-media--square\"><img src=\"Assets/Ender-emblem.png\" width=\"1254\" height=\"1254\" alt=\"\"/></div><figcaption>Carré</figcaption></figure></div>"
+      },
+      {
+        "id": "media-gallery",
+        "title": "03 · Galerie adaptative",
+        "description": "Colonnes automatiques, illustrations SVG originales et légendes.",
+        "category": "Médias",
+        "html": "<div class=\"es-gallery\"><figure class=\"es-figure\"><div class=\"es-media \"><svg viewBox=\"0 0 640 360\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"360\" fill=\"#211333\"/><circle cx=\"470\" cy=\"90\" r=\"37\" fill=\"#e2cdfb\"/><path d=\"M0 300 145 146 275 274 385 124 640 306V360H0Z\" fill=\"#6948a3\"/><path d=\"M0 315 230 215 420 300 640 225V360H0Z\" fill=\"#3b2865\"/><g fill=\"#f2e7ff\"><circle cx=\"98\" cy=\"69\" r=\"3\"/><circle cx=\"280\" cy=\"50\" r=\"4\"/><circle cx=\"550\" cy=\"130\" r=\"3\"/></g></svg></div><figcaption>Crépuscule</figcaption></figure><figure class=\"es-figure\"><div class=\"es-media \"><svg viewBox=\"0 0 640 360\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"360\" fill=\"#d5b5e7\"/><circle cx=\"315\" cy=\"125\" r=\"62\" fill=\"#fff0c8\"/><path d=\"M0 275 155 140 320 284 490 170 640 289V360H0Z\" fill=\"#75559b\"/><path d=\"M0 315 150 250 360 295 530 240 640 285V360H0Z\" fill=\"#a27bd6\"/></svg></div><figcaption>Aube</figcaption></figure><figure class=\"es-figure\"><div class=\"es-media \"><svg viewBox=\"0 0 640 360\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"640\" height=\"360\" fill=\"#abcde0\"/><circle cx=\"500\" cy=\"85\" r=\"42\" fill=\"#faf2d1\"/><path d=\"M0 242Q180 160 320 245T640 242V360H0Z\" fill=\"#355f92\"/><path d=\"M0 292Q180 220 320 292T640 292V360H0Z\" fill=\"#557cb1\"/><path d=\"M290 218h75l-17 28h-42Z\" fill=\"#f4eef9\"/><path d=\"M325 210v-75l45 75Z\" fill=\"#7951b3\"/></svg></div><figcaption>Horizon marin</figcaption></figure></div>"
+      }
+    ]
+  },
+  "tables.html": {
+    "title": "Tableaux",
+    "intro": "Présentez les données avec des tableaux natifs, responsives et triables.",
+    "cards": [
+      {
+        "id": "responsive-table",
+        "title": "02 · Tableau responsive",
+        "description": "Lignes alternées, défilement horizontal accessible et légende.",
+        "category": "Tableaux",
+        "html": "<div class=\"es-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Tableau des composants, défilement horizontal\">\n      <table class=\"es-table es-table--striped es-table--nowrap\">\n        <caption>Modules fictifs et état local</caption>\n        <thead><tr><th scope=\"col\">Composant</th><th scope=\"col\">Catégorie</th><th scope=\"col\">Version</th><th scope=\"col\">Statut</th></tr></thead>\n        <tbody>\n          <tr><th scope=\"row\">Thèmes</th><td>Apparence</td><td>1.0.0-alpha</td><td><span class=\"es-badge es-badge--success\">Validé</span></td></tr>\n          <tr><th scope=\"row\">Formulaires natifs</th><td>Interaction</td><td>1.0.0-alpha</td><td><span class=\"es-badge es-badge--success\">Validé</span></td></tr>\n          <tr><th scope=\"row\">Navigation responsive</th><td>Disposition</td><td>1.0.0-alpha</td><td><span class=\"es-badge es-badge--info\">Recette</span></td></tr>\n        </tbody>\n      </table>\n    </div>"
+      },
+      {
+        "id": "sortable-table",
+        "title": "03 · Tableau triable",
+        "description": "Cliquer ou presser Entrée sur un en-tête : texte, nombre et date. Les valeurs vides restent à la fin.",
+        "category": "Tableaux",
+        "html": "<div class=\"es-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Tableau triable de projets\">\n  <table class=\"es-table es-table--striped es-table--hover\" id=\"projects-sort\" data-es-table-sort>\n    <caption>Projets fictifs · cliquer sur un titre pour trier</caption>\n    <thead><tr><th scope=\"col\" data-es-sort-type=\"text\">Projet</th><th scope=\"col\" data-es-sort-type=\"number\">Tâches</th><th scope=\"col\" data-es-sort-type=\"date\">Date</th></tr></thead>\n    <tbody>\n      <tr data-project=\"apollo\"><th scope=\"row\">Apollo</th><td data-es-sort-value=\"12\">12</td><td data-es-sort-value=\"2026-03-10\">10/03/2026</td></tr>\n      <tr data-project=\"nova\"><th scope=\"row\">Nova</th><td data-es-sort-value=\"3\">3</td><td data-es-sort-value=\"2026-04-04\">04/04/2026</td></tr>\n      <tr data-project=\"vega\"><th scope=\"row\">Vega</th><td data-es-sort-value=\"12\">12</td><td data-es-sort-value=\"2026-02-01\">01/02/2026</td></tr>\n      <tr data-project=\"orion\"><th scope=\"row\">Orion</th><td data-es-sort-value=\"\">—</td><td data-es-sort-value=\"\">—</td></tr>\n      <tr data-project=\"atlas\"><th scope=\"row\">Atlas</th><td data-es-sort-value=\"1\">1</td><td data-es-sort-value=\"2026-01-03\">03/01/2026</td></tr>\n    </tbody>\n  </table>\n</div>"
+      },
+      {
+        "id": "table-density",
+        "title": "04 · Densité et bordures",
+        "description": "Compact, spacieux, bordures et survol : modificateurs indépendants.",
+        "category": "Tableaux",
+        "html": "<div class=\"es-grid\">\n  <div class=\"es-span-lg-6 es-table-scroll\" role=\"region\" aria-label=\"Tableau compact\" tabindex=\"0\"><table class=\"es-table es-table--compact es-table--bordered\"><caption>Compact · avec bordures</caption><thead><tr><th scope=\"col\">Module</th><th scope=\"col\">Version</th></tr></thead><tbody><tr><th scope=\"row\">Socle</th><td>1.0</td></tr><tr><th scope=\"row\">Thèmes</th><td>1.0</td></tr></tbody></table></div>\n  <div class=\"es-span-lg-6 es-table-scroll\" role=\"region\" aria-label=\"Tableau spacieux\" tabindex=\"0\"><table class=\"es-table es-table--spacious es-table--hover\"><caption>Spacieux · survol</caption><thead><tr><th scope=\"col\">Module</th><th scope=\"col\">Version</th></tr></thead><tbody><tr><th scope=\"row\">Socle</th><td>1.0</td></tr><tr><th scope=\"row\">Thèmes</th><td>1.0</td></tr></tbody></table></div>\n</div>"
+      },
+      {
+        "id": "empty-table",
+        "title": "05 · État vide",
+        "description": "Légende et ligne explicite ; aucun résultat n’est simulé par une ligne fictive.",
+        "category": "Tableaux",
+        "html": "<div class=\"es-table-scroll\" role=\"region\" aria-label=\"Tableau vide\" tabindex=\"0\"><table class=\"es-table\"><caption>Résultats de recherche</caption><thead><tr><th scope=\"col\">Élément</th><th scope=\"col\">État</th></tr></thead><tbody><tr><td colspan=\"2\" class=\"es-text-center es-text-muted\">Aucun résultat pour cette recherche.</td></tr></tbody></table></div>"
+      }
+    ]
+  },
+  "dialogs.html": {
+    "title": "Dialogues",
+    "intro": "Utilisez les dialogues natifs avec une gestion accessible du focus.",
+    "cards": [
+      {
+        "id": "native-modal",
+        "title": "07 · Dialogue natif",
+        "description": "Dialogue modal, fermeture par Échap, confirmation et restitution du focus.",
+        "category": "Interactions",
+        "html": "<button class=\"es-button\" type=\"button\" data-es-dialog-open=\"demo-dialog\" hidden>Ouvrir le dialogue</button>\n<noscript><p>Le dialogue modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-dialog\" id=\"demo-dialog\" aria-labelledby=\"dialog-title\">\n  <header class=\"es-dialog__header\"><h2 class=\"es-dialog__title\" id=\"dialog-title\">Dialogue de démonstration</h2></header>\n  <div class=\"es-dialog__body\"><p>Cette boîte modale utilise le dialogue HTML natif. Aucun envoi de données.</p></div>\n  <form method=\"dialog\" class=\"es-dialog__footer\"><button class=\"es-button es-button--secondary\" value=\"cancel\" autofocus>Annuler</button><button class=\"es-button\" value=\"ok\">Confirmer</button></form>\n</dialog>"
+      }
+    ]
+  },
+  "typography.html": {
+    "title": "Typographie",
+    "intro": "Utilisez les éléments HTML natifs et les classes typographiques EnderStyle.",
+    "cards": [
+      {
+        "id": "type-headings",
+        "title": "01 · Titres HTML",
+        "description": "Les titres structurent le document. La classe es-prose adapte notamment les trois premiers niveaux.",
+        "category": "Typographie",
+        "html": "<div class=\"es-prose\"><h1>Titre principal</h1><h2>Titre de section</h2><h3>Sous-section</h3><h4>Niveau quatre</h4><h5>Niveau cinq</h5><h6>Niveau six</h6></div>"
+      },
+      {
+        "id": "type-sizes",
+        "title": "02 · Échelle des tailles",
+        "description": "Dix tailles de XS à 6XL, réglables par les variables CSS de police. XXL et 2XL sont équivalents.",
+        "category": "Typographie",
+        "html": "<div class=\"es-flex es-flex-column es-gap-2\">\n  <div class=\"es-text-xs\">XS</div>\n  <div class=\"es-text-sm\">SM</div>\n  <div class=\"es-text-md\">MD</div>\n  <div class=\"es-text-lg\">LG</div>\n  <div class=\"es-text-xl\">XL</div>\n  <div class=\"es-text-xxl\">XXL</div>\n  <div class=\"es-text-3xl\">3XL</div>\n  <div class=\"es-text-4xl\">4XL</div>\n  <div class=\"es-text-5xl\">5XL</div>\n  <div class=\"es-text-6xl\">6XL</div>\n</div>"
+      },
+      {
+        "id": "type-responsive-sizes",
+        "title": "03 · Taille responsive",
+        "description": "Changez la taille selon la largeur avec les suffixes md et lg de la grille.",
+        "category": "Typographie",
+        "html": "<p class=\"es-text-md es-text-xl-md es-text-3xl-lg\">Un texte qui grandit selon l’écran.</p>"
+      },
+      {
+        "id": "type-emphasis",
+        "title": "04 · Variantes de texte",
+        "description": "Combinez le texte introductif, secondaire, réduit et les variantes de graisse.",
+        "category": "Typographie",
+        "html": "<p class=\"es-text-lead\">Un texte introductif pour votre page.</p><p>Texte standard.</p><p class=\"es-text-muted\">Texte secondaire.</p><p class=\"es-text-small\">Texte de petite taille.</p><p class=\"es-text-semibold\">Texte demi-gras.</p><p class=\"es-text-bold\">Texte gras.</p>"
+      },
+      {
+        "id": "type-inline",
+        "title": "05 · Éléments de texte natifs",
+        "description": "Les balises sémantiques décrivent le rôle du texte sans dépendre de JavaScript.",
+        "category": "Typographie",
+        "html": "<div class=\"es-prose\"><p><strong>Important</strong>, <em>accentué</em>, <mark>surligné</mark>, <small>mention secondaire</small>.</p><p><del>Ancien texte</del> · <ins>Texte ajouté</ins> · H<sub>2</sub>O · x<sup>2</sup>.</p><p><abbr title=\"HyperText Markup Language\">HTML</abbr> · <kbd>Alt</kbd> + <kbd>S</kbd> · <code>es-text-lead</code></p></div>"
+      },
+      {
+        "id": "type-lists",
+        "title": "06 · Listes et citations",
+        "description": "Les listes et citations utilisent les balises HTML et les espacements de la prose.",
+        "category": "Typographie",
+        "html": "<div class=\"es-prose\"><ul><li>Premier élément</li><li>Deuxième élément</li></ul><ol><li>Première étape</li><li>Deuxième étape</li></ol><blockquote>Une interface lisible commence par une structure claire.</blockquote></div>"
+      },
+      {
+        "id": "type-alignment",
+        "title": "07 · Alignement et débordement",
+        "description": "Alignez le texte et gérez les lignes longues avec les utilitaires existants.",
+        "category": "Typographie",
+        "html": "<p class=\"es-text-start\">Alignement au début</p><p class=\"es-text-center\">Alignement centré</p><p class=\"es-text-end\">Alignement à la fin</p><p class=\"es-text-wrap\">TexteTrèsLongSansEspacesQuiPeutRevenirÀLaLigne</p><p class=\"es-text-truncate\" style=\"max-inline-size:12rem\">Ce texte est volontairement tronqué.</p>"
+      }
+    ]
+  },
+  "themes.html": {
+    "title": "Thèmes et polices",
+    "intro": "Personnalisez les couleurs et la police du framework sans changer son code source.",
+    "cards": [
+      {
+        "id": "theme-local",
+        "title": "01 · Thèmes locaux",
+        "description": "Appliquez un thème à une zone sans modifier la préférence globale.",
+        "category": "Personnalisation",
+        "html": "<div class=\"es-grid\"><div class=\"es-span-md-4 es-surface es-p-3\" data-es-theme=\"light\">Clair</div><div class=\"es-span-md-4 es-surface es-p-3\" data-es-theme=\"dark\">Sombre</div><div class=\"es-span-md-4 es-surface es-p-3\" data-es-theme=\"ender\">Ender</div></div>"
+      },
+      {
+        "id": "theme-font",
+        "title": "02 · Police personnalisée",
+        "description": "Modifiez la variable CSS de police pour choisir votre propre pile.",
+        "category": "Personnalisation",
+        "html": "<div style=\"font-family:Georgia,serif\">Une police serif personnalisée.</div><div style=\"font-family:var(--Es-Font-Family)\">La police configurée du framework.</div>"
+      }
+    ]
+  },
+  "floating-labels.html": {
+    "title": "Libellés flottants",
+    "intro": "Associez les champs HTML natifs à des libellés qui se déplacent lors de la saisie.",
+    "cards": [
+      {
+        "id": "floating-basic",
+        "title": "01 · Champs vides",
+        "description": "Le libellé se déplace au focus et reste visible si le champ contient une valeur.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\"><div class=\"es-floating-label\"><input class=\"es-input\" id=\"floating-name\" name=\"name\" type=\"text\" placeholder=\" \" autocomplete=\"name\"><label class=\"es-label\" for=\"floating-name\">Nom complet</label></div></div><div class=\"es-field\"><div class=\"es-floating-label\"><input class=\"es-input\" id=\"floating-email\" type=\"email\" placeholder=\" \" autocomplete=\"email\"><label class=\"es-label\" for=\"floating-email\">Adresse e-mail</label></div></div>"
+      },
+      {
+        "id": "floating-filled",
+        "title": "02 · Champs préremplis",
+        "description": "Le libellé conserve sa position haute lorsque la valeur est déjà renseignée.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\"><div class=\"es-floating-label\"><input class=\"es-input\" id=\"floating-project\" type=\"text\" placeholder=\" \" value=\"EnderStyle\"><label class=\"es-label\" for=\"floating-project\">Nom du projet</label></div></div>"
+      },
+      {
+        "id": "floating-select",
+        "title": "03 · Sélection et zone de texte",
+        "description": "Une zone de texte et un select natifs gardent leur fonctionnement habituel.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\"><div class=\"es-floating-label\"><select class=\"es-select\" id=\"floating-language\"><option>Français</option><option>English</option><option>Español</option><option>Português</option></select><label class=\"es-label\" for=\"floating-language\">Langue</label></div></div><div class=\"es-field\"><div class=\"es-floating-label\"><textarea class=\"es-textarea\" id=\"floating-message\" placeholder=\" \"></textarea><label class=\"es-label\" for=\"floating-message\">Message</label></div></div>"
+      },
+      {
+        "id": "floating-states",
+        "title": "04 · États de champ",
+        "description": "Les états désactivé et invalide restent compatibles avec les contrôles EnderStyle.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\"><div class=\"es-floating-label\"><input class=\"es-input\" id=\"floating-disabled\" type=\"text\" placeholder=\" \" value=\"Non modifiable\" disabled><label class=\"es-label\" for=\"floating-disabled\">Champ désactivé</label></div></div><div class=\"es-field\"><div class=\"es-floating-label\"><input class=\"es-input\" id=\"floating-invalid\" type=\"email\" placeholder=\" \" value=\"exemple\" aria-invalid=\"true\" aria-describedby=\"floating-error\"><label class=\"es-label\" for=\"floating-invalid\">Adresse e-mail</label></div><span class=\"es-error\" id=\"floating-error\">Adresse non valide.</span></div>"
+      }
+    ]
+  },
+  "chips.html": {
+    "title": "Chips",
+    "intro": "Créez des étiquettes compactes, des filtres sélectionnables et des éléments supprimables.",
+    "cards": [
+      {
+        "id": "chip-tones",
+        "title": "01 · Tons sémantiques",
+        "description": "Les chips statiques catégorisent les informations sans suggérer une action.",
+        "category": "Composants",
+        "html": "<div class=\"es-chip-group\"><span class=\"es-chip\">Standard</span><span class=\"es-chip es-chip--info\">Information</span><span class=\"es-chip es-chip--success\">Succès</span><span class=\"es-chip es-chip--warning\">Attention</span><span class=\"es-chip es-chip--danger\">Erreur</span></div>"
+      },
+      {
+        "id": "chip-styles",
+        "title": "02 · Styles et tailles",
+        "description": "Combinez les tons, les fonds pleins ou les contours et les différentes tailles.",
+        "category": "Composants",
+        "html": "<div class=\"es-chip-group\"><span class=\"es-chip es-chip--sm\">Compact</span><span class=\"es-chip\">Normal</span><span class=\"es-chip es-chip--lg\">Grand</span><span class=\"es-chip es-chip--success es-chip--outline\">Contour</span><span class=\"es-chip es-chip--success es-chip--filled\">Plein</span></div>"
+      },
+      {
+        "id": "chip-filter",
+        "title": "03 · Filtres sélectionnables",
+        "description": "Les cases HTML natives conservent leur état, leur accessibilité clavier et leur valeur de formulaire.",
+        "category": "Composants",
+        "html": "<div class=\"es-chip-group\" role=\"group\" aria-label=\"Filtres\"><label class=\"es-chip es-chip--choice\"><input type=\"checkbox\" name=\"filters\" value=\"html\" checked>HTML</label><label class=\"es-chip es-chip--choice\"><input type=\"checkbox\" name=\"filters\" value=\"scss\">SCSS</label><label class=\"es-chip es-chip--choice\"><input type=\"checkbox\" name=\"filters\" value=\"js\">JavaScript</label><label class=\"es-chip es-chip--choice\"><input type=\"checkbox\" name=\"filters\" value=\"disabled\" disabled>Indisponible</label></div>"
+      },
+      {
+        "id": "chip-removable",
+        "title": "04 · Étiquettes supprimables",
+        "description": "Les boutons de suppression sont accessibles et le focus reste dans le groupe après retrait.",
+        "category": "Composants",
+        "html": "<div class=\"es-chip-group\" data-es-chip-group tabindex=\"-1\" role=\"group\" aria-label=\"Filtres actifs\"><span class=\"es-chip es-chip--info\" data-es-chip><span class=\"es-chip__label\">JavaScript</span><button type=\"button\" class=\"es-chip__close\" data-es-chip-remove aria-label=\"Retirer JavaScript\" hidden>×</button></span><span class=\"es-chip es-chip--success\" data-es-chip><span class=\"es-chip__label\">SCSS</span><button type=\"button\" class=\"es-chip__close\" data-es-chip-remove aria-label=\"Retirer SCSS\" hidden>×</button></span><span class=\"es-chip\" data-es-chip><span class=\"es-chip__label\">HTML</span><button type=\"button\" class=\"es-chip__close\" data-es-chip-remove aria-label=\"Retirer HTML\" hidden>×</button></span></div>"
+      }
+    ]
+  },
+  "password.html": {
+    "title": "Mots de passe",
+    "intro": "Ajoutez des commandes de visibilité et une estimation facultative de robustesse, sans transmission de la saisie.",
+    "cards": [
+      {
+        "id": "password-toggle",
+        "title": "01 · Affichage et masquage",
+        "description": "Le bouton de visibilité ne modifie ni la valeur ni le comportement natif du champ.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\" data-es-password><label class=\"es-label\" for=\"pwd-toggle\">Mot de passe</label><div class=\"es-password\"><input id=\"pwd-toggle\" class=\"es-input\" type=\"password\" autocomplete=\"current-password\" name=\"password\"><button type=\"button\" class=\"es-password__toggle\" data-es-password-toggle data-es-password-show-label=\"Afficher le mot de passe\" data-es-password-hide-label=\"Masquer le mot de passe\" hidden><span data-es-password-show>Afficher</span><span data-es-password-hide hidden>Masquer</span></button></div></div>"
+      },
+      {
+        "id": "password-strength",
+        "title": "02 · Indicateur de robustesse",
+        "description": "L’estimation est calculée localement et ne remplace ni la validation du serveur ni une politique de sécurité.",
+        "category": "Formulaires",
+        "html": "<div class=\"es-field\" data-es-password><label class=\"es-label\" for=\"pwd-strength\">Nouveau mot de passe</label><div class=\"es-password\"><input id=\"pwd-strength\" class=\"es-input\" type=\"password\" autocomplete=\"new-password\" name=\"password\"><button type=\"button\" class=\"es-password__toggle\" data-es-password-toggle data-es-password-show-label=\"Afficher le mot de passe\" data-es-password-hide-label=\"Masquer le mot de passe\" hidden><span data-es-password-show>Afficher</span><span data-es-password-hide hidden>Masquer</span></button></div><div class=\"es-password__strength\" data-es-password-strength hidden><meter class=\"es-password__meter\" min=\"0\" max=\"4\" value=\"0\" aria-label=\"Robustesse estimée\"></meter><output class=\"es-help\" data-es-password-status aria-live=\"polite\" data-es-password-empty=\"Saisissez un mot de passe\" data-es-password-weak=\"Faible\" data-es-password-fair=\"Moyenne\" data-es-password-good=\"Bonne\" data-es-password-strong=\"Élevée\"></output><p class=\"es-help\">Estimation locale, sans garantie de sécurité.</p></div></div>"
+      },
+      {
+        "id": "password-reset",
+        "title": "03 · Réinitialisation du formulaire",
+        "description": "La réinitialisation remet le champ en mode masqué et efface l’indicateur.",
+        "category": "Formulaires",
+        "html": "<form><div class=\"es-field\" data-es-password><label class=\"es-label\" for=\"pwd-reset\">Mot de passe de démonstration</label><div class=\"es-password es-password--joined\"><input id=\"pwd-reset\" class=\"es-input\" type=\"password\" autocomplete=\"new-password\" name=\"password\"><button type=\"button\" class=\"es-password__toggle\" data-es-password-toggle data-es-password-show-label=\"Afficher le mot de passe\" data-es-password-hide-label=\"Masquer le mot de passe\" hidden><span data-es-password-show><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-eye\"/></svg></span><span data-es-password-hide hidden><svg class=\"es-icon\" aria-hidden=\"true\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-eye-off\"/></svg></span></button></div><div class=\"es-password__strength\" data-es-password-strength hidden><meter class=\"es-password__meter\" min=\"0\" max=\"4\" value=\"0\" aria-label=\"Robustesse estimée\"></meter><output class=\"es-help\" data-es-password-status aria-live=\"polite\" data-es-password-empty=\"Saisissez un mot de passe\" data-es-password-weak=\"Faible\" data-es-password-fair=\"Moyenne\" data-es-password-good=\"Bonne\" data-es-password-strong=\"Élevée\"></output><p class=\"es-help\">Estimation locale, sans garantie de sécurité.</p></div></div><button type=\"reset\" class=\"es-button es-button--secondary\">Réinitialiser</button></form>"
+      }
+    ]
+  },
+  "navigation-examples": {
+    "cards": [
+      {
+        "id": "nav-compact",
+        "title": "02 · Navigation compacte",
+        "description": "Une navigation resserrée, adaptée aux zones secondaires.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--compact es-nav--horizontal\" aria-label=\"Navigation compacte\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-unstyled",
+        "title": "03 · Navigation sans cadre",
+        "description": "Retirez le cadre et le fond de la navigation, sans supprimer les états des liens.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--unstyled es-nav--horizontal\" aria-label=\"Navigation sans cadre\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-pill",
+        "title": "04 · Navigation à pastilles",
+        "description": "Les liens prennent une forme arrondie, avec une pastille d’accent pour la page courante.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--pill es-nav--unstyled es-nav--horizontal\" aria-label=\"Navigation à pastilles\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-underline",
+        "title": "05 · Navigation soulignée",
+        "description": "Le lien courant est signalé par un soulignement d’accent, au lieu d’un fond coloré.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--underline es-nav--unstyled es-nav--horizontal\" aria-label=\"Navigation soulignée\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-center",
+        "title": "06 · Navigation centrée",
+        "description": "Les entrées sont centrées horizontalement et se replient sur plusieurs lignes si nécessaire.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--center es-nav--horizontal\" aria-label=\"Navigation centrée\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-end",
+        "title": "07 · Navigation alignée en fin",
+        "description": "Les entrées s’alignent à la fin de la ligne, indépendamment du sens de lecture.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--end es-nav--horizontal\" aria-label=\"Navigation alignée en fin\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-justified",
+        "title": "08 · Navigation justifiée",
+        "description": "Les entrées occupent une largeur égale lorsque l’espace le permet, et reviennent à la ligne sur mobile.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--justified es-nav--horizontal\" aria-label=\"Navigation justifiée\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-vertical",
+        "title": "09 · Navigation verticale",
+        "description": "Les liens restent empilés à toutes les tailles d’écran, avec une entrée désactivée non interactive.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--vertical\" aria-label=\"Navigation verticale\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      },
+      {
+        "id": "nav-horizontal",
+        "title": "10 · Navigation horizontale adaptative",
+        "description": "Conservez des liens horizontaux sur petit écran avec un retour à la ligne automatique, sans menu déroulant.",
+        "category": "Navigation",
+        "html": "<nav class=\"es-nav es-nav--horizontal\" aria-label=\"Navigation horizontale adaptative\">\n  <ul class=\"es-nav__links\">\n    <li><a href=\"installation.html\">Démarrage</a></li>\n    <li><a href=\"navigation.html\" aria-current=\"page\">Navigation</a></li>\n    <li><a href=\"pagination.html\">Pagination</a></li>\n    <li><span aria-disabled=\"true\">À venir</span></li>\n  </ul>\n</nav>"
+      }
+    ]
+  },
+  "alerts.html": {
+    "title": "Alertes",
+    "intro": "Présentez des messages contextuels persistants, avec plusieurs tons et présentations.",
+    "cards": [
+      {
+        "id": "alerts",
+        "title": "01 · Fond doux : Succès",
+        "description": "Quatre états sémantiques ; le sens est aussi exprimé en texte.",
+        "category": "Fond doux",
+        "html": "<div class=\"es-alert es-alert--success\"><h3 class=\"es-alert__title\">Enregistré</h3><p>La modification fictive est validée.</p></div>"
+      },
+      {
+        "id": "alerts-warning",
+        "title": "02 · Fond doux : Avertissement",
+        "description": "Quatre états sémantiques ; le sens est aussi exprimé en texte.",
+        "category": "Fond doux",
+        "html": "<div class=\"es-alert es-alert--warning\"><h3 class=\"es-alert__title\">À vérifier</h3><p>Un champ requiert votre attention.</p></div>"
+      },
+      {
+        "id": "alerts-danger",
+        "title": "03 · Fond doux : Erreur",
+        "description": "Quatre états sémantiques ; le sens est aussi exprimé en texte.",
+        "category": "Fond doux",
+        "html": "<div class=\"es-alert es-alert--danger\"><h3 class=\"es-alert__title\">Erreur</h3><p>Corrigez les informations indiquées.</p></div>"
+      },
+      {
+        "id": "alerts-info",
+        "title": "04 · Fond doux : Information",
+        "description": "Quatre états sémantiques ; le sens est aussi exprimé en texte.",
+        "category": "Fond doux",
+        "html": "<div class=\"es-alert es-alert--info\"><h3 class=\"es-alert__title\">Information</h3><p>Les données affichées sont fictives.</p></div>"
+      },
+      {
+        "id": "alerts-outline",
+        "title": "05 · Contour : Succès",
+        "description": "Un contour et le texte colorés, sans remplissage du fond.",
+        "category": "Contour",
+        "html": "<div class=\"es-alert es-alert--success es-alert--outline\"><h3 class=\"es-alert__title\">Succès</h3><p>Opération réussie.</p></div>"
+      },
+      {
+        "id": "alerts-outline-info",
+        "title": "06 · Contour : Information",
+        "description": "Un contour et le texte colorés, sans remplissage du fond.",
+        "category": "Contour",
+        "html": "<div class=\"es-alert es-alert--info es-alert--outline\"><h3 class=\"es-alert__title\">Information</h3><p>Une mise à jour est disponible.</p></div>"
+      },
+      {
+        "id": "alerts-outline-warning",
+        "title": "07 · Contour : Avertissement",
+        "description": "Un contour et le texte colorés, sans remplissage du fond.",
+        "category": "Contour",
+        "html": "<div class=\"es-alert es-alert--warning es-alert--outline\"><h3 class=\"es-alert__title\">Attention</h3><p>Vérifiez les données.</p></div>"
+      },
+      {
+        "id": "alerts-outline-danger",
+        "title": "08 · Contour : Erreur",
+        "description": "Un contour et le texte colorés, sans remplissage du fond.",
+        "category": "Contour",
+        "html": "<div class=\"es-alert es-alert--danger es-alert--outline\"><h3 class=\"es-alert__title\">Erreur</h3><p>Une action est nécessaire.</p></div>"
+      },
+      {
+        "id": "alerts-filled",
+        "title": "09 · Fond coloré : Succès",
+        "description": "Les alertes colorées utilisent le ton sémantique comme fond avec un texte contrasté.",
+        "category": "Fond coloré",
+        "html": "<div class=\"es-alert es-alert--success es-alert--filled\"><h3 class=\"es-alert__title\">Succès</h3><p>Opération réussie.</p></div>"
+      },
+      {
+        "id": "alerts-filled-info",
+        "title": "10 · Fond coloré : Information",
+        "description": "Les alertes colorées utilisent le ton sémantique comme fond avec un texte contrasté.",
+        "category": "Fond coloré",
+        "html": "<div class=\"es-alert es-alert--info es-alert--filled\"><h3 class=\"es-alert__title\">Information</h3><p>Une mise à jour est disponible.</p></div>"
+      },
+      {
+        "id": "alerts-filled-warning",
+        "title": "11 · Fond coloré : Avertissement",
+        "description": "Les alertes colorées utilisent le ton sémantique comme fond avec un texte contrasté.",
+        "category": "Fond coloré",
+        "html": "<div class=\"es-alert es-alert--warning es-alert--filled\"><h3 class=\"es-alert__title\">Attention</h3><p>Vérifiez les données.</p></div>"
+      },
+      {
+        "id": "alerts-filled-danger",
+        "title": "12 · Fond coloré : Erreur",
+        "description": "Les alertes colorées utilisent le ton sémantique comme fond avec un texte contrasté.",
+        "category": "Fond coloré",
+        "html": "<div class=\"es-alert es-alert--danger es-alert--filled\"><h3 class=\"es-alert__title\">Erreur</h3><p>Une action est nécessaire.</p></div>"
+      },
+      {
+        "id": "alerts-icons",
+        "title": "13 · Avec icône : Succès",
+        "description": "Une icône décorative complète le libellé et améliore l’identification de l’état.",
+        "category": "Avec icône",
+        "html": "<div class=\"es-alert es-alert--success es-alert--with-icon\"><span class=\"es-alert__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" focusable=\"false\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-check\"/></svg></span><div class=\"es-alert__body\"><h3 class=\"es-alert__title\">Succès</h3><p>Opération réussie.</p></div></div>"
+      },
+      {
+        "id": "alerts-icons-info",
+        "title": "14 · Avec icône : Information",
+        "description": "Une icône décorative complète le libellé et améliore l’identification de l’état.",
+        "category": "Avec icône",
+        "html": "<div class=\"es-alert es-alert--info es-alert--with-icon\"><span class=\"es-alert__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" focusable=\"false\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-info\"/></svg></span><div class=\"es-alert__body\"><h3 class=\"es-alert__title\">Information</h3><p>Une mise à jour est disponible.</p></div></div>"
+      },
+      {
+        "id": "alerts-icons-warning",
+        "title": "15 · Avec icône : Avertissement",
+        "description": "Une icône décorative complète le libellé et améliore l’identification de l’état.",
+        "category": "Avec icône",
+        "html": "<div class=\"es-alert es-alert--warning es-alert--with-icon\"><span class=\"es-alert__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" focusable=\"false\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-warning\"/></svg></span><div class=\"es-alert__body\"><h3 class=\"es-alert__title\">Attention</h3><p>Vérifiez les données.</p></div></div>"
+      },
+      {
+        "id": "alerts-icons-danger",
+        "title": "16 · Avec icône : Erreur",
+        "description": "Une icône décorative complète le libellé et améliore l’identification de l’état.",
+        "category": "Avec icône",
+        "html": "<div class=\"es-alert es-alert--danger es-alert--with-icon\"><span class=\"es-alert__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" focusable=\"false\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-error\"/></svg></span><div class=\"es-alert__body\"><h3 class=\"es-alert__title\">Erreur</h3><p>Une action est nécessaire.</p></div></div>"
+      },
+      {
+        "id": "alerts-shapes",
+        "title": "17 · Formes et densité : Coins carrés",
+        "description": "Combinez les coins carrés ou arrondis avec un affichage compact ou standard.",
+        "category": "Formes et densité",
+        "html": "<div class=\"es-alert es-alert--info es-alert--square\"><strong>Coins carrés</strong><p>Information standard.</p></div>"
+      },
+      {
+        "id": "alerts-shapes-rounded",
+        "title": "18 · Formes et densité : Coins arrondis",
+        "description": "Combinez les coins carrés ou arrondis avec un affichage compact ou standard.",
+        "category": "Formes et densité",
+        "html": "<div class=\"es-alert es-alert--success es-alert--rounded\"><strong>Coins arrondis</strong><p>Modification enregistrée.</p></div>"
+      },
+      {
+        "id": "alerts-shapes-compact",
+        "title": "19 · Formes et densité : Compacte",
+        "description": "Combinez les coins carrés ou arrondis avec un affichage compact ou standard.",
+        "category": "Formes et densité",
+        "html": "<div class=\"es-alert es-alert--warning es-alert--compact\"><strong>Compacte</strong> · Vérifiez le formulaire.</div>"
+      },
+      {
+        "id": "alerts-shapes-compact-filled",
+        "title": "20 · Formes et densité : Compacte colorée",
+        "description": "Combinez les coins carrés ou arrondis avec un affichage compact ou standard.",
+        "category": "Formes et densité",
+        "html": "<div class=\"es-alert es-alert--danger es-alert--compact es-alert--filled\"><strong>Compacte colorée</strong> · Erreur de validation.</div>"
+      },
+      {
+        "id": "alerts-actions",
+        "title": "21 · Alerte avec actions",
+        "description": "Un lien et des boutons natifs permettent d’agir directement à partir du message.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-alert es-alert--info\" data-es-dismissible id=\"alert-action-panel\"><h3 class=\"es-alert__title\">Documentation disponible</h3><p>Consultez les <a href=\"./docs.html\">guides et références</a> du framework.</p><div class=\"es-alert__actions\"><a class=\"es-button\" href=\"./installation.html\">Installation</a><button type=\"button\" class=\"es-button es-button--secondary\" data-es-dismiss=\"alert-action-panel\" data-es-focus-return=\"alert-action-show\" hidden>Ignorer</button></div></div><button id=\"alert-action-show\" type=\"button\" class=\"es-button es-button--secondary es-mt-3\" data-es-show=\"alert-action-panel\" hidden>Afficher le message</button>"
+      },
+      {
+        "id": "alerts-dismissible",
+        "title": "22 · Fermeture et annonce",
+        "description": "Message refermable, retour du focus et région live ; données de démonstration.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-card__body\">\n      <div class=\"es-alert es-alert--info es-mb-4\" id=\"dismissible-alert\" data-es-dismissible>\n        <h3 class=\"es-alert__title\">Message de démonstration</h3>\n        <p>Cette alerte peut être fermée. Le focus est restitué au bouton qui la rend de nouveau disponible.</p>\n        <div class=\"es-alert__actions\"><button type=\"button\" class=\"es-button es-button--secondary\" data-es-dismiss=\"dismissible-alert\" data-es-focus-return=\"show-alert\" hidden>Fermer le message</button></div>\n      </div>\n      <div class=\"es-flex es-flex-wrap es-gap-3 es-mb-3\">\n        <button id=\"show-alert\" type=\"button\" class=\"es-button es-button--secondary\" data-es-show=\"dismissible-alert\" hidden>Afficher le message</button>\n        <button type=\"button\" class=\"es-button\" data-es-announce=\"demo-status\" data-es-message=\"L’alerte fictive a été reçue.\" hidden>Simuler une annonce</button>\n      </div>\n      <p class=\"es-live-status\" id=\"demo-status\" role=\"status\" aria-atomic=\"true\"></p>\n    </div>"
+      },
+      {
+        "id": "alerts-close",
+        "title": "23 · Fermeture par une croix",
+        "description": "Le contrôle discret dans le coin supérieur droit masque le message puis restitue le focus au bouton de réouverture.",
+        "category": "Retour utilisateur",
+        "html": "<div class=\"es-alert es-alert--warning es-alert--with-icon\" id=\"alert-close-example\" data-es-dismissible><span class=\"es-alert__icon\" aria-hidden=\"true\"><svg class=\"es-icon\" focusable=\"false\"><use href=\"./Dist/Images/Icons/EnderStyle.svg#es-warning\"/></svg></span><div class=\"es-alert__body\"><h3 class=\"es-alert__title\">Attention</h3><p>Cette alerte peut être fermée.</p></div><button class=\"es-alert__close\" type=\"button\" data-es-dismiss=\"alert-close-example\" data-es-focus-return=\"alert-close-show\" aria-label=\"Fermer l’alerte\" hidden>×</button></div><button type=\"button\" class=\"es-button es-button--secondary es-mt-3\" id=\"alert-close-show\" data-es-show=\"alert-close-example\" hidden>Afficher l’alerte</button>"
+      }
+    ]
+  },
+  "sidebar.html": {
+    "title": "Navigation latérale",
+    "intro": "Composez des menus latéraux accessibles : position, densité, groupes repliables et comportement persistant.",
+    "cards": [
+      {
+        "id": "sidebar-start",
+        "title": "01 · Navigation à gauche",
+        "description": "Placez le sommaire au début de la grille. Les vrais liens conservent leur état actif et leur comportement natif.",
+        "category": "Disposition",
+        "html": "<div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:13rem\">\n  <nav class=\"es-sidebar\" aria-label=\"Sommaire de démonstration\" id=\"sidebar-start-nav\">\n    <p class=\"es-sidebar__title\">Documentation</p>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"#sidebar-start-content\" aria-current=\"page\">Vue d’ensemble</a></li><li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Barre de navigation</a></li><li><a class=\"es-sidebar__link\" href=\"dropdown.html\">Menus</a></li><li><a class=\"es-sidebar__link\" href=\"utilities.html\">Utilitaires</a></li>\n    </ul>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-start-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Cette zone représente le contenu principal de votre application.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-end",
+        "title": "02 · Navigation à droite",
+        "description": "Le modificateur es-sidebar-layout--end place le sommaire à droite sur les écrans larges. Sur mobile, il reste empilé au-dessus du contenu.",
+        "category": "Disposition",
+        "html": "<div class=\"es-sidebar-layout es-sidebar-layout--end\" style=\"--es-sidebar-width:13rem\">\n  <nav class=\"es-sidebar\" aria-label=\"Sommaire de démonstration\" id=\"sidebar-end-nav\">\n    <p class=\"es-sidebar__title\">Documentation</p>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"#sidebar-end-content\" aria-current=\"page\">Vue d’ensemble</a></li><li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Barre de navigation</a></li><li><a class=\"es-sidebar__link\" href=\"dropdown.html\">Menus</a></li><li><a class=\"es-sidebar__link\" href=\"utilities.html\">Utilitaires</a></li>\n    </ul>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-end-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Cette zone représente le contenu principal de votre application.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-compact",
+        "title": "03 · Navigation compacte",
+        "description": "Réduisez les espacements avec es-sidebar--compact et la largeur via --es-sidebar-width, sans modifier les liens.",
+        "category": "Variantes",
+        "html": "<div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:10rem\">\n  <nav class=\"es-sidebar es-sidebar--compact\" aria-label=\"Sommaire de démonstration\" id=\"sidebar-compact-nav\">\n    <p class=\"es-sidebar__title\">Documentation</p>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"#sidebar-compact-content\" aria-current=\"page\">Vue d’ensemble</a></li><li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Barre de navigation</a></li><li><a class=\"es-sidebar__link\" href=\"dropdown.html\">Menus</a></li><li><a class=\"es-sidebar__link\" href=\"utilities.html\">Utilitaires</a></li>\n    </ul>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-compact-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Cette zone représente le contenu principal de votre application.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-groups",
+        "title": "04 · Groupes repliables",
+        "description": "Des groupes de liens indépendants utilisent details et summary. Ils répondent au clavier même sans JavaScript.",
+        "category": "Comportement natif",
+        "html": "<div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:13rem\">\n  <nav class=\"es-sidebar\" aria-label=\"Sommaire de démonstration\" id=\"sidebar-groups-nav\">\n    <p class=\"es-sidebar__title\">Documentation</p>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"#sidebar-groups-content\" aria-current=\"page\">Vue d’ensemble</a></li>\n<li>\n  <details class=\"es-sidebar__section\" open>\n    <summary>Composants</summary>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Barre de navigation</a></li>\n      <li><a class=\"es-sidebar__link\" href=\"dropdown.html\">Menus</a></li>\n      <li><a class=\"es-sidebar__link\" href=\"tabs.html\">Onglets</a></li>\n    </ul>\n  </details>\n</li>\n<li>\n  <details class=\"es-sidebar__section\">\n    <summary>Contenu</summary>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"typography.html\">Typographie</a></li>\n      <li><a class=\"es-sidebar__link\" href=\"tables.html\">Tableaux</a></li>\n    </ul>\n  </details>\n</li><li><a class=\"es-sidebar__link\" href=\"utilities.html\">Utilitaires</a></li>\n    </ul>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-groups-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Cette zone représente le contenu principal de votre application.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-icons",
+        "title": "05 · Navigation avec icônes",
+        "description": "Associez une icône décorative à un libellé visible. Le lien garde un nom compréhensible pour les lecteurs d’écran.",
+        "category": "Variantes",
+        "html": "<div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:13rem\">\n  <nav class=\"es-sidebar\" aria-label=\"Sommaire de démonstration\" id=\"sidebar-icons-nav\">\n    <p class=\"es-sidebar__title\">Documentation</p>\n    <ul class=\"es-sidebar__list\">\n      <li><a class=\"es-sidebar__link\" href=\"#sidebar-icons-content\" aria-current=\"page\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8M5.5 10v10h13V10M10 20v-6h4v6\"/></svg>Accueil</a></li><li><a class=\"es-sidebar__link\" href=\"installation.html\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h7v15H4zM13 5h7v15h-7z\"/></svg>Documentation</a></li><li><a class=\"es-sidebar__link\" href=\"utilities.html\"><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M8 3v6M4 12h16M16 9v6M4 18h16M10 15v6\"/></svg>Réglages</a></li>\n    </ul>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-icons-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Cette zone représente le contenu principal de votre application.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-disclosure",
+        "title": "06 · Sommaire entièrement repliable",
+        "description": "Une seule section native details permet de replier tout le sommaire. Les liens retrouvent leur place à l’ouverture, sans script.",
+        "category": "Comportement natif",
+        "html": "<div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:13rem\">\n  <nav class=\"es-sidebar\" aria-label=\"Navigation repliable\" id=\"sidebar-disclosure-nav\">\n    <details class=\"es-sidebar__section\" open>\n      <summary>Navigation</summary>\n      <ul class=\"es-sidebar__list\">\n        <li><a class=\"es-sidebar__link\" href=\"#sidebar-disclosure-content\" aria-current=\"page\">Vue d’ensemble</a></li>\n        <li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Barre de navigation</a></li>\n        <li><a class=\"es-sidebar__link\" href=\"utilities.html\">Utilitaires</a></li>\n      </ul>\n    </details>\n  </nav>\n  <section class=\"es-sidebar-content es-card es-p-3\" id=\"sidebar-disclosure-content\">\n    <strong>Contenu de la page</strong>\n    <p class=\"es-text-muted\">Repliez le sommaire sans masquer le contenu principal.</p>\n  </section>\n</div>"
+      },
+      {
+        "id": "sidebar-sticky",
+        "title": "07 · Navigation persistante",
+        "description": "Le modificateur es-sidebar--sticky maintient le sommaire visible au défilement dans son conteneur. Il revient dans le flux normal sur mobile.",
+        "category": "Disposition",
+        "html": "<div tabindex=\"0\" role=\"region\" aria-label=\"Démonstration défilante\" class=\"es-p-2\" style=\"max-block-size:15rem;overflow:auto\">\n  <div class=\"es-sidebar-layout\" style=\"--es-sidebar-width:12rem\">\n    <nav class=\"es-sidebar es-sidebar--sticky\" id=\"sidebar-sticky-nav\" aria-label=\"Sommaire persistant\" style=\"--es-sidebar-top:.3rem\">\n      <p class=\"es-sidebar__title\">Sommaire</p>\n      <ul class=\"es-sidebar__list\">\n        <li><a class=\"es-sidebar__link\" href=\"#sidebar-sticky-a\" aria-current=\"page\">Section A</a></li>\n        <li><a class=\"es-sidebar__link\" href=\"#sidebar-sticky-b\">Section B</a></li>\n        <li><a class=\"es-sidebar__link\" href=\"#sidebar-sticky-c\">Section C</a></li>\n      </ul>\n    </nav>\n    <section class=\"es-sidebar-content\">\n      <article class=\"es-card es-p-3 es-mb-2\" style=\"min-block-size:12rem\" id=\"sidebar-sticky-a\"><strong>Section A</strong><p>Faites défiler cette zone pour observer le sommaire.</p></article>\n      <article class=\"es-card es-p-3 es-mb-2\" style=\"min-block-size:12rem\" id=\"sidebar-sticky-b\"><strong>Section B</strong><p>Le sommaire reste dans son conteneur.</p></article>\n      <article class=\"es-card es-p-3\" style=\"min-block-size:12rem\" id=\"sidebar-sticky-c\"><strong>Section C</strong><p>Le contenu de la page continue normalement.</p></article>\n    </section>\n  </div>\n</div>"
+      }
+    ]
+  },
+  "drawers.html": {
+    "title": "Panneaux coulissants",
+    "intro": "Utilisez des panneaux modaux natifs dans les quatre directions, avec contrôle du focus et dimensions personnalisables.",
+    "cards": [
+      {
+        "id": "drawer-left-example",
+        "title": "01 · Panneau à gauche",
+        "description": "La position par défaut ouvre un panneau modal à gauche. data-es-drawer-dismiss=\"outside\" autorise la fermeture par clic sur le fond.",
+        "category": "Positions",
+        "html": "<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-left\" hidden>Ouvrir à gauche</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer\" id=\"drawer-demo-left\" aria-labelledby=\"drawer-demo-left-title\" data-es-drawer-dismiss=\"outside\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-left-title\">Navigation gauche</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><nav aria-label=\"Navigation du panneau\"><ul class=\"es-sidebar__list\"><li><a class=\"es-sidebar__link\" href=\"navbar-variantes.html\">Navbar</a></li><li><a class=\"es-sidebar__link\" href=\"dropdown.html\">Menus</a></li></ul></nav></div>\n  \n</dialog>"
+      },
+      {
+        "id": "drawer-right-example",
+        "title": "02 · Panneau à droite",
+        "description": "Le modificateur es-drawer--right ouvre un panneau de paramètres à droite. Sans option de fermeture extérieure, le fond ne le ferme pas.",
+        "category": "Positions",
+        "html": "<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-right\" hidden>Ouvrir à droite</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer es-drawer--right\" id=\"drawer-demo-right\" aria-labelledby=\"drawer-demo-right-title\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-right-title\">Paramètres</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><label class=\"es-label\" for=\"drawer-example-density\">Densité</label><select class=\"es-select\" id=\"drawer-example-density\"><option>Standard</option><option>Compacte</option></select></div>\n  \n</dialog>"
+      },
+      {
+        "id": "drawer-top-example",
+        "title": "03 · Panneau supérieur",
+        "description": "es-drawer--top ouvre un panneau sur toute la largeur depuis le haut.",
+        "category": "Positions",
+        "html": "<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-top\" hidden>Ouvrir en haut</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer es-drawer--top\" id=\"drawer-demo-top\" aria-labelledby=\"drawer-demo-top-title\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-top-title\">Panneau supérieur</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><p>Contenu de démonstration.</p></div>\n  \n</dialog>"
+      },
+      {
+        "id": "drawer-bottom-example",
+        "title": "04 · Panneau inférieur",
+        "description": "es-drawer--bottom ouvre un panneau sur toute la largeur depuis le bas.",
+        "category": "Positions",
+        "html": "<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-bottom\" hidden>Ouvrir en bas</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer es-drawer--bottom\" id=\"drawer-demo-bottom\" aria-labelledby=\"drawer-demo-bottom-title\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-bottom-title\">Panneau inférieur</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><p>Contenu de démonstration.</p></div>\n  \n</dialog>"
+      },
+      {
+        "id": "drawer-dimensions-example",
+        "title": "05 · Dimensions personnalisées",
+        "description": "Ajustez --es-drawer-width pour les panneaux latéraux et --es-drawer-height pour les panneaux horizontaux. Les dimensions restent limitées à la fenêtre.",
+        "category": "Options",
+        "html": "<div class=\"es-flex es-flex-wrap es-gap-2\">\n\n<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-narrow\" hidden>Panneau étroit</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer\" id=\"drawer-demo-narrow\" aria-labelledby=\"drawer-demo-narrow-title\" style=\"--es-drawer-width:16rem\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-narrow-title\">Panneau étroit</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><p>Largeur personnalisée : 16rem.</p></div>\n  \n</dialog>\n<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-short\" hidden>Panneau de faible hauteur</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer es-drawer--bottom\" id=\"drawer-demo-short\" aria-labelledby=\"drawer-demo-short-title\" style=\"--es-drawer-height:12rem\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-short-title\">Panneau de faible hauteur</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><p>Hauteur personnalisée : 12rem.</p></div>\n  \n</dialog>\n</div>"
+      },
+      {
+        "id": "drawer-footer-example",
+        "title": "06 · Pied de panneau avec actions",
+        "description": "Le pied es-drawer__footer accueille les actions. Les boutons natifs method=\"dialog\" ferment le panneau et transmettent leur valeur, sans simuler un enregistrement.",
+        "category": "Options",
+        "html": "<button type=\"button\" class=\"es-button\" data-es-drawer-open=\"drawer-demo-footer\" hidden>Ouvrir les actions</button>\n<noscript><p>Le panneau modal nécessite JavaScript.</p></noscript>\n<dialog class=\"es-drawer es-drawer--right\" id=\"drawer-demo-footer\" aria-labelledby=\"drawer-demo-footer-title\">\n  <header class=\"es-drawer__header\">\n    <h2 id=\"drawer-demo-footer-title\">Options du panneau</h2>\n    <form method=\"dialog\"><button class=\"es-button es-button--secondary\" type=\"submit\" autofocus><svg class=\"es-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5l14 14M19 5L5 19\"/></svg> Fermer</button></form>\n  </header>\n  <div class=\"es-drawer__body\"><p>Choisissez une action de démonstration.</p><label class=\"es-check\"><input type=\"checkbox\" checked> Activer les notifications</label></div>\n  <form method=\"dialog\" class=\"es-drawer__footer\"><button type=\"submit\" class=\"es-button es-button--secondary\" value=\"cancel\">Annuler</button><button type=\"submit\" class=\"es-button\" value=\"apply\">Appliquer</button></form>\n</dialog>"
       }
     ]
   }

@@ -1,0 +1,51 @@
+@use "../Configuration/Variables" as vars;
+
+// Optional presentation variants. The existing base and semantic badge styles
+// stay in Feedback; these properties only affect explicit modifiers.
+.es-badge {
+  --es-badge-tone:var(--#{vars.$prefix}Theme-Accent);
+  --es-badge-on-tone:var(--#{vars.$prefix}Theme-On-Accent);
+}
+@each $state,$token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+  .es-badge--#{$state} {
+    --es-badge-tone:var(--#{vars.$prefix}Theme-#{$token});
+    --es-badge-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+  }
+}
+.es-badge--accent {
+  background:var(--#{vars.$prefix}Theme-Panel);
+  color:var(--es-badge-tone);
+}
+.es-badge--outline {
+  background:transparent;
+  color:var(--es-badge-tone);
+  border:1px solid currentColor;
+}
+.es-badge--filled {
+  background:var(--es-badge-tone);
+  color:var(--es-badge-on-tone);
+}
+.es-badge--sm { font-size:.65rem; padding:.18em .5em; }
+.es-badge--lg { font-size:1rem; padding:.32em .7em; }
+.es-badge--pill { border-radius:100vw; }
+.es-badge--rounded { border-radius:.3rem; }
+.es-badge--square { border-radius:0; }
+
+.es-badge--count {
+  box-sizing:border-box;
+  min-inline-size:1.75em;
+  justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+// Place a count at the outer top corner of a link/button or another control
+// without interfering with activation. The logical insets follow RTL.
+.es-badge-anchor { position:relative; }
+.es-badge-anchor > .es-badge--overlay {
+  position:absolute;
+  inset-block-start:-.4rem;
+  inset-inline-end:-.4rem;
+  z-index:1;
+  max-inline-size:none;
+  white-space:nowrap;
+  pointer-events:none;
+}

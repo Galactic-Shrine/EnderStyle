@@ -2,14 +2,21 @@
 from html.parser import HTMLParser
 from html import escape, unescape
 from pathlib import Path
-import hashlib, json, re
+import hashlib, json, re, sys
 
 SITE=Path(__file__).resolve().parent
 LOCALES=SITE/'Locales'
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 EXCLUDED={'script','style','pre','code','svg','textarea'}
 SAMPLE_CLASSES={'doc-preview','gallery-preview','es-example-preview','es-site-language','es-site-version'}
-ATTRS={'aria-label','title','placeholder','alt','data-doc-category'}
+ATTRS={'aria-label','title','placeholder','alt','data-doc-category','data-icon-label'}
+# Native language names are intentional; the selector must identify the target language.
+LANGUAGES={
+    'fr':('Français','Langue',''),
+    'en':('English','Language','English translation in progress. Some content is still in French.'),
+    'es':('Español','Idioma','Traducción al español en curso. Parte del contenido aún está en francés.'),
+    'pt':('Português','Idioma','Tradução para português em curso. Parte do conteúdo ainda está em francês.'),
+}
 
 def key(text):return 'text.'+hashlib.sha256(text.encode()).hexdigest()[:20]
 
@@ -28,30 +35,37 @@ class Localizer(HTMLParser):
         value=text.strip()
         if not value or not any(c.isalpha() for c in value):return text
         k=key(value);self.strings[k]=value
-        if self.language!='fr' and k not in self.pack:self.missing.add(k)
-        translation=self.pack.get(k,value)
+        translation=self.pack.get(k)
+        if not isinstance(translation,str) or not translation.strip():
+            if self.language!='fr':self.missing.add(k)
+            translation=value
         return text[:len(text)-len(text.lstrip())]+translation+text[len(text.rstrip()):]
     def handle_starttag(self,tag,attrs):
         attr=dict(attrs);classes=set((attr.get('class') or '').split());parent_skip=any(x[1] for x in self.stack);skip=parent_skip or tag in EXCLUDED or bool(classes&SAMPLE_CLASSES) or attr.get('aria-hidden')=='true'
         raw=self.get_starttag_text()
+        attrs_to_translate=ATTRS
         if self.language!='fr':
             def replace(m):
                 name,q,val=m.group(1,2,3);v=unescape(val)
                 if tag=='html' and name=='lang':v=self.language
                 elif name in ('href','src','poster') and re.match(r'^(?:\./)?(?:Assets|Dist)/',v):
                     v='../'+v.removeprefix('./')
-                    if v.endswith('/EnderDocSearch.index.js'):v=v.replace('.index.js','.index.en.js')
+                    if v.endswith('/EnderDocSearch.index.js'):v=v.replace('.index.js',f'.index.{self.language}.js')
+                    elif self.language not in ('fr','en') and re.search(r'/Ender(?:Doc|Icon)Search\.fr\.js$',v):
+                        # Keep English as fallback in the first script, and replace the second
+                        # language dictionary with the selected locale.
+                        v=v.replace('.fr.js',f'.{self.language}.js')
                 elif name=='href' and v=='LICENSE.txt':v='../LICENSE.txt'
                 elif name=='srcdoc':
                     v=v.replace('\"./Dist/','\"../Dist/').replace('\"Assets/','\"../Assets/')
-                elif name in ATTRS and not parent_skip and (not skip or tag=='textarea'):v=self.translate(v)
+                elif name in attrs_to_translate and not parent_skip and (not skip or tag=='textarea'):v=self.translate(v)
                 else:return m.group(0)
                 return name+'='+q+escape(v,quote=True)+q
             raw=re.sub(r'([\w:-]+)=([\"\'])(.*?)\2',replace,raw,flags=re.S)
-            if classes&SAMPLE_CLASSES and not any(x[1] for x in self.stack):raw=raw[:-1]+' lang="fr">'
+            if classes&SAMPLE_CLASSES and not any(x[1] for x in self.stack) and 'lang' not in attr:raw=raw[:-1]+' lang="fr">'
         elif not parent_skip and (not skip or tag=='textarea'):
             for k,v in attrs:
-                if k in ATTRS and v:self.translate(v)
+                if k in attrs_to_translate and v:self.translate(v)
         self.out.append(raw)
         if tag not in VOID:self.stack.append((tag,skip))
     def handle_startendtag(self,tag,attrs):
@@ -76,48 +90,76 @@ def collect(files):
         parser=Localizer();parser.feed(data.decode('utf-8'));strings.update(parser.strings)
     return strings
 
+def localized_href(language,target,page):
+    if target=='fr':return page if language=='fr' else '../'+page
+    if language=='fr':return target+'/'+page
+    if language==target:return page
+    return '../'+target+'/'+page
+
+
+def language_selector(language,page,available):
+    label=LANGUAGES[language][1]+': '+LANGUAGES[language][0]
+    flag_codes={'fr':'fr','en':'gb','es':'es','pt':'pt'}
+    prefix='' if language=='fr' else '../'
+    def flag(target):
+        return f'<img class="es-site-language-flag" src="{prefix}Dist/Images/Flags/4x3/{flag_codes[target]}.svg" width="24" height="18" alt="">'
+    links=[]
+    for target in available:
+        href=localized_href(language,target,page)
+        selected=' aria-current="page"' if target==language else ''
+        links.append(f'<a class="es-dropdown__item" lang="{target}" hreflang="{target}" href="{escape(href,quote=True)}"{selected}>{flag(target)}<span>{LANGUAGES[target][0]}</span></a>')
+    return f'<li class="es-site-language"><details class="es-dropdown es-site-language-menu" data-es-dropdown><summary aria-label="{escape(label,quote=True)}" title="{escape(label,quote=True)}">{flag(language)}</summary><div class="es-dropdown__panel">{"".join(links)}</div></details></li>'
+
+
 def apply_languages(files,write):
-    fr=read_pack('fr');en=read_pack('en');strings=collect(files)
-    if not fr or not en:return
+    strings=collect(files)
+    packs={lang:read_pack(lang) for lang in LANGUAGES if lang!='fr'}
+    # An absent dictionary is not a language. During translation development,
+    # do not publish a fake locale; the strict check rejects missing packs.
+    incomplete={lang:set(strings)-{k for k,v in pack.items() if isinstance(v,str) and v.strip()} for lang,pack in packs.items()}
+    available=['fr',*(lang for lang,pack in packs.items() if pack and not incomplete[lang])]
+    for lang,missing in incomplete.items():
+        if missing:print(f'EnderStyle: {lang} has {len(missing)} pending translations',file=sys.stderr)
     pages=[n for n in files if n.endswith('.html') and '/' not in n]
     records=json.loads(files['Assets/EnderDocSearch.index.js'].decode().split(' = ',1)[1].strip().removesuffix(';'))
-    def tr(value):return en.get(key(value),value)
     for name in pages:
-        source=files[name].decode('utf-8');parser=Localizer(en,'en');parser.feed(source);translated=''.join(parser.out)
-        translated=re.sub(r'(<script type="importmap">)(.*?)(</script>)',lambda m:m.group(1)+m.group(2).replace('./Dist/','../Dist/')+m.group(3),translated,flags=re.S)
-        if parser.missing:
-            notice='<p class="es-alert es-alert--warning es-site-translation-notice" role="status">English translation in progress. Some content is still in French.</p>'
-            translated=re.sub(r'(<main\b[^>]*>)',lambda m:m.group(1)+notice,translated,count=1)
-        def selector(language,other):
-            label='Langue' if language=='fr' else 'Language'
-            fr_href=name if language=='fr' else '../'+name
-            en_href='en/'+name if language=='fr' else name
-            return (f'<li class="es-site-language"><details class="es-dropdown es-site-language-menu" data-es-dropdown><summary aria-label="{label}" title="{label}">{language.upper()}</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" lang="fr" hreflang="fr" href="{fr_href}"'+(' aria-current="page"' if language=='fr' else '')+'>Français</a><a class="es-dropdown__item" lang="en" hreflang="en" href="'+en_href+'"'+(' aria-current="page"' if language=='en' else '')+'>English</a></div></details></li>')
-        # Do not add a real navigation control to the autonomous demo pages.
-        for lang,html in [('fr',source),('en',translated)]:
+        source=files[name].decode('utf-8')
+        for lang in available:
+            html=source
+            if lang!='fr':
+                parser=Localizer(packs[lang],lang);parser.feed(source);translated=''.join(parser.out)
+                html=re.sub(r'(<script type="importmap">)(.*?)(</script>)',lambda m:m.group(1)+m.group(2).replace('./Dist/','../Dist/')+m.group(3),translated,flags=re.S)
+                if parser.missing:raise ValueError(f'Incomplete {lang} translation: {name}')
+            # Do not add a real navigation control to the autonomous demo pages.
             if 'id="doc-shell-navbar"' in html:
-                html=re.sub(r'(<ul class="es-navbar__actions">)',lambda m:m.group(1)+selector(lang,'en' if lang=='fr' else 'fr'),html,count=1)
-                alternate=('en/'+name) if lang=='fr' else '../'+name
-                html=html.replace('</head>',f'<link rel="alternate" hreflang="'+('en' if lang=='fr' else 'fr')+f'" href="{alternate}"></head>',1)
+                html=re.sub(r'(<ul class="es-navbar__actions">)',lambda m:m.group(1)+language_selector(lang,name,available),html,count=1)
+                alternates=''.join(f'<link rel="alternate" hreflang="{target}" href="{escape(localized_href(lang,target,name),quote=True)}">' for target in available)
+                html=html.replace('</head>',alternates+'</head>',1)
             if lang=='fr':files[name]=html.encode('utf-8')
-            else:write(files,'en/'+name,html)
-    # Search uses the rendered English titles, including compound headings with badges.
+            else:write(files,lang+'/'+name,html)
+    # Search uses the rendered localized titles, including compound headings with badges.
     def plain(markup):return " ".join(unescape(re.sub(r'<[^>]+>','',markup)).split())
-    localized=[]
-    for r in records:
-        html=files['en/'+r['href']].decode('utf-8')
-        main=re.search(r'<main\b[^>]*>.*?</main>',html,re.S).group(0)
-        h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',main,re.S)
-        page_title=plain(h1.group(1)) if h1 else tr(r['page'])
-        title=tr(r['title'])
-        if r.get('flagCode'):page_title=tr('Drapeaux')
-        elif r.get('anchor'):
-            h=re.search(r'<h([123])\b[^>]*\bid="'+re.escape(r['anchor'])+r'"[^>]*>(.*?)</h\1>',main,re.S)
-            if h:title=plain(h.group(2))
-        elif not r.get('heading'):title=page_title
-        localized.append({**r,'title':title,'page':page_title})
-    write(files,'Assets/EnderDocSearch.index.en.js','globalThis.EnderDocSearchIndex = '+json.dumps(localized,ensure_ascii=False,separators=(',',':'))+';\n')
-    return strings, set(strings)-set(en)
+    for lang in available[1:]:
+        def tr(value):return packs[lang].get(key(value),value)
+        localized=[]
+        for r in records:
+            html=files[lang+'/'+r['href']].decode('utf-8')
+            main=re.search(r'<main\b[^>]*>.*?</main>',html,re.S).group(0)
+            h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',main,re.S)
+            page_title=plain(h1.group(1)) if h1 else tr(r['page'])
+            title=tr(r['title'])
+            if r.get('flagCode'):
+                page_title=tr('Drapeaux')
+                flag_terms={'en':'flag country','es':'bandera país','pt':'bandeira país'}
+                r={**r,'aliases':r.get('aliases','')+' '+flag_terms[lang]}
+            elif r.get('anchor'):
+                h=re.search(r'<h([123])\b[^>]*\bid="'+re.escape(r['anchor'])+r'"[^>]*>(.*?)</h\1>',main,re.S)
+                if h:title=plain(h.group(2))
+            elif not r.get('heading'):title=page_title
+            localized.append({**r,'title':title,'page':page_title})
+        write(files,f'Assets/EnderDocSearch.index.{lang}.js','globalThis.EnderDocSearchIndex = '+json.dumps(localized,ensure_ascii=False,separators=(',',':'))+';\n')
+    return strings,incomplete
+
 
 if __name__=='__main__':
     import argparse
@@ -125,6 +167,13 @@ if __name__=='__main__':
     from build import build_files
     strings=collect(build_files(standalone=True))
     if args.extract:save_pack('fr',strings)
-    missing=set(strings)-set(read_pack('en'))
-    print(f'{len(strings)} translation keys, {len(missing)} pending')
-    if args.strict and (missing or read_pack('fr')!=strings or set(read_pack('en'))!=set(strings)):raise SystemExit('Incomplete or stale language packs')
+    problems=[]
+    if read_pack('fr')!=strings:problems.append('fr: stale source dictionary')
+    for lang in LANGUAGES:
+        if lang=='fr':continue
+        pack=read_pack(lang)
+        missing=set(strings)-{k for k,v in pack.items() if isinstance(v,str) and v.strip()}
+        stale=set(pack)-set(strings)
+        print(f'{lang}: {len(strings)} translation keys, {len(missing)} pending, {len(stale)} stale')
+        if missing or stale:problems.append(f'{lang}: {len(missing)} pending, {len(stale)} stale')
+    if args.strict and problems:raise SystemExit('Incomplete or stale language packs: '+'; '.join(problems))

@@ -36,6 +36,18 @@ def search(slug):
   <button type="submit" class="es-button es-button--secondary" aria-label="Lancer la recherche">{icon("search")}</button>
 </form>'''
 
+def modal_search(slug,shortcut=False):
+    shortcut_attr=' data-es-dialog-shortcut="Alt+S"' if shortcut else ''
+    shortcut_label='<kbd class="es-navbar__search-shortcut" aria-hidden="true">Alt S</kbd>' if shortcut else ''
+    return f'''<div class="es-navbar__search" role="search">
+  <button type="button" class="es-button es-navbar__search-trigger" data-es-dialog-open="search-{slug}"{shortcut_attr} hidden>{icon("search")}<span class="es-navbar__search-label">Rechercher…</span>{shortcut_label}</button>
+  <dialog class="es-dialog" id="search-{slug}" aria-labelledby="search-title-{slug}">
+    <header class="es-dialog__header"><h2 class="es-dialog__title" id="search-title-{slug}">Recherche de démonstration</h2></header>
+    <div class="es-dialog__body"><label for="query-{slug}">Rechercher</label><input id="query-{slug}" class="es-input" type="search" list="suggestions-{slug}" placeholder="Rechercher…" autofocus><datalist id="suggestions-{slug}"><option value="Accueil"></option><option value="Documentation"></option><option value="Composants"></option></datalist></div>
+    <form method="dialog" class="es-dialog__footer"><button class="es-button es-button--secondary">Fermer</button></form>
+  </dialog>
+</div>'''
+
 def navbar(slug,brand,classes="",attrs="",items=("Accueil","Fonctionnalités","À propos"),extra="",sub="",brand_mode="text"):
     panel=f"panel-{slug}"
     text=html.escape(brand)
@@ -77,6 +89,12 @@ EXAMPLES=[
 ("edge-top","17","Bord supérieur : arrondi en bas","Barre collée en haut ; les deux coins supérieurs restent carrés, les deux inférieurs sont arrondis.","Forme",navbar("edge-top","Ender","es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-bottom",items=("Accueil","Framework","Documentation"),brand_mode="both")),
 ("edge-bottom","18","Bord inférieur : arrondi en haut","Barre collée en bas ; arrondi limité aux deux coins supérieurs. Essai fixe réel sur la page dédiée.","Forme",navbar("edge-bottom","Ender","es-navbar--opaque es-navbar--floating es-navbar--flush es-navbar--round-top",items=("Accueil","Framework","Documentation"),brand_mode="both")),
 ("square","19","Coins carrés","Finition carrée explicite, indépendamment du positionnement ou de la couleur.","Forme",navbar("square","EnderStyle","es-navbar--opaque es-navbar--square",items=("Accueil","Composants","Démos"))),
+("clear-glass","20","Verre et boutons transparents","Liens sans fond, texte actif coloré et recherche dans un dialogue natif.","Apparence",navbar("clear-glass","EnderStyle","es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Docs"),extra=modal_search("clear-glass")+"\n"+menu("clear-glass"),brand_mode="both")),
+("clear-opaque","21","Barre opaque et boutons transparents","Même traitement des boutons sur une barre opaque, avec recherche et action.","Apparence",navbar("clear-opaque","EnderStyle","es-navbar--opaque es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Composants"),extra=modal_search("clear-opaque")+"\n"+action("clear-opaque","Compte","user"))),
+("clear-rounded","22","Verre arrondi et boutons transparents","Barre translucide arrondie, recherche compacte et liens actifs sans aplat de couleur.","Apparence",navbar("clear-rounded","EnderStyle","es-navbar--rounded es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Docs"),extra=modal_search("clear-rounded")+"\n"+menu("clear-rounded"),brand_mode="both")),
+("clear-glass-key","23","Verre : raccourci de recherche","Recherche centrée et repère Alt S ; le raccourci fonctionne lorsque la navbar reçoit le focus.","Apparence",navbar("clear-glass-key","EnderStyle","es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Docs"),extra=modal_search("clear-glass-key",True)+"\n"+menu("clear-glass-key"),brand_mode="both")),
+("clear-opaque-key","24","Opaque : raccourci de recherche","Même recherche centrée et repère Alt S sur une barre opaque.","Apparence",navbar("clear-opaque-key","EnderStyle","es-navbar--opaque es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Composants"),extra=modal_search("clear-opaque-key",True)+"\n"+action("clear-opaque-key","Compte","user"))),
+("clear-rounded-key","25","Arrondie : raccourci de recherche","Variante arrondie avec recherche centrée et indication du raccourci clavier.","Apparence",navbar("clear-rounded-key","EnderStyle","es-navbar--rounded es-navbar--clear-controls es-navbar--center-search",items=("Accueil","Docs"),extra=modal_search("clear-rounded-key",True)+"\n"+menu("clear-rounded-key"),brand_mode="both")),
 ]
 def controls(target=None):
     attr=f' data-es-theme-target="{target}"' if target else ''
@@ -117,7 +135,7 @@ background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--Es-Theme-Acc
 <body class="es-surface"><main class="gallery-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="index.html">Accueil</a></li><li><a href="navigation.html">Navigation</a></li><li aria-current="page">Galerie navbar</li></ol></nav>
 <header class="gallery-header"><div><p class="gallery-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p>
-<h1>Barres de navigation</h1><p>Dix-neuf variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
+<h1>Barres de navigation</h1><p>Vingt-cinq variantes indépendantes, une API commune. Compare les dispositions, thèmes et effets, puis récupère le HTML exact de ton exemple. Les menus sont interactifs, la hauteur standard reste 50–54 px.</p>
 <p><a href="navbar.html?from=navbar-variantes.html" style="color:var(--Es-Theme-Accent)">Tester la navbar fixe en situation réelle →</a> · <a href="positionnement.html" style="color:var(--Es-Theme-Accent)">Tester les barres en haut et en bas →</a></p></div>'''+controls()+'''</header>
 '''
     index='<nav class="gallery-index" aria-label="Exemples">'+''.join(f'<a href="#{slug}">{number}. {html.escape(title)}</a>' for slug,number,title,*_ in EXAMPLES)+'</nav>\n'

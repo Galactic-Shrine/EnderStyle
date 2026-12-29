@@ -4,7 +4,7 @@ import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
-test('nineteen examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
+test('twenty-five examples have exact selectable HTML, unique panels, accessible tone contrast and geometry',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
  try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));
   const check=await p.evaluate(()=>{
@@ -20,7 +20,7 @@ test('nineteen examples have exact selectable HTML, unique panels, accessible to
     return {slug,height:nav.getBoundingClientRect().height,markup:parsed.className===nav.className&&parsed.querySelector('[aria-controls]').getAttribute('aria-controls')===nav.querySelector('[aria-controls]').getAttribute('aria-controls')&&parsed.querySelectorAll('a,button,input,summary').length===nav.querySelectorAll('a,button,input,summary').length,contrast:colored?(Math.max(l,b)+.05)/(Math.min(l,b)+.05):10};
    });
   });
-  assert.equal(check.length,19);
+  assert.equal(check.length,25);
   for(const x of check){assert.ok(x.markup,x.slug);assert.ok(x.contrast>=4.5,x.slug+': '+x.contrast);if(x.slug!=='double-level')assert.ok(x.height>=50&&x.height<=55,x.slug+': '+x.height);}
   const centered=await p.locator('#center-brand nav').evaluate(nav=>{const a=nav.getBoundingClientRect(),b=nav.querySelector('.es-navbar__brand').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});assert.ok(centered<2);
   assert.equal(await p.locator('#double-level .es-navbar__subnav').isVisible(),true);
@@ -71,4 +71,48 @@ test('text only, logo only and combined brand remain inside the navbar with acce
 test('gallery preserves source textbox in native no-JS mode',async()=>{
  const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:800}});
  try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));await p.locator('#simple .gallery-code summary').click();assert.equal(await p.locator('#code-simple').isVisible(),true);assert.equal(await p.locator('#highlight-simple').isVisible(),false);assert.ok((await p.locator('#code-simple').inputValue()).includes('<nav class="es-navbar'));}finally{await p.close();}
+});
+
+test('transparent navbar variants preserve foreground-only active state and field-like modal search',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});
+ try{
+  await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  for(const theme of ['light','dark','ender']){
+   await p.evaluate(t=>document.documentElement.setAttribute('data-es-theme',t),theme);
+   for(const slug of ['clear-glass','clear-opaque','clear-rounded']){
+    const n=p.locator('#'+slug+' nav'), active=n.locator('.es-navbar__link[aria-current]'), other=n.locator('.es-navbar__link:not([aria-current])').first(),trigger=n.locator('.es-navbar__search-trigger');
+    const bg=e=>e.evaluate(el=>getComputedStyle(el).backgroundColor);
+    assert.equal(await bg(active),'rgba(0, 0, 0, 0)');
+    assert.notEqual(await active.evaluate(el=>getComputedStyle(el).color),await other.evaluate(el=>getComputedStyle(el).color));
+    await other.hover();assert.equal(await bg(other),'rgba(0, 0, 0, 0)');
+    assert.equal(await bg(trigger),'rgba(0, 0, 0, 0)');
+    await trigger.click();const modal=n.locator('dialog');assert.ok(await modal.isVisible());assert.ok(await modal.locator('input').evaluate(el=>el===document.activeElement));await p.keyboard.press('Escape');assert.ok(!(await modal.isVisible()));
+   }
+  }
+  await p.setViewportSize({width:320,height:780});
+  for(const slug of ['clear-glass','clear-opaque','clear-rounded']){
+   const n=p.locator('#'+slug+' nav');await n.locator('[data-es-navbar-toggle]').click();assert.ok(await n.locator('.es-navbar__search-trigger').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await n.locator('[data-es-navbar-toggle]').click();
+  }
+ }finally{await p.close();}
+});
+
+test('six centered search variants offer optional scoped Alt S shortcuts without overlap',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});
+ try{
+  await p.goto(f.url.replace('index.html','navbar-variantes.html'));
+  for(const slug of ['clear-glass','clear-opaque','clear-rounded','clear-glass-key','clear-opaque-key','clear-rounded-key']){
+   const n=p.locator('#'+slug+' nav'),trigger=n.locator('.es-navbar__search-trigger');
+   const bounds=await n.evaluate(nav=>{const box=nav.getBoundingClientRect(),search=nav.querySelector('.es-navbar__search-trigger').getBoundingClientRect(),links=nav.querySelector('.es-navbar__links').getBoundingClientRect(),actions=nav.querySelector('.es-navbar__actions').getBoundingClientRect();return {delta:Math.abs((box.left+box.right-search.left-search.right)/2),gap1:search.left-links.right,gap2:actions.left-search.right};});
+   assert.ok(bounds.delta<1.5&&bounds.gap1>=0&&bounds.gap2>=0,slug+' '+JSON.stringify(bounds));
+   assert.equal(await trigger.locator('kbd').count(),slug.endsWith('-key')?1:0);
+   if(slug.endsWith('-key')){
+    assert.equal(await trigger.locator('kbd').textContent(),'Alt S');
+    await trigger.focus();await p.keyboard.press('Alt+s');await n.locator('dialog').waitFor({state:'visible'});assert.equal(await p.locator('dialog[open]').count(),1);await p.keyboard.press('Escape');await n.locator('dialog').waitFor({state:'hidden'});
+   }
+  }
+  await p.setViewportSize({width:320,height:780});
+  for(const slug of ['clear-glass-key','clear-opaque-key','clear-rounded-key']){
+    const n=p.locator('#'+slug+' nav');await n.locator('[data-es-navbar-toggle]').click();assert.ok(await n.locator('.es-navbar__search-shortcut').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await n.locator('[data-es-navbar-toggle]').click();
+  }
+ }finally{await p.close();}
 });

@@ -1,0 +1,20 @@
+{
+  "global.open": "Buscar en la documentación",
+  "global.short": "Buscar",
+  "global.title": "Búsqueda global",
+  "global.placeholder": "Componente, icono, página…",
+  "global.hint": "Escribe un término para buscar en toda la documentación.",
+  "global.empty": "No hay resultados.",
+  "global.count": "{count} resultado(s)",
+  "global.close": "Cerrar",
+  "local.label": "Filtrar los ejemplos de esta página",
+  "local.placeholder": "Buscar en esta página…",
+  "local.count": "{count} ejemplo(s)",
+  "local.empty": "No hay ejemplos que coincidan.",
+  "copy.success": "Código copiado.",
+  "copy.fallback": "Código seleccionado. Copia con Ctrl+C.",
+  "catalogue.one": "{count} página",
+  "catalogue.many": "{count} páginas",
+  "flags.one": "{count} bandera de {total}",
+  "flags.many": "{count} banderas de {total}"
+}

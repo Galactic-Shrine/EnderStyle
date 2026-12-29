@@ -2,6 +2,28 @@
 
 Ce document résume les évolutions d’EnderStyle depuis sa création. Les premiers commits ont été reconstruits à partir des sauvegardes de développement et envoyés ensemble. Les changements sont regroupés par domaine, sans date de modification individuelle. Les entrées de développement ne constituent pas des versions publiées.
 
+## [1.0.0-alpha.2]
+
+### Ajouté
+- Notifications Toast accessibles, accordéons exclusifs ou multiples et formulaires par étapes.
+- Autocomplétion HTML native, sélection multiple filtrable, dépôt de fichiers et intervalles de dates.
+- Huit nouveaux modules ES indépendants, styles thématisables et documentation enrichie.
+- Chips statiques, sélectionnables et supprimables ; libellés flottants et champs de mot de passe à visibilité configurable.
+- Organisation de la documentation en neuf catégories, échelle typographique responsive, 21 variantes de pagination, 10 navigations, 9 modèles d’onglets et 6 exemples de progression, 9 modèles de badges et de cartes, séparation des alertes et panneaux coulissants avec variantes dédiées.
+- Documentation et recherche disponibles en français, anglais, espagnol et portugais ; les anciennes versions gardent leurs propres langues.
+
+- Grille CSS Grid avec six niveaux responsives, colonnes automatiques, grilles imbriquées, espacements par axe, conteneurs fluides et adaptatifs ; réglages Sass étendus et seize exemples.
+- Vingt-cinq variantes de navbar, dont six à contrôles transparents et recherche centrée, avec indication facultative du raccourci Alt S.
+- Guide Composer, intégration Webpack et page Migration, en quatre langues.
+- Alertes distinctes des toasts, avec vingt-trois démonstrations individuelles ; dix variantes de notification toast, dont quatre à fond coloré inversé.
+- Ancrages diagonaux des menus déroulants ; variantes de navigation latérale et panneaux coulissants indépendants.
+
+### Modifié et corrigé
+- Thème clair adouci, cartes plus compactes, progression animée sans rupture du motif, et pagination harmonisée.
+- Navbar du site transparente, indication de page active par la couleur du texte et sélecteur de langue avec drapeaux arrondis.
+- Documentation classée par usage, exemples avec code copiable et historique des versions conservé.
+- Publication contrôlée par GitHub Actions : npm via éditeur de confiance, synchronisation Packagist à partir des tags.
+
 ## [1.0.0-alpha.1]
 
 ### Corrigé

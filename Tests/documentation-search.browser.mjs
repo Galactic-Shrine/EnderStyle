@@ -14,9 +14,9 @@ test('global search reaches the requested icon from HTTP and local file document
 });
 test('local gallery filtering is independent of the global search and restores all examples',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});
- try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));const filter=p.locator('#es-doc-local-input');await filter.fill('logo');const visible=p.locator('.gallery-card:not([hidden])');assert.ok(await visible.count()>0&&await visible.count()<19);
+ try{await p.goto(f.url.replace('index.html','navbar-variantes.html'));const filter=p.locator('#es-doc-local-input');await filter.fill('logo');const visible=p.locator('.gallery-card:not([hidden])');assert.ok(await visible.count()>0&&await visible.count()<25);
  const count=await visible.count();await p.locator('[data-es-doc-global-open]').click();await p.locator('#es-doc-global-input').fill('grille');assert.ok(await p.locator('[data-es-doc-results] a').count()>0);await p.keyboard.press('Escape');assert.equal(await visible.count(),count);
- await filter.fill('');await p.waitForFunction(()=>document.querySelectorAll('.gallery-card:not([hidden])').length===19);assert.equal(await visible.count(),19);await p.setViewportSize({width:320,height:800});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.locator('#doc-shell-navbar [data-es-navbar-toggle]').click();await p.locator('[data-es-doc-global-open]').click();assert.ok(await p.locator('#es-doc-search-dialog').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await filter.fill('');await p.waitForFunction(()=>document.querySelectorAll('.gallery-card:not([hidden])').length===25);assert.equal(await visible.count(),25);await p.setViewportSize({width:320,height:800});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.locator('#doc-shell-navbar [data-es-navbar-toggle]').click();await p.locator('[data-es-doc-global-open]').click();assert.ok(await p.locator('#es-doc-search-dialog').isVisible());assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });
 test('translation packs share keys and only external dictionaries contain the UI strings',async()=>{

@@ -16,6 +16,8 @@ $space: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem) !def
     .es-ms#{$suffix}-#{$key} { margin-inline-start: $value; }
     .es-me#{$suffix}-#{$key} { margin-inline-end: $value; }
     .es-gap#{$suffix}-#{$key} { gap: $value; }
+    .es-gap-x#{$suffix}-#{$key} { column-gap: $value; }
+    .es-gap-y#{$suffix}-#{$key} { row-gap: $value; }
   }
   .es-mx#{$suffix}-auto { margin-inline: auto; }
 }

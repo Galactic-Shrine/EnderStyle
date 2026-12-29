@@ -31,7 +31,7 @@
     }
     remember(root,['data-es-tabs-ready']);
     remember(list,['role','aria-orientation']);
-    const vertical = list.dataset.esOrientation === 'vertical';
+    const vertical = list.dataset.esOrientation === 'vertical' || root.classList.contains('es-tabs--vertical');
     list.setAttribute('role','tablist');
     list.setAttribute('aria-orientation',vertical?'vertical':'horizontal');
     root.setAttribute('data-es-tabs-ready','');

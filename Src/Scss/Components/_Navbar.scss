@@ -88,3 +88,45 @@
 @media (max-width:47.999rem) { .es-navbar--expand-md { @include compact; } }
 @media (max-width:74.999rem) { .es-navbar--expand-xl { @include compact; } }
 @media (prefers-reduced-transparency:reduce) { .es-navbar { background:var(--es-navbar-background); -webkit-backdrop-filter:none; backdrop-filter:none; } }
+
+// Transparent navigation controls, independent of the bar's background and shape.
+.es-navbar--clear-controls {
+  --es-navbar-hover:transparent;
+  --es-navbar-active-bg:transparent;
+  --es-navbar-active-text:var(--es-navbar-clear-accent,var(--#{vars.$prefix}Theme-Accent));
+  .es-navbar__link,
+  .es-navbar__toggle,
+  .es-navbar__links > li > .es-dropdown > summary,
+  .es-navbar__actions > li > .es-dropdown > summary,
+  .es-navbar__actions > li > .es-button {
+    background:transparent;
+    color:inherit;
+    filter:none;
+    &:hover,&:active { background:transparent;color:var(--es-navbar-active-text);filter:none; }
+    &[aria-current="page"],&[aria-current="location"],&[aria-pressed="true"] { background:transparent;color:var(--es-navbar-active-text); }
+  }
+  .es-navbar__toggle,.es-navbar__actions > li > .es-button { border-color:transparent; }
+  &[data-es-navbar-tone],&.es-navbar--gradient { --es-navbar-active-text:var(--es-navbar-clear-accent,var(--es-navbar-text)); }
+}
+.es-navbar .es-navbar__search-trigger {
+  display:flex;align-items:center;justify-content:flex-start;gap:.55rem;
+  min-inline-size:0;inline-size:100%;min-block-size:2.25rem;padding:.35rem .7rem;
+  border:1px solid var(--#{vars.$prefix}Theme-Field-Border);border-radius:.5rem;
+  background:transparent;color:var(--#{vars.$prefix}Theme-Muted);box-shadow:none;font-weight:400;
+  &:hover,&:focus-visible { background:transparent;border-color:var(--#{vars.$prefix}Theme-Accent);color:var(--#{vars.$prefix}Theme-Text);filter:none; }
+  .es-icon { flex:none; }
+}
+.es-navbar__search-label { display:block;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start; }
+
+.es-navbar--center-search {container-type:inline-size;}
+.es-navbar--center-search .es-navbar__inner {position:relative;}
+.es-navbar--center-search .es-navbar__search {margin-inline:auto;}
+@media (min-width:62rem) {
+  @container (min-width:48rem) {
+    .es-navbar--center-search .es-navbar__search {
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      inline-size:clamp(10rem,21cqi,17rem);margin-inline:0;
+    }
+  }
+}
+.es-navbar__search-shortcut {font:inherit;font-size:.7rem;line-height:1.2;white-space:nowrap;border:1px solid currentColor;border-radius:.25rem;padding:.1rem .25rem;opacity:.8;flex:none;}

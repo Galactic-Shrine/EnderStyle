@@ -1,8 +1,8 @@
 @use "../Configuration/Variables" as vars;
 
 @mixin light {
-  --#{vars.$prefix}Theme-Surface: #f7f7fa;
-  --#{vars.$prefix}Theme-Panel: #fff;
+  --#{vars.$prefix}Theme-Surface: #e9e9ee;
+  --#{vars.$prefix}Theme-Panel: #f2f2f5;
   --#{vars.$prefix}Theme-Text: #24232b;
   --#{vars.$prefix}Theme-Muted: #5c5868;
   --#{vars.$prefix}Theme-Border: #d3cedb;

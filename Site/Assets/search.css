@@ -1,6 +1,6 @@
 /* Site search: an accessible, field-like modal trigger. */
 #doc-shell-navbar .es-doc-search-trigger{display:flex;align-items:center;text-align:start;gap:.55rem;width:100%;min-width:0;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid var(--Es-Theme-Field-Border);border-radius:.5rem;background:transparent;color:var(--Es-Theme-Muted);box-shadow:none}
-#doc-shell-navbar .es-doc-search-trigger:hover,#doc-shell-navbar .es-doc-search-trigger:focus-visible{color:var(--Es-Theme-Text);background:var(--Es-Theme-Surface);border-color:var(--Es-Theme-Accent)}
+#doc-shell-navbar .es-doc-search-trigger:hover,#doc-shell-navbar .es-doc-search-trigger:focus-visible{color:var(--Es-Theme-Text);background:transparent;border-color:var(--Es-Theme-Accent)}
 #doc-shell-navbar .es-doc-search-trigger-label{display:block;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #doc-shell-navbar .es-doc-search-trigger .es-icon{flex:none}
 #doc-shell-navbar .es-doc-search-shortcut{font:inherit;font-size:.7rem;white-space:nowrap;border:1px solid currentColor;border-radius:.25rem;padding:.1rem .25rem;opacity:.8}
@@ -12,5 +12,7 @@
 main [id^="es-search-"],main [id^="flag-"],main [id^="guide-"]{scroll-margin-block-start:5rem}
 
 #doc-shell-navbar .es-site-language-menu>summary{min-block-size:2rem;padding:.3rem .5rem;gap:.45rem;}
-#doc-shell-navbar .es-site-language-menu>.es-dropdown__panel{min-inline-size:8rem;}
+#doc-shell-navbar .es-site-language-menu>.es-dropdown__panel{min-inline-size:10rem;}
+#doc-shell-navbar .es-site-language-menu .es-dropdown__item{display:flex;align-items:center;gap:.55rem;}
+#doc-shell-navbar .es-site-language-flag{display:block;inline-size:1.5rem;block-size:1.125rem;object-fit:contain;flex:none;border-radius:3px;}
 .es-site-translation-notice{margin-block:0 .75rem;}

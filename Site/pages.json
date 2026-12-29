@@ -24,7 +24,7 @@
       ],
       [
         "Une première alpha",
-        "La version 1.0.0-alpha.1 est en développement. Les API peuvent évoluer avant la version stable."
+        "La version 1.0.0-alpha.2 est en développement. Les API peuvent évoluer avant la version stable."
       ]
     ]
   },
@@ -158,13 +158,13 @@
   "npm.html": {
     "title": "npm",
     "group": "Guides",
-    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.1.",
+    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.2.",
     "sections": [
       [
         "Paquet officiel prévu",
         "La commande suivante correspond au nom et à la version prévus. Elle sera utilisable après publication officielle sur npm ; la disponibilité est annoncée sur l’accueil.",
         "text",
-        "npm install @galactic-shrine/ender-style@1.0.0-alpha.1"
+        "npm install @galactic-shrine/ender-style@1.0.0-alpha.2"
       ],
       [
         "Compiler depuis les sources",
@@ -203,7 +203,7 @@
   },
   "scss-guide.html": {
     "title": "Personnalisation SCSS",
-    "group": "Guides",
+    "group": "Personnalisation",
     "intro": "Modifiez les options de construction, sans toucher au cœur d’EnderStyle.",
     "sections": [
       [
@@ -211,6 +211,24 @@
         "Configurez les colonnes au moment de l’import des sources SCSS.",
         "scss",
         "@use \"EnderStyle\" with ($grid-columns: 24);"
+      ],
+      [
+        "Seuils de la grille",
+        "Modifiez les points de rupture ; les classes de grille et les utilitaires responsives sont générés à partir de cette carte.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $grid-breakpoints: (sm: 36rem, md: 48rem, lg: 64rem, xl: 80rem, xxl: 96rem)\n);"
+      ],
+      [
+        "Espacements et colonnes automatiques",
+        "Configurez l’espacement de la grille et la largeur minimale des colonnes automatiques, sans modifier le CSS des composants.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $grid-gap: .75rem,\n  $grid-auto-min: 10rem\n);"
+      ],
+      [
+        "Conteneurs",
+        "Ajustez la largeur maximale, les marges intérieures et les limites des conteneurs adaptatifs.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $grid-container-max-width: 80rem,\n  $grid-container-padding: 1.25rem,\n  $grid-container-widths: (sm: 34rem, md: 46rem, lg: 62rem, xl: 76rem, xxl: 92rem)\n);"
       ],
       [
         "Choisir une police",
@@ -231,5 +249,222 @@
         "npx sass --load-path=Src/Scss mon-theme.scss mon-theme.css"
       ]
     ]
+  },
+  "notifications.html": {
+    "title": "Notifications",
+    "group": "Composants",
+    "intro": "Notifications non modales et messages de confirmation.",
+    "sections": []
+  },
+  "accordions.html": {
+    "title": "Accordéons",
+    "group": "Composants",
+    "intro": "Groupez les sections repliables avec des comportements exclusifs ou indépendants.",
+    "sections": []
+  },
+  "forms-advanced.html": {
+    "title": "Formulaires",
+    "group": "Formulaires",
+    "intro": "Formulaires par étapes, suggestions, sélections, fichiers et périodes.",
+    "sections": []
+  },
+  "tabs.html": {
+    "title": "Onglets",
+    "group": "Composants",
+    "intro": "Navigation par onglets, avec panneaux associés et comportement natif de repli.",
+    "sections": []
+  },
+  "progress.html": {
+    "title": "Progression",
+    "group": "Composants",
+    "intro": "Indiquez un avancement déterminé ou indéterminé avec les éléments HTML natifs.",
+    "sections": []
+  },
+  "pagination.html": {
+    "title": "Pagination",
+    "group": "Composants",
+    "intro": "Composez une navigation paginée adaptée à la taille et à la présentation de vos listes.",
+    "sections": []
+  },
+  "cards.html": {
+    "title": "Cartes",
+    "group": "Composants",
+    "intro": "Structurez vos contenus avec des cartes modulaires et responsives.",
+    "sections": []
+  },
+  "badges.html": {
+    "title": "Badges",
+    "group": "Composants",
+    "intro": "Affichez des états et des informations compactes avec une sémantique explicite.",
+    "sections": []
+  },
+  "prose.html": {
+    "title": "Prose",
+    "group": "Contenu",
+    "intro": "Présentez les articles et textes longs avec la classe es-prose.",
+    "sections": []
+  },
+  "helpers.html": {
+    "title": "Accessibilité visuelle",
+    "group": "Assistants",
+    "intro": "Les aides de visibilité rendent le contenu accessible sans modifier sa présentation.",
+    "sections": []
+  },
+  "images.html": {
+    "title": "Images et figures",
+    "group": "Contenu",
+    "intro": "Utilisez les figures, ratios et galeries responsives du framework.",
+    "sections": []
+  },
+  "tables.html": {
+    "title": "Tableaux",
+    "group": "Contenu",
+    "intro": "Présentez les données avec des tableaux natifs, responsives et triables.",
+    "sections": []
+  },
+  "dialogs.html": {
+    "title": "Dialogues",
+    "group": "Composants",
+    "intro": "Utilisez les dialogues natifs avec une gestion accessible du focus.",
+    "sections": []
+  },
+  "typography.html": {
+    "title": "Typographie",
+    "group": "Contenu",
+    "intro": "Utilisez les éléments HTML natifs et les classes typographiques EnderStyle.",
+    "sections": []
+  },
+  "themes.html": {
+    "title": "Thèmes et polices",
+    "group": "Personnalisation",
+    "intro": "Personnalisez les couleurs et la police du framework sans changer son code source.",
+    "sections": []
+  },
+  "floating-labels.html": {
+    "title": "Libellés flottants",
+    "group": "Formulaires",
+    "intro": "Associez les champs HTML natifs à des libellés qui se déplacent lors de la saisie.",
+    "sections": []
+  },
+  "chips.html": {
+    "title": "Chips",
+    "group": "Composants",
+    "intro": "Créez des étiquettes compactes, des filtres sélectionnables et des éléments supprimables.",
+    "sections": []
+  },
+  "password.html": {
+    "title": "Mots de passe",
+    "group": "Formulaires",
+    "intro": "Ajoutez des commandes de visibilité et une estimation facultative de robustesse, sans transmission de la saisie.",
+    "sections": []
+  },
+  "composer.html": {
+    "title": "Composer",
+    "group": "Guides",
+    "intro": "Installez EnderStyle dans un projet PHP via Composer et Packagist.",
+    "sections": [
+      [
+        "Installation du paquet",
+        "Sélectionnez une préversion publiée sur Packagist. Cette commande installe la distribution alpha.2 sans les sources du site.",
+        "text",
+        "composer require galactic-shrine/ender-style:1.0.0-alpha.2 --prefer-dist"
+      ],
+      [
+        "Fichiers installés",
+        "Le dossier Dist contient les feuilles CSS, les modules JavaScript, les icônes et les ressources complémentaires. Src contient les sources SCSS et JavaScript. Composer utilise vendor/ par défaut.",
+        "text",
+        "vendor/galactic-shrine/ender-style/Dist/\nvendor/galactic-shrine/ender-style/Src/"
+      ],
+      [
+        "Publier les ressources statiques",
+        "Copiez uniquement le contenu de Dist vers le dossier public de votre application, par exemple public/enderstyle/. Conservez la structure des sous-dossiers et les licences ; ne rendez pas vendor/ accessible au Web."
+      ],
+      [
+        "Intégrer la distribution",
+        "Chargez les fichiers compilés depuis leur URL publique. Vous pouvez aussi configurer une import map pour utiliser uniquement les modules nécessaires.",
+        "html",
+        "<link rel=\"stylesheet\" href=\"/enderstyle/Css/EnderStyle.min.css\">\n<script defer src=\"/enderstyle/Js/EnderStyle.min.js\"></script>"
+      ],
+      [
+        "Mettre à jour",
+        "Choisissez explicitement la nouvelle version publiée, mettez à jour composer.lock et recopiez les ressources statiques correspondantes."
+      ]
+    ]
+  },
+  "webpack.html": {
+    "title": "Webpack",
+    "group": "Guides",
+    "intro": "Intégrez EnderStyle à une application compilée avec Webpack, sans modifier le framework.",
+    "sections": [
+      [
+        "Installer les dépendances",
+        "Dans un projet npm, installez la version publiée d’EnderStyle et Webpack comme outil de développement. Cet exemple est vérifié avec Node.js 24 et Webpack 5.114.5.",
+        "text",
+        "npm init -y\nnpm pkg set type=module\nnpm install @galactic-shrine/ender-style@1.0.0-alpha.2\nnpm install --save-dev webpack@5.114.5 webpack-cli@8.0.0"
+      ],
+      [
+        "Point d’entrée JavaScript",
+        "Créez src/index.js et importez la feuille compilée puis uniquement les modules nécessaires. Ne chargez pas en parallèle le bundle classique.",
+        "javascript",
+        "import '@galactic-shrine/ender-style/Dist/Css/EnderStyle.min.css';\nimport '@galactic-shrine/ender-style/Dist/Js/Modules/Dropdown.mjs';"
+      ],
+      [
+        "Configuration Webpack",
+        "Créez webpack.config.cjs. Webpack gère le CSS global et les ressources référencées par URL, notamment les SVG des drapeaux.",
+        "javascript",
+        "const path = require('node:path');\nmodule.exports = {\n  mode: 'production',\n  entry: './src/index.js',\n  experiments: { css: true },\n  output: {\n    path: path.resolve(__dirname, 'dist'),\n    filename: 'app.js',\n    cssFilename: 'app.css',\n    assetModuleFilename: 'assets/[contenthash][ext]'\n  },\n  module: {\n    rules: [\n      { test: /\\.css$/i, type: 'css/global' },\n      { test: /\\.(svg|png|woff2?|ttf)$/i, type: 'asset/resource' }\n    ]\n  }\n};"
+      ],
+      [
+        "Compiler votre application",
+        "Exécutez la compilation dans le projet. Le dossier dist contient app.css, app.js et les ressources traitées.",
+        "text",
+        "npx webpack --config webpack.config.cjs"
+      ],
+      [
+        "Page HTML compilée",
+        "Dans dist/index.html, chargez les deux fichiers générés. Le menu déroulant est initialisé automatiquement par son module. Servez le dossier dist par HTTP.",
+        "html",
+        "<!doctype html>\n<html lang=\"fr\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"stylesheet\" href=\"./app.css\">\n<script defer src=\"./app.js\"></script>\n</head><body class=\"es-surface\">\n<details class=\"es-dropdown\" data-es-dropdown>\n  <summary>Menu</summary>\n  <div class=\"es-dropdown__panel\">\n    <a class=\"es-dropdown__item\" href=\"#\">Action</a>\n  </div>\n</details>\n<span class=\"flag flag-fr\" role=\"img\" aria-label=\"France\"></span>\n</body></html>"
+      ],
+      [
+        "Ressources externes et licences",
+        "Pour les icônes SVG utilisées directement dans le HTML, importez le fichier dans JavaScript ou copiez-le vers le dossier public. Conservez les notices de licence des ressources distribuées. Webpack reste facultatif."
+      ]
+    ]
+  },
+  "migration.html": {
+    "title": "Migration",
+    "group": "Guides",
+    "intro": "Retrouvez les écarts entre les versions d’EnderStyle et les adaptations nécessaires à une mise à jour.",
+    "sections": [
+      [
+        "De 1.0.0-alpha.0 à 1.0.0-alpha.1",
+        "Aucun écart d’API ou de classes à signaler pour le moment. La distribution Composer a été allégée : les sources du site et les recettes internes ne font plus partie de cette archive."
+      ],
+      [
+        "De 1.0.0-alpha.1 à 1.0.0-alpha.2",
+        "Les nouvelles fonctionnalités sont additives. Aucun changement incompatible d’API publique n’a été identifié à ce stade. En revanche, la pagination applique maintenant ses styles aux liens et spans enfants directs des li, et le motif de progression indéterminée a été corrigé."
+      ],
+      [
+        "Documentation réorganisée",
+        "Les pages Contrôles avancés et Interactions ont été réparties dans leurs rubriques dédiées. Les tableaux sont désormais dans Contenu, les formulaires dans Formulaires, et les éléments interactifs dans Composants. Les anciennes documentations restent accessibles depuis le sélecteur de version."
+      ],
+      [
+        "Liste de vérification avant mise à jour",
+        "Choisissez une version publiée précise, mettez à jour le fichier de verrouillage de votre gestionnaire de paquets, recompilez ou recopiez la distribution, puis vérifiez les formulaires, la navigation et vos personnalisations CSS."
+      ]
+    ]
+  },
+  "alerts.html": {
+    "title": "Alertes",
+    "group": "Composants",
+    "intro": "Présentez des messages contextuels persistants, avec plusieurs tons et présentations.",
+    "sections": []
+  },
+  "drawers.html": {
+    "title": "Panneaux coulissants",
+    "group": "Composants",
+    "intro": "Utilisez des panneaux modaux natifs dans les quatre directions, avec contrôle du focus et dimensions personnalisables.",
+    "sections": []
   }
 }

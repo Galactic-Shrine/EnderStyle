@@ -1,4 +1,5 @@
 @use "../Configuration/Variables" as vars;
+@use "../Layout/Grid" as grid;
 .es-text-muted { color:var(--#{vars.$prefix}Theme-Muted); }
 .es-text-small { font-size:.875rem; line-height:1.5; }
 .es-text-lead { font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.55; }
@@ -29,3 +30,22 @@
   margin-inline:0; padding-inline-start:1rem; color:var(--#{vars.$prefix}Theme-Muted);
 }
 .es-prose :where(img,video) { max-inline-size:100%; block-size:auto; }
+
+// Independent named font sizes and responsive variants.
+:root {
+  @each $name, $size in vars.$font-sizes {
+    --#{vars.$prefix}Font-Size-#{$name}: #{$size};
+  }
+}
+@mixin text-sizes($suffix: "") {
+  @each $name, $size in vars.$font-sizes {
+    .es-text-#{$name}#{$suffix} { font-size:var(--#{vars.$prefix}Font-Size-#{$name}); }
+    @if $name == xxl {
+      .es-text-2xl#{$suffix} { font-size:var(--#{vars.$prefix}Font-Size-#{$name}); }
+    }
+  }
+}
+@include text-sizes();
+@each $key, $width in grid.$breakpoints {
+  @media (min-width: $width) { @include text-sizes("-#{$key}"); }
+}

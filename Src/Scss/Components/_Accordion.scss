@@ -1,0 +1,8 @@
+@use "../Configuration/Variables" as vars;
+.es-accordion { display:grid; gap:.45rem; }
+.es-accordion > .es-disclosure { margin:0; }
+.es-accordion--joined { gap:0; }
+.es-accordion--joined > .es-disclosure:not(:last-child) { border-end-start-radius:0; border-end-end-radius:0; border-block-end:0; }
+.es-accordion--joined > .es-disclosure:not(:first-child) { border-start-start-radius:0; border-start-end-radius:0; }
+.es-accordion--joined > .es-disclosure > summary { border-radius:inherit; }
+.es-accordion > .es-disclosure > summary { overflow-wrap:anywhere; }

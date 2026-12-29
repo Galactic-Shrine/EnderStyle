@@ -15,6 +15,9 @@
 @use "Theme/Tokens";
 @use "Components/Button";
 @use "Components/Form";
+@use "Components/FloatingLabel";
+@use "Components/Password";
+@use "Components/Chip";
 @use "Components/Groups";
 @use "Components/Controls";
 @use "Components/Syntax";
@@ -22,6 +25,7 @@
 @use "Components/Media";
 @use "Components/List";
 @use "Components/Feedback";
+@use "Components/BadgeVariants";
 @use "Components/Navigation";
 @use "Components/Dropdown";
 @use "Components/Overlay";
@@ -35,6 +39,10 @@
 @use "Components/Spoiler";
 @use "Components/Tabs";
 @use "Components/Progress";
+@use "Components/Toast";
+@use "Components/Accordion";
+@use "Components/Stepper";
+@use "Components/AdvancedInputs";
 @use "Components/Loading";
 @use "Components/Pagination";
 @use "Utilities/Spacing";

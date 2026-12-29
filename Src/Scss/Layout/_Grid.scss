@@ -1,8 +1,15 @@
 @use "sass:math";
 @use "sass:meta";
+@use "sass:map";
 
 $columns: 12 !default;
-$breakpoints: (md: 48rem, lg: 64rem) !default;
+// Mobile first: the unqualified classes cover XS; MD and LG retain their published values.
+$breakpoints: (sm: 36rem, md: 48rem, lg: 64rem, xl: 80rem, xxl: 96rem) !default;
+$gap: 1rem !default;
+$auto-min: 12rem !default;
+$container-max-width: 76rem !default;
+$container-padding: 1rem !default;
+$container-widths: (sm: 34rem, md: 46rem, lg: 62rem, xl: 76rem, xxl: 92rem) !default;
 
 @if meta.type-of($columns) != "number" {
   @error "EnderStyle grid columns must be a positive unitless integer.";
@@ -13,26 +20,60 @@ $breakpoints: (md: 48rem, lg: 64rem) !default;
 
 .es-container {
   box-sizing: border-box;
-  width: min(100% - 2rem, 76rem);
+  width: min(100% - 2 * #{$container-padding}, #{$container-max-width});
   margin-inline: auto;
 }
+.es-container-fluid {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: $container-padding;
+  margin-inline: auto;
+}
+.es-container-adaptive {
+  box-sizing: border-box;
+  width: calc(100% - 2 * #{$container-padding});
+  margin-inline: auto;
+}
+@each $key, $width in $breakpoints {
+  @if map.has-key($container-widths, $key) {
+    @media (min-width: $width) { .es-container-adaptive { max-inline-size: map.get($container-widths, $key); } }
+  }
+}
+
 .es-grid {
   display: grid;
   grid-template-columns: repeat($columns, minmax(0, 1fr));
-  gap: var(--es-grid-gap, 1rem);
+  gap: var(--es-grid-gap, #{$gap});
 }
 .es-grid > * {
   box-sizing: border-box;
   grid-column: span $columns;
   min-width: 0;
 }
-@for $i from 1 through $columns {
-  .es-grid > .es-span-#{$i} { grid-column: span $i; }
+
+// Explicitly opt into content-adaptive columns; no change to the original 12-track grid.
+.es-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--es-grid-auto-min, #{$auto-min})), 1fr));
 }
+.es-grid:where(.es-grid--auto) > * { grid-column: span 1; }
+
+@mixin column-count($suffix: "") {
+  @for $i from 1 through $columns {
+    .es-grid--cols#{$suffix}-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+    .es-grid:where(.es-grid--cols#{$suffix}-#{$i}) > * { grid-column: span 1; }
+  }
+}
+@mixin spans($suffix: "") {
+  @for $i from 1 through $columns {
+    .es-grid > .es-span#{$suffix}-#{$i} { grid-column: span $i; }
+  }
+  .es-grid > .es-span#{$suffix}-full { grid-column: 1 / -1; }
+}
+@include column-count();
+@include spans();
 @each $key, $width in $breakpoints {
   @media (min-width: $width) {
-    @for $i from 1 through $columns {
-      .es-grid > .es-span-#{$key}-#{$i} { grid-column: span $i; }
-    }
+    @include column-count("-#{$key}");
+    @include spans("-#{$key}");
   }
 }

@@ -33,3 +33,12 @@ test('pagination exposes current page, disabled non-link and wraps on a narrow s
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await page.close();}
 });
+test('indeterminate progress stripes tile continuously and move one complete tile',async()=>{
+ const page=await f.browser.newPage({viewport:{width:375,height:900}});
+ try{
+  await page.goto(f.url.replace('index.html','interactions.html'));
+  const pending=page.getByRole('progressbar',{name:'Analyse en cours'});
+  const data=await pending.evaluate(el=>{const style=getComputedStyle(el),animation=el.getAnimations()[0];const frames=animation.effect.getKeyframes();return {size:style.backgroundSize,pattern:style.backgroundImage,last:frames.at(-1).backgroundPositionX};});
+  const [horizontal,vertical]=data.size.split(' ');assert.equal(horizontal,vertical);assert.ok(data.pattern.includes('linear-gradient(45deg'));assert.equal(data.last,horizontal);
+ }finally{await page.close();}
+});
