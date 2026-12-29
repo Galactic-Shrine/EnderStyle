@@ -49,13 +49,13 @@ test('all icon pairs render distinct, nonempty alpha silhouettes at 16 and 24 pi
  const p=await f.browser.newPage();
  try{await p.goto(f.url.replace('index.html','icons.html'));const names=categories.flatMap(c=>c.icons);
   const results=await p.evaluate(async(names)=>{
-   const canvas=document.createElement('canvas'),result=[];
+   const canvas=document.createElement('canvas'),result=[],seen=new Map();
    for(const name of names){const pair=[];
     for(const suffix of ['','-solid']){const img=new Image();img.src='../Dist/Images/Icons/'+name+suffix+'.svg';await img.decode();const metrics=[];
      for(const size of [16,24]){canvas.width=canvas.height=size;const c=canvas.getContext('2d');c.drawImage(img,0,0,size,size);const alpha=Array.from(c.getImageData(0,0,size,size).data).filter((_,i)=>i%4===3);metrics.push({ink:alpha.filter(a=>a>30).length,clear:alpha.filter(a=>a===0).length,shape:alpha.join(',')});}pair.push(metrics);
-    }result.push({name,valid:pair.every(m=>m.every(x=>x.ink>=3&&x.clear>=3)),distinct:pair[0][1].shape!==pair[1][1].shape});
+    }const duplicate=pair.map((m,i)=>{const signature=m[1].shape;const prior=seen.get(signature);seen.set(signature,name+(i?'-solid':''));return prior||null;});result.push({name,valid:pair.every(m=>m.every(x=>x.ink>=3&&x.clear>=3)),distinct:pair[0][1].shape!==pair[1][1].shape,duplicate});
    }return result;
-  },names);assert.equal(results.length,names.length);assert.deepEqual(results.filter(x=>!x.valid||!x.distinct),[]);
+  },names);assert.equal(results.length,names.length);assert.deepEqual(results.filter(x=>!x.valid||!x.distinct||x.duplicate.some(Boolean)),[]);
   assert.equal(await p.locator('[data-icon-name]').count(),names.length);assert.equal(await p.locator('[data-icon-name] svg').count(),names.length*2);
  }finally{await p.close();}
 });
