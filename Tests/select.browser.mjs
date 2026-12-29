@@ -4,7 +4,7 @@ import { fixture } from './browser-fixture.mjs';
 let f;
 before(async()=>{f=await fixture();});
 after(async()=>{if(f)await f.close();});
-test('native customizable select opens a rounded picker and retains keyboard selection',async()=>{
+test('native select retains keyboard selection, rounded picker when supported',async()=>{
   const page=await f.browser.newPage({viewport:{width:1200,height:900}});
   try{
     await page.goto(f.url.replace('index.html','components.html'));
@@ -24,12 +24,12 @@ test('native customizable select opens a rounded picker and retains keyboard sel
     assert.equal(await select.inputValue(),'English');
   }finally{await page.close();}
 });
-test('picker prefers below when it fits, flips above for a short viewport',async()=>{
+test('picker prefers below when it fits, flips above for a short viewport',async(t)=>{
   const page=await f.browser.newPage();
   try{
     await page.setViewportSize({width:1440,height:1000});await page.goto(f.url.replace('index.html','components.html'));
     const select=page.getByLabel('Langue');
-    if(!await select.evaluate(()=>CSS.supports('appearance','base-select')&&CSS.supports('position-try-order','normal')))return;
+    if(!await select.evaluate(()=>CSS.supports('appearance','base-select')&&CSS.supports('selector(::picker(select))')&&CSS.supports('position-try-order','normal'))){t.skip('Native customizable picker or anchor positioning not supported; native select fallback tested separately.');return;}
     await select.evaluate(el=>el.scrollIntoView({block:'start'}));await select.click();
     assert.ok(await select.evaluate(el=>el.options[0].getBoundingClientRect().top>=el.getBoundingClientRect().bottom),'picker should be below');
     await page.keyboard.press('Escape');

@@ -39,7 +39,7 @@
 <main class="doc-shell">
 <nav class="es-breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="catalogue.html">Catalogue</a></li><li aria-current="page">Listes et avatars</li></ol></nav>
 <header class="doc-header"><div><p class="doc-eyebrow">GALACTIC-SHRINE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Listes et avatars</h1><p>Des composants HTML5 natifs et composables, adaptés aux actions, profils et groupes.</p></div></header>
-<nav class="doc-index" aria-label="Exemples"><a href="#simple-list">01. Liste simple</a><a href="#action-list">02. Liste d’actions</a><a href="#compact-list">03. Liste compacte et sans cadre</a><a href="#avatar-sizes">04. Avatars : tailles et formes</a><a href="#avatar-group">05. Groupes d’avatars</a><a href="#profile-list">06. Liste de profils</a></nav>
+<nav class="doc-index" aria-label="Exemples"><a href="#simple-list">01. Liste simple</a><a href="#action-list">02. Liste d’actions</a><a href="#compact-list">03. Liste compacte et sans cadre</a><a href="#avatar-sizes">04. Avatars : tailles et formes</a><a href="#avatar-octagon">05. Avatars octogonaux</a><a href="#avatar-group">06. Groupes d’avatars</a><a href="#profile-list">07. Liste de profils</a></nav>
 <section class="doc-card" id="simple-list">
 <header class="doc-meta"><div><h2>01 · Liste simple</h2><p>Une liste HTML native, séparateurs et arrondis personnalisables.</p></div><span class="es-badge es-badge--info">Listes</span></header>
 <div class="doc-preview" data-doc-preview="simple-list"><ul class="es-list" role="list" aria-label="Modules">
@@ -82,8 +82,13 @@
  &lt;span class=&quot;es-avatar es-avatar--xl es-avatar--square&quot; role=&quot;img&quot; aria-label=&quot;Alex S.&quot;&gt;AS&lt;/span&gt;
 &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-avatar-sizes" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
 </section>
+<section class="doc-card" id="avatar-octagon">
+<header class="doc-meta"><div><h2>05 · Avatars octogonaux</h2><p>Huit côtés réguliers, compatibles avec images locales et initiales.</p></div><span class="es-badge es-badge--info">Avatars</span></header>
+<div class="doc-preview" data-doc-preview="avatar-octagon"><div class="es-flex es-flex-wrap es-gap-3 es-items-center"><span class="es-avatar es-avatar--octagon" role="img" aria-label="Mila R.">MR</span><span class="es-avatar es-avatar--lg es-avatar--octagon"><img src="Assets/Ender-emblem.png" alt="Ender" width="1254" height="1254"></span><span class="es-avatar es-avatar--xl es-avatar--octagon" role="img" aria-label="Nora K.">NK</span></div></div>
+<details class="doc-code"><summary>Afficher le code HTML</summary><pre class="es-code-block"><code id="source-avatar-octagon" data-es-language="html">&lt;div class=&quot;es-flex es-flex-wrap es-gap-3 es-items-center&quot;&gt;&lt;span class=&quot;es-avatar es-avatar--octagon&quot; role=&quot;img&quot; aria-label=&quot;Mila R.&quot;&gt;MR&lt;/span&gt;&lt;span class=&quot;es-avatar es-avatar--lg es-avatar--octagon&quot;&gt;&lt;img src=&quot;Assets/Ender-emblem.png&quot; alt=&quot;Ender&quot; width=&quot;1254&quot; height=&quot;1254&quot;&gt;&lt;/span&gt;&lt;span class=&quot;es-avatar es-avatar--xl es-avatar--octagon&quot; role=&quot;img&quot; aria-label=&quot;Nora K.&quot;&gt;NK&lt;/span&gt;&lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-avatar-octagon" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
+</section>
 <section class="doc-card" id="avatar-group">
-<header class="doc-meta"><div><h2>05 · Groupes d’avatars</h2><p>Groupe normal ou superposé ; chaque identité conserve un nom accessible.</p></div><span class="es-badge es-badge--info">Avatars</span></header>
+<header class="doc-meta"><div><h2>06 · Groupes d’avatars</h2><p>Groupe normal ou superposé ; chaque identité conserve un nom accessible.</p></div><span class="es-badge es-badge--info">Avatars</span></header>
 <div class="doc-preview" data-doc-preview="avatar-group"><div class="es-avatar-group es-avatar-group--overlap" role="group" aria-label="Équipe de démonstration">
  <span class="es-avatar" role="img" aria-label="Mila R.">MR</span><span class="es-avatar" role="img" aria-label="Nora K.">NK</span><span class="es-avatar" role="img" aria-label="Alex S.">AS</span><span class="es-avatar" role="img" aria-label="Deux autres membres">+2</span>
 </div></div>
@@ -92,7 +97,7 @@
 &lt;/div&gt;</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="source-avatar-group" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>
 </section>
 <section class="doc-card" id="profile-list">
-<header class="doc-meta"><div><h2>06 · Liste de profils</h2><p>Une composition de liste, avatar, description et badge. Les éléments peuvent passer à la ligne sur mobile.</p></div><span class="es-badge es-badge--info">Avatars</span></header>
+<header class="doc-meta"><div><h2>07 · Liste de profils</h2><p>Une composition de liste, avatar, description et badge. Les éléments peuvent passer à la ligne sur mobile.</p></div><span class="es-badge es-badge--info">Avatars</span></header>
 <div class="doc-preview" data-doc-preview="profile-list"><ul class="es-list" role="list" aria-label="Équipe fictive">
  <li class="es-list__item"><div class="es-list__row"><span class="es-avatar" aria-hidden="true">MR</span><span class="es-list__body"><strong class="es-list__title">Mila R.</strong><span class="es-list__description">Conception et documentation</span></span><span class="es-badge es-badge--success">Disponible</span></div></li>
  <li class="es-list__item"><div class="es-list__row"><span class="es-avatar es-avatar--rounded" aria-hidden="true">NK</span><span class="es-list__body"><strong class="es-list__title">Nora K.</strong><span class="es-list__description">Développement front-end</span></span><span class="es-badge es-badge--warning">Occupée</span></div></li>
