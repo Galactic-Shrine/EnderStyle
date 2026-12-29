@@ -58,7 +58,7 @@ test('homepage, search, responsive navbar and native modules work at root and pr
       assert.ok(await p.getByRole('heading',{level:1,name:/EnderStyle/}).isVisible());
       assert.deepEqual(await p.locator('#doc-shell-navbar .es-navbar__links a').allTextContents(),['Docs','Exemples','Icônes','Drapeaux']);
       assert.equal(await p.locator('#local-download').count(),0);
-      const available=await p.locator('[data-channel="github-zip"][data-status="available"]').count();
+      const available=await p.locator('[data-channel][data-status="available"]').count();
       assert.equal(await p.locator('[data-status="planned"]').count(),4-available);
       assert.ok(await p.locator('link[rel="icon"]').count());
       assert.equal(await p.locator('.es-site-version-menu summary').count(),1);
