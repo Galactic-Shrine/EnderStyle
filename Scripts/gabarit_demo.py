@@ -14,6 +14,7 @@ END="<!-- es-demo-shell:end -->"
 FSTART="<!-- es-demo-footer:start -->"
 FEND="<!-- es-demo-footer:end -->"
 CSS='<link rel="stylesheet" href="Assets/shell.css" data-es-demo-shell-style>'
+PREF='<script src="Assets/theme-preference.js" data-es-demo-theme-preference></script>'
 def theme_menu():
     icons={"light":"M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2", "dark":"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z", "auto":"M3 4h18v13H3zM12 17v4M7 21h10"}
     controls=[]
@@ -47,7 +48,8 @@ def footer():
 <footer class="es-demo-footer"><span>⋞Galactic-Shrine⋟ · EnderStyle · documentation locale</span><span><a href="catalogue.html">Catalogue</a> · <a href="syntax.html">Coloration syntaxique</a></span></footer>
 {FEND}'''
 def base_styles(source):
-    source=source.replace(CSS+"\n","").replace(CSS,"")
+    source=source.replace(CSS+"\n","").replace(CSS,"").replace(PREF+"\n","").replace(PREF,"")
+    source=source.replace("<head>","<head>"+PREF+"\n",1)
     source=source.replace("</head>",CSS+"\n</head>",1)
     def body(match):
         tag=match.group(0)

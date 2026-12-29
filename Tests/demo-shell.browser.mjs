@@ -37,3 +37,15 @@ test('theme icons in navbar support all four options and keyboard, including mob
   await closeDemoTheme(p);await p.setViewportSize({width:1024,height:780});await p.goto(f.url.replace('index.html','navbar.html'));assert.ok((await p.locator('#main-navbar').boundingBox()).height<=54);await openDemoTheme(p);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });
+
+test('demo theme persists across reload and navigation on HTTP and local file pages',async()=>{
+ for(const source of [f.url.replace('index.html','catalogue.html'),new URL('../Demo/catalogue.html',import.meta.url).href]){
+  const p=await f.browser.newPage({viewport:{width:1440,height:950},colorScheme:'dark'});
+  try{await p.goto(source);await p.locator('#doc-theme-menu').getByRole('button',{name:'Ender'}).click();await p.reload();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'ender');
+   await p.locator('#doc-shell-navbar').getByRole('link',{name:'Navbars',exact:true}).click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'ender');
+   await p.getByRole('group',{name:'Thème local'}).getByRole('button',{name:'Clair'}).click();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'ender');
+   await p.locator('#doc-theme-menu').getByRole('button',{name:'Système'}).click();await p.reload();assert.equal(await p.locator('html').getAttribute('data-es-theme'),'auto');assert.equal(await p.locator('#doc-theme-menu button[aria-pressed=true]').getAttribute('data-es-theme-control'),'auto');
+   await p.emulateMedia({colorScheme:'light'});assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'light');
+  }finally{await p.close();}
+ }
+});
