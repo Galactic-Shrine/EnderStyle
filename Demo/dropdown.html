@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr" data-es-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EnderStyle — Menus déroulants</title><link rel="stylesheet" href="../Dist/Css/EnderStyle.min.css"><script defer src="../Dist/Js/EnderStyle.min.js"></script>
+<style>body{margin:0;min-height:100vh}.demo-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.demo-bottom{margin-block-start:55vh}</style></head>
+<body class="es-surface"><main class="es-container es-p-3"><h1>Menus déroulants</h1>
+<div class="demo-row">
+<details class="es-dropdown" data-es-dropdown id="start"><summary>Services</summary><div class="es-dropdown__panel"><ul class="es-dropdown__list"><li><a class="es-dropdown__item" href="#catalogue" aria-current="page">Catalogue</a></li><li><a class="es-dropdown__item" href="#offres">Offres</a></li></ul></div></details>
+<details class="es-dropdown es-dropdown--end" data-es-dropdown id="end"><summary>Compte</summary><div class="es-dropdown__panel es-dropdown__panel--wide"><form action="#preferences"><label for="presence">Présence</label><select class="es-select" id="presence"><option>Disponible</option><option>Absent</option></select><button class="es-button" type="submit">Appliquer</button></form><hr class="es-dropdown__divider"><a class="es-dropdown__item" href="#profil">Profil</a></div></details>
+</div>
+<button class="es-button es-mb-4" type="button" id="outside">Action externe</button>
+<div class="demo-bottom"><details class="es-dropdown" data-es-dropdown id="bottom"><summary>Autres actions</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="#aide">Aide</a><a class="es-dropdown__item" href="#contact">Contact</a><a class="es-dropdown__item" href="#info">Informations</a></div></details></div>
+</main></body></html>
