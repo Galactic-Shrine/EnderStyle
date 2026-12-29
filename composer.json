@@ -1,0 +1,26 @@
+{
+  "name": "galactic-shrine/ender-style",
+  "description": "EnderStyle modular HTML, SCSS and JavaScript framework",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://enderstyle.galactic-shrine.com/",
+  "support": {
+    "issues": "https://github.com/Galactic-Shrine/EnderStyle/issues",
+    "source": "https://github.com/Galactic-Shrine/EnderStyle"
+  },
+  "archive": {
+    "exclude": [
+      "/Site",
+      "/Demo",
+      "/Tests",
+      "/Scripts",
+      "/.github",
+      "/.vscode",
+      "/Documentation",
+      "/Historique",
+      "/Livraisons",
+      "/Photoshop",
+      "/node_modules"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "name": "@galactic-shrine/ender-style",
   "version": "1.0.0-alpha.0",
-  "private": true,
-  "description": "Sources SCSS et JavaScript EnderStyle — développement local",
+  "private": false,
+  "description": "EnderStyle — modular HTML, SCSS and JavaScript framework",
   "license": "MIT",
   "scripts": {
     "build": "node Scripts/build.mjs",
@@ -16,5 +16,22 @@
     "playwright": "1.65.0",
     "sass": "1.104.1",
     "terser": "5.51.3"
+  },
+  "homepage": "https://enderstyle.galactic-shrine.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Galactic-Shrine/EnderStyle.git"
+  },
+  "style": "Dist/Css/EnderStyle.min.css",
+  "sass": "Src/Scss/EnderStyle.scss",
+  "files": [
+    "Dist/",
+    "Src/",
+    "LICENSE",
+    "CHANGELOG.md",
+    "README*.md"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
