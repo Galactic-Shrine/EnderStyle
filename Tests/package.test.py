@@ -41,7 +41,7 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(json.loads(a.read("MANIFEST.json"))["profile"],"distribution")
                 self.assertFalse(any(n.startswith(("Demo/","Livraisons/")) for n in a.namelist()))
                 self.assertEqual(a.read("Dist/Js/EnderStyle.min.js"), (emballer.ROOT/"Dist/Js/EnderStyle.min.js").read_bytes())
-                self.assertEqual(len([n for n in a.namelist() if n.startswith("Dist/Js/Modules/") and n.endswith(".mjs")]), 13)
+                self.assertEqual(len([n for n in a.namelist() if n.startswith("Dist/Js/Modules/") and n.endswith(".mjs")]), 14)
 
     def test_modified_bytes_rejected(self):
         with tempfile.TemporaryDirectory() as work:

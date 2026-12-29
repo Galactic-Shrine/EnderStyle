@@ -3469,6 +3469,96 @@ body {
   inline-size: min(19rem, 100vw - 1rem);
 }
 
+.es-tooltip {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+
+.es-tooltip__bubble {
+  display: none;
+  box-sizing: border-box;
+  max-inline-size: min(20rem, 100vw - 1rem);
+  inline-size: max-content;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 0.45rem;
+  background: var(--Es-Theme-Panel);
+  color: var(--Es-Theme-Text);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.2666666667);
+  z-index: 1100;
+}
+
+.es-tooltip:not([data-es-tooltip-ready]):hover > .es-tooltip__bubble, .es-tooltip:not([data-es-tooltip-ready]):focus-within > .es-tooltip__bubble {
+  display: block;
+  position: absolute;
+  inset: auto auto 100% 50%;
+  transform: translateX(-50%);
+}
+
+.es-tooltip[data-es-tooltip-open] > .es-tooltip__bubble:not([popover]) {
+  display: block;
+  position: fixed;
+  inset: auto;
+  left: var(--es-overlay-x, 0);
+  top: var(--es-overlay-y, 0);
+  margin: 0;
+  transform: none;
+}
+
+.es-tooltip__bubble:popover-open {
+  display: block;
+  position: fixed;
+  inset: auto;
+  left: var(--es-overlay-x, 0);
+  top: var(--es-overlay-y, 0);
+  margin: 0;
+  transform: none;
+}
+
+.es-popover {
+  box-sizing: border-box;
+  inline-size: min(20rem, 100vw - 1rem);
+  max-block-size: min(24rem, 100vh - 1rem);
+  padding: 1rem;
+  border: 1px solid var(--Es-Theme-Border);
+  border-radius: 0.7rem;
+  background: var(--Es-Theme-Panel);
+  color: var(--Es-Theme-Text);
+  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.3333333333);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.es-popover[data-es-overlay-positioned]:popover-open {
+  position: fixed;
+  inset: auto;
+  left: var(--es-overlay-x);
+  top: var(--es-overlay-y);
+  margin: 0;
+}
+
+.es-popover__title {
+  font-size: 1.1rem;
+  margin: 0 0 0.45rem;
+}
+
+.es-popover__body {
+  margin-block: 0.5rem;
+}
+
+.es-popover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-block-start: 0.8rem;
+}
+
 .es-navbar {
   box-sizing: border-box;
   inline-size: 100%;
