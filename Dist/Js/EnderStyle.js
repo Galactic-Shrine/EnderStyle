@@ -3,7 +3,7 @@
   'use strict';
   const ns = globalThis.EnderStyle ??= {};
   if (ns.theme) return;
-  const themes = new Set(['light', 'dark', 'auto']);
+  const themes = new Set(['light', 'dark', 'auto', 'ender']);
   const initialized = new WeakMap();
 
   function setTheme(root, value) {
@@ -45,7 +45,11 @@
 
   ns.theme = Object.freeze({ set: setTheme, init: initThemeControls });
   const boot = () => {
-    document.querySelectorAll('[data-es-theme-switcher]').forEach(container => initThemeControls(container));
+    document.querySelectorAll('[data-es-theme-switcher]').forEach(container => {
+      const target = container.getAttribute('data-es-theme-target');
+      const root = target ? document.getElementById(target) : document.documentElement;
+      if (root) initThemeControls(container, root);
+    });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();

@@ -42,6 +42,19 @@
 }
 :root, [data-es-theme="light"], [data-es-theme="auto"] { @include light; }
 [data-es-theme="dark"] { @include dark; }
+[data-es-theme="ender"] {
+  @include dark;
+  --#{vars.$prefix}Theme-Surface: #100b19;
+  --#{vars.$prefix}Theme-Panel: #20152e;
+  --#{vars.$prefix}Theme-Text: #f2edf8;
+  --#{vars.$prefix}Theme-Muted: #c9bfd7;
+  --#{vars.$prefix}Theme-Border: #55416c;
+  --#{vars.$prefix}Theme-Field-Border: #ad97c5;
+  --#{vars.$prefix}Theme-Accent: #c58bff;
+  --#{vars.$prefix}Theme-On-Accent: #1c1029;
+  --#{vars.$prefix}Theme-Focus: #e6baff;
+}
+
 @media (prefers-color-scheme: dark) {
   [data-es-theme="auto"] { @include dark; }
 }
