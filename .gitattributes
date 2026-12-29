@@ -1,3 +1,11 @@
 
 # Preserve source bytes and line endings.
 * -text
+
+# Distribution source archives omit development and website sources.
+/Site export-ignore
+/Demo export-ignore
+/Tests export-ignore
+/Scripts export-ignore
+/.github export-ignore
+/.vscode export-ignore

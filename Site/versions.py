@@ -1,6 +1,6 @@
 """Assemble development and immutable, tagged documentation snapshots."""
 from pathlib import Path
-import io, json, posixpath, re, subprocess, sys, tempfile, zipfile
+import json, posixpath, re, subprocess, sys, tempfile
 from html import escape
 
 VERSION = re.compile(r"v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$")
@@ -21,8 +21,11 @@ def snapshot(root, tag):
     # Tags identify exact source snapshots; never use the mutable development tree.
     with tempfile.TemporaryDirectory(prefix='enderstyle-version-') as tmp:
         folder = Path(tmp)
-        with zipfile.ZipFile(io.BytesIO(git(root, 'archive', '--format=zip', tag))) as archive:
-            archive.extractall(folder)
+        # A Git checkout retains tracked website sources even when export-ignore
+        # excludes them from Composer/GitHub distribution ZIPs.
+        commit=git(root,'rev-parse','--verify',tag+'^{commit}').decode().strip()
+        subprocess.run(['git','clone','--shared','--no-checkout','--quiet',str(root),str(folder)],check=True)
+        subprocess.run(['git','-C',str(folder),'checkout','--detach','--quiet',commit],check=True)
         subprocess.run([sys.executable, str(folder/'Site/build.py'), '--standalone'], cwd=folder, check=True)
         public = folder/'Site/Public'
         return {p.relative_to(public).as_posix():p.read_bytes() for p in public.rglob('*') if p.is_file() and p.name not in ('.enderstyle-generated','.nojekyll')}
