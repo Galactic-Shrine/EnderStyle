@@ -11,7 +11,7 @@ test('fixed translucent navbar reserves space and supports theme, search and acc
   assert.equal(await n.evaluate(e=>getComputedStyle(e).position),'fixed');
   assert.match(await n.evaluate(e=>getComputedStyle(e).backdropFilter),/blur\(10px\).*saturate\(1.25\)/);
   assert.match(await n.evaluate(e=>getComputedStyle(e).backgroundColor),/0\.5/);
-  const a=await n.boundingBox(),b=await p.locator('#navbar-offset').boundingBox();assert.ok(Math.abs(a.height-b.height)<1);
+  const a=await n.boundingBox(),b=await p.locator('#navbar-offset').boundingBox();assert.ok(Math.abs(a.height-b.height)<1);assert.ok(a.height>=44&&a.height<=54,'compact navbar: '+a.height);
   assert.equal(await p.locator('#navbar-content').isVisible(),true);assert.equal(await p.locator('#main-navbar [data-es-navbar-toggle]').isVisible(),false);
   await p.getByRole('searchbox').fill('composants');await p.locator('#account summary').click();await p.locator('#account-state').selectOption({label:'Absent'});assert.equal(await p.locator('#account').evaluate(e=>e.open),true);
   await p.locator('button[data-es-theme-control="light"]').click();assert.equal(await p.locator('#account').evaluate(e=>e.open),false);
@@ -36,4 +36,12 @@ test('mobile navbar expands, keeps nested form inside viewport, Escape closes an
 test('navbar has usable links and form without JS',async()=>{
  const p=await f.browser.newPage({viewport:{width:375,height:800},javaScriptEnabled:false});
  try{await p.goto(f.url.replace('index.html','navbar.html'));assert.equal(await p.locator('#navbar-content').isVisible(),true);await p.locator('#services summary').click();assert.equal(await p.getByRole('link',{name:'Interactions'}).isVisible(),true);assert.equal(await p.getByRole('searchbox').isVisible(),true);}finally{await p.close();}
+});
+test('navbar density is configurable without changing the responsive layout',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:850}});
+ try{await p.goto(f.url.replace('index.html','navbar.html'));const n=p.locator('#main-navbar');const before=await n.boundingBox();
+ await n.evaluate(e=>{e.style.setProperty('--es-navbar-padding-block','0.8rem');});await p.waitForFunction(()=>document.querySelector('#navbar-offset').getBoundingClientRect().height>60);
+ const after=await n.boundingBox(); assert.ok(after.height>before.height+10);
+ assert.ok(Math.abs(after.height-(await p.locator('#navbar-offset').boundingBox()).height)<1);
+ }finally{await p.close();}
 });
