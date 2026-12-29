@@ -17,8 +17,8 @@ test('positioning page has seven genuine isolated previews with exact HTML and r
 });
 test('standalone examples have only one real return link and no global documentation search',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:950}});try{for(const slug of ['navbar','navbar-edges','navbar-top','navbar-bottom','construction-exemple']){await p.goto(f.url.replace('index.html',slug+'.html'));assert.equal(await p.locator('[data-es-demo-return]').count(),1,slug);assert.equal(await p.locator('[data-es-doc-global-open],.es-doc-layout').count(),0,slug);assert.equal(await p.locator('a:not([href^="#"])').count(),1,slug);assert.equal(await p.locator('[data-es-demo-return]').getAttribute('href'),'examples.html',slug);}
- await p.goto(f.url.replace('index.html','examples.html'));await p.locator('main article').filter({hasText:'Positionnement Navbar Top'}).getByRole('link',{name:'Ouvrir la démonstration'}).click();await p.waitForURL(/navbar-top\.html$/);await p.locator('[data-es-demo-return]').click();await p.waitForURL(/examples\.html$/);
- await p.goto(f.url.replace('index.html','positionnement.html'));await p.getByRole('link',{name:'Positionnement Navbar Bottom',exact:true}).click();await p.waitForURL(/navbar-bottom\.html$/);await p.locator('[data-es-demo-return]').click();await p.waitForURL(/positionnement\.html$/);
+ await p.goto(f.url.replace('index.html','examples.html'));await p.locator('main article').filter({hasText:'Positionnement Navbar Top'}).getByRole('link',{name:'Ouvrir la démonstration'}).click();await p.waitForURL(/navbar-top\.html\?from=examples\.html$/);await p.locator('[data-es-demo-return]').click();await p.waitForURL(/examples\.html$/);
+ await p.goto(f.url.replace('index.html','positionnement.html'));await p.getByRole('link',{name:'Positionnement Navbar Bottom',exact:true}).click();await p.waitForURL(/navbar-bottom\.html\?from=positionnement\.html$/);await p.locator('[data-es-demo-return]').click();await p.waitForURL(/positionnement\.html$/);
  }finally{await p.close();}
 });
 test('Top and Bottom are separate real fixed navbars with correct corners, stable geometry and mobile responsiveness',async()=>{
