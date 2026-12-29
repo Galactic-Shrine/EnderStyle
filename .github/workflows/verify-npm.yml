@@ -1,0 +1,52 @@
+name: EnderStyle verify published npm
+
+# Read-only verification of any already released version. Never publishes or modifies a tag.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Published version (e.g. 1.0.0-alpha.2)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check that the selected tag and release are signed
+        id: release
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == "Galactic-Shrine/EnderStyle" ]]
+          [[ "$GITHUB_REF" == "refs/heads/master" ]]
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(alpha|beta|rc)\.(0|[1-9][0-9]*))?$ ]]
+          tag="v$VERSION"
+          tag_object="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq 'select(.object.type == "tag") | .object.sha')"
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq 'select(.verification.verified == true and .object.type == "commit") | .object.sha')"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/commits/$sha" | jq -e '.commit.verification.verified == true' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$RUNNER_TEMP/release.json"
+          jq -e --arg tag "$tag" '.tag_name == $tag and .draft == false and .published_at != null' "$RUNNER_TEMP/release.json" >/dev/null
+          name="EnderStyle-$VERSION.zip"
+          digest="$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | .digest' "$RUNNER_TEMP/release.json")"
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$name" --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' "${digest#sha256:}" "$RUNNER_TEMP/$name" | sha256sum --check
+          printf 'sha=%s\narchive=%s\n' "$sha" "$RUNNER_TEMP/$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify npm tarball, released files, and CDN
+        env:
+          VERSION: ${{ inputs.version }}
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
+          RELEASE_ARCHIVE: ${{ steps.release.outputs.archive }}
+        run: python Scripts/verify_npm_release.py "$VERSION" "$RELEASE_ARCHIVE" "$RELEASE_SHA"

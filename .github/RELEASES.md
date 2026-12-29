@@ -16,6 +16,18 @@ Les workflows restent séparés de GitHub Pages. `release-packages.yml` se lance
 
 Le runner hébergé utilise Node 24, npm ≥ 11.5.1, et `id-token: write` uniquement dans le job de publication. Aucun jeton npm permanent ni phrase secrète de signature Git n’est nécessaire. Les preuves de provenance npm se rattachent au tag exécuté. Canal automatique : alpha/beta/rc pour préversions, latest pour une version stable ; une préversion ne promeut donc jamais latest.
 
+## Relancer uniquement les contrôles npm et CDN
+
+Le job `publish-npm` envoie le paquet ; le job indépendant `verify-npm` vérifie ensuite l’intégrité du tarball et du CDN avec un délai de propagation étendu. Il ne dispose d’aucun droit OIDC ni d’environnement de publication. Si seule la vérification échoue, relancer uniquement les jobs échoués, sans réexécuter la publication réussie.
+
+Pour tout tag déjà publié, même antérieur à cette séparation, lancer le workflow de lecture seule depuis master :
+
+```powershell
+gh workflow run verify-npm.yml --ref master -f version=1.0.0-alpha.2
+```
+
+Il vérifie le tag et le commit signés, le ZIP GitHub, l’intégrité npm, la correspondance des fichiers Dist et Src, le CDN et, si présente, la provenance. Aucun envoi vers npm, aucune modification de dist-tag. Ne pas relancer l’ancien job combiné après une publication acceptée.
+
 ## Réglages Packagist
 
 Packagist ne reçoit pas un tarball par GitHub Actions : il indexe les tags du dépôt. La méthode recommandée est la connexion GitHub → Packagist existante, avec le webhook push du dépôt public, et aucun secret supplémentaire dans Actions. Sur Packagist, contrôler que le paquet galactic-shrine/ender-style est synchronisé automatiquement et que l’application GitHub a accès à l’organisation. Ne pas modifier le dépôt privé archivé.

@@ -259,22 +259,41 @@ jobs:
             exit 1
           fi
           npm publish "$archive" --ignore-scripts --access public --tag "$CHANNEL" --registry https://registry.npmjs.org/
+
+  verify-npm:
+    # The upload job remains successful even if registry/CDN propagation is slow.
+    # Re-run only failed jobs, or use verify-npm.yml for already published releases.
+    needs: [validate, publish-npm]
+    if: inputs.publish_npm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact_id }}
+          path: ${{ runner.temp }}/npm-release
+          merge-multiple: true
       - name: Verify the published npm bytes and CDN
         env:
           VERSION: ${{ needs.validate.outputs.version }}
+          DIGEST: ${{ needs.validate.outputs.digest }}
         shell: bash
         run: |
           set -euo pipefail
           archive="$RUNNER_TEMP/npm-release/enderstyle.tgz"
+          printf '%s  %s\n' "$DIGEST" "$archive" | sha256sum --check
           metadata="https://registry.npmjs.org/@galactic-shrine%2fender-style/$VERSION"
           integrity="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
-          for attempt in $(seq 1 24); do
+          for attempt in $(seq 1 60); do
             if curl -fsS --connect-timeout 10 --max-time 20 "$metadata" -o "$RUNNER_TEMP/npm-metadata.json" &&
                jq -e --arg version "$VERSION" --arg integrity "$integrity" \
                  '.version == $version and .dist.integrity == $integrity' "$RUNNER_TEMP/npm-metadata.json" >/dev/null; then
               break
             fi
-            if [[ "$attempt" == 24 ]]; then
+            if [[ "$attempt" == 60 ]]; then
               echo "::error::Publication accepted but the matching registry version is not yet visible. Do not retry publication."
               exit 1
             fi
@@ -283,12 +302,12 @@ jobs:
           for file in Dist/Css/EnderStyle.min.css Dist/Js/EnderStyle.min.js; do
             tar -xOf "$archive" "package/$file" > "$RUNNER_TEMP/expected"
             url="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@$VERSION/$file"
-            for attempt in $(seq 1 12); do
+            for attempt in $(seq 1 24); do
               if curl -fsS --connect-timeout 10 --max-time 20 "$url" -o "$RUNNER_TEMP/cdn" &&
                  cmp -s "$RUNNER_TEMP/expected" "$RUNNER_TEMP/cdn"; then
                 break
               fi
-              if [[ "$attempt" == 12 ]]; then
+              if [[ "$attempt" == 24 ]]; then
                 echo "::error::CDN bytes not yet verified: $file. Do not retry publication."
                 exit 1
               fi
