@@ -127,7 +127,19 @@
     "icons": [
       "location",
       "compass",
-      "flag"
+      "flag",
+      "map",
+      "signpost",
+      "mountain",
+      "tent",
+      "suitcase",
+      "train",
+      "bus",
+      "car",
+      "bike",
+      "airplane",
+      "ship",
+      "passport"
     ]
   },
   {
