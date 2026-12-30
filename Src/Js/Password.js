@@ -21,15 +21,18 @@
   function init(root){
     if(!(root instanceof HTMLElement))throw new TypeError('Expected password field.');
     if(initialized.has(root))return initialized.get(root);
-    const input=root.querySelector('input[type=password]');
+    // A nested password widget owns its own native controls and feedback.
+    const allOwn=(selector,container=root)=>Array.from(container.querySelectorAll(selector)).filter(element=>element.closest('[data-es-password]')===root);
+    const own=(selector,container=root)=>allOwn(selector,container)[0];
+    const input=own('input[type=password]');
     if(!(input instanceof HTMLInputElement))return()=>{};
-    const toggle=root.querySelector('button[data-es-password-toggle]');
+    const toggle=own('button[data-es-password-toggle]');
     const canToggle=toggle instanceof HTMLButtonElement&&toggle.type==='button'&&
       !!toggle.dataset.esPasswordShowLabel?.trim()&&!!toggle.dataset.esPasswordHideLabel?.trim();
-    const showNodes=canToggle?Array.from(toggle.querySelectorAll('[data-es-password-show]')):[];
-    const hideNodes=canToggle?Array.from(toggle.querySelectorAll('[data-es-password-hide]')):[];
-    const strength=root.querySelector('[data-es-password-strength]'),meter=strength?.querySelector('meter'),
-      status=strength?.querySelector('[data-es-password-status]');
+    const showNodes=canToggle?allOwn('[data-es-password-show]',toggle):[];
+    const hideNodes=canToggle?allOwn('[data-es-password-hide]',toggle):[];
+    const strength=own('[data-es-password-strength]'),meter=strength?own('meter',strength):undefined,
+      status=strength?own('[data-es-password-status]',strength):undefined;
     const canEstimate=strength instanceof HTMLElement&&meter instanceof HTMLMeterElement;
     const labels=status?['empty','weak','fair','good','strong'].map(key=>status.getAttribute('data-es-password-'+key)):null;
     const hasLabels=labels?.every(label=>label!==null);

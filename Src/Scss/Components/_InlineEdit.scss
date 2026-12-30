@@ -1,0 +1,11 @@
+@use "../Configuration/Variables" as vars;
+.es-inline-edit {display:grid;gap:var(--es-inline-edit-gap,#{vars.$inline-edit-gap});min-inline-size:0;}
+.es-inline-edit :is([data-es-edit-view],[data-es-edit-panel],[data-es-edit-start],[data-es-edit-save],[data-es-edit-cancel])[hidden] {display:none!important;}
+.es-inline-edit__view,.es-inline-edit__panel {display:flex;align-items:center;gap:vars.$inline-edit-panel-gap;flex-wrap:wrap;min-inline-size:0;}
+.es-inline-edit__view {padding:vars.$inline-edit-view-padding;background:var(--#{vars.$prefix}Theme-Panel);border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$inline-edit-view-radius;}
+.es-inline-edit__value {flex:1 1 vars.$inline-edit-value-width;min-inline-size:0;overflow-wrap:anywhere;white-space:pre-wrap;}
+.es-inline-edit__panel .es-field {flex:1 1 vars.$inline-edit-field-width;margin:0;}
+.es-inline-edit__actions {display:flex;flex-wrap:wrap;gap:vars.$inline-edit-actions-gap;align-self:end;}
+.es-inline-edit--stack .es-inline-edit__panel {display:grid;}
+.es-inline-edit--stack .es-inline-edit__actions {justify-content:flex-end;}
+.es-inline-edit--compact .es-inline-edit__view {padding:vars.$inline-edit-compact-padding;}

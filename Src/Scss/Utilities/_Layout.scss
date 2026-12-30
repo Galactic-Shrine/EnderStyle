@@ -1,4 +1,5 @@
 @use "../Layout/Grid" as grid;
+@use "../Configuration/Variables" as vars;
 
 @mixin layout($suffix: "") {
   .es-hidden#{$suffix} { display: none; }
@@ -19,6 +20,72 @@
   .es-justify-end#{$suffix} { justify-content: flex-end; }
   .es-w-full#{$suffix} { inline-size: 100%; }
   .es-max-w-full#{$suffix} { max-inline-size: 100%; }
+  .es-items-stretch#{$suffix} { align-items: stretch; }
+  .es-items-baseline#{$suffix} { align-items: baseline; }
+  .es-justify-around#{$suffix} { justify-content: space-around; }
+  .es-justify-evenly#{$suffix} { justify-content: space-evenly; }
+  .es-flex-grow#{$suffix} { flex-grow: 1; }
+  .es-flex-no-grow#{$suffix} { flex-grow: 0; }
+  .es-flex-no-shrink#{$suffix} { flex-shrink: 0; }
+  .es-flex-shrink#{$suffix} { flex-shrink: 1; }
+  .es-min-w-0#{$suffix} { min-inline-size: 0; }
+  .es-h-full#{$suffix} { block-size: 100%; }
+  @each $name, $value in vars.$utility-widths {
+    .es-w#{$suffix}-#{$name} { inline-size: $value; }
+  }
+  @each $name, $value in (start: flex-start, center: center, end: flex-end, stretch: stretch, auto: auto) {
+    .es-self#{$suffix}-#{$name} { align-self: $value; }
+  }
+  @each $value in static, relative, absolute, fixed, sticky {
+    .es-position#{$suffix}-#{$value} { position: $value; }
+  }
+  .es-inset#{$suffix}-0 { inset: 0; }
+  .es-top#{$suffix}-0 { inset-block-start: 0; }
+  .es-bottom#{$suffix}-0 { inset-block-end: 0; }
+  .es-start#{$suffix}-0 { inset-inline-start: 0; }
+  .es-end#{$suffix}-0 { inset-inline-end: 0; }
+  // Logical insets in both axes; the established zero helpers remain available.
+  .es-inset-block#{$suffix}-0 { inset-block: 0; }
+  .es-inset-inline#{$suffix}-0 { inset-inline: 0; }
+  @each $key, $value in vars.$utility-insets {
+    @if $key != 0 {
+      .es-inset#{$suffix}-#{$key} { inset: $value; }
+      .es-inset-block#{$suffix}-#{$key} { inset-block: $value; }
+      .es-inset-inline#{$suffix}-#{$key} { inset-inline: $value; }
+      .es-top#{$suffix}-#{$key} { inset-block-start: $value; }
+      .es-bottom#{$suffix}-#{$key} { inset-block-end: $value; }
+      .es-start#{$suffix}-#{$key} { inset-inline-start: $value; }
+      .es-end#{$suffix}-#{$key} { inset-inline-end: $value; }
+    }
+  }
+  // Alignment of tracks, individual grid items and both axes.
+  @each $name, $value in (start: start, center: center, end: end, between: space-between, around: space-around, evenly: space-evenly, stretch: stretch) {
+    .es-content#{$suffix}-#{$name} { align-content: $value; }
+  }
+  @each $value in start, center, end, stretch {
+    .es-justify-items#{$suffix}-#{$value} { justify-items: $value; }
+    .es-justify-self#{$suffix}-#{$value} { justify-self: $value; }
+    .es-place-items#{$suffix}-#{$value} { place-items: $value; }
+  }
+  .es-justify-self#{$suffix}-auto { justify-self: auto; }
+  .es-self#{$suffix}-baseline { align-self: baseline; }
+  // Visual ordering does not alter DOM or keyboard order.
+  @each $key, $value in vars.$utility-orders {
+    .es-order#{$suffix}-#{$key} { order: $value; }
+  }
+  @each $key, $value in vars.$utility-z-indices {
+    .es-z#{$suffix}-#{$key} { z-index: $value; }
+  }
+  .es-isolate#{$suffix} { isolation: isolate; }
+  .es-isolation#{$suffix}-auto { isolation: auto; }
+  @each $value in auto, hidden, visible, clip, scroll {
+    .es-overflow#{$suffix}-#{$value} { overflow: $value; }
+    .es-overflow-x#{$suffix}-#{$value} { overflow-x: $value; }
+    .es-overflow-y#{$suffix}-#{$value} { overflow-y: $value; }
+  }
+  @each $key, $value in vars.$utility-radii {
+    .es-rounded#{$suffix}-#{$key} { border-radius: $value; }
+  }
   .es-text-start#{$suffix} { text-align: start; }
   .es-text-center#{$suffix} { text-align: center; }
   .es-text-end#{$suffix} { text-align: end; }

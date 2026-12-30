@@ -1,22 +1,22 @@
 @use "../Configuration/Variables" as vars;
 
 // Native form labels remain associated with their inputs and require no script.
-.es-floating-label { display:flex; flex-direction:column; gap:.3rem; position:relative; min-inline-size:0; }
+.es-floating-label { display:flex; flex-direction:column; gap:vars.$floating-label-gap; position:relative; min-inline-size:0; }
 .es-floating-label > .es-label { order:-1; }
 @supports selector(input:placeholder-shown) {
   .es-floating-label { display:grid; gap:0; }
-  .es-floating-label > :is(.es-input,.es-textarea,.es-select) { min-block-size:3.5rem; padding-block:1.55rem .45rem; }
-  .es-floating-label > .es-textarea { min-block-size:6.25rem; }
+  .es-floating-label > :is(.es-input,.es-textarea,.es-select) { min-block-size:vars.$floating-label-height; padding-block:vars.$floating-label-padding; }
+  .es-floating-label > .es-textarea { min-block-size:vars.$floating-label-textarea-height; }
   .es-floating-label > .es-label {
-    position:absolute; inset-inline: .8rem; inset-block-start:.45rem;
-    color:var(--#{vars.$prefix}Theme-Muted); font-size:.75rem; line-height:1.3;
+    position:absolute; inset-inline: vars.$floating-label-inset-inline; inset-block-start:vars.$floating-label-inset-block;
+    color:var(--#{vars.$prefix}Theme-Muted); font-size:vars.$floating-label-size; line-height:1.3;
     white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
-    cursor:text; transition:font-size .15s ease,inset-block-start .15s ease;
+    cursor:text; transition:font-size vars.$floating-label-transition ease,inset-block-start vars.$floating-label-transition ease;
   }
-  .es-floating-label > :is(.es-input,.es-textarea):placeholder-shown:not(:focus) + .es-label { inset-block-start:1.05rem; font-size:1rem; }
+  .es-floating-label > :is(.es-input,.es-textarea):placeholder-shown:not(:focus) + .es-label { inset-block-start:vars.$floating-label-rest-inset; font-size:vars.$floating-label-rest-size; }
   .es-floating-label > :is(.es-input,.es-textarea)::placeholder { color:transparent; }
   .es-floating-label > :is(.es-input,.es-textarea):focus + .es-label { color:var(--#{vars.$prefix}Theme-Accent); }
-  .es-floating-label > :is(.es-input,.es-textarea):autofill + .es-label { inset-block-start:.45rem; font-size:.75rem; }
+  .es-floating-label > :is(.es-input,.es-textarea):autofill + .es-label { inset-block-start:vars.$floating-label-inset-block; font-size:vars.$floating-label-size; }
   .es-floating-label > :is(.es-input,.es-textarea,.es-select):disabled + .es-label { opacity:.63; cursor:not-allowed; }
   .es-floating-label > .es-select + .es-label { cursor:default; }
   @media (prefers-reduced-motion:reduce) { .es-floating-label > .es-label { transition:none; } }

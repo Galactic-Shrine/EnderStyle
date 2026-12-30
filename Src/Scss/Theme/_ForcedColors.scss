@@ -1,0 +1,160 @@
+/*
+ * Honor operating-system palettes when the user has enabled forced colors.
+ * Rules are confined to this media feature; normal themes and geometry are unchanged.
+ * Explicit system colors keep selected/current states visible when authored
+ * accent backgrounds are collapsed to Canvas by the browser.
+ */
+@media (forced-colors:active) {
+  .es-nav__links a:is([aria-current="page"],[aria-current="location"]),
+  .es-tabs__tab[aria-selected="true"],
+  .es-tabs--joined > .es-tabs__list > .es-tabs__tab[aria-selected="true"],
+  .es-pagination [aria-current="page"],
+  .es-sidebar__link[aria-current="page"],
+  .es-tree__row[aria-current="page"],
+  .es-list__action[aria-current]:not([aria-current="false"]),
+  .es-dropdown__item[aria-current="page"],
+  .es-navbar__link[aria-current="page"],
+  .es-navbar__link[aria-current="location"],
+  .es-carousel__indicator[aria-current="true"],
+  .es-chip--choice:has(> input:checked),
+  .es-chip--choice.es-chip--filled:has(> input:checked),
+  .es-bulk__item:has(input[data-es-bulk-item]:checked) {
+    forced-color-adjust:none;
+    background:Highlight;
+    color:HighlightText;
+    border-color:Highlight;
+  }
+  .es-chip--choice:has(> input:checked) > input,
+  .es-bulk__item:has(input[data-es-bulk-item]:checked) input {
+    forced-color-adjust:auto;
+    accent-color:Highlight;
+  }
+  .es-stepper__steps > li[aria-current="step"] {
+    border-color:Highlight;
+    color:CanvasText;
+  }
+  .es-stepper__steps > li[aria-current="step"]::before {
+    forced-color-adjust:none;
+    background:Highlight;
+    color:HighlightText;
+  }
+
+  // Keep the underline and transparent-control presentation intentionally distinct.
+  .es-nav--underline .es-nav__links a,
+  .es-tabs--underline > .es-tabs__list > .es-tabs__tab {
+    border-block-end-color:Canvas;
+  }
+  .es-nav--underline .es-nav__links a:is([aria-current="page"],[aria-current="location"]),
+  .es-tabs--underline > .es-tabs__list > .es-tabs__tab[aria-selected="true"] {
+    forced-color-adjust:none;
+    color:CanvasText;
+    background:transparent;
+    border-block-end-color:Highlight;
+  }
+  .es-navbar--clear-controls .es-navbar__link:is([aria-current="page"],[aria-current="location"],[aria-pressed="true"]),
+  .es-navbar--clear-controls .es-navbar__actions > li > .es-button[aria-pressed="true"] {
+    forced-color-adjust:none;
+    background:transparent;
+    color:CanvasText;
+    text-decoration:underline;
+    text-decoration-color:Highlight;
+    text-decoration-thickness:2px;
+    text-underline-offset:.2em;
+  }
+
+  // Do not dim already system-selected disabled colors with opacity.
+  .es-button:disabled,
+  .es-pagination [aria-disabled="true"],
+  .es-dropdown__item:is(:disabled,[aria-disabled="true"]),
+  .es-nav__links > li > span[aria-disabled="true"],
+  .es-tabs__tab[aria-disabled="true"],
+  .es-carousel__indicator:disabled {
+    color:GrayText;
+    border-color:GrayText;
+    opacity:1;
+    filter:none;
+  }
+  .es-nav__links a:focus-visible,
+  .es-tabs__tab:focus-visible,
+  .es-pagination a:focus-visible,
+  .es-sidebar__link:focus-visible,
+  .es-tree__row:focus-visible,
+  .es-list__action:focus-visible,
+  .es-dropdown__item:focus-visible,
+  .es-navbar__link:focus-visible,
+  .es-navbar .es-button:focus-visible,
+  .es-carousel__indicator:focus-visible,
+  .es-chip--choice:focus-within,
+  .es-bulk__item:focus-within {
+    outline-color:Highlight;
+  }
+
+  // Inset focus rings must contrast against the selected Highlight surface,
+  // rather than disappearing into the same selected fill.
+  .es-tree .es-tree__row[aria-current="page"]:focus-visible,
+  .es-list__action[aria-current]:not([aria-current="false"]):focus-visible,
+  .es-dropdown__item[aria-current="page"]:focus-visible {
+    outline-color:HighlightText;
+  }
+  .es-segmented__option input:focus-visible + .es-segmented__label {
+    outline:2px solid Highlight;
+    outline-offset:2px;
+  }
+  .es-segmented__option input:checked:focus-visible + .es-segmented__label {
+    outline:2px solid HighlightText;
+    outline-offset:-3px;
+  }
+
+  // Restore native rendering so completion is visible in the user's palette.
+  .es-progress {
+    appearance:auto;
+    accent-color:Highlight;
+    color:Highlight;
+    background-image:none;
+    animation:none;
+  }
+  .es-progress::-webkit-progress-bar,
+  .es-progress::-webkit-progress-value {
+    background:revert;
+    animation:none;
+  }
+  .es-progress::-moz-progress-bar {
+    background:revert;
+    animation:none;
+  }
+
+  // Decorative loading indicators need a visible gap or fill, not a color
+  // difference which the browser would otherwise remove.
+  .es-spinner {
+    forced-color-adjust:none;
+    color:CanvasText;
+    border-color:CanvasText;
+    border-inline-end-color:transparent;
+  }
+  .es-loading-dots > span {
+    forced-color-adjust:none;
+    background:CanvasText;
+  }
+  .es-skeleton {
+    forced-color-adjust:none;
+    background:Canvas;
+    outline:1px solid GrayText;
+    outline-offset:-1px;
+    animation:none;
+  }
+
+  // These controls convey actual colors, not decorative theme colors.
+  // Preserve only the samples, with system-colored boundaries and focus rings.
+  .es-color__swatch,
+  .es-color__preview {
+    forced-color-adjust:none;
+    border-color:CanvasText;
+  }
+  .es-color__swatch[aria-pressed=true] {
+    outline-color:Highlight;
+  }
+  .es-color__swatch:focus-visible {
+    outline:3px solid CanvasText;
+    outline-offset:3px;
+  }
+}

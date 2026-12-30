@@ -1,18 +1,303 @@
 @use "../Configuration/Variables" as vars;
-.es-media {--es-media-ratio:16/9;--es-media-fit:contain;--es-media-position:center;display:grid;place-items:center;min-inline-size:0;max-inline-size:100%;aspect-ratio:var(--es-media-ratio);background:var(--#{vars.$prefix}Theme-Surface);overflow:hidden;border-radius:.65rem;}
-.es-media--4x3 {--es-media-ratio:4/3;}.es-media--square {--es-media-ratio:1/1;}.es-media--cover {--es-media-fit:cover;}.es-media--contain {--es-media-fit:contain;}
+.es-media {--es-media-ratio:16/9;--es-media-fit:contain;--es-media-position:center;display:grid;place-items:center;min-inline-size:0;max-inline-size:100%;aspect-ratio:var(--es-media-ratio);background:var(--#{vars.$prefix}Theme-Surface);overflow:hidden;border-radius:vars.$media-radius;}
+.es-media--banner {--es-media-ratio:21/9;}.es-media--4x3 {--es-media-ratio:4/3;}.es-media--square {--es-media-ratio:1/1;}.es-media--cover {--es-media-fit:cover;}.es-media--contain {--es-media-fit:contain;}
 .es-media > :is(img,video,iframe,svg) {display:block;inline-size:100%;block-size:100%;min-block-size:0;min-inline-size:0;object-fit:var(--es-media-fit);object-position:var(--es-media-position);border:0;}
-.es-figure {display:grid;gap:.45rem;min-inline-size:0;margin:0;}
-.es-figure figcaption {color:var(--#{vars.$prefix}Theme-Muted);font-size:.875rem;overflow-wrap:anywhere;}
-.es-gallery {--es-gallery-min:12rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--es-gallery-min)),1fr));gap:1rem;}
-.es-carousel {min-inline-size:0;max-inline-size:100%;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:.75rem;background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);padding:1rem;}
-.es-carousel__slides {display:grid;gap:1rem;min-inline-size:0;}
+.es-figure {display:grid;gap:vars.$figure-gap;min-inline-size:0;margin:0;}
+.es-figure figcaption {color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$figure-caption-size;overflow-wrap:anywhere;}
+.es-gallery {--es-gallery-min:#{vars.$gallery-min-width};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--es-gallery-min)),1fr));gap:vars.$gallery-gap;}
+.es-carousel {min-inline-size:0;max-inline-size:100%;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$carousel-radius;background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);padding:vars.$carousel-padding;}
+.es-carousel__slides {display:grid;gap:vars.$carousel-slide-gap;min-inline-size:0;}
 .es-carousel__slide {min-inline-size:0;overflow-wrap:anywhere;}
 .es-carousel__slide[hidden],.es-carousel [hidden] {display:none!important;}
-.es-carousel__controls {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;margin-block-start:.8rem;}
-.es-carousel__indicators {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem;}
-.es-carousel__indicator {display:inline-flex;align-items:center;justify-content:center;min-inline-size:2rem;min-block-size:2rem;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:.35rem;background:var(--#{vars.$prefix}Theme-Surface);color:var(--#{vars.$prefix}Theme-Text);font:inherit;cursor:pointer;}
+.es-carousel__controls {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:vars.$carousel-controls-gap;margin-block-start:vars.$carousel-controls-margin;}
+.es-carousel__indicators {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:vars.$carousel-indicators-gap;}
+.es-carousel__indicator {display:inline-flex;align-items:center;justify-content:center;min-inline-size:vars.$carousel-indicator-size;min-block-size:vars.$carousel-indicator-size;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$carousel-indicator-radius;background:var(--#{vars.$prefix}Theme-Surface);color:var(--#{vars.$prefix}Theme-Text);font:inherit;cursor:pointer;}
 .es-carousel__indicator[aria-current="true"] {background:var(--#{vars.$prefix}Theme-Accent);color:var(--#{vars.$prefix}Theme-On-Accent);border-color:transparent;}
 .es-carousel__indicator:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
-.es-carousel [aria-disabled="true"] {opacity:.55;cursor:not-allowed;}
-.es-carousel__status {display:block;margin-block:.6rem 0;text-align:center;color:var(--#{vars.$prefix}Theme-Muted);font-size:.875rem;}
+.es-carousel [aria-disabled="true"] {opacity:vars.$carousel-disabled-opacity;cursor:not-allowed;}
+.es-carousel__status {display:block;margin-block:vars.$carousel-status-margin 0;text-align:center;color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$carousel-status-size;}
+
+// Opt-in overlay controls; the classic controls remain outside.
+.es-carousel__viewport {position:relative;min-inline-size:0;}
+.es-carousel:is(.es-carousel--overlay-sides,.es-carousel--overlay-bottom)[data-es-carousel-ready] {
+  --es-carousel-overlay-inset:#{vars.$carousel-overlay-inset};
+  --es-carousel-overlay-button-size:#{vars.$carousel-overlay-button-size};
+  .es-carousel__viewport > .es-carousel__slides .es-carousel__overlay-caption {display:none;}
+  .es-carousel__viewport > .es-carousel__controls {
+    position:absolute;z-index:1;margin:0;
+    pointer-events:none;gap:min(#{vars.$carousel-controls-gap}, .35rem);
+    > button,.es-carousel__indicator {pointer-events:auto;}
+  }
+  .es-carousel__overlay-arrow {
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+    inline-size:var(--es-carousel-overlay-button-size);block-size:var(--es-carousel-overlay-button-size);
+    padding:0;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:50%;
+    background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);cursor:pointer;
+    box-shadow:0 1px 5px #0005;
+    svg {inline-size:1.15em;block-size:1.15em;pointer-events:none;}
+    &:dir(rtl) svg {transform:scaleX(-1);}
+    &:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;box-shadow:0 0 0 4px var(--#{vars.$prefix}Theme-Panel);}
+  }
+}
+.es-carousel--overlay-sides[data-es-carousel-ready] .es-carousel__viewport > .es-carousel__controls {
+  inset-inline:var(--es-carousel-overlay-inset);inset-block:0;justify-content:space-between;
+}
+.es-carousel--overlay-bottom[data-es-carousel-ready] .es-carousel__viewport > .es-carousel__controls {
+  inset-inline:var(--es-carousel-overlay-inset);inset-block-end:var(--es-carousel-overlay-inset);
+  flex-wrap:nowrap;justify-content:center;
+  .es-carousel__indicators {flex-wrap:nowrap;gap:min(#{vars.$carousel-indicators-gap}, .25rem);}
+  .es-carousel__indicator {min-inline-size:0;inline-size:var(--es-carousel-overlay-button-size);min-block-size:var(--es-carousel-overlay-button-size);padding:0;box-shadow:0 1px 5px #0005;}
+}
+@media (forced-colors:active) {
+  .es-carousel:is(.es-carousel--overlay-sides,.es-carousel--overlay-bottom) .es-carousel__overlay-arrow,
+  .es-carousel--overlay-bottom .es-carousel__indicator {background:ButtonFace;color:ButtonText;border-color:ButtonText;}
+  .es-carousel--overlay-bottom .es-carousel__indicator[aria-current="true"] {background:Highlight;color:HighlightText;border-color:Highlight;}
+}
+
+// The controls group has a single grid anchor, independent of indicator appearance.
+.es-carousel[data-es-carousel-placement][data-es-carousel-ready] {
+  --es-carousel-overlay-inset:#{vars.$carousel-overlay-inset};
+  --es-carousel-overlay-button-size:#{vars.$carousel-overlay-button-size};
+  --es-carousel-anchored-size:var(--es-carousel-overlay-button-size);
+  --es-carousel-caption-space:1.75rem;
+  > .es-carousel__viewport {
+    container-type:inline-size;container-name:es-carousel-viewport;
+    display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"above" "media" "below" "caption";
+    align-items:center;
+    > .es-carousel__slides {grid-area:media;min-inline-size:0;}
+    > .es-carousel__controls {
+      display:flex;position:relative;inset:auto;grid-area:media;justify-self:center;align-self:center;
+      justify-content:center;align-items:center;flex-wrap:nowrap;gap:min(#{vars.$carousel-controls-gap},.25rem);
+      padding:.25rem;margin:0;pointer-events:auto;z-index:2;min-inline-size:0;max-inline-size:100%;
+      > button,.es-carousel__indicator {flex:none;pointer-events:auto;}
+      > .es-carousel__indicators {flex-wrap:nowrap;min-inline-size:0;gap:min(#{vars.$carousel-indicators-gap},.25rem);}
+      .es-carousel__overlay-arrow {position:static;inset:auto;margin:0;inline-size:var(--es-carousel-anchored-size);block-size:var(--es-carousel-anchored-size);}
+      .es-carousel__indicator {min-inline-size:var(--es-carousel-anchored-size);min-block-size:var(--es-carousel-anchored-size);}
+      // The legacy text arrows become compact icons only in the opt-in grid layout.
+      .es-carousel__action-label {display:none;}
+      .es-carousel__action-icon {display:inline-flex;}
+      .es-carousel__classic-arrow {inline-size:var(--es-carousel-anchored-size);block-size:var(--es-carousel-anchored-size);min-inline-size:var(--es-carousel-anchored-size);min-block-size:var(--es-carousel-anchored-size);padding:0;}
+    }
+  }
+  .es-carousel__overlay-caption {display:none;}
+  &[data-es-carousel-placement="outside-start"] > .es-carousel__viewport {
+    grid-template-columns:auto minmax(0,1fr);grid-template-areas:"above above" "side media" "below below" "caption caption";
+  }
+  &[data-es-carousel-placement="outside-end"] > .es-carousel__viewport {
+    grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"above above" "media side" "below below" "caption caption";
+  }
+  // The effective mode is resolved by the module when two independently positioned groups would collide.
+  &[data-es-carousel-effective-arrows]:not([data-es-carousel-effective-arrows="group"]) > .es-carousel__viewport > .es-carousel__controls {
+    display:contents;pointer-events:none;
+    > .es-carousel__indicators {
+      display:flex;position:relative;grid-area:media;justify-self:center;align-self:center;z-index:2;
+      padding:.25rem;max-inline-size:100%;margin:0;pointer-events:auto;
+    }
+    > :is([data-es-carousel-prev],[data-es-carousel-next]){
+      position:relative;grid-area:media;align-self:center;justify-self:start;margin:var(--es-carousel-overlay-inset);z-index:2;pointer-events:auto;
+    }
+    > [data-es-carousel-next] {justify-self:end;}
+    > [data-es-carousel-toggle] {grid-area:caption;justify-self:start;}
+  }
+  @each $place in inside-top,inside-bottom,inside-start,inside-end,outside-top,outside-bottom,outside-start,outside-end {
+    &[data-es-carousel-placement="#{$place}"] {
+      &:is(:not([data-es-carousel-effective-arrows]),[data-es-carousel-effective-arrows="group"]) > .es-carousel__viewport > .es-carousel__controls,
+      &[data-es-carousel-effective-arrows]:not([data-es-carousel-effective-arrows="group"]) > .es-carousel__viewport > .es-carousel__controls > .es-carousel__indicators {
+        @if $place == inside-top {align-self:start;justify-self:center;margin:var(--es-carousel-overlay-inset);margin-block-start:calc(var(--es-carousel-overlay-inset) + var(--es-carousel-caption-space));}
+        @else if $place == inside-bottom {align-self:end;justify-self:center;margin:var(--es-carousel-overlay-inset);}
+        @else if $place == inside-start {align-self:center;justify-self:start;margin:0 var(--es-carousel-overlay-inset);}
+        @else if $place == inside-end {align-self:center;justify-self:end;margin:0 var(--es-carousel-overlay-inset);}
+        @else if $place == outside-top {grid-area:above;justify-self:center;margin-block-end:vars.$carousel-controls-gap;}
+        @else if $place == outside-bottom {grid-area:below;justify-self:center;margin-block-start:vars.$carousel-controls-gap;}
+        @else if $place == outside-start {grid-area:side;margin-inline-end:vars.$carousel-controls-gap;}
+        @else if $place == outside-end {grid-area:side;margin-inline-start:vars.$carousel-controls-gap;}
+      }
+    }
+  }
+  &:is([data-es-carousel-placement$="-start"],[data-es-carousel-placement$="-end"]) {
+    > .es-carousel__viewport > .es-carousel__controls, .es-carousel__indicators {flex-direction:column;justify-content:center;gap:.15rem;}
+  }
+  &[data-es-carousel-effective-arrows="top"] :is([data-es-carousel-prev],[data-es-carousel-next]),
+  &[data-es-carousel-effective-arrows="top-center"] :is([data-es-carousel-prev],[data-es-carousel-next]) {align-self:start!important;}
+  &[data-es-carousel-effective-arrows="bottom"] :is([data-es-carousel-prev],[data-es-carousel-next]),
+  &[data-es-carousel-effective-arrows="bottom-center"] :is([data-es-carousel-prev],[data-es-carousel-next]) {align-self:end!important;}
+  &:is([data-es-carousel-effective-arrows="top-center"],[data-es-carousel-effective-arrows="bottom-center"]) {
+    :is([data-es-carousel-prev],[data-es-carousel-next]) {justify-self:center!important;}
+    [data-es-carousel-prev] {margin-inline-end:calc(var(--es-carousel-overlay-button-size) + .25rem)!important;margin-inline-start:0!important;}
+    [data-es-carousel-next] {margin-inline-start:calc(var(--es-carousel-overlay-button-size) + .25rem)!important;margin-inline-end:0!important;}
+  }
+  &:is([data-es-carousel-effective-arrows="start-center"],[data-es-carousel-effective-arrows="end-center"]) {
+    :is([data-es-carousel-prev],[data-es-carousel-next]) {align-self:center!important;}
+    [data-es-carousel-prev] {margin-block-end:calc(var(--es-carousel-overlay-button-size) + .25rem)!important;margin-block-start:0!important;}
+    [data-es-carousel-next] {margin-block-start:calc(var(--es-carousel-overlay-button-size) + .25rem)!important;margin-block-end:0!important;}
+  }
+  &[data-es-carousel-effective-arrows="start-center"] :is([data-es-carousel-prev],[data-es-carousel-next]) {justify-self:start!important;}
+  &[data-es-carousel-effective-arrows="end-center"] :is([data-es-carousel-prev],[data-es-carousel-next]) {justify-self:end!important;}
+}
+.es-carousel__action-icon {display:none;}.es-carousel__action-label {display:inline;}
+.es-carousel__action-icon svg {inline-size:1.1em;block-size:1.1em;}
+.es-carousel__action-icon:dir(rtl) svg {transform:scaleX(-1);}
+.es-carousel[data-es-carousel-placement][data-es-carousel-ready] .es-carousel__controls > .es-carousel__classic-arrow {justify-content:center;align-items:center;}
+@container es-carousel-viewport (max-width:24rem) {
+  .es-carousel:is([data-es-carousel-placement="inside-start"],[data-es-carousel-placement="inside-end"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__controls {
+    --es-carousel-anchored-size:1.5rem;--es-carousel-overlay-button-size:1.5rem;padding:0;gap:2px;
+    .es-carousel__indicator {min-block-size:1.5rem;min-inline-size:1.5rem;}
+    > .es-carousel__indicators {gap:2px;}
+    .es-carousel__indicator-thumbnail {min-block-size:0;}
+  }
+  .es-carousel:is([data-es-carousel-placement="inside-start"],[data-es-carousel-placement="inside-end"])[data-es-carousel-indicator-type="thumbnail"][data-es-carousel-ready] > .es-carousel__viewport .es-carousel__indicator {min-block-size:1.5rem;}
+  .es-carousel[data-es-carousel-placement][data-es-carousel-ready] .es-carousel__controls > [data-es-carousel-toggle] {font-size:.7rem;padding:.2rem;}
+}
+// Shared graphic indicator types. Labels remain available to assistive technology.
+.es-carousel__indicator-thumbnail {display:none;}
+.es-carousel:is([data-es-carousel-indicator-type="thumbnail"],[data-es-carousel-indicator-type="dot"]) .es-carousel__indicator-number {display:none;}
+
+.es-carousel[data-es-carousel-indicator-type="thumbnail"] .es-carousel__indicator,.es-carousel[data-es-carousel-indicator-type="thumbnail"][data-es-carousel-placement][data-es-carousel-ready] .es-carousel__viewport .es-carousel__indicator {
+  inline-size:clamp(2.5rem,9vw,#{vars.$carousel-thumbnail-width});min-inline-size:0;
+  aspect-ratio:16/9;min-block-size:1.75rem;padding:2px;overflow:hidden;
+  .es-carousel__indicator-thumbnail {display:flex;inline-size:100%;block-size:100%;min-inline-size:0;align-items:center;justify-content:center;}
+  svg,img {display:block;inline-size:100%;block-size:100%;object-fit:cover;border-radius:.2rem;pointer-events:none;}
+  &[aria-current="true"] {border-color:var(--#{vars.$prefix}Theme-Accent);box-shadow:0 0 0 1px var(--#{vars.$prefix}Theme-On-Accent);}
+}
+.es-carousel[data-es-carousel-indicator-type="dot"] .es-carousel__indicator,.es-carousel[data-es-carousel-indicator-type="dot"][data-es-carousel-placement][data-es-carousel-ready] .es-carousel__viewport .es-carousel__indicator {
+  inline-size:var(--es-carousel-overlay-button-size,#{vars.$carousel-overlay-button-size});min-inline-size:0;
+  block-size:var(--es-carousel-overlay-button-size,#{vars.$carousel-overlay-button-size});min-block-size:1.5rem;
+  padding:0;border-radius:50%;
+  &::after {content:"";inline-size:vars.$carousel-dot-size;block-size:vars.$carousel-dot-size;border:1px solid currentColor;border-radius:50%;}
+  &[aria-current="true"]::after {background:currentColor;}
+}
+// Opt-in: only the background is mixed, never text or graphics. All focus/hover states are solid.
+.es-carousel.es-carousel--translucent[data-es-carousel-ready] {
+  --es-carousel-control-opacity:#{vars.$carousel-control-opacity};
+  .es-carousel__overlay-arrow,.es-carousel__classic-arrow,.es-carousel__indicator {
+    --es-carousel-control-surface:var(--#{vars.$prefix}Theme-Panel);
+    background-color:color-mix(in srgb,var(--es-carousel-control-surface) var(--es-carousel-family-opacity,var(--es-carousel-control-opacity)),transparent);
+    &:is(:hover,:focus-visible) {background-color:var(--es-carousel-control-surface);}
+  }
+  .es-carousel__overlay-arrow,.es-carousel__classic-arrow {--es-carousel-family-opacity:var(--es-carousel-arrow-opacity,var(--es-carousel-control-opacity));}
+  .es-carousel__indicator {--es-carousel-family-opacity:var(--es-carousel-indicator-opacity,var(--es-carousel-control-opacity));}
+  .es-carousel__indicator[aria-current="true"] {
+    --es-carousel-control-surface:var(--#{vars.$prefix}Theme-Accent);
+    background-color:color-mix(in srgb,var(--es-carousel-control-surface) var(--es-carousel-family-opacity,var(--es-carousel-control-opacity)),transparent);
+    &:is(:hover,:focus-visible) {background-color:var(--es-carousel-control-surface);}
+  }
+}
+.es-carousel__settings {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-block-start:vars.$carousel-controls-margin;border:0;padding:0;min-inline-size:0;}
+.es-carousel__settings label {display:flex;align-items:center;gap:.4rem;max-inline-size:100%;flex-wrap:wrap;}
+.es-carousel__settings select {max-inline-size:100%;min-inline-size:0;}
+.es-carousel__settings input[type="range"] {max-inline-size:100%;}
+@media (forced-colors:active) {
+  .es-carousel.es-carousel--translucent[data-es-carousel-ready] .es-carousel__overlay-arrow,
+  .es-carousel.es-carousel--translucent[data-es-carousel-ready] .es-carousel__indicator,
+  .es-carousel:is([data-es-carousel-indicator-type="dot"],[data-es-carousel-indicator-type="thumbnail"]) .es-carousel__indicator {background:ButtonFace;color:ButtonText;border-color:ButtonText;}
+  .es-carousel.es-carousel--translucent[data-es-carousel-ready] .es-carousel__indicator[aria-current="true"],
+  .es-carousel:is([data-es-carousel-indicator-type="dot"],[data-es-carousel-indicator-type="thumbnail"]) .es-carousel__indicator[aria-current="true"] {background:Highlight;color:HighlightText;border-color:Highlight;}
+}
+
+// A live caption shares the image when the controls are inside it. The original
+// figure caption is still visible without JavaScript.
+.es-carousel:is(.es-carousel--overlay-sides,.es-carousel--overlay-bottom)[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  position:absolute;z-index:2;inset-inline:var(--es-carousel-overlay-inset);inset-block-end:var(--es-carousel-overlay-inset);
+  inline-size:max-content;max-inline-size:calc(100% - 2 * var(--es-carousel-overlay-inset));justify-self:center;
+  margin:0 auto;padding:.2rem .45rem;border-radius:.35rem;
+  background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);pointer-events:none;
+}
+.es-carousel.es-carousel--overlay-bottom[data-es-carousel-ready]:not([data-es-carousel-placement]) > .es-carousel__viewport > .es-carousel__status {
+  inset-block-end:calc(var(--es-carousel-overlay-inset) + var(--es-carousel-overlay-button-size) + .35rem);
+}
+.es-carousel[data-es-carousel-placement][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  position:static;grid-area:caption;inset:auto;justify-self:center;align-self:center;inline-size:auto;max-inline-size:100%;
+  margin-block:vars.$carousel-status-margin 0;padding:0;background:none;color:var(--#{vars.$prefix}Theme-Muted);
+}
+.es-carousel[data-es-carousel-placement^="inside-"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  position:relative;grid-area:media;align-self:start;justify-self:center;inline-size:max-content;
+  max-inline-size:calc(100% - 2 * var(--es-carousel-overlay-inset));margin:var(--es-carousel-overlay-inset);padding:.2rem .45rem;
+  z-index:2;border-radius:.35rem;background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);pointer-events:none;
+}
+.es-carousel[data-es-carousel-placement="inside-bottom"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  align-self:end;margin-block-end:calc(var(--es-carousel-overlay-inset) + max(var(--es-carousel-overlay-button-size), min(#{vars.$carousel-thumbnail-width} * .5625, 9vw * .5625)) + .85rem);
+}
+
+.es-carousel__status--rich {display:grid;gap:.1rem;line-height:1.2;}
+.es-carousel__status--rich strong {font-weight:600;}
+.es-carousel__status--rich span {font-size:.8rem;overflow-wrap:anywhere;}
+.es-carousel.es-carousel--rich-caption[data-es-carousel-placement^="inside-"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  max-inline-size:calc(100% - 5 * var(--es-carousel-overlay-inset) - 2 * var(--es-carousel-overlay-button-size));
+}
+.es-carousel.es-carousel--rich-caption[data-es-carousel-placement][data-es-carousel-ready] {--es-carousel-caption-space:3.75rem;}
+
+.es-carousel[data-es-carousel-indicator-type="thumbnail"][data-es-carousel-placement$="-start"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status,
+.es-carousel[data-es-carousel-indicator-type="thumbnail"][data-es-carousel-placement$="-end"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {max-inline-size:calc(100% - 2 * clamp(2.5rem,9vw,#{vars.$carousel-thumbnail-width}) - 3 * var(--es-carousel-overlay-inset));}
+
+// Optional control visibility. Hover-only retains keyboard focus; touch devices show arrows.
+@media (hover:hover) {
+  .es-carousel[data-es-carousel-arrows="hover"]:not(:hover):not(:focus-within) :is([data-es-carousel-prev],[data-es-carousel-next]) {opacity:0;}
+}
+.es-carousel[data-es-carousel-ready][data-es-carousel-placement] > .es-carousel__viewport > .es-carousel__controls:not([hidden]) {min-inline-size:0;}
+.es-carousel[data-es-carousel-ready] {
+  --es-carousel-caption-shadow:0 1px 3px #000,0 0 2px #000;
+  --es-carousel-caption-outline:#121212;
+  --es-carousel-caption-outline-width:1px;
+}
+.es-carousel[data-es-carousel-caption-style][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  color:var(--es-carousel-caption-text,#fff);border:1px solid transparent;
+}
+.es-carousel[data-es-carousel-caption-style="panel"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  background:var(--es-carousel-caption-background,var(--#{vars.$prefix}Theme-Panel));
+  color:var(--es-carousel-caption-text,var(--#{vars.$prefix}Theme-Text));
+  border-color:var(--es-carousel-caption-border,transparent);padding:.2rem .45rem;
+}
+.es-carousel:is([data-es-carousel-caption-style="plain"],[data-es-carousel-caption-style="shadow"],[data-es-carousel-caption-style="stroke"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  background:transparent;border-color:transparent;
+}
+.es-carousel[data-es-carousel-caption-style="shadow"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {text-shadow:var(--es-carousel-caption-shadow);}
+.es-carousel[data-es-carousel-caption-style="stroke"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  -webkit-text-stroke:var(--es-carousel-caption-outline-width) var(--es-carousel-caption-outline);
+  paint-order:stroke fill;
+}
+.es-carousel:is([data-es-carousel-effective-arrows="top"],[data-es-carousel-effective-arrows="top-center"])[data-es-carousel-placement$="-start"] > .es-carousel__viewport > .es-carousel__status,
+.es-carousel:is([data-es-carousel-effective-arrows="top"],[data-es-carousel-effective-arrows="top-center"])[data-es-carousel-placement$="-end"] > .es-carousel__viewport > .es-carousel__status {
+  align-self:end;
+}
+@media (forced-colors:active) {
+  .es-carousel[data-es-carousel-caption-style][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {background:Canvas;color:CanvasText;border-color:CanvasText;text-shadow:none;-webkit-text-stroke:0;}
+}
+
+/* Keep all five vertically anchored controls inside narrow 16:9 images. */
+@container es-carousel-viewport (max-width:24rem) {
+  .es-carousel[data-es-carousel-placement^="inside-"]:is([data-es-carousel-placement$="-start"],[data-es-carousel-placement$="-end"])[data-es-carousel-indicator-type="thumbnail"][data-es-carousel-ready] > .es-carousel__viewport .es-carousel__indicator {
+    block-size:1.5rem;min-block-size:1.5rem;aspect-ratio:auto;
+  }
+  .es-carousel:is([data-es-carousel-placement="inside-start"],[data-es-carousel-placement="inside-end"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__controls:has(>[data-es-carousel-toggle]:not([hidden])) {
+    display:grid;grid-template-columns:auto auto;gap:2px;
+    > [data-es-carousel-prev] {grid-column:1;grid-row:1;}
+    > .es-carousel__indicators {grid-column:1;grid-row:2;}
+    > [data-es-carousel-next] {grid-column:1;grid-row:3;}
+    > [data-es-carousel-toggle] {grid-column:2;grid-row:1 / span 3;align-self:center;}
+  }
+  .es-carousel[data-es-carousel-placement="inside-start"][data-es-carousel-ready]:has([data-es-carousel-toggle]:not([hidden])) > .es-carousel__viewport > .es-carousel__status {justify-self:end;}
+  .es-carousel[data-es-carousel-placement="inside-end"][data-es-carousel-ready]:has([data-es-carousel-toggle]:not([hidden])) > .es-carousel__viewport > .es-carousel__status {justify-self:start;}
+}
+
+.es-carousel[data-es-carousel-placement][data-es-carousel-ready]:not([data-es-carousel-indicator-type="thumbnail"]) > .es-carousel__viewport .es-carousel__indicator {
+  block-size:var(--es-carousel-anchored-size);min-block-size:var(--es-carousel-anchored-size);inline-size:var(--es-carousel-anchored-size);padding:0;line-height:1;
+}
+.es-carousel[data-es-carousel-arrows="hide"][data-es-carousel-indicators="hide"][data-es-carousel-ready] .es-carousel__controls:not(:has([data-es-carousel-toggle]:not([hidden]))) {display:none!important;}
+.es-carousel[data-es-carousel-arrows="hide"][data-es-carousel-indicators="hide"][data-es-carousel-placement="inside-bottom"][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {margin-block-end:var(--es-carousel-overlay-inset);}
+
+.es-carousel[data-es-carousel-placement="inside-bottom"][data-es-carousel-ready]:has([data-es-carousel-toggle]:not([hidden])) > .es-carousel__viewport > .es-carousel__status {
+  margin-block-end:calc(var(--es-carousel-overlay-inset) + max(var(--es-carousel-overlay-button-size), min(#{vars.$carousel-thumbnail-width} * .5625, 9vw * .5625)) + 1.25rem);
+}
+
+@container es-carousel-viewport (max-width:24rem) {
+  .es-carousel[data-es-carousel-placement]:not([data-es-carousel-placement$="-start"]):not([data-es-carousel-placement$="-end"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__controls:has(>[data-es-carousel-toggle]:not([hidden])) {
+    --es-carousel-anchored-size:1.75rem;--es-carousel-overlay-button-size:1.75rem;gap:2px;
+    > [data-es-carousel-toggle] {min-inline-size:0;min-block-size:1.75rem;max-inline-size:3.25rem;font-size:.7rem;padding:.2rem;}
+    > .es-carousel__indicators {flex:none;gap:2px;}
+  }
+}
+
+.es-carousel.es-carousel--rich-caption[data-es-carousel-indicator-type="thumbnail"]:is([data-es-carousel-placement="inside-start"],[data-es-carousel-placement="inside-end"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
+  max-inline-size:calc(100% - 7 * var(--es-carousel-overlay-inset) - 2 * var(--es-carousel-overlay-button-size));
+}

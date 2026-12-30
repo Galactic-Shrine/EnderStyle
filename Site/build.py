@@ -40,11 +40,11 @@ DOC_GROUPS=(
     ("Démarrage",START_LINKS,"Installer EnderStyle et découvrir ses principes."),
     ("Guides",GUIDE_LINKS,"Intégrer EnderStyle à vos projets."),
     ("Personnalisation",(("scss-guide.html","Personnalisation SCSS"),("themes.html","Thèmes et polices")),"Adapter les thèmes, les polices et la compilation."),
-    ("Mise en page",(("grid.html","Grille"),),"Organiser les conteneurs et colonnes responsives."),
-    ("Contenu",(("typography.html","Typographie"),("prose.html","Prose"),("images.html","Images et figures"),("tables.html","Tableaux"),("syntax.html","Coloration syntaxique")),"Mettre en forme les contenus HTML, les images et les tableaux."),
-    ("Formulaires",(("forms-advanced.html","Formulaires"),("floating-labels.html","Libellés flottants"),("password.html","Mots de passe")),"Construire des champs et formulaires accessibles."),
-    ("Composants",(("accordions.html","Accordéons"),("alerts.html","Alertes"),("badges.html","Badges"),("buttons.html","Boutons"),("cards.html","Cartes"),("media.html","Carrousels"),("loading.html","Chargement"),("chips.html","Chips"),("construction.html","Construction"),("dialogs.html","Dialogues"),("overlays.html","Infobulles et popovers"),("lists.html","Listes et avatars"),("dropdown.html","Menus déroulants"),("navbar-variantes.html","Navbars"),("navigation.html","Navigation"),("sidebar.html","Navigation latérale"),("notifications.html","Notifications"),("tabs.html","Onglets"),("pagination.html","Pagination"),("drawers.html","Panneaux coulissants"),("positionnement.html","Positionnement des navbars"),("progress.html","Progression"),("spoilers.html","Spoilers")),"Explorer les composants interactifs et leurs variantes."),
-    ("Assistants",(("helpers.html","Accessibilité visuelle"),),"Utiliser les aides de composition et d’accessibilité."),
+    ("Mise en page",(("grid.html","Grille"),("split-panes.html","Panneaux redimensionnables"),("app-layouts.html","Dispositions applicatives"),("scroll-regions.html","Zones défilantes")),"Organiser les conteneurs et colonnes responsives."),
+    ("Contenu",(("typography.html","Typographie"),("prose.html","Prose"),("images.html","Images et figures"),("image-compare.html","Comparaison d’images"),("lightbox.html","Galeries agrandissables"),("tables.html","Tableaux"),("detail-lists.html","Listes descriptives"),("syntax.html","Coloration syntaxique")),"Mettre en forme les contenus HTML, les images et les tableaux."),
+    ("Formulaires",(("forms-advanced.html","Formulaires"),("validation-summary.html","Synthèse des erreurs"),("inline-edit.html","Édition en ligne"),("floating-labels.html","Libellés flottants"),("password.html","Mots de passe"),("otp.html","Codes temporaires"),("rating.html","Évaluations"),("quantity.html","Quantités"),("duration.html","Durées"),("temporal.html","Dates et heures"),("colors-picker.html","Sélecteurs de couleur"),("transfer-lists.html","Listes de transfert"),("text-fields.html","Champs de texte adaptatifs"),("repeat-fields.html","Champs répétables"),("search-fields.html","Champs de recherche"),("conditional-fields.html","Champs conditionnels"),("file-fields.html","Sélection de fichiers")),"Construire des champs et formulaires accessibles."),
+    ("Composants",(("accordions.html","Accordéons"),("trees.html","Arborescences"),("alerts.html","Alertes"),("badges.html","Badges"),("buttons.html","Boutons"),("cards.html","Cartes"),("stats.html","Cartes statistiques"),("filter.html","Filtrage local"),("bulk-selection.html","Sélection groupée"),("empty-states.html","États vides"),("clipboard.html","Copie de texte"),("media.html","Carrousels"),("loading.html","Chargement"),("timeline.html","Chronologies"),("chips.html","Chips"),("construction.html","Construction"),("dialogs.html","Dialogues"),("overlays.html","Infobulles et popovers"),("meters.html","Indicateurs de mesure"),("lists.html","Listes et avatars"),("dropdown.html","Menus déroulants"),("context-menu.html","Menus contextuels"),("command-palette.html","Palettes de commandes"),("reorder.html","Listes réorganisables"),("navbar-variantes.html","Navbars"),("navigation.html","Navigation"),("scrollspy.html","Navigation au défilement"),("sidebar.html","Navigation latérale"),("notifications.html","Notifications"),("tabs.html","Onglets"),("pagination.html","Pagination"),("drawers.html","Panneaux coulissants"),("positionnement.html","Positionnement des navbars"),("progress.html","Progression"),("spoilers.html","Spoilers")),"Explorer les composants interactifs et leurs variantes."),
+    ("Assistants",(("helpers.html","Accessibilité visuelle"),("composition.html","Composition"),("keyboard.html","Raccourcis clavier"),("anchor-navigation.html","Navigation par ancres")),"Utiliser les aides de composition et d’accessibilité."),
     ("Utilitaires",(("utilities.html","Utilitaires"),),"Ajuster les espacements, la visibilité et la disposition."),
 )
 
@@ -229,7 +229,7 @@ def render(name, source, excluded):
         source=re.sub(r'<dialog\b[^>]*class="es-drawer[^"]*"[^>]*>.*?</dialog>','',source,flags=re.S)
         source=source.replace('<style>body{margin:0;min-height:180vh}.demo-demo{min-height:60vh}</style>','',1)
         source=source.replace('class="es-surface es-demo-page"','class="es-surface es-doc es-demo-page"',1)
-    if name in ("grid.html","utilities.html","notifications.html","accordions.html","forms-advanced.html","tabs.html","progress.html","pagination.html","cards.html","badges.html","typography.html","prose.html","images.html","tables.html","dialogs.html","helpers.html","themes.html","floating-labels.html","chips.html","password.html","alerts.html","sidebar.html","drawers.html"): source=layout_documentation(name,source)
+    if name in ("grid.html","utilities.html","notifications.html","accordions.html","forms-advanced.html","tabs.html","progress.html","pagination.html","cards.html","badges.html","typography.html","prose.html","images.html","tables.html","dialogs.html","helpers.html","themes.html","floating-labels.html","chips.html","password.html","alerts.html","sidebar.html","drawers.html","scrollspy.html","otp.html","composition.html","meters.html","timeline.html","rating.html","trees.html","quantity.html","duration.html","temporal.html","split-panes.html","app-layouts.html","filter.html","stats.html","bulk-selection.html","empty-states.html","clipboard.html","validation-summary.html","inline-edit.html","context-menu.html","keyboard.html","command-palette.html","reorder.html","colors-picker.html","transfer-lists.html","text-fields.html","detail-lists.html","scroll-regions.html","image-compare.html","lightbox.html","anchor-navigation.html","repeat-fields.html","search-fields.html","conditional-fields.html","file-fields.html"): source=layout_documentation(name,source)
     # The raw recipes stay available for local regression tests; public content is classified once.
     if name in ("navigation.html","media.html"):
         moved=("responsive-table","sortable-table","table-density","empty-table","native-modal","accordion") if name=="navigation.html" else ("media-figure","media-ratios","media-gallery")
@@ -237,6 +237,9 @@ def render(name, source, excluded):
             source=re.sub(r'<section\b[^>]*id="'+ident+r'"[^>]*>.*?</section>','',source,count=1,flags=re.S)
         if name=="media.html":
             source=source.replace("Médias et carrousels","Carrousels").replace("Médias responsives, galerie et navigation manuelle accessible, sans dépendance.","Carrousels accessibles, manuels ou automatiques, sans dépendance.")
+            # The public carousel page is independent of the media recipe.
+            numbers=iter(range(1,1000))
+            source=re.sub(r'(<header class="doc-meta"><div><h2>)\d+ · ',lambda m:m.group(1)+f"{next(numbers):02d} · ",source)
         if name=="navigation.html":
             source=re.sub(r'(<header class="doc-header">.*?<h1>).*?(</h1>)',r'\1Navigation\2',source,count=1,flags=re.S)
 
@@ -337,6 +340,14 @@ def public_index(files,pages,generated,old_entries):
     """Derive search records from the rendered public mains, not the local recipe."""
     entries=[]
     aliases={(r["href"],r["title"]):r.get("aliases","") for r in old_entries}
+    # Search by public Sass variable name without inventing separate results or
+    # changing translated guide titles. The guide code is the source of truth.
+    for chapter in generated.get("scss-guide.html", {}).get("sections", []):
+        if len(chapter)<4 or chapter[2]!="scss":continue
+        names=sorted(set(re.findall(r"\$(?:config|grid)-[a-zA-Z0-9_-]+(?=\s*:)",chapter[3])))
+        if names:
+            key=("scss-guide.html",chapter[0])
+            aliases[key]=" ".join([aliases.get(key,""),*names]).strip()
     def plain(s):return " ".join(unescape(re.sub(r"<[^>]+>","",s)).split())
     for page in sorted(pages):
         source=files[page].decode("utf-8")

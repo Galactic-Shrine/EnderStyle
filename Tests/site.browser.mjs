@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {fixture} from './browser-fixture.mjs';
 
 const root=fileURLToPath(new URL('../Site/Public/',import.meta.url));
+const packageVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
 const config=JSON.parse(await readFile(new URL('../Site/site.json',import.meta.url),'utf8'));
 const guides=JSON.parse(await readFile(new URL('../Site/pages.json',import.meta.url),'utf8'));
 const pages=[...config.pages,...Object.keys(guides)];
@@ -40,6 +41,7 @@ test('each public page loads under a GitHub Pages project subpath with no broken
       assert.equal(response.status(),200,name);
       await p.evaluate(()=>document.fonts.ready);
       assert.ok(await p.locator('main').isVisible(),name);
+      assert.ok(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}),name+' duplicate ID');
       assert.equal(await p.locator('a[href*="odyssey.html"],a[href*="navbar-edges.html"],a[href*="catalogue.html"],a[href*="Livraisons/"]').count(),0,name);
       if(await p.locator('#doc-shell-navbar').count()){
         assert.match(await p.evaluate(()=>getComputedStyle(document.body).fontFamily),/Shrine Sans/,name);
@@ -84,7 +86,7 @@ test('homepage, search, responsive navbar and native modules work at root and pr
 test('documentation navigation separates four public areas and includes real starting guides',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:900}});
  try{
-  await p.goto(origin+'/');await p.locator('#doc-shell-navbar a[href="docs.html"]').click();assert.match(p.url(),/docs\.html$/);assert.equal(await p.locator('main [data-doc-index-category]').count(),9);assert.ok(await p.locator('main .es-doc-local-search').evaluate(e=>e.nextElementSibling?.classList.contains('es-doc-index-grid') && e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));assert.equal(await p.locator('main [data-doc-index-category] a').count(),48);await p.locator('main a[href="installation.html"]').click();assert.match(p.url(),/installation\.html$/);
+  await p.goto(origin+'/');await p.locator('#doc-shell-navbar a[href="docs.html"]').click();assert.match(p.url(),/docs\.html$/);assert.equal(await p.locator('main [data-doc-index-category]').count(),9);assert.ok(await p.locator('main .es-doc-local-search').evaluate(e=>e.nextElementSibling?.classList.contains('es-doc-index-grid') && e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));const standalone=new Set(['brands.html','construction-exemple.html','docs.html','examples.html','flags.html','icons.html','importmap-exemple.html','index.html','navbar-bottom.html','navbar-top.html','navbar.html']);assert.deepEqual((await p.locator('main [data-doc-index-category] a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))).sort(),pages.filter(x=>!standalone.has(x)).sort());await p.locator('main a[href="installation.html"]').click();assert.match(p.url(),/installation\.html$/);
   const side=p.locator('.es-doc-sidebar');
   const start=side.locator('section').filter({has:p.getByRole('heading',{name:'Démarrage',exact:true})});
   assert.deepEqual(await start.locator('a').allTextContents(),['Installation','À propos','Variables CSS','JavaScript','Navigateurs et appareils','Accessibilité']);
@@ -158,7 +160,7 @@ test('former advanced controls are present in their thematic public pages',async
 
 test('separated component pages expose their demos, including all pagination variants',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:900}});try{
- const expected={'tabs.html':9,'navigation.html':10,'progress.html':6,'pagination.html':21,'cards.html':9,'badges.html':9,'typography.html':7,'prose.html':1,'images.html':3,'tables.html':4,'dialogs.html':1,'helpers.html':1,'themes.html':2,'floating-labels.html':4,'chips.html':4,'password.html':3,'alerts.html':23,'notifications.html':10,'sidebar.html':7,'drawers.html':6};
+ const expected={'tabs.html':10,'navigation.html':10,'progress.html':6,'pagination.html':21,'cards.html':9,'badges.html':9,'typography.html':7,'prose.html':1,'images.html':3,'tables.html':10,'dialogs.html':1,'helpers.html':4,'themes.html':2,'floating-labels.html':4,'chips.html':4,'password.html':3,'alerts.html':23,'notifications.html':10,'sidebar.html':7,'drawers.html':6,'scrollspy.html':3,'otp.html':6,'utilities.html':15,'composition.html':6,'meters.html':7,'timeline.html':6,'rating.html':6,'trees.html':6,'quantity.html':8,'duration.html':7,'temporal.html':8,'split-panes.html':6,'app-layouts.html':6,'filter.html':5,'stats.html':7,'bulk-selection.html':6,'empty-states.html':7,'clipboard.html':5,'validation-summary.html':5,'inline-edit.html':5,'context-menu.html':5,'keyboard.html':6,'command-palette.html':5,'reorder.html':5,'colors-picker.html':6,'transfer-lists.html':5,'text-fields.html':7,'detail-lists.html':6,'scroll-regions.html':6,'image-compare.html':5};
  for(const [name,count] of Object.entries(expected)){
   await p.goto(origin+'/EnderStyle/'+name);assert.equal(await p.locator('main .doc-card').count(),count);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -217,7 +219,7 @@ test('Composer guide is localized and links to the correct package installation'
   for(const lang of ['','en/','es/','pt/']){
    await p.goto(origin+'/EnderStyle/'+lang+'docs.html');await p.locator('main a[href="composer.html"]').click();
    assert.match(p.url(),/composer\.html$/);assert.equal(await p.locator('main h1').textContent(),'Composer');
-   assert.match(await p.locator('#guide-code-0').textContent(),/composer require galactic-shrine\/ender-style:1\.0\.0-alpha\.2/);
+   assert.ok((await p.locator('#guide-code-0').textContent()).includes('composer require galactic-shrine/ender-style:'+packageVersion));
    assert.match(await p.locator('#guide-code-3').textContent(),/enderstyle\/Css\/EnderStyle.min.css/);
   }
  }finally{await p.close();}
@@ -230,7 +232,7 @@ test('Webpack and migration guides are accessible in all four languages',async()
    assert.match(await p.locator('#guide-code-1').textContent(),/Dropdown\.mjs/);
    assert.match(await p.locator('#guide-code-2').textContent(),/css\/global/);
    await p.locator('.es-doc-sidebar a[href="migration.html"]').click();
-   assert.match(p.url(),/migration\.html$/);assert.equal(await p.locator('main .doc-card').count(),4);
+   assert.match(p.url(),/migration\.html$/);assert.equal(await p.locator('main .doc-card').count(),guides['migration.html'].sections.length);assert.ok((await p.locator('main .doc-card h2').allTextContents()).some(h=>h.includes('1.0.0-alpha.2')&&h.includes(packageVersion)));
   }
  }finally{await p.close();}
 });
@@ -253,9 +255,12 @@ test('public navigation and tab variants remain usable on mobile and desktop',as
   await p.goto(origin+'/EnderStyle/navigation.html');
   assert.equal(await p.locator('main .es-nav').count(),10);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.goto(origin+'/EnderStyle/tabs.html');
-  assert.equal(await p.locator('main [data-es-tabs-ready]').count(),9);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await p.locator('main [data-es-tabs-ready]').count(),10);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const vertical=p.locator('#tabs-vertical [role=tablist]');assert.equal(await vertical.getAttribute('aria-orientation'),'vertical');
   await vertical.getByRole('tab').first().focus();await p.keyboard.press('ArrowDown');assert.equal(await vertical.getByRole('tab').nth(1).getAttribute('aria-selected'),'true');
+  const unavailable=p.locator('#tabs-disabled [role=tab]');assert.equal(await unavailable.count(),3);
+  assert.equal(await unavailable.nth(1).getAttribute('aria-disabled'),'true');assert.equal(await unavailable.nth(1).evaluate(e=>getComputedStyle(e).opacity),'0.65');
+  await unavailable.first().focus();await p.keyboard.press('ArrowRight');assert.equal(await unavailable.nth(2).getAttribute('aria-selected'),'true');
   await p.setViewportSize({width:1280,height:900});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{await p.close();}
 });
@@ -352,4 +357,773 @@ test('expanded CSS grid supports six tiers, auto-fit, independent gutters, neste
   assert.equal(await p.locator('#grid-container-adaptive .es-container-adaptive').evaluate(el=>getComputedStyle(el).maxInlineSize),'1472px');
   assert.equal(await p.locator('#grid-container-fluid .es-container-fluid').evaluate(el=>getComputedStyle(el).paddingInlineStart),'16px');
  }finally{await p.close();}
+});
+
+test('public scrollspy examples remain independent and usable across all four locales',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:950}});try{
+  for(const lang of ['','en/','es/','pt/']){
+   await p.goto(origin+'/EnderStyle/'+lang+'scrollspy.html');assert.equal(await p.locator('main [data-doc-preview]').count(),3);
+   const first=p.locator('#scrollspy-horizontal nav'),second=p.locator('#scrollspy-side nav'),third=p.locator('#scrollspy-underline nav');
+   assert.equal(await first.locator('[aria-current]').getAttribute('href'),'#spy-horizontal-1');
+   await p.locator('#spy-horizontal-region').evaluate(e=>e.scrollTop=e.scrollHeight);await p.waitForFunction(()=>document.querySelector('#scrollspy-horizontal nav [aria-current]')?.getAttribute('href')==='#spy-horizontal-4');
+   assert.equal(await second.locator('[aria-current]').getAttribute('href'),'#spy-side-1');assert.equal(await third.locator('[aria-current]').getAttribute('href'),'#spy-underline-1');
+   await p.setViewportSize({width:320,height:900});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.setViewportSize({width:1440,height:950});
+  }
+ }finally{await p.close();}
+});
+
+test('native one-time code fields preserve zeroes, validate formats, and fit in segmented variants',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/otp.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  const field=p.locator('#otp-segmented input'),short=p.locator('#otp-short input'),long=p.locator('#otp-long input');
+  assert.equal(await field.getAttribute('autocomplete'),'one-time-code');assert.ok(await field.evaluate(e=>e.labels.length===1));assert.ok(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}));assert.equal(await field.getAttribute('inputmode'),'numeric');
+  await field.fill('012345');assert.equal(await field.inputValue(),'012345');assert.ok(await field.evaluate(e=>e.validity.valid));
+  await field.fill('01234');assert.equal(await field.evaluate(e=>e.validity.valid),false);
+  await field.fill('0123A4');assert.equal(await field.evaluate(e=>e.validity.valid),false);
+  await short.fill('0012');assert.ok(await short.evaluate(e=>e.validity.valid));
+  await long.fill('AB12CD34');assert.ok(await long.evaluate(e=>e.validity.valid));assert.ok(await long.evaluate(e=>e.scrollLeft<=1));await long.fill('ab12CD34');assert.equal(await long.evaluate(e=>e.validity.valid),false);
+  assert.ok(await p.locator('#otp-disabled input').isDisabled());assert.equal(await p.locator('#otp-error input').getAttribute('aria-invalid'),'true');
+  assert.ok(await field.evaluate(e=>getComputedStyle(e).backgroundImage.startsWith('repeating-linear-gradient')));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'otp.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/otp.html');const input=native.locator('#otp-segmented input');await input.fill('007123');assert.equal(await input.inputValue(),'007123');assert.ok(await native.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}finally{await native.close();}
+});
+
+test('composition helpers and extended utilities preserve native layout and responsive behavior',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ const css=(e,property)=>getComputedStyle(e)[property];
+ try{
+  await p.goto(origin+'/EnderStyle/composition.html');
+  assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  assert.equal(await p.locator('#stack-vertical').evaluate(css,'flexDirection'),'column');
+  assert.equal(await p.locator('#stack-horizontal').evaluate(css,'flexDirection'),'row');
+  assert.equal(await p.locator('#stack-responsive').evaluate(css,'flexDirection'),'column');
+  assert.equal(await p.locator('#stack-responsive').evaluate(css,'gap'),'8px');
+  assert.equal(await p.locator('#stack-custom').evaluate(css,'gap'),'24px');
+  assert.ok(await p.locator('#cluster-example').evaluate(e=>{const b=[...e.children].map(c=>c.getBoundingClientRect());return b.some(x=>x.top>b[0].top);}));
+  assert.ok(await p.locator('#center-example').evaluate(e=>{const a=e.getBoundingClientRect(),b=e.firstElementChild.getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)<1&&Math.abs(a.y+a.height/2-b.y-b.height/2)<1;}));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:1280,height:900});
+  assert.equal(await p.locator('#stack-responsive').evaluate(css,'flexDirection'),'row');
+  await p.goto(origin+'/EnderStyle/utilities.html');
+  assert.equal(await p.locator('#utility-self .es-self-center').evaluate(css,'alignSelf'),'center');
+  assert.equal(await p.locator('#utility-grow input').evaluate(css,'flexGrow'),'1');
+  assert.ok(await p.locator('#utility-width > :last-child').evaluate(e=>Math.abs(e.getBoundingClientRect().width/e.parentElement.getBoundingClientRect().width-.5)<.01));
+  assert.equal(await p.locator('#utility-position > :first-child').evaluate(css,'position'),'absolute');
+  assert.ok(await p.locator('#utility-position').evaluate(e=>{e.style.direction='rtl';const a=e.getBoundingClientRect(),b=e.firstElementChild.getBoundingClientRect();return b.left-a.left<15;}));
+  assert.ok(await p.locator('#utility-overflow').evaluate(e=>e.scrollHeight>e.clientHeight));
+  assert.equal(await p.locator('#utility-radii .es-rounded-circle').evaluate(css,'borderRadius'),'50%');
+  await p.setViewportSize({width:320,height:900});
+  assert.ok(await p.locator('#utility-width > :last-child').evaluate(e=>Math.abs(e.getBoundingClientRect().width/e.parentElement.getBoundingClientRect().width-1)<.01));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'composition.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+});
+
+test('native meters apply the browser thresholds without JavaScript and keep accessible labels',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  await p.goto(origin+'/EnderStyle/meters.html');
+  assert.equal(await p.locator('main [data-doc-preview]').count(),7);
+  const fields=p.locator('main meter');
+  assert.equal(await fields.count(),7);
+  assert.ok(await fields.evaluateAll(es=>es.every(e=>e instanceof HTMLMeterElement&&e.labels.length===1&&e.value>=e.min&&e.value<=e.max)));
+  const good=p.getByRole('meter',{name:'Charge faible'});
+  assert.equal(await good.evaluate(e=>e.optimum),0);
+  assert.equal(await good.evaluate(e=>e.low),30);
+  assert.equal(await good.evaluate(e=>e.high),75);
+  const original=await good.screenshot();
+  // Same scalar value and dimensions, only native threshold interpretation changes.
+  await good.evaluate(e=>e.optimum=100);
+  const changed=await good.screenshot();assert.notDeepEqual(original,changed);
+  const sm=p.locator('#meter-value-compact'),lg=p.locator('#meter-value-middle');
+  assert.ok((await sm.boundingBox()).height<(await lg.boundingBox()).height);
+  assert.equal(await p.locator('#meter-value-square').evaluate(e=>getComputedStyle(e).borderRadius),'0px');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'meters.html');assert.equal(await p.locator('main meter').count(),7);}
+ }finally{await p.close();}
+});
+
+test('native timelines retain order, semantic labels and responsive rails',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ const axis=(e)=>{const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return {marker:a.x+a.width/2,content:b.x+b.width/2,markerY:a.y,contentY:b.y};};
+ try{
+  await p.goto(origin+'/EnderStyle/timeline.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  assert.equal(await p.locator('main ol.es-timeline').count(),6);
+  assert.ok(await p.locator('main ol.es-timeline').evaluateAll(lists=>lists.every(list=>list.children.length===3&&[...list.querySelectorAll('time')].map(e=>e.dateTime).join(',')==='2026-03-01,2026-03-18,2026-04-04')));
+  const first=p.locator('#timeline-list-basic > li').first(),end=p.locator('#timeline-list-end > li').first();
+  const a=await first.evaluate(axis),b=await end.evaluate(axis);assert.ok(a.marker<a.content);assert.ok(b.marker>b.content);
+  assert.ok(await p.locator('#timeline-list-basic > li').last().evaluate(e=>getComputedStyle(e,'::before').content==='none'));
+  const horizontal=p.locator('#timeline-list-horizontal > li').first();
+  assert.ok(await horizontal.evaluate(e=>getComputedStyle(e).gridTemplateAreas.includes('marker content')));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:1280,height:900});
+  const alternates=await p.locator('#timeline-list-alternating > li').evaluateAll(es=>es.map(e=>{const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return b.x+b.width/2<a.x+a.width/2;}));
+  assert.deepEqual(alternates,[true,false,true]);
+  const h=await horizontal.evaluate(axis);assert.ok(h.contentY>h.markerY);assert.ok(await horizontal.evaluate(e=>getComputedStyle(e.parentElement).gridAutoFlow==='column'));
+  assert.ok(await first.evaluate(e=>{e.parentElement.style.direction='rtl';const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return a.x>b.x;}));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'timeline.html');assert.equal(await p.locator('main ol.es-timeline').count(),6);}
+ }finally{await p.close();}
+});
+
+test('native rating supports mouse, keyboard, disabled and read-only states without JavaScript',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ const filled=async loc=>loc.locator('svg').evaluateAll(es=>es.map(e=>getComputedStyle(e).fill!=='none'));
+ try{
+  await p.goto(origin+'/EnderStyle/rating.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  const basic=p.locator('#rating-basic'),preset=p.locator('#rating-preset');assert.ok(await p.locator('#rating-compact label').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().width>=24&&e.getBoundingClientRect().height>=24)));
+  assert.equal(await basic.getByRole('radio').count(),5);
+  assert.deepEqual(await filled(basic),[false,false,false,false,false]);
+  assert.deepEqual(await filled(preset),[true,true,true,false,false]);
+  await basic.locator('label').nth(1).click();await p.mouse.move(1,1);
+  assert.equal(await basic.getByRole('radio',{name:'2 sur 5',exact:true}).isChecked(),true);
+  assert.deepEqual(await filled(basic),[true,true,false,false,false]);
+  await basic.getByRole('radio',{name:'2 sur 5',exact:true}).focus();
+  await p.keyboard.press('ArrowRight');assert.equal(await basic.getByRole('radio',{name:'3 sur 5',exact:true}).isChecked(),true);
+  assert.deepEqual(await filled(basic),[true,true,true,false,false]);
+  assert.ok(await basic.locator('label').nth(2).evaluate(e=>getComputedStyle(e).outlineStyle==='solid'));
+  const disabled=p.locator('#rating-disabled');assert.ok(await disabled.locator('input').evaluateAll(es=>es.every(e=>e.matches(':disabled'))));
+  assert.deepEqual(await filled(disabled),[true,true,true,false,false]);
+  assert.equal(await p.getByRole('img',{name:'Note : 4 sur 5'}).count(),1);
+  assert.equal(await p.locator('#rating-readonly input').count(),0);
+  assert.deepEqual(await filled(p.locator('#rating-readonly')),[true,true,true,true,false]);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'rating.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+});
+
+test('native disclosure trees preserve keyboard navigation, links and leaf choices without JavaScript',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  await p.goto(origin+'/EnderStyle/trees.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  const basic=p.locator('#tree-list-basic');const tests=basic.locator('summary').filter({hasText:'Tests'});assert.ok(await basic.getByText('test.mjs',{exact:true}).isHidden());
+  await tests.focus();assert.ok(await tests.evaluate(e=>document.activeElement===e));await p.keyboard.press('Enter');assert.ok(await basic.getByText('test.mjs',{exact:true}).isVisible());
+  await p.keyboard.press('Space');assert.ok(await basic.getByText('test.mjs',{exact:true}).isHidden());
+  const nav=p.locator('#tree-list-navigation');const current=nav.locator('[aria-current=page]');assert.equal(await current.innerText(),'README.md');
+  await nav.getByRole('link',{name:'index.html'}).click();const target=await nav.getByRole('link',{name:'index.html'}).getAttribute('href');assert.ok(p.url().endsWith(target));
+  const checked=p.locator('#tree-list-choices').getByRole('checkbox',{name:'README.md'});assert.ok(await checked.isChecked());await checked.uncheck();assert.equal(await checked.isChecked(),false);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'trees.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+});
+test('quantity demos preserve native numeric validation and no-script fallback',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/quantity.html');assert.equal(await p.locator('main [data-doc-preview]').count(),8);assert.ok(await p.locator('#quantity-group-basic').evaluate(e=>e.getBoundingClientRect().width<e.parentElement.getBoundingClientRect().width));assert.ok(await p.locator('#quantity-group-full').evaluate(e=>Math.abs(e.getBoundingClientRect().width-e.parentElement.getBoundingClientRect().width)<1));
+  const decimal=p.locator('#quantity-group-decimal'),input=decimal.locator('input');
+  await decimal.getByRole('button',{name:'Augmenter'}).click();assert.equal(await input.inputValue(),'2');
+  await decimal.getByRole('button',{name:'Diminuer'}).click();assert.equal(await input.inputValue(),'1.5');
+  assert.equal(await p.locator('#quantity-group-limit [data-es-quantity-step=up]').getAttribute('aria-disabled'),'true');
+  assert.ok(await p.locator('#quantity-group-disabled button').first().isDisabled());
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'quantity.html');assert.equal(await p.locator('main [data-doc-preview]').count(),8);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/quantity.html');const input=native.locator('#quantity-value-basic');
+  assert.ok(await native.locator('#quantity-group-basic button').first().isHidden());await input.fill('5');assert.ok(await input.evaluate(e=>e.validity.valid));await input.fill('20');assert.ok(await input.evaluate(e=>e.validity.rangeOverflow));
+ }finally{await native.close();}
+});
+
+test('duration widgets calculate correctly and preserve native fallback across four locales',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/duration.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);
+  const a=p.locator('#duration-group-hours-minutes'),total=a.locator('output');assert.equal(await total.innerText(),'1650');
+  await a.locator('input[data-es-duration-unit=hours]').fill('2');assert.equal(await total.innerText(),'150');
+  assert.equal(await p.locator('#duration-group-precise output').innerText(),'342');
+  assert.equal(await p.locator('#duration-group-fraction output').innerText(),'150');
+  assert.equal(await p.locator('#duration-group-days output').innerText(),'51,5');
+  assert.equal(await p.locator('#duration-group-disabled output').innerText(),'—');
+  await a.locator('input[data-es-duration-unit=minutes]').fill('60');assert.equal(await total.innerText(),'—');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'duration.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);assert.equal(await p.locator('#duration-group-hours-minutes output').innerText(),'1650');}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/duration.html');const group=native.locator('#duration-group-hours-minutes');
+  assert.ok(await group.locator('[data-es-duration-result]').isHidden());const hours=group.locator('input[data-es-duration-unit=hours]');await hours.fill('30');assert.ok(await hours.evaluate(e=>e.validity.valid));
+ }finally{await native.close();}
+});
+test('native temporal controls keep values, date bounds, seconds and responsive field grouping',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  await p.goto(origin+'/EnderStyle/temporal.html');assert.equal(await p.locator('main [data-doc-preview]').count(),8);assert.ok(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}));
+  assert.equal(await p.locator('#temporal-value-date').inputValue(),'2027-01-15');
+  assert.equal(await p.locator('#temporal-value-seconds').inputValue(),'09:15:42');
+  assert.equal(await p.locator('#temporal-value-seconds').getAttribute('step'),'1');
+  assert.equal(await p.locator('#temporal-value-datetime').inputValue(),'2027-01-15T14:30');
+  const bound=p.locator('#temporal-value-constraints');await bound.fill('2027-02-01');assert.ok(await bound.evaluate(e=>e.validity.rangeOverflow));
+  await bound.fill('2027-01-01');assert.ok(await bound.evaluate(e=>e.validity.valid));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:1280,height:900});assert.ok(await p.locator('#temporal-fields-group').evaluate(e=>e.children[0].getBoundingClientRect().top===e.children[1].getBoundingClientRect().top));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'temporal.html');assert.equal(await p.locator('main [data-doc-preview]').count(),8);}
+ }finally{await p.close();}
+});
+
+test('split pane demos support keyboard, bounds and responsive fallback',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/split-panes.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  const a=p.locator('#split-group-horizontal [role=separator]');await a.focus();await p.keyboard.press('ArrowRight');assert.equal(await a.getAttribute('aria-valuenow'),'55');
+  const limit=p.locator('#split-group-limits [role=separator]');await limit.focus();await p.keyboard.press('End');assert.equal(await limit.getAttribute('aria-valuenow'),'70');
+  assert.ok(await p.locator('#split-group-adaptive [role=separator]').isHidden());
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:1280,height:900});assert.ok(await p.locator('#split-group-adaptive [role=separator]').isVisible());
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'split-panes.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/split-panes.html');assert.ok(await native.locator('#split-group-horizontal [data-es-split-handle]').isHidden());assert.ok(await native.locator('#split-first-horizontal').isVisible());assert.ok(await native.locator('#split-second-horizontal').isVisible());}
+ finally{await native.close();}
+});
+test('application layouts use named grid regions, preserve mobile reading order and do not overflow',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  await p.goto(origin+'/EnderStyle/app-layouts.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
+  const both=p.locator('#app-shell-both');assert.ok(await both.evaluate(e=>e.querySelector('nav').getBoundingClientRect().bottom<=e.querySelector('.es-app-shell__main').getBoundingClientRect().top));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.setViewportSize({width:1440,height:900});
+  assert.ok(await both.evaluate(e=>{const n=e.querySelector('nav').getBoundingClientRect(),m=e.querySelector('.es-app-shell__main').getBoundingClientRect(),a=e.querySelector('aside').getBoundingClientRect();return n.right<=m.left&&m.right<=a.left;}));
+  assert.ok(await p.locator('#app-shell-end').evaluate(e=>e.querySelector('nav').getBoundingClientRect().left>=e.querySelector('.es-app-shell__main').getBoundingClientRect().right));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'app-layouts.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+});
+
+test('local filters match accent-insensitive tokens, reset independently and preserve native content',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/filter.html');
+  const list=p.locator('#demo-filter-list'),table=p.locator('#demo-filter-table'),reset=p.locator('#demo-filter-reset'),custom=p.locator('#demo-filter-custom');
+  const query=list.locator('input'),count=list.locator('output');
+  assert.equal(await count.textContent(),'3');
+  await query.fill('developpement EQUIPE');assert.equal(await count.textContent(),'1');
+  assert.equal(await list.locator('[data-es-filter-item]:visible').textContent(),'Équipe de développement');
+  assert.equal(await table.locator('output').textContent(),'3');
+  await query.fill('absent');assert.equal(await count.textContent(),'0');assert.ok(await list.locator('[data-es-filter-empty]').isVisible());
+  await reset.locator('input').fill('typographie');assert.equal(await reset.locator('output').textContent(),'1');
+  await reset.locator('[data-es-filter-reset]').click();assert.equal(await reset.locator('output').textContent(),'3');
+  assert.ok(await reset.locator('input').evaluate(e=>e===document.activeElement));
+  await custom.locator('input').fill('servidor');assert.equal(await custom.locator('[data-es-filter-item]:visible').textContent(),'Atlas');
+  await table.locator('input').fill('disponible');assert.equal(await table.locator('tbody tr:visible').count(),2);
+  await table.getByRole('button',{name:'Nom'}).click();await table.getByRole('button',{name:'Nom'}).click();assert.equal(await table.locator('tbody tr:visible').first().locator('td').first().textContent(),'Vega');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  // Native hidden elements must remain hidden; dynamically added/removed items can be refreshed.
+  const result=await p.evaluate(async()=>{
+   const root=document.createElement('div');root.dataset.esFilter='';
+   root.innerHTML='<form><div data-es-filter-controls hidden><input data-es-filter-query value="alpha"></div><button type="reset">Reset</button></form><span data-es-filter-item hidden>alpha secret</span><span data-es-filter-item>alpha</span><span data-es-filter-item>beta</span><output data-es-filter-count></output><p data-es-filter-empty hidden>Empty</p>';
+   document.body.append(root);const dispose=EnderStyle.filter.init(root);
+   const item=document.createElement('span');item.dataset.esFilterItem='';item.textContent='alpha extra';root.append(item);dispose.refresh();
+   const count=root.querySelector('output').textContent;const hidden=root.querySelector('[data-es-filter-item]').hidden;
+   const input=root.querySelector('input');input.value='beta';input.dispatchEvent(new Event('input',{bubbles:true}));root.querySelector('form').reset();await new Promise(r=>setTimeout(r,20));const formReset=input.value==='alpha'&&root.querySelector('output').textContent==='2';
+   item.remove();dispose.refresh();const removedRestored=!item.hasAttribute('data-es-filter-excluded');
+   dispose();const restored=root.querySelector('[data-es-filter-controls]').hidden&&root.querySelector('[data-es-filter-item]').hidden&&!root.querySelector('[data-es-filter-excluded]');
+   root.remove();return {count,hidden,formReset,removedRestored,restored};
+  });assert.deepEqual(result,{count:'2',hidden:true,formReset:true,removedRestored:true,restored:true});
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'filter.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/filter.html');assert.ok(await native.locator('#demo-filter-list [data-es-filter-controls]').isHidden());assert.equal(await native.locator('#demo-filter-list [data-es-filter-item]:visible').count(),3);}
+ finally{await native.close();}
+});
+test('stat cards use native description lists and remain compact on mobile',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/stats.html');assert.equal(await p.locator('main dl.es-stat').count(),7);
+  const sizes=await p.locator('main dl.es-stat').evaluateAll(elements=>elements.map(e=>({width:e.clientWidth,scroll:e.scrollWidth,size:parseFloat(getComputedStyle(e.querySelector('.es-stat__value')).fontSize),height:e.getBoundingClientRect().height,semantic:e.querySelector('dt')!==null&&e.querySelector('dd')!==null})));
+  assert.ok(sizes.every(x=>x.scroll<=x.width&&x.semantic));assert.ok(sizes[1].size<sizes[0].size&&sizes[1].height<sizes[0].height);
+  assert.ok(await p.locator('#stat-chart svg').getAttribute('aria-hidden')==='true');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'stats.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);}
+ }finally{await p.close();}
+});
+
+test('bulk selection preserves native choices, disabled items, sorting and filtering',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/bulk-selection.html');
+  const basic=p.locator('#demo-bulk-basic'),master=basic.locator('[data-es-bulk-all]'),items=basic.locator('[data-es-bulk-item]');
+  assert.equal(await basic.locator('[data-es-bulk-count]').textContent(),'0');
+  await items.first().check();assert.equal(await master.evaluate(e=>e.indeterminate),true);
+  await master.focus();await p.keyboard.press('Space');assert.equal(await items.evaluateAll(es=>es.every(e=>e.checked)),true);
+  await basic.locator('[data-es-bulk-clear]').click();assert.equal(await basic.locator('[data-es-bulk-count]').textContent(),'0');
+  assert.equal(await master.evaluate(e=>e===document.activeElement),true);
+  const disabled=p.locator('#demo-bulk-disabled');await disabled.locator('[data-es-bulk-all]').check();
+  assert.equal(await disabled.locator('[data-es-bulk-item]:checked').count(),2);assert.equal(await disabled.locator('[data-es-bulk-item]:disabled').isChecked(),false);
+  const table=p.locator('#demo-bulk-table');await table.locator('[value=atlas]').check();await table.getByRole('button',{name:'Nom'}).click();await table.getByRole('button',{name:'Nom'}).click();
+  assert.equal(await table.locator('tbody tr').first().locator('[data-es-bulk-item]').getAttribute('value'),'vega');assert.ok(await table.locator('[value=atlas]').isChecked());
+  const filter=p.locator('#demo-bulk-filter');
+  await filter.locator('input[type=search]').fill('maintenance');await filter.locator('[data-es-bulk-all]').check();
+  assert.equal(await filter.locator('[data-es-bulk-count]').textContent(),'1');
+  await filter.locator('input[type=search]').fill('disponible');await p.waitForFunction(()=>document.querySelector('#demo-bulk-filter [data-es-bulk-visible-count]').textContent==='0');
+  await filter.locator('[data-es-bulk-all]').check();assert.equal(await filter.locator('[data-es-bulk-count]').textContent(),'3');assert.equal(await filter.locator('[data-es-bulk-visible-count]').textContent(),'2');
+  await filter.locator('[data-es-bulk-all]').uncheck();assert.equal(await filter.locator('[data-es-bulk-count]').textContent(),'1');assert.ok(await filter.locator('[value=orion]').isChecked());
+  await filter.locator('input[type=search]').fill('nonexistent');await p.waitForFunction(()=>document.querySelector('#demo-bulk-filter [data-es-bulk-all]').disabled);await filter.locator('[data-es-bulk-clear]').click();assert.equal(await filter.locator('[data-es-bulk-count]').textContent(),'0');assert.ok(await filter.locator('input[type=search]').evaluate(e=>e===document.activeElement));
+  const all=p.locator('#demo-bulk-all');await all.locator('input[type=search]').fill('Atlas');await all.locator('[data-es-bulk-all]').check();assert.equal(await all.locator('[data-es-bulk-count]').textContent(),'3');
+  const form=p.locator('#demo-bulk-form');await form.locator('[data-es-bulk-all]').check();
+  assert.deepEqual(await form.locator('form').evaluate(e=>new FormData(e).getAll('items')),['atlas','orion','vega']);
+  await form.getByRole('button',{name:'Réinitialiser'}).click();await p.waitForFunction(()=>document.querySelector('#demo-bulk-form [data-es-bulk-count]').textContent==='1');
+  assert.deepEqual(await form.locator('form').evaluate(e=>new FormData(e).getAll('items')),['atlas']);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  // API action buttons are only enabled/disabled, and dynamic content stays scoped.
+  const api=await p.evaluate(async()=>{
+    const root=document.createElement('div');root.dataset.esBulk='';root.innerHTML='<div data-es-bulk-controls hidden><input type="checkbox" data-es-bulk-all><button type="button" data-es-bulk-action>A</button><button type="button" data-es-bulk-action disabled>B</button><output data-es-bulk-count></output></div><input type="checkbox" data-es-bulk-item>';
+    document.body.append(root);const dispose=EnderStyle.bulkselect.init(root);const [a,b]=root.querySelectorAll('button'),c=root.querySelector('[data-es-bulk-item]');const initial=a.disabled&&b.disabled;
+    c.click();const enabled=!a.disabled&&b.disabled;
+    const d=document.createElement('input');d.type='checkbox';d.dataset.esBulkItem='';d.checked=true;root.append(d);await new Promise(r=>setTimeout(r,20));
+    const dynamic=root.querySelector('output').textContent==='2';dispose();const restored=root.querySelector('[data-es-bulk-controls]').hidden&&!a.disabled&&b.disabled&&c.checked;root.remove();return {initial,enabled,dynamic,restored};
+  });assert.deepEqual(api,{initial:true,enabled:true,dynamic:true,restored:true});
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'bulk-selection.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/bulk-selection.html');assert.ok(await native.locator('#demo-bulk-basic [data-es-bulk-controls]').isHidden());await native.locator('#demo-bulk-basic [data-es-bulk-item]').first().check();assert.ok(await native.locator('#demo-bulk-basic [data-es-bulk-item]').first().isChecked());}
+ finally{await native.close();}
+});
+test('empty states have clear titles, native links and mobile layouts without JS',async()=>{
+ const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/empty-states.html');const states=p.locator('main .es-empty-state');assert.equal(await states.count(),7);
+  assert.ok(await states.evaluateAll(es=>es.every(e=>e.scrollWidth<=e.clientWidth&&document.getElementById(e.getAttribute('aria-labelledby'))&&e.querySelector('.es-empty-state__description'))));
+  assert.ok(await p.locator('#empty-horizontal .es-empty-state').evaluate(e=>e.querySelector('.es-empty-state__icon').getBoundingClientRect().right<=e.querySelector('h3').getBoundingClientRect().left));
+  assert.ok(await p.locator('#empty-action a').getAttribute('href')==='docs.html');
+  await p.locator('#empty-action a').click();assert.match(p.url(),/docs\.html$/);
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'empty-states.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);}
+ }finally{await p.close();}
+});
+
+test('sticky table headings and logical edge columns work with native scrolling and sorting',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1280,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/tables.html');
+  const head=p.locator('#demo-table-sticky-head');const top=await head.evaluate(e=>{e.scrollTop=100;const b=e.getBoundingClientRect(),h=e.querySelector('thead').getBoundingClientRect();return {delta:h.top-b.top,scroll:e.scrollTop};});
+  assert.ok(top.scroll>0&&Math.abs(top.delta)<=3);
+  const start=p.locator('#demo-table-pin-start');const a=await start.evaluate(e=>{e.style.inlineSize='22rem';e.scrollLeft=150;const b=e.getBoundingClientRect(),c=e.querySelector('tbody tr th').getBoundingClientRect();return {delta:c.left-b.left,scroll:e.scrollLeft};});
+  assert.ok(a.scroll>0&&Math.abs(a.delta)<=3);
+  const end=p.locator('#demo-table-pin-end');const z=await end.evaluate(e=>{e.style.inlineSize='22rem';e.scrollLeft=30;const b=e.getBoundingClientRect(),c=e.querySelector('tbody tr td:last-child').getBoundingClientRect();return {delta:b.right-c.right,scroll:e.scrollLeft};});
+  assert.ok(z.scroll>0&&Math.abs(z.delta)<=3);
+  const both=p.locator('#demo-table-pin-both');const wide=await both.evaluate(e=>{e.style.inlineSize='34rem';e.scrollTop=80;e.scrollLeft=100;const b=e.getBoundingClientRect(),h=e.querySelector('thead').getBoundingClientRect(),first=e.querySelector('tbody tr th').getBoundingClientRect(),last=e.querySelector('tbody tr td:last-child').getBoundingClientRect();return {top:h.top-b.top,left:first.left-b.left,right:b.right-last.right};});
+  assert.ok(Object.values(wide).every(v=>Math.abs(v)<=3));await both.evaluate(e=>e.style.inlineSize='20rem');
+  assert.equal(await both.locator('tbody tr td:last-child').first().evaluate(e=>getComputedStyle(e).position),'static');
+  assert.equal(await both.locator('tbody tr th').first().evaluate(e=>getComputedStyle(e).position),'sticky');
+  const footer=p.locator('#demo-table-sticky-footer');const foot=await footer.evaluate(e=>{e.scrollTop=80;const b=e.getBoundingClientRect(),f=e.querySelector('tfoot').getBoundingClientRect();return b.bottom-f.bottom;});assert.ok(Math.abs(foot)<=3);
+  const rtl=p.locator('#demo-table-pin-rtl');const rtlValue=await rtl.evaluate(e=>{e.style.inlineSize='22rem';e.scrollLeft=-150;const b=e.getBoundingClientRect(),c=e.querySelector('tbody tr th').getBoundingClientRect();return {delta:b.right-c.right,scroll:e.scrollLeft};});assert.ok(rtlValue.scroll<0&&Math.abs(rtlValue.delta)<=3);
+  await head.getByRole('button',{name:'Projet'}).click();assert.equal(await head.locator('tbody tr th').first().textContent(),'Altair');
+  await p.setViewportSize({width:320,height:900});await p.goto(origin+'/EnderStyle/tables.html');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'tables.html');assert.equal(await p.locator('main [data-doc-preview]').count(),10);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:900}});
+ try{await native.goto(origin+'/EnderStyle/tables.html');assert.equal(await native.locator('#demo-table-sticky-head thead').evaluate(e=>getComputedStyle(e).position),'sticky');assert.equal(await native.locator('#demo-table-pin-start tbody tr th').first().evaluate(e=>getComputedStyle(e).position),'sticky');}
+ finally{await native.close();}
+});
+test('clipboard module writes only explicit text, preserves multiline values and falls back without reading the clipboard',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ // Mock the browser API inside this page only: never change the user's system clipboard.
+ await p.addInitScript(()=>{
+   window.clipboardWrites=[];window.rejectClipboard=false;
+   Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{if(window.rejectClipboard)throw Error('Denied');window.clipboardWrites.push(text);},readText:()=>{throw Error('Must never read clipboard');}}});
+ });
+ try{
+  await p.goto(origin+'/EnderStyle/clipboard.html');assert.deepEqual(await p.evaluate(()=>window.clipboardWrites),[]);
+  const plain=p.locator('#demo-copy-plain');await plain.getByRole('button',{name:'Copier'}).focus();await p.keyboard.press('Enter');
+  await p.waitForFunction(()=>window.clipboardWrites.length===1);assert.equal(await plain.locator('[data-es-copy-status]').textContent(),'Copié.');
+  const code=p.locator('#demo-copy-code');await code.getByRole('button',{name:'Copier le code'}).click();
+  assert.equal(await p.evaluate(()=>window.clipboardWrites.at(-1)),await code.locator('[data-es-copy-source]').textContent());
+  const input=p.locator('#demo-copy-input');await input.locator('input').fill('ES-modifié');await input.getByRole('button').click();assert.equal(await p.evaluate(()=>window.clipboardWrites.at(-1)),'ES-modifié');
+  const area=p.locator('#demo-copy-textarea');await area.locator('textarea').fill('A\nB & C');await area.getByRole('button').click();assert.equal(await p.evaluate(()=>window.clipboardWrites.at(-1)),'A\nB & C');
+  await p.evaluate(()=>window.rejectClipboard=true);await input.getByRole('button').click();await p.waitForFunction(()=>document.querySelector('#demo-copy-input').dataset.esCopyState==='fallback');assert.ok(await input.locator('input').evaluate(e=>e===document.activeElement&&e.selectionEnd-e.selectionStart===e.value.length));
+  await code.getByRole('button',{name:'Copier le code'}).click();await p.waitForFunction(()=>document.querySelector('#demo-copy-code').dataset.esCopyState==='fallback');
+  assert.equal(await p.evaluate(()=>getSelection().toString()),await code.locator('[data-es-copy-source]').textContent());
+  assert.equal(await p.evaluate(()=>window.clipboardWrites.length),4);
+  const safe=await p.evaluate(()=>{
+   const root=document.createElement('div');root.dataset.esCopy='';root.innerHTML='<input type="password" value="dummy" data-es-copy-source><button type="button" data-es-copy-button hidden>Copy</button><span data-es-copy-status></span>';
+   document.body.append(root);const dispose=EnderStyle.clipboard.init(root);const hidden=root.querySelector('button').hidden;dispose();root.remove();return hidden;
+  });assert.ok(safe);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'clipboard.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/clipboard.html');assert.ok(await native.locator('#demo-copy-plain [data-es-copy-button]').isHidden());assert.ok(await native.locator('#demo-copy-plain [data-es-copy-source]').isVisible());}
+ finally{await native.close();}
+});
+
+test('validation summaries preserve native constraints, focus links, radio groups and reset',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/validation-summary.html');
+  const basic=p.locator('#demo-validation-basic'),box=basic.locator('[data-es-validation-summary]');
+  assert.ok(await box.isHidden());await basic.getByRole('button',{name:'Valider'}).click();await box.waitFor();
+  assert.equal(await box.locator('li').count(),2);assert.ok(await box.evaluate(e=>document.activeElement===e));
+  assert.equal(await basic.locator('[aria-invalid=true]').count(),2);
+  await box.getByRole('button').first().click();assert.ok(await basic.locator('input').first().evaluate(e=>e===document.activeElement));
+  await basic.locator('input').first().fill('Atlas');assert.equal(await box.locator('li').count(),1);
+  await basic.locator('input').last().fill('Paris');assert.ok(await box.isHidden());assert.equal(await basic.locator('[aria-invalid=true]').count(),0);
+  await basic.getByRole('button',{name:'Valider'}).click();assert.match(await basic.locator('[data-doc-validation-status]').textContent(),/Validation réussie/);
+  const format=p.locator('#demo-validation-format');await format.getByRole('button',{name:'Valider'}).click();await format.locator('[data-es-validation-summary]').waitFor();assert.equal(await format.locator('[data-es-validation-list] li').count(),2);
+  const choice=p.locator('#demo-validation-choice');await choice.getByRole('button',{name:'Valider'}).click();await choice.locator('[data-es-validation-summary]').waitFor();assert.equal(await choice.locator('[data-es-validation-list] li').count(),2);assert.match(await choice.locator('[data-es-validation-list] li').last().textContent(),/^Catégorie :/);
+  await choice.locator('input[type=radio]').first().check();assert.equal(await choice.locator('[data-es-validation-list] li').count(),1);
+  const disabled=p.locator('#demo-validation-disabled');await disabled.getByRole('button',{name:'Valider'}).click();await disabled.locator('[data-es-validation-summary]').waitFor();assert.equal(await disabled.locator('[data-es-validation-list] li').count(),1);
+  const reset=p.locator('#demo-validation-reset');await reset.getByRole('button',{name:'Valider'}).click();await reset.locator('[data-es-validation-summary]').waitFor();await reset.getByRole('button',{name:'Réinitialiser'}).click();assert.ok(await reset.locator('[data-es-validation-summary]').isHidden());assert.equal(await reset.locator('[aria-invalid=true]').count(),0);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  // Custom validity remains native, and disposal restores authored state.
+  const api=await p.evaluate(async()=>{
+    const form=document.createElement('form');form.dataset.esValidation='';form.innerHTML='<section data-es-validation-summary hidden><ul data-es-validation-list><li>Original</li></ul></section><input aria-label="Custom" aria-invalid="false" required value="filled"><button type="submit">Submit</button>';
+    document.body.append(form);const input=form.querySelector('input'),dispose=EnderStyle.validationsummary.init(form);input.setCustomValidity('Custom error');const nativeBlocked=!form.checkValidity();await new Promise(r=>setTimeout(r,20));
+    const message=form.querySelector('ul').textContent.includes('Custom error')&&input.getAttribute('aria-invalid')==='true';
+    dispose();const restored=form.querySelector('section').hidden&&form.querySelector('ul').textContent==='Original'&&input.getAttribute('aria-invalid')==='false';form.remove();return {nativeBlocked,message,restored};
+  });assert.deepEqual(api,{nativeBlocked:true,message:true,restored:true});
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'validation-summary.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/validation-summary.html');assert.ok(await native.locator('#demo-validation-basic [data-es-validation-summary]').isHidden());assert.ok(await native.locator('#demo-validation-basic input:invalid').count()===2);}
+ finally{await native.close();}
+});
+test('inline editor commits or cancels native values, keeps constraints, and falls back without JS',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{
+  await p.goto(origin+'/EnderStyle/inline-edit.html');
+  const text=p.locator('#demo-inline-text'),input=text.locator('input');
+  assert.ok(await input.isHidden());await text.getByRole('button',{name:'Modifier'}).click();assert.ok(await input.evaluate(e=>e===document.activeElement));
+  await input.fill('Vega');await p.keyboard.press('Escape');assert.equal(await text.locator('[data-es-edit-value]').textContent(),'Atlas');assert.equal(await input.inputValue(),'Atlas');
+  await text.getByRole('button',{name:'Modifier'}).click();await text.evaluate(e=>{e.addEventListener('es:inlineedit-change',event=>e.dataset.received=event.detail.value);});
+  await input.fill('Nova');await p.keyboard.press('Enter');assert.equal(await text.locator('[data-es-edit-value]').textContent(),'Nova');assert.equal(await text.getAttribute('data-received'),'Nova');assert.ok(await text.getByRole('button',{name:'Modifier'}).evaluate(e=>e===document.activeElement));
+  const number=p.locator('#demo-inline-number');await number.getByRole('button',{name:'Modifier'}).click();await number.locator('input').fill('12');await number.getByRole('button',{name:'Appliquer'}).click();assert.ok(await number.locator('input').isVisible());assert.ok(await number.locator('input:invalid').count());await number.locator('input').fill('5');await number.getByRole('button',{name:'Appliquer'}).click();assert.equal(await number.locator('[data-es-edit-value]').textContent(),'5');
+  const select=p.locator('#demo-inline-select');await select.getByRole('button',{name:'Modifier'}).click();await select.locator('select').selectOption('pending');await select.getByRole('button',{name:'Appliquer'}).click();assert.equal(await select.locator('[data-es-edit-value]').textContent(),'En attente');assert.equal(await select.locator('select').inputValue(),'pending');
+  const note=p.locator('#demo-inline-note');await note.getByRole('button',{name:'Modifier'}).click();await note.locator('textarea').fill('A');await p.keyboard.press('End');await p.keyboard.press('Enter');await p.keyboard.type('B');assert.equal(await note.locator('textarea').inputValue(),'A\nB');await note.getByRole('button',{name:'Appliquer'}).click();assert.equal(await note.locator('[data-es-edit-value]').textContent(),'A\nB');
+  const required=p.locator('#demo-inline-required');assert.ok(await required.locator('input').isVisible());await required.getByRole('button',{name:'Annuler'}).click();assert.ok(await required.locator('input').isVisible());await required.locator('input').fill('REF');await required.getByRole('button',{name:'Appliquer'}).click();assert.ok(await required.locator('input').isHidden());
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'inline-edit.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/inline-edit.html');assert.ok(await native.locator('#demo-inline-text input').isVisible());assert.ok(await native.locator('#demo-inline-text [data-es-edit-start]').isHidden());}
+ finally{await native.close();}
+});
+
+test('context menus support pointer, keyboard, native fallback and safe viewport placement',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1280,height:850}});
+ try{
+  await p.goto(origin+'/EnderStyle/context-menu.html');
+  const basic=p.locator('#demo-context-basic'),area=basic.locator('[data-es-context-area]'),panel=basic.locator('[data-es-context-panel]');
+  await area.click({button:'right'});assert.ok(await panel.isVisible());assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Ouvrir');
+  await p.keyboard.press('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Renommer');
+  await p.keyboard.press('End');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Dupliquer');
+  await p.keyboard.press('Escape');assert.ok(await panel.isHidden());assert.ok(await area.evaluate(e=>document.activeElement===e));
+  await p.keyboard.press('Shift+F10');assert.ok(await panel.isVisible());
+  await panel.getByRole('button',{name:'Ouvrir'}).click();assert.ok(await panel.isHidden());assert.equal(await basic.locator('[data-doc-context-result]').textContent(),'Ouvrir');assert.ok(await area.evaluate(e=>document.activeElement===e));
+  await basic.locator('summary').click();assert.ok(await panel.isVisible());await area.click();assert.ok(await panel.isHidden());await basic.locator('summary').click();await p.mouse.click(10,10);assert.ok(await panel.isHidden());
+  const compact=p.locator('#demo-context-disabled');await compact.locator('summary').click();await p.evaluate(()=>document.dispatchEvent(new Event('scroll')));assert.ok(await compact.locator('[data-es-context-panel]').isVisible());await p.keyboard.press('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Propriétés');await p.keyboard.press('Escape');
+  const native=p.locator('#demo-context-native input');await native.scrollIntoViewIfNeeded();
+  assert.equal(await native.evaluate(e=>e.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))),true);
+  assert.ok(await p.locator('#demo-context-native [data-es-context-panel]').isHidden());
+  await p.setViewportSize({width:320,height:680});await area.scrollIntoViewIfNeeded();await area.click({button:'right'});
+  const bounds=await panel.boundingBox();assert.ok(bounds.x>=7&&bounds.x+bounds.width<=313&&bounds.y>=7&&bounds.y+bounds.height<=673,JSON.stringify(bounds));await p.keyboard.press('Escape');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'context-menu.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+ try{await native.goto(origin+'/EnderStyle/context-menu.html');const basic=native.locator('#demo-context-basic');await basic.locator('summary').click();assert.ok(await basic.getByRole('button',{name:'Ouvrir'}).isVisible());}
+ finally{await native.close();}
+});
+test('keyboard hints are semantic and fit compact viewports',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});
+ try{await p.goto(origin+'/EnderStyle/keyboard.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);assert.ok(await p.locator('main [data-doc-preview] kbd.es-key').count()>=16);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(await p.locator('#keys-legend dl').count(),1);}
+ finally{await p.close();}
+});
+
+test('command palette filters local actions and keeps native controls and keyboard focus',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/command-palette.html');
+  const basic=p.locator('#demo-command-basic'),opener=basic.locator('[data-es-command-open]'),dialog=basic.locator('dialog'),query=basic.locator('[data-es-command-query]');
+  await opener.click();assert.ok(await dialog.isVisible());assert.ok(await query.evaluate(e=>document.activeElement===e));
+  await query.fill('creer fichier');assert.equal(await basic.locator('[data-es-command-count]').textContent(),'1');
+  await p.keyboard.press('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Créer un document');await p.keyboard.press('Enter');
+  assert.ok(await dialog.isHidden());assert.equal(await basic.locator('[data-doc-command-result]').textContent(),'Créer un document');await opener.evaluate(e=>new Promise(r=>requestAnimationFrame(()=>r())));assert.ok(await opener.evaluate(e=>document.activeElement===e));
+  await opener.click();assert.equal(await query.inputValue(),'');await query.fill('aucun test');assert.ok(await basic.locator('[data-es-command-empty]').isVisible());await p.keyboard.press('Enter');assert.ok(await dialog.isVisible());await p.keyboard.press('Escape');assert.ok(await dialog.isHidden());
+  const grouped=p.locator('#demo-command-groups');await grouped.locator('[data-es-command-open]').click();await grouped.locator('input').fill('theme');assert.equal(await grouped.locator('[data-es-command-group]:visible').count(),1);await p.keyboard.press('Escape');
+  const compact=p.locator('#demo-command-disabled');await compact.locator('[data-es-command-open]').click();await p.keyboard.press('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Lire');await p.keyboard.press('ArrowDown');assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Détails');await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement===document.querySelector('#demo-command-disabled [data-es-command-open]'));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));
+  const shortcut=p.locator('#demo-command-shortcut [data-es-command-open]');await compact.locator('[data-es-command-open]').click();await p.evaluate(()=>{const dialog=document.querySelector('#demo-command-disabled dialog');dialog.close();document.querySelector('#demo-command-shortcut [data-es-command-open]').focus();});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.ok(await shortcut.evaluate(e=>document.activeElement===e));await p.keyboard.press('Alt+k');assert.ok(await p.locator('#demo-command-shortcut dialog').isVisible());await p.keyboard.press('Escape');await p.locator('#demo-command-basic [data-es-command-open]').focus();await p.keyboard.press('Alt+k');assert.equal(await p.locator('dialog[open]').count(),0);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'command-palette.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/command-palette.html');const links=native.locator('#demo-command-links');await links.locator('summary').click();assert.ok(await links.getByRole('link',{name:'Actions filtrables'}).isVisible());assert.ok(await links.locator('[data-es-command-open]').isHidden());}
+ finally{await native.close();}
+});
+test('reorder lists move native nodes, keep focus, fixed boundaries and field values',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/reorder.html');
+  const basic=p.locator('#demo-reorder-basic'),order=async root=>root.locator('[data-es-reorder-item]').evaluateAll(es=>es.map(e=>e.dataset.esReorderItem));
+  assert.deepEqual(await order(basic),['a','b','c']);assert.ok(await basic.locator('[data-es-reorder-item=a] [data-es-reorder-up]').isDisabled());
+  await basic.evaluate(e=>e.addEventListener('es:reorder-change',event=>e.dataset.order=event.detail.order.join(',')));
+  await basic.locator('[data-es-reorder-item=b] [data-es-reorder-up]').click();assert.deepEqual(await order(basic),['b','a','c']);assert.equal(await basic.getAttribute('data-order'),'b,a,c');assert.match(await basic.locator('[data-es-reorder-status]').textContent(),/Conception : position 1/);assert.ok(await basic.locator('[data-es-reorder-item=b] [data-es-reorder-down]').evaluate(e=>e===document.activeElement));
+  await p.keyboard.press('Alt+ArrowDown');assert.deepEqual(await order(basic),['a','b','c']);
+  const locked=p.locator('#demo-reorder-locked');assert.ok(await locked.locator('[data-es-reorder-item=b] [data-es-reorder-up]').isDisabled());assert.ok(await locked.locator('[data-es-reorder-item=a] [data-es-reorder-down]').isDisabled());assert.ok(await locked.locator('[data-es-reorder-item=c] [data-es-reorder-up]').isDisabled());await locked.locator('[data-es-reorder-item=d] [data-es-reorder-up]').click();assert.deepEqual(await order(locked),['a','b','d','c']);
+  const fields=p.locator('#demo-reorder-fields'),input=fields.locator('[data-es-reorder-item=a] input');await input.fill('Valeur modifiée');await p.keyboard.press('Alt+ArrowDown');assert.deepEqual(await order(fields),['a','b']);await fields.locator('[data-es-reorder-item=a] [data-es-reorder-down]').click();assert.deepEqual(await order(fields),['b','a']);assert.equal(await input.inputValue(),'Valeur modifiée');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'reorder.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/reorder.html');assert.ok(await native.locator('#demo-reorder-basic [data-es-reorder-item=a]').isVisible());assert.ok(await native.locator('#demo-reorder-basic [data-es-reorder-up]').first().isHidden());}
+ finally{await native.close();}
+});
+
+test('native color fields synchronize valid hex and swatches, preserve invalid input and reset',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/colors-picker.html');const hexRoot=p.locator('#demo-color-hex'),hex=hexRoot.locator('[data-es-color-hex]'),picker=hexRoot.locator('[data-es-color-input]');
+  await hex.fill('#112233');assert.equal(await picker.inputValue(),'#112233');assert.equal(await hexRoot.locator('[data-es-color-output]').textContent(),'#112233');
+  await hex.fill('#invalid');assert.equal(await picker.inputValue(),'#112233');assert.equal(await hex.getAttribute('aria-invalid'),'true');assert.equal(await hex.evaluate(e=>e.validity.valid),false);
+  await picker.evaluate(e=>{e.value='#abcdef';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await hex.inputValue(),'#ABCDEF');assert.equal(await hex.evaluate(e=>e.validity.valid),true);
+  assert.deepEqual(await hexRoot.evaluate(e=>[...new FormData(e)]),[['color','#abcdef']]);
+  const swatches=p.locator('#demo-color-swatches');await swatches.locator('button[data-es-color-value="#27834f"]').click();assert.equal(await swatches.locator('[data-es-color-input]').inputValue(),'#27834f');assert.equal(await swatches.locator('button[data-es-color-value="#27834f"]').getAttribute('aria-pressed'),'true');
+  const disabled=p.locator('#demo-color-disabled');assert.ok(await disabled.locator('[data-es-color-hex]').isDisabled());assert.ok(await disabled.locator('[data-es-color-value]').first().isDisabled());
+  const reset=p.locator('#demo-color-reset');await reset.locator('[data-es-color-hex]').fill('#223344');await reset.getByRole('button',{name:'Réinitialiser'}).click();await p.waitForFunction(()=>document.querySelector('#demo-color-reset [data-es-color-hex]').value==='#E5C074');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'colors-picker.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/colors-picker.html');assert.ok(await native.locator('#demo-color-hex input[type=color]').isVisible());assert.ok(await native.locator('#demo-color-hex input[type=text]').isHidden());}finally{await native.close();}
+});
+test('transfer lists submit only the native selection, preserve disabled choices and validation',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/transfer-lists.html');
+  const basic=p.locator('#demo-transfer-basic'),left=basic.locator('[data-es-transfer-available]'),right=basic.locator('[data-es-transfer-selected]'),data=async root=>root.evaluate(e=>new FormData(e).getAll('choices'));
+  assert.deepEqual(await data(basic),['b']);await left.selectOption({label:'Atlas'});await basic.locator('[data-es-transfer-add]').click();assert.deepEqual(await data(basic),['a','b']);
+  await right.selectOption({label:'Orion'});await basic.locator('[data-es-transfer-remove]').click();assert.deepEqual(await data(basic),['a']);
+  const all=p.locator('#demo-transfer-all');await all.locator('[data-es-transfer-add-all]').click();assert.deepEqual(await data(all),['a','b','c','d']);await all.locator('[data-es-transfer-remove-all]').click();assert.deepEqual(await data(all),[]);
+  const locked=p.locator('#demo-transfer-locked');await locked.locator('[data-es-transfer-add-all]').click();assert.deepEqual(await data(locked),['a','b']);assert.ok(await locked.locator('[data-es-transfer-available] option:disabled').count()===1);await locked.locator('[data-es-transfer-remove-all]').click();assert.deepEqual(await data(locked),[]);assert.ok(await locked.locator('[data-es-transfer-selected] option:disabled').count()===1);
+  const required=p.locator('#demo-transfer-required');await required.locator('[data-es-transfer-remove-all]').click();assert.equal(await required.evaluate(e=>e.checkValidity()),false);assert.ok(await required.locator('[data-es-transfer-error]').isVisible());await required.locator('[data-es-transfer-add-all]').click();assert.equal(await required.evaluate(e=>e.checkValidity()),true);assert.ok(await required.locator('[data-es-transfer-error]').isHidden());await required.getByRole('button',{name:'Réinitialiser'}).click();await p.waitForFunction(()=>document.querySelector('#demo-transfer-required [data-es-transfer-count]').textContent==='1');assert.deepEqual(await data(required),['b']);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'transfer-lists.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/transfer-lists.html');assert.ok(await native.locator('#demo-transfer-basic select[data-es-transfer-source]').isVisible());assert.ok(await native.locator('#demo-transfer-basic [data-es-transfer-panel]').isHidden());}finally{await native.close();}
+});
+
+test('text counters follow native maxlength units and adaptive textareas reset and stay bounded',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/text-fields.html');
+  const basic=p.locator('#demo-text-count'),field=basic.locator('[data-es-text-input]'),count=basic.locator('[data-es-text-count]');
+  await field.fill('A😀');assert.equal(await count.textContent(),'3');assert.match(await field.getAttribute('aria-describedby'),/text-count-counter/);assert.deepEqual(await basic.evaluate(e=>[...new FormData(e)]),[['message','A😀']]);
+  const remaining=p.locator('#demo-text-remaining'),summary=remaining.locator('[data-es-text-input]');await summary.fill('123456789012345');assert.equal(await remaining.getAttribute('data-es-text-limit'),'near');assert.equal(await remaining.locator('[data-es-text-count]').textContent(),'5');await summary.fill('12345678901234567890');assert.equal(await remaining.getAttribute('data-es-text-limit'),'full');assert.equal(await remaining.locator('[data-es-text-count]').textContent(),'0');await summary.evaluate(e=>{e.value='x'.repeat(22);e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await remaining.getAttribute('data-es-text-limit'),'over');assert.equal(await remaining.locator('[data-es-text-count]').textContent(),'-2');
+  const adaptive=p.locator('#demo-text-adaptive textarea'),start=(await adaptive.boundingBox()).height;await adaptive.fill('Ligne 1\nLigne 2\nLigne 3\nLigne 4\nLigne 5\nLigne 6');assert.ok((await adaptive.boundingBox()).height>start);
+  const prefilled=p.locator('#demo-text-prefilled textarea');await prefilled.fill('Ligne\n'.repeat(100));const bound=await prefilled.evaluate(e=>({height:e.getBoundingClientRect().height,max:parseFloat(getComputedStyle(e).maxHeight),scroll:e.scrollHeight,client:e.clientHeight}));assert.ok(bound.height<=bound.max+1&&bound.scroll>bound.client,JSON.stringify(bound));await prefilled.fill('Court');assert.ok((await prefilled.boundingBox()).height<bound.height);
+  const reset=p.locator('#demo-text-reset');await reset.locator('textarea').fill('Nouveau texte');await reset.getByRole('button',{name:'Réinitialiser'}).click();await p.waitForFunction(()=>document.querySelector('#demo-text-reset [data-es-text-count]').textContent==='14');assert.equal(await reset.locator('textarea').inputValue(),'Texte initial.');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'text-fields.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);}
+ }finally{await p.close();}
+ const fallback=await f.browser.newPage({viewport:{width:390,height:780}});
+ try{
+  await fallback.addInitScript(()=>{const original=CSS.supports.bind(CSS);CSS.supports=(...args)=>args[0]==='field-sizing'?false:original(...args);});
+  await fallback.goto(origin+'/EnderStyle/text-fields.html');await fallback.addStyleTag({content:'.es-text-field--adaptive textarea{field-sizing:fixed!important}'});
+  const textarea=fallback.locator('#demo-text-prefilled textarea');await textarea.fill('Court');const start=(await textarea.boundingBox()).height;await textarea.fill('Ligne\n'.repeat(60));const end=(await textarea.boundingBox()).height;assert.ok(end>start);assert.ok(await textarea.evaluate(e=>e.scrollHeight>e.clientHeight));await textarea.fill('Court');assert.ok((await textarea.boundingBox()).height<end);
+ }finally{await fallback.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/text-fields.html');assert.ok(await native.locator('#demo-text-count input').isVisible());assert.ok(await native.locator('#demo-text-count [data-es-text-counter]').isHidden());assert.equal(await native.locator('#demo-text-count input').getAttribute('maxlength'),'30');assert.equal(await native.locator('#demo-text-count input').getAttribute('aria-describedby'),'text-count-constraint');}
+ finally{await native.close();}
+});
+test('description lists retain native term/value pairs and adapt within narrow containers',async()=>{
+ const p=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/detail-lists.html');assert.equal(await p.locator('main [data-doc-preview] dl.es-detail-list').count(),6);
+  assert.equal(await p.locator('#demo-detail-basic dt').count(),3);assert.equal(await p.locator('#demo-detail-basic dd').count(),3);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const row=p.locator('#demo-detail-basic .es-detail-list__row').first();assert.equal(await row.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+  await p.setViewportSize({width:1920,height:950});assert.equal(await row.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+  await p.locator('#demo-detail-basic').evaluate(e=>e.style.width='200px');assert.equal(await row.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'detail-lists.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+});
+
+test('native scroll regions expose logical boundaries, vertical controls, RTL and no-JS scrolling',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780},reducedMotion:'reduce'});
+ try{
+  await p.goto(origin+'/EnderStyle/scroll-regions.html');
+  const basic=p.locator('#demo-scroll-inline'),viewport=basic.locator('[data-es-scroll-viewport]'),next=basic.locator('[data-es-scroll-next]'),prev=basic.locator('[data-es-scroll-prev]');
+  assert.equal(await prev.getAttribute('aria-disabled'),'true');assert.equal(await next.getAttribute('aria-disabled'),'false');assert.ok(await viewport.evaluate(e=>e.scrollWidth>e.clientWidth));
+  await next.click();await p.waitForFunction(()=>document.querySelector('#demo-scroll-inline [data-es-scroll-viewport]').scrollLeft>0);await p.waitForFunction(()=>document.querySelector('#demo-scroll-inline [data-es-scroll-prev]').getAttribute('aria-disabled')==='false');
+  await viewport.evaluate(e=>e.scrollLeft=e.scrollWidth);await p.waitForFunction(()=>document.querySelector('#demo-scroll-inline').hasAttribute('data-es-scroll-end'));assert.equal(await next.getAttribute('aria-disabled'),'true');
+  await next.evaluate(e=>e.click());assert.equal(await next.getAttribute('aria-disabled'),'true');
+  const vertical=p.locator('#demo-scroll-block'),vport=vertical.locator('[data-es-scroll-viewport]');assert.ok(await vport.evaluate(e=>e.scrollHeight>e.clientHeight));await vertical.locator('[data-es-scroll-next]').click();await p.waitForFunction(()=>document.querySelector('#demo-scroll-block [data-es-scroll-viewport]').scrollTop>0);
+  const rtl=p.locator('#demo-scroll-rtl'),rport=rtl.locator('[data-es-scroll-viewport]');await rtl.locator('[data-es-scroll-next]').click();await p.waitForFunction(()=>document.querySelector('#demo-scroll-rtl [data-es-scroll-viewport]').scrollLeft<0);assert.ok(await rport.evaluate(e=>e.scrollLeft<0));
+  const compact=p.locator('#demo-scroll-compact');await compact.locator('[data-es-scroll-next]').click();assert.ok(await compact.locator('[data-es-scroll-viewport]').evaluate(e=>e.scrollLeft>0));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'scroll-regions.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/scroll-regions.html');const viewport=native.locator('#demo-scroll-inline [data-es-scroll-viewport]');await viewport.focus();await native.keyboard.press('ArrowRight');assert.ok(await viewport.evaluate(e=>e.scrollWidth>e.clientWidth));assert.ok(await native.locator('#demo-scroll-inline [data-es-scroll-controls]').isHidden());}finally{await native.close();}
+});
+test('native image comparison updates reveal without replacing media, includes vertical and RTL fallback',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/image-compare.html');const basic=p.locator('#demo-compare-basic'),range=basic.locator('input[type=range]'),stage=basic.locator('[data-es-compare-stage]');
+  assert.equal(await stage.evaluate(e=>e.style.getPropertyValue('--es-compare-position')),'50%');assert.equal(await basic.locator('[data-es-compare-layer] svg[role=img]').count(),2);
+  await range.focus();await p.keyboard.press('End');assert.equal(await stage.evaluate(e=>e.style.getPropertyValue('--es-compare-position')),'100%');await p.keyboard.press('Home');assert.equal(await stage.evaluate(e=>e.style.getPropertyValue('--es-compare-position')),'0%');
+  const vertical=p.locator('#demo-compare-vertical');await vertical.locator('input').fill('40');assert.equal(await vertical.locator('[data-es-compare-output]').textContent(),'40');assert.match(await vertical.locator('[data-es-compare-layer]').first().evaluate(e=>getComputedStyle(e).clipPath),/60%/);
+  const reset=p.locator('#demo-compare-start');await reset.locator('input').fill('90');await reset.getByRole('button',{name:'Réinitialiser'}).click();assert.equal(await reset.locator('input').inputValue(),'25');assert.equal(await reset.locator('[data-es-compare-output]').textContent(),'25');
+  const rtl=p.locator('#demo-compare-rtl');await rtl.locator('input').fill('30');assert.match(await rtl.locator('[data-es-compare-layer]').first().evaluate(e=>getComputedStyle(e).clipPath),/70%/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'image-compare.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/image-compare.html');const b=native.locator('#demo-compare-basic');assert.ok(await b.locator('[data-es-compare-controls]').isHidden());assert.equal(await b.locator('[data-es-compare-layer]:visible').count(),2);assert.equal(await b.locator('[data-es-compare-layer]').first().evaluate(e=>getComputedStyle(e).clipPath),'none');}finally{await native.close();}
+});
+test('native image galleries open accessible dialogs, navigate and preserve native links',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/lightbox.html');
+  const g=p.locator('#demo-lightbox-basic'),links=g.locator('[data-es-lightbox-link]'),dialog=g.locator('dialog'),prev=g.locator('[data-es-lightbox-prev]'),next=g.locator('[data-es-lightbox-next]');
+  for(const [selector,ratio] of [['#demo-lightbox-basic',16/9],['#demo-lightbox-square',1]])assert.ok(await p.locator(selector+' [data-es-lightbox-link] img').first().evaluate((e,ratio)=>Math.abs(e.clientWidth/e.clientHeight-ratio)<.03,ratio),selector);
+  await links.first().focus();await p.keyboard.press('Enter');assert.ok(await dialog.isVisible());assert.match(await g.locator('[data-es-lightbox-image]').getAttribute('src'),/crepuscule.svg$/);assert.equal(await prev.getAttribute('aria-disabled'),'true');assert.equal(await g.locator('[data-es-lightbox-status]').textContent(),'1 / 3');
+  await p.keyboard.press('ArrowRight');assert.equal(await g.locator('[data-es-lightbox-status]').textContent(),'2 / 3');await p.keyboard.press('End');assert.equal(await next.getAttribute('aria-disabled'),'true');assert.equal(await g.locator('[data-es-lightbox-status]').textContent(),'3 / 3');
+  await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement===document.querySelector('#demo-lightbox-basic [data-es-lightbox-link]'));assert.ok(await dialog.isHidden());
+  const loop=p.locator('#demo-lightbox-loop');await loop.locator('[data-es-lightbox-link]').last().click();await loop.locator('[data-es-lightbox-next]').click();assert.equal(await loop.locator('[data-es-lightbox-status]').textContent(),'1 / 3');await p.keyboard.press('Escape');
+  const single=p.locator('#demo-lightbox-single');await single.locator('[data-es-lightbox-link]').click();assert.ok(await single.locator('[data-es-lightbox-prev]').isHidden());await single.getByRole('button',{name:'Fermer'}).click();assert.ok(await single.locator('dialog').isHidden());
+  const rtl=p.locator('#demo-lightbox-backdrop');await rtl.locator('[data-es-lightbox-link]').first().click();await p.keyboard.press('ArrowLeft');assert.equal(await rtl.locator('[data-es-lightbox-status]').textContent(),'2 / 3');await p.mouse.click(1,1);await rtl.locator('dialog').waitFor({state:'hidden'});
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'lightbox.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);await p.locator('#demo-lightbox-basic [data-es-lightbox-link]').first().click();assert.ok(await p.locator('#demo-lightbox-basic [data-es-lightbox-image]').evaluate(e=>e.complete&&e.naturalWidth>0)||await p.waitForFunction(()=>document.querySelector('#demo-lightbox-basic [data-es-lightbox-image]').naturalWidth>0));}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/lightbox.html');await native.locator('#demo-lightbox-basic [data-es-lightbox-link]').first().click();assert.match(native.url(),/lightbox-crepuscule.svg$/);}finally{await native.close();}
+});
+test('native anchor helpers preserve URL fragments, focus and reduced motion without JavaScript',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780},reducedMotion:'reduce'});
+ try{
+  await p.goto(origin+'/EnderStyle/anchor-navigation.html');const demo=p.locator('#demo-anchor-basic');
+  await demo.getByRole('link',{name:/Aller à la fin/}).click();assert.match(p.url(),/#anchor-basic-end$/);assert.equal(await p.evaluate(()=>document.activeElement.id),'anchor-basic-end');assert.ok(await demo.evaluate(e=>e.scrollTop>0));
+  await demo.getByRole('link',{name:/Retour en haut/}).click();assert.match(p.url(),/#anchor-basic-start$/);assert.equal(await p.evaluate(()=>document.activeElement.id),'anchor-basic-start');
+  assert.equal(await p.locator('#demo-anchor-smooth').evaluate(e=>getComputedStyle(e).scrollBehavior),'auto');
+  assert.equal(await p.locator('#anchor-target-start').evaluate(e=>getComputedStyle(e).scrollMarginBlockStart),'16px');assert.equal(await p.locator('#demo-anchor-offset').evaluate(e=>getComputedStyle(e).scrollPaddingBlockStart),'16px');
+  assert.equal(await p.locator('#demo-anchor-sticky .es-anchor-back--sticky').evaluate(e=>getComputedStyle(e).position),'sticky');
+  const skip=p.locator('#demo-anchor-skip .es-sr-only-focusable');await skip.focus();assert.ok(await skip.isVisible());await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.id),'anchor-skip-end');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'anchor-navigation.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/anchor-navigation.html');await native.locator('#demo-anchor-basic a').first().click();assert.match(native.url(),/#anchor-basic-end$/);assert.equal(await native.evaluate(()=>document.activeElement.id),'anchor-basic-end');}finally{await native.close();}
+});
+test('native repeatable field groups preserve form values, unique labels and row limits',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/repeat-fields.html');
+  const g=p.locator('#demo-repeat-contacts'),rows=g.locator('[data-es-repeat-list] > [data-es-repeat-row]'),add=g.locator('[data-es-repeat-add]');
+  assert.equal(await rows.count(),1);assert.equal(await rows.first().locator('[data-es-repeat-remove]').getAttribute('aria-disabled'),'true');
+  await rows.first().locator('input[type=text]').fill('Kizuna');await add.click();assert.equal(await rows.count(),2);assert.equal(await rows.nth(1).locator('input[type=text]').evaluate(e=>e===document.activeElement),true);
+  await rows.nth(1).locator('input[type=text]').fill('Nova');await rows.nth(1).locator('input[type=email]').fill('nova@example.org');
+  assert.equal(await rows.first().locator('input[type=text]').inputValue(),'Kizuna');
+  assert.deepEqual(await g.evaluate(e=>[...new FormData(e)].map(([k,v])=>[k,v])),[['contacts[0][name]','Kizuna'],['contacts[0][email]','atlas@example.org'],['contacts[1][name]','Nova'],['contacts[1][email]','nova@example.org']]);
+  await rows.first().locator('[data-es-repeat-remove]').click();assert.equal(await rows.count(),1);assert.equal(await rows.first().locator('input[type=text]').inputValue(),'Nova');assert.equal(await rows.first().locator('input[type=text]').evaluate(e=>e===document.activeElement),true);
+  await add.click();assert.equal(await rows.last().locator('input[type=text]').getAttribute('id'),'contacts-2-name');
+  assert.ok(await g.evaluate(e=>[...e.querySelectorAll('label[for]')].every(l=>l.control?.id===l.htmlFor)));
+  await g.getByRole('button',{name:'Réinitialiser les valeurs'}).click();assert.equal(await rows.count(),2);assert.equal(await rows.first().locator('input[type=text]').inputValue(),'');
+  const limits=p.locator('#demo-repeat-limits');await limits.locator('[data-es-repeat-add]').click();assert.equal(await limits.locator('[data-es-repeat-list] > *').count(),3);assert.equal(await limits.locator('[data-es-repeat-add]').getAttribute('aria-disabled'),'true');await limits.locator('[data-es-repeat-add]').evaluate(e=>e.click());assert.equal(await limits.locator('[data-es-repeat-list] > *').count(),3);
+  const empty=p.locator('#demo-repeat-empty');await empty.locator('[data-es-repeat-add]').click();await empty.locator('[data-es-repeat-remove]').click();assert.equal(await empty.locator('[data-es-repeat-list] > *').count(),0);assert.equal(await empty.locator('[data-es-repeat-add]').evaluate(e=>e===document.activeElement),true);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await p.evaluate(()=>{let ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'repeat-fields.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/repeat-fields.html');const g=native.locator('#demo-repeat-contacts');assert.ok(await g.locator('input[type=text]').first().isVisible());assert.ok(await g.locator('[data-es-repeat-add]').isHidden());}finally{await native.close();}
+});
+test('native search fields clear only the value, emit events, keep focus and respect native form state',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/search-fields.html');const basic=p.locator('#demo-search-basic'),input=basic.locator('input'),clear=basic.locator('[data-es-search-clear]');
+  await basic.evaluate(e=>{e.dataset.events='';for(const ev of ['input','change','submit','enderstyle:search-clear'])e.addEventListener(ev,()=>e.dataset.events+=ev+',');});
+  assert.ok(await clear.isVisible());await clear.click();assert.equal(await input.inputValue(),'');assert.equal(await basic.getAttribute('data-events'),'input,change,enderstyle:search-clear,');assert.ok(await clear.isHidden());assert.equal(await input.evaluate(e=>e===document.activeElement),true);
+  await input.fill('test');assert.ok(await clear.isVisible());await input.evaluate(e=>{e.readOnly=true;});await clear.waitFor({state:'hidden'});await input.evaluate(e=>{e.readOnly=false;});await clear.waitFor({state:'visible'});
+  const submit=p.locator('#demo-search-submit');await submit.evaluate(e=>e.addEventListener('submit',ev=>{ev.preventDefault();e.dataset.submitted='1';}));await submit.locator('[data-es-search-clear]').click();assert.equal(await submit.getAttribute('data-submitted'),null);await submit.getByRole('button',{name:'Rechercher'}).click();assert.equal(await submit.getAttribute('data-submitted'),'1');
+  const compact=p.locator('#demo-search-compact');await compact.locator('[data-es-search-clear]').click();await compact.getByRole('button',{name:'Réinitialiser'}).click();await compact.locator('[data-es-search-clear]').waitFor({state:'visible'});assert.equal(await compact.locator('input').inputValue(),'Vega');
+  const disabled=p.locator('#demo-search-disabled');assert.ok(await disabled.locator('input').isDisabled());assert.ok(await disabled.locator('[data-es-search-clear]').isHidden());await disabled.locator('fieldset').evaluate(e=>e.disabled=false);await disabled.locator('[data-es-search-clear]').waitFor({state:'visible'});
+  await p.setViewportSize({width:1280,height:950});assert.ok(await compact.evaluate(e=>e.clientWidth<=18*parseFloat(getComputedStyle(document.documentElement).fontSize)+1));await p.setViewportSize({width:320,height:780});
+  const rtl=p.locator('#demo-search-rtl');assert.ok(await rtl.locator('[data-es-search-clear]').evaluate(e=>e.getBoundingClientRect().left-e.parentElement.getBoundingClientRect().left<10));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'search-fields.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/search-fields.html');const b=native.locator('#demo-search-basic');assert.ok(await b.locator('input[type=search]').isVisible());assert.ok(await b.locator('[data-es-search-clear]').isHidden());}finally{await native.close();}
+});
+test('conditional native fields participate in validation and form data only when active',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/conditional-fields.html');
+  const g=p.locator('#demo-condition-select'),select=g.locator('select'),email=g.locator('#contact-email-input'),phone=g.locator('#contact-phone-input');
+  assert.ok(await email.isVisible());assert.ok(await phone.isHidden());assert.ok(await phone.isDisabled());assert.equal(await phone.getAttribute('required'),null);assert.ok(await email.evaluate(e=>e.required));assert.equal(await g.evaluate(e=>e.checkValidity()),false);
+  await email.fill('atlas@example.org');assert.equal(await g.evaluate(e=>e.checkValidity()),true);
+  assert.deepEqual(await g.evaluate(e=>[...new FormData(e)]),[['choice','email'],['contact-email','atlas@example.org']]);
+  await select.selectOption('phone');assert.ok(await email.isHidden());assert.ok(await email.isDisabled());assert.ok(await phone.isVisible());assert.ok(await phone.evaluate(e=>e.required));await phone.fill('000000');assert.deepEqual(await g.evaluate(e=>[...new FormData(e)]),[['choice','phone'],['contact-phone','000000']]);
+  await select.selectOption('email');assert.equal(await email.inputValue(),'atlas@example.org');await g.getByRole('button',{name:'Réinitialiser'}).click();await email.waitFor({state:'visible'});assert.equal(await email.inputValue(),'');
+  const checkbox=p.locator('#demo-condition-checkbox');await checkbox.getByRole('checkbox',{name:'Alertes'}).check();assert.equal(await checkbox.locator('fieldset:visible').count(),2);await checkbox.getByRole('checkbox',{name:'Actualités'}).uncheck();assert.equal(await checkbox.locator('fieldset:visible').count(),1);
+  const empty=p.locator('#demo-condition-empty');assert.ok(await empty.locator('[data-es-condition-empty]').isVisible());await empty.locator('select').selectOption('fr');assert.ok(await empty.locator('[data-es-condition-empty]').isHidden());
+  const any=p.locator('#demo-condition-any');await any.locator('select').selectOption('team');assert.ok(await any.locator('#plan-paid-input').isVisible());assert.ok(await any.locator('#plan-basic-input').isHidden());
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'conditional-fields.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/conditional-fields.html');const g=native.locator('#demo-condition-select');assert.equal(await g.locator('fieldset:visible').count(),2);assert.equal(await g.locator('input:enabled').count(),2);}finally{await native.close();}
+});
+test('native file fields show metadata, remove files without reading and preserve native file selection',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:780}});
+ try{
+  await p.goto(origin+'/EnderStyle/file-fields.html');
+  const g=p.locator('#demo-file-remove'),input=g.locator('input[type=file]'),list=g.locator('[data-es-file-list]');
+  const files=[{name:'atlas.txt',mimeType:'text/plain',buffer:Buffer.from('abc')},{name:'<b>long-name</b>.txt',mimeType:'text/plain',buffer:Buffer.from('12345')}];
+  // Browser File names cannot contain slashes, so use an HTML-looking name without path separators.
+  files[1].name='<img src=x>.txt';
+  await input.setInputFiles(files);assert.equal(await list.locator('li').count(),2);assert.equal(await list.locator('.es-file-field__name').nth(1).textContent(),files[1].name);assert.equal(await list.locator('img').count(),0);assert.ok(await list.locator('.es-file-field__size').first().textContent());
+  await list.locator('[data-es-file-remove]').first().click();assert.equal(await list.locator('li').count(),1);assert.deepEqual(await input.evaluate(e=>[...e.files].map(f=>f.name)),[files[1].name]);assert.deepEqual(await g.evaluate(e=>[...new FormData(e)].map(([k,f])=>[k,f.name])),[['files',files[1].name]]);
+  await g.getByRole('button',{name:'Tout effacer'}).click();assert.ok(await list.isHidden());assert.equal(await input.evaluate(e=>e.files.length),0);assert.equal(await input.evaluate(e=>e===document.activeElement),true);
+  await input.setInputFiles(files);await g.getByRole('button',{name:'Réinitialiser'}).click();await list.waitFor({state:'hidden'});assert.equal(await input.evaluate(e=>e.files.length),0);
+  const single=p.locator('#demo-file-single');await single.locator('input').setInputFiles(files[0]);assert.equal(await single.locator('li').count(),1);assert.equal(await single.locator('[data-es-file-remove]').count(),0);
+  const compact=p.locator('#demo-file-compact');await compact.locator('input').setInputFiles({name:'very-long-'+ 'x'.repeat(100)+'.txt',mimeType:'text/plain',buffer:Buffer.from('a')});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await compact.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  assert.equal(await p.locator('#demo-file-accept input').getAttribute('accept'),'.png,.svg,image/jpeg');assert.ok(await p.locator('#demo-file-disabled input').isDisabled());
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'file-fields.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
+ try{await native.goto(origin+'/EnderStyle/file-fields.html');const g=native.locator('#demo-file-single');assert.ok(await g.locator('input[type=file]').isVisible());assert.ok(await g.locator('[data-es-file-list]').isHidden());}finally{await native.close();}
+});
+
+test('new logical positioning utility demos and Sass scales are available in all four locales',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  for(const lang of ['','en/','es/','pt/']){
+   await p.goto(origin+'/EnderStyle/'+lang+'utilities.html');
+   assert.equal(await p.locator('main .doc-card').count(),15);
+   for(const id of ['util-inset-responsive','util-inset-axis','util-grid-align','util-grid-content','util-order','util-stacking']){
+    const card=p.locator('#'+id);assert.equal(await card.count(),1);assert.equal(await card.locator('[data-doc-preview]').count(),1);
+   }
+   assert.equal(await p.locator('#utility-grid-content').evaluate(e=>getComputedStyle(e).alignContent),'space-between');
+   assert.equal(await p.locator('#utility-stacking').evaluate(e=>getComputedStyle(e).isolation),'isolate');
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.goto(origin+'/EnderStyle/'+lang+'scss-guide.html');
+   const body=await p.locator('main').textContent();for(const option of ['config-utility-insets','config-utility-z-indices','config-utility-orders','config-avatar-overlap','config-dialog-width'])assert.ok(body.includes(option),option+' absent of '+lang);
+  }
+ }finally{await p.close();}
+});
+
+test('Sass variable names are searchable in each locale and link to their exact guide section',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1280,height:800}});
+ try{
+  for(const lang of ['','en/','es/','pt/']){
+   await p.goto(origin+'/EnderStyle/'+lang+'docs.html');
+   await p.locator('[data-es-doc-global-open]').click();await p.locator('#es-doc-global-input').fill('$config-context-panel-radius');
+   const result=p.locator('[data-es-doc-results] a').first();assert.ok(await result.isVisible());
+   const target=await result.getAttribute('href');assert.match(target,/^scss-guide\.html#[a-zA-Z0-9_-]+$/);
+   await result.click();assert.match(p.url(),/scss-guide\.html#/);
+   const id=target.split('#')[1];
+   assert.ok(await p.locator('#'+id).evaluate(h=>h.closest('section.doc-card')?.textContent.includes('$config-context-panel-radius')));
+  }
+ }finally{await p.close();}
+});
+
+test('public accessibility examples expose forced-color current state and native progress in every locale',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},forcedColors:'active',reducedMotion:'reduce'});
+ try{for(const lang of ['','en/','es/','pt/']){
+  await p.goto(origin+'/EnderStyle/'+lang+'helpers.html');
+  assert.equal(await p.locator('main .doc-card').count(),4);
+  const current=p.locator('#accessibility-current [aria-current=page]'),other=p.locator('#accessibility-current a').last();
+  assert.notEqual(await current.evaluate(e=>getComputedStyle(e).backgroundColor),await other.evaluate(e=>getComputedStyle(e).backgroundColor));
+  const progress=p.locator('#accessibility-progress-value');assert.equal(await progress.evaluate(e=>getComputedStyle(e).appearance),'auto');
+  assert.equal(await progress.evaluate(e=>e.value),60);assert.equal(await p.locator('#accessibility-loading .es-spinner').evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }}finally{await p.close();}
 });

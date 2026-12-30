@@ -1,0 +1,23 @@
+@use "../Configuration/Variables" as vars;
+.es-scroll-region {min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem;}
+.es-scroll-region [hidden] {display:none!important;}
+.es-scroll-region__viewport {min-inline-size:0;max-inline-size:100%;overflow:auto;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:.5rem;padding:.45rem;overscroll-behavior:contain;}
+.es-scroll-region__viewport:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-scroll-region__track {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(var(--es-scroll-item-width,#{vars.$scroll-item-width}),1fr);gap:var(--es-scroll-gap,#{vars.$scroll-gap});min-inline-size:100%;inline-size:max-content;list-style:none;padding:0;margin:0;}
+.es-scroll-region__track>* {min-inline-size:0;overflow-wrap:anywhere;}
+.es-scroll-region[data-es-scroll-axis=block] .es-scroll-region__viewport {max-block-size:var(--es-scroll-height,#{vars.$scroll-height});}
+.es-scroll-region[data-es-scroll-axis=block] .es-scroll-region__track {grid-auto-flow:row;grid-auto-columns:minmax(0,1fr);inline-size:100%;}
+.es-scroll-region--snap .es-scroll-region__viewport {scroll-snap-type:x proximity;scroll-padding-inline:.45rem;}
+.es-scroll-region--snap .es-scroll-region__track>* {scroll-snap-align:start;}
+.es-scroll-region--compact .es-scroll-region__track {--es-scroll-item-width:7rem;--es-scroll-gap:.3rem;}
+.es-scroll-region__controls {display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;}
+.es-scroll-region__controls [aria-disabled=true] {opacity:.55;cursor:not-allowed;}
+.es-scroll-region__progress {font-size:.8rem;color:var(--#{vars.$prefix}Theme-Muted);font-variant-numeric:tabular-nums;}
+.es-scroll-region__frame {min-inline-size:0;}
+.es-scroll-region--shadow .es-scroll-region__frame {position:relative;}
+.es-scroll-region--shadow[data-es-scroll-ready] .es-scroll-region__frame::before,.es-scroll-region--shadow[data-es-scroll-ready] .es-scroll-region__frame::after {content:"";position:absolute;inset-block:1px;inline-size:.8rem;pointer-events:none;z-index:1;}
+.es-scroll-region--shadow .es-scroll-region__frame::before {inset-inline-start:1px;background:linear-gradient(to right,#0003,transparent);}
+.es-scroll-region--shadow .es-scroll-region__frame::after {inset-inline-end:1px;background:linear-gradient(to left,#0003,transparent);}
+.es-scroll-region--shadow:dir(rtl) .es-scroll-region__frame::before {background:linear-gradient(to left,#0003,transparent);}
+.es-scroll-region--shadow:dir(rtl) .es-scroll-region__frame::after {background:linear-gradient(to right,#0003,transparent);}
+.es-scroll-region[data-es-scroll-start] .es-scroll-region__frame::before,.es-scroll-region[data-es-scroll-end] .es-scroll-region__frame::after {display:none;}

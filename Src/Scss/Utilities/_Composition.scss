@@ -1,0 +1,20 @@
+@use "../Configuration/Variables" as vars;
+@use "../Layout/Grid" as grid;
+
+// Helpers are low specificity so the regular utility classes can override them.
+:where(.es-stack, .es-cluster) {
+  display:flex;
+  gap:var(--es-composition-gap, #{vars.$composition-gap});
+  min-inline-size:0;
+}
+:where(.es-stack) {flex-direction:column;align-items:stretch;}
+:where(.es-cluster) {flex-flow:row wrap;align-items:center;}
+:where(.es-center) {display:grid;place-items:center;}
+:where(.es-stack--horizontal) {flex-direction:row;align-items:center;}
+:where(.es-stack--vertical) {flex-direction:column;align-items:stretch;}
+@each $key, $width in grid.$breakpoints {
+  @media (min-width: $width) {
+    :where(.es-stack--horizontal-#{$key}) {flex-direction:row;align-items:center;}
+    :where(.es-stack--vertical-#{$key}) {flex-direction:column;align-items:stretch;}
+  }
+}

@@ -1,0 +1,51 @@
+@use "sass:map";
+@use "../Configuration/Variables" as vars;
+@use "../Layout/Grid" as grid;
+.es-app-shell {
+  --es-app-sidebar-width:#{vars.$app-sidebar-width};
+  --es-app-aside-width:#{vars.$app-aside-width};
+  --es-app-gap:#{vars.$app-gap};
+  --es-app-min-height:#{vars.$app-min-height};
+  display:grid;
+  min-inline-size:0;
+  min-block-size:var(--es-app-min-height);
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"header" "main" "footer";
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:var(--es-app-gap);
+}
+.es-app-shell__header {grid-area:header;}
+.es-app-shell__nav {grid-area:nav;}
+.es-app-shell__main {grid-area:main;}
+.es-app-shell__aside {grid-area:aside;}
+.es-app-shell__footer {grid-area:footer;}
+.es-app-shell > * {min-inline-size:0;min-block-size:0;overflow-wrap:anywhere;}
+.es-app-shell--start,.es-app-shell--end {
+  grid-template-areas:"header" "nav" "main" "footer";
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+.es-app-shell--both {
+  grid-template-areas:"header" "nav" "main" "aside" "footer";
+  grid-template-rows:auto auto minmax(0,1fr) auto auto;
+}
+.es-app-shell--flush {--es-app-gap:0;}
+.es-app-shell--viewport {--es-app-min-height:100vh;--es-app-min-height:100dvh;}
+$breakpoint:map.get(grid.$breakpoints,md);
+@if $breakpoint==null {$breakpoint:48rem;}
+@media(min-width:$breakpoint){
+  .es-app-shell--start {
+    grid-template-columns:minmax(0,var(--es-app-sidebar-width)) minmax(0,1fr);
+    grid-template-areas:"header header" "nav main" "footer footer";
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .es-app-shell--end {
+    grid-template-columns:minmax(0,1fr) minmax(0,var(--es-app-sidebar-width));
+    grid-template-areas:"header header" "main nav" "footer footer";
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+  .es-app-shell--both {
+    grid-template-columns:minmax(0,var(--es-app-sidebar-width)) minmax(0,1fr) minmax(0,var(--es-app-aside-width));
+    grid-template-areas:"header header header" "nav main aside" "footer footer footer";
+    grid-template-rows:auto minmax(0,1fr) auto;
+  }
+}

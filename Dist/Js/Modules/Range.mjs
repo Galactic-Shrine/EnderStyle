@@ -9,10 +9,11 @@
     if(initialized.has(input))return initialized.get(input);
     const output=document.getElementById(input.getAttribute('data-es-range-output')??'');
     if(!(output instanceof HTMLOutputElement)||!input.id||!output.htmlFor.contains(input.id))return()=>{};
-    const sync=()=>{output.value=input.value+(input.getAttribute('data-es-range-suffix')??'');};
+    let active=true;
+    const sync=()=>{if(active)output.value=input.value+(input.getAttribute('data-es-range-suffix')??'');};
     const reset=()=>queueMicrotask(sync);const form=input.form;
     input.addEventListener('input',sync);input.addEventListener('change',sync);form?.addEventListener('reset',reset);sync();
-    const dispose=()=>{input.removeEventListener('input',sync);input.removeEventListener('change',sync);form?.removeEventListener('reset',reset);initialized.delete(input);};
+    const dispose=()=>{if(!active)return;active=false;input.removeEventListener('input',sync);input.removeEventListener('change',sync);form?.removeEventListener('reset',reset);initialized.delete(input);};
     initialized.set(input,dispose);return dispose;
   }
   ns.range=Object.freeze({init});

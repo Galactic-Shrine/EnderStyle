@@ -1,0 +1,9 @@
+@use "../Configuration/Variables" as vars;
+.es-conditional {display:grid;gap:var(--es-conditional-gap,#{vars.$conditional-gap});min-inline-size:0;}
+.es-conditional fieldset[hidden] {display:none!important;}
+.es-conditional__target {display:grid;gap:.45rem;min-inline-size:0;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:.5rem;padding:var(--es-conditional-padding,#{vars.$conditional-padding});margin:0;}
+.es-conditional__target legend {font-weight:600;padding-inline:.35rem;overflow-wrap:anywhere;}
+.es-conditional__target .es-field {margin:0;min-inline-size:0;}
+.es-conditional--plain .es-conditional__target {border:0;border-block-start:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:0;padding-inline:0;}
+.es-conditional--compact {--es-conditional-gap:.35rem;--es-conditional-padding:.4rem;}
+.es-conditional__choices {display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;}

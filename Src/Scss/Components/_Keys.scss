@@ -1,0 +1,9 @@
+@use "../Configuration/Variables" as vars;
+.es-keys {display:inline-flex;align-items:center;gap:vars.$keys-gap;flex-wrap:wrap;vertical-align:middle;}
+.es-key {display:inline-flex;align-items:center;justify-content:center;min-inline-size:vars.$key-min-width;min-block-size:vars.$key-min-height;padding:vars.$key-padding;font-family:inherit;font-size:var(--es-key-size,#{vars.$key-size});font-weight:500;line-height:1.2;white-space:nowrap;color:var(--#{vars.$prefix}Theme-Text);background:var(--#{vars.$prefix}Theme-Panel);border:1px solid var(--#{vars.$prefix}Theme-Border);border-block-end-width:vars.$key-edge-width;border-radius:vars.$key-radius;}
+.es-key--flat {border-block-end-width:1px;background:transparent;}
+.es-key--compact {font-size:vars.$key-compact-font-size;padding:vars.$key-compact-padding;}
+.es-keys--sequence {gap:vars.$key-sequence-gap;}
+.es-key-legend {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,vars.$key-legend-width),1fr));gap:vars.$key-legend-gap;margin:0;}
+.es-key-legend>div {display:flex;align-items:center;justify-content:space-between;gap:vars.$key-legend-row-gap;border-block-end:1px solid var(--#{vars.$prefix}Theme-Border);padding:vars.$key-legend-row-padding 0;}
+.es-key-legend dd {margin:0;}

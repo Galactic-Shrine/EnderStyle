@@ -3,26 +3,26 @@
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:.35rem;
+  gap:vars.$pagination-gap;
   list-style:none;
   margin:0;
   padding:0;
 }
 .es-pagination > li > :is(a,span) {
-  display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
-  box-sizing:border-box;min-inline-size:2.5rem;min-block-size:2.5rem;
-  padding:.45rem .7rem;
+  display:inline-flex;align-items:center;justify-content:center;gap:vars.$pagination-gap;
+  box-sizing:border-box;min-inline-size:vars.$pagination-size;min-block-size:vars.$pagination-size;
+  padding:vars.$pagination-padding;
   border:1px solid var(--#{vars.$prefix}Theme-Border);
-  border-radius:.4rem;
+  border-radius:vars.$pagination-radius;
   background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);
   text-decoration:none;
 }
 .es-pagination a:hover { background:var(--#{vars.$prefix}Theme-Surface); }
 .es-pagination [aria-current="page"] { background:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-On-Accent); border-color:transparent; }
-.es-pagination [aria-disabled="true"] { opacity:.63; cursor:not-allowed; }
+.es-pagination [aria-disabled="true"] { opacity:vars.$pagination-disabled-opacity; cursor:not-allowed; }
 .es-pagination a:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px; }
 // Presentation modifiers preserve native link and disabled semantics.
-.es-pagination--sm > li > :is(a,span) { min-inline-size:2rem; min-block-size:2rem; padding:.25rem .45rem; font-size:.875rem; }
+.es-pagination--sm > li > :is(a,span) { min-inline-size:vars.$pagination-compact-size; min-block-size:vars.$pagination-compact-size; padding:vars.$pagination-compact-padding; font-size:vars.$pagination-compact-font; }
 .es-pagination--pill > li > :is(a,span) { border-radius:100vw; }
 .es-pagination--joined { gap:0; }
 .es-pagination--joined > li:not(:first-child) > :is(a,span) { margin-inline-start:-1px; }
@@ -33,4 +33,4 @@
 .es-pagination--ghost a:not([aria-current="page"]):hover { background:var(--#{vars.$prefix}Theme-Surface); }
 .es-pagination--center { justify-content:center; }
 .es-pagination--end { justify-content:flex-end; }
-.es-pagination .es-pagination__ellipsis { background:transparent; border-color:transparent; min-inline-size:1.75rem; }
+.es-pagination .es-pagination__ellipsis { background:transparent; border-color:transparent; min-inline-size:vars.$pagination-ellipsis-width; }

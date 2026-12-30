@@ -26,6 +26,23 @@ class Locales(unittest.TestCase):
             for target in ('fr','en','es','pt'):
                 self.assertIn(f'hreflang="{target}"'.encode(),self.current[lang+'/typography.html'])
 
+    def test_all_public_sass_options_resolve_to_a_localized_guide_heading(self):
+        root=Path(__file__).resolve().parents[1]
+        variables=(root/'Src/Scss/Configuration/_Variables.scss').read_text(encoding='utf-8')
+        grid=(root/'Src/Scss/Layout/_Grid.scss').read_text(encoding='utf-8')
+        names={f'$config-{n}' for n in re.findall(r'^\$([\w-]+):.*!default;',variables,re.M)}
+        names.update(f'$grid-{n}' for n in re.findall(r'^\$([\w-]+):.*!default;',grid,re.M))
+        for lang in ('fr','en','es','pt'):
+            suffix='' if lang=='fr' else '.'+lang
+            data=self.current[f'Assets/EnderDocSearch.index{suffix}.js'].decode()
+            index=json.loads(data.split(' = ',1)[1].strip().removesuffix(';'))
+            guide=[r for r in index if r['href']=='scss-guide.html' and r.get('anchor')]
+            aliases={v for r in guide for v in r.get('aliases','').split() if v.startswith(('$config-','$grid-'))}
+            self.assertEqual(names,aliases,lang)
+            page=self.current[('' if lang=='fr' else lang+'/')+'scss-guide.html'].decode()
+            for r in guide:
+                self.assertIn(f'id="{r["anchor"]}"',page)
+
     def test_incomplete_packs_are_not_advertised_even_in_preview(self):
         html=b'<html lang="fr"><head></head><body><nav id="doc-shell-navbar"><ul class="es-navbar__actions"></ul></nav><main><h1>Bonjour</h1><p>Autre texte</p></main></body></html>'
         records=[{'href':'index.html','page':'Bonjour','title':'Bonjour','heading':False}]

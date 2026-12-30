@@ -5,13 +5,15 @@ import argparse, hashlib, io, json, zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = {"Dist": {".css", ".map", ".js", ".mjs", ".svg", ".woff2", ".txt"},
            "Src": {".scss", ".js", ".md", ".json", ".svg", ".txt"},
-           "Demo": {".html", ".odyssey", ".png", ".css", ".js"}}
+           "Demo": {".html", ".odyssey", ".png", ".css", ".js", ".svg"}}
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def members(distribution=False):
     result = {}
-    paths = [ROOT / "LICENSE"]
+    languages=("en","es","pt","it","ja")
+    docs=[kind+".md" for kind in ("README","CHANGELOG")]+[f"{kind}.{language}.md" for kind in ("README","CHANGELOG") for language in languages]
+    paths = [ROOT / "LICENSE", *(ROOT / name for name in docs if (ROOT / name).is_file())]
     for directory, suffixes in FOLDERS.items():
         if distribution and directory == "Demo": continue
         paths.extend(p for p in (ROOT / directory).rglob("*")

@@ -33,4 +33,4 @@ body.es-doc{margin:0;min-height:100vh;background:var(--Es-Theme-Surface);color:v
 .doc-preview > .es-card{max-inline-size:min(100%,42rem);margin-inline:auto}
 /* Standalone controls are shown at realistic widths rather than stretched across a large desktop preview. */
 .doc-preview > .es-button-group--vertical{max-inline-size:min(100%,16rem)}
-.doc-preview > .es-field,.doc-preview > form,.doc-preview > .es-fieldset{max-inline-size:min(100%,42rem)}
+.doc-preview > .es-field,.doc-preview > form:not(.es-search-field,.es-file-field),.doc-preview > .es-fieldset{max-inline-size:min(100%,42rem)}

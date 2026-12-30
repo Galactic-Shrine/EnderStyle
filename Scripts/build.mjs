@@ -26,7 +26,7 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction', 'EnderStyle-ShrineS
 }
 const jsOutput = resolve(root, 'Dist/Js');
 await mkdir(jsOutput, { recursive: true });
-const moduleNames = ['Theme', 'Navigation', 'Dialog', 'Tabs', 'Status', 'Dropdown', 'Navbar', 'Drawer', 'Range', 'Syntax', 'Table', 'Spoiler', 'Overlay', 'Carousel', 'Toast', 'Accordion', 'Stepper', 'SelectSearch', 'Dropzone', 'DateRange', 'Chip', 'Password'];
+const moduleNames = ['Theme', 'Navigation', 'Dialog', 'Tabs', 'Status', 'Dropdown', 'Navbar', 'Drawer', 'Range', 'Syntax', 'Table', 'Spoiler', 'Overlay', 'Carousel', 'Toast', 'Accordion', 'Stepper', 'SelectSearch', 'Dropzone', 'DateRange', 'Chip', 'Password', 'ScrollSpy', 'Quantity', 'Duration', 'SplitPane', 'Filter', 'BulkSelect', 'Clipboard', 'ValidationSummary', 'InlineEdit','ContextMenu','CommandPalette','Reorder','ColorPicker','TransferList','TextField','ScrollRegion','ImageCompare','Lightbox','Repeater','SearchField','Conditional','FileField'];
 const modules = await Promise.all(moduleNames.map(name => readFile(resolve(root, 'Src/Js', name + '.js'), 'utf8')));
 // Both formats use the same guarded browser implementations. ES modules expose
 // their public API, and can be loaded independently without the classic bundle.

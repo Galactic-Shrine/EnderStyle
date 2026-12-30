@@ -1,14 +1,14 @@
 @use "../Configuration/Variables" as vars;
 .es-badge {
-  display:inline-flex; align-items:center; gap:.3em; max-inline-size:100%; padding:.25em .6em; border-radius:100vw;
+  display:inline-flex; align-items:center; gap:vars.$badge-gap; max-inline-size:100%; padding:vars.$badge-padding; border-radius:vars.$badge-radius;
   background:var(--#{vars.$prefix}Theme-Surface); color:var(--#{vars.$prefix}Theme-Text);
-  font-size:.8rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere;
+  font-size:vars.$badge-size; font-weight:600; line-height:1.35; overflow-wrap:anywhere;
 }
 .es-alert {
   --es-alert-tone:var(--#{vars.$prefix}Theme-Accent);
   --es-alert-on-tone:var(--#{vars.$prefix}Theme-On-Accent);
-  box-sizing:border-box; padding:1rem; border:1px solid var(--#{vars.$prefix}Theme-Border);
-  border-radius:.45rem; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); overflow-wrap:anywhere;
+  box-sizing:border-box; padding:vars.$alert-padding; border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:vars.$alert-radius; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); overflow-wrap:anywhere;
 }
 .es-alert__title { margin:0 0 .35rem; font-weight:700; }
 .es-alert p { margin:0; }
@@ -36,9 +36,9 @@
 // Optional visual variants retain the existing semantic alert styles and native content.
 .es-alert--outline { background:transparent; color:var(--es-alert-tone); border-color:var(--es-alert-tone); }
 .es-alert--filled { background:var(--es-alert-tone); color:var(--es-alert-on-tone); border-color:var(--es-alert-tone); }
-.es-alert--compact { padding:.55rem .75rem; }
+.es-alert--compact { padding:vars.$alert-compact-padding; }
 .es-alert--square { border-radius:0; }
-.es-alert--rounded { border-radius:1rem; }
+.es-alert--rounded { border-radius:vars.$alert-rounded-radius; }
 .es-alert--with-icon { display:flex; align-items:flex-start; gap:.75rem; }
 .es-alert__icon { flex:0 0 auto; inline-size:1.45rem; block-size:1.45rem; color:inherit; }
 .es-alert__icon .es-icon { inline-size:100%; block-size:100%; }

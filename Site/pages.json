@@ -24,7 +24,7 @@
       ],
       [
         "Une première alpha",
-        "La version 1.0.0-alpha.2 est en développement. Les API peuvent évoluer avant la version stable."
+        "La version 1.0.0-alpha.3 est en développement. Les API peuvent évoluer avant la version stable."
       ]
     ]
   },
@@ -158,13 +158,13 @@
   "npm.html": {
     "title": "npm",
     "group": "Guides",
-    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.2.",
+    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.3.",
     "sections": [
       [
         "Paquet officiel prévu",
         "La commande suivante correspond au nom et à la version prévus. Elle sera utilisable après publication officielle sur npm ; la disponibilité est annoncée sur l’accueil.",
         "text",
-        "npm install @galactic-shrine/ender-style@1.0.0-alpha.2"
+        "npm install @galactic-shrine/ender-style@1.0.0-alpha.3"
       ],
       [
         "Compiler depuis les sources",
@@ -234,13 +234,319 @@
         "Choisir une police",
         "Configurez une pile de polices personnalisée ou laissez la valeur système.",
         "scss",
-        "@use \"EnderStyle\" with ($config-font-family: (Georgia, serif));"
+        "@use \"EnderStyle\" with ($config-font-family: (Georgia, serif),\n  $config-font-path: \"../Fonts/ShrineSans\",\n  $config-font-sizes: (xs: .5625rem, sm: .6875rem, md: .8125rem, lg: .9375rem, xl: 1.0625rem, xxl: 1.1875rem, \"3xl\": 1.375rem, \"4xl\": 1.75rem, \"5xl\": 2.25rem, \"6xl\": 2.75rem)\n);"
       ],
       [
         "Sélection de drapeaux",
         "Générez uniquement les drapeaux utilisés dans votre projet.",
         "scss",
-        "@use \"EnderStyle\" with ($config-flags-included-countries: (\"fr\", \"nato\"), $config-flag-use-square: false);"
+        "@use \"EnderStyle\" with ($config-flags-included-countries: (\"fr\", \"nato\"), $config-flag-use-square: false,\n  $config-flag-path: \"../Images/Flags\",\n  $config-flag-rectangle-path: \"/4x3\",\n  $config-flag-square-path: \"/1x1\"\n);"
+      ],
+      [
+        "Échelles d’utilitaires",
+        "Personnalisez les espacements, les assistants de composition et les rayons en conservant les valeurs par défaut nécessaires à votre projet. Les classes responsives suivent les seuils de la grille.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-spacing-scale: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem, 7: 3rem),\n  $config-composition-gap: 1rem,\n  $config-utility-widths: (25: 25%, 50: 50%, 75: 75%, auto: auto),\n  $config-utility-radii: (none: 0, sm: .25rem, md: .5rem, lg: 1rem, pill: 9999px, circle: 50%)\n);"
+      ],
+      [
+        "Dimensions des composants",
+        "Configurez les dimensions des nouvelles familles de composants à la compilation. Les unités CSS et les facteurs gardent leur sens ; les contrôles HTML conservent leurs contraintes natives.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-meter-height: .8rem,\n  $config-timeline-marker-size: 1.5rem,\n  $config-rating-size: 1.65rem,\n  $config-tree-indent: 1.15rem,\n  $config-quantity-width: 6rem,\n  $config-duration-unit-width: 5.5rem,\n  $config-temporal-width: 13rem,\n  $config-meter-radius: 100vw,\n  $config-rating-gap: .3rem,\n  $config-timeline-gap: 1rem,\n  $config-tree-gap: .15rem,\n  $config-quantity-gap: .3rem,\n  $config-duration-gap: .5rem,\n  $config-temporal-gap: .75rem,\n  $config-split-height: 18rem\n);"
+      ],
+      [
+        "Tableaux de bord",
+        "Réglez la densité du filtrage local, des cartes statistiques et des dispositions applicatives sans modifier les composants.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-filter-gap: .6rem,\n  $config-stat-padding: .65rem .85rem,\n  $config-stat-value-size: 1.65rem,\n  $config-app-sidebar-width: 13rem,\n  $config-split-handle-size: 1.15rem,\n  $config-app-aside-width: 11rem,\n  $config-app-gap: .75rem,\n  $config-app-min-height: 18rem\n);"
+      ],
+      [
+        "Sélection et états vides",
+        "Ajustez les espacements de la sélection groupée et les dimensions des états vides.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-bulk-gap: .6rem,\n  $config-empty-padding: .85rem 1rem,\n  $config-empty-icon-size: 2.75rem\n);"
+      ],
+      [
+        "Tableaux et copie",
+        "Ajustez la hauteur des zones défilantes, les largeurs de colonnes épinglées et les espacements de copie.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-table-scroll-height: 15rem,\n  $config-table-wide-min-width: 42rem,\n  $config-table-pin-max: 12rem,\n  $config-copy-gap: .5rem\n);"
+      ],
+      [
+        "Validation et édition",
+        "Réglez les espacements des synthèses de validation et des champs modifiables.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-validation-gap: .75rem,\n  $config-validation-padding: .65rem .85rem,\n  $config-inline-edit-gap: .5rem\n);"
+      ],
+      [
+        "Menus contextuels et touches",
+        "Ajustez la largeur des menus contextuels et la taille des représentations de touches.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-context-width: 13rem,\n  $config-key-size: .85em\n);"
+      ],
+      [
+        "Palettes et listes réorganisables",
+        "Ajustez la largeur des palettes de commandes et les espacements entre éléments réorganisables.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-command-width: 30rem,\n  $config-reorder-gap: .4rem\n);"
+      ],
+      [
+        "Couleurs et listes de transfert",
+        "Ajustez la largeur du sélecteur de couleur et les dimensions des listes de transfert.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-color-picker-size: 4.5rem,\n  $config-transfer-gap: .6rem,\n  $config-transfer-height: 9rem\n);"
+      ],
+      [
+        "Champs de texte et détails",
+        "Ajustez les hauteurs des zones de texte et les dimensions des listes descriptives.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-text-min-height: 3rem,\n  $config-text-max-height: 12rem,\n  $config-detail-label-width: 10rem,\n  $config-detail-padding: .55rem .75rem\n);"
+      ],
+      [
+        "Défilement et comparaison",
+        "Ajustez les dimensions des zones défilantes et des comparaisons d’images.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-scroll-item-width: 11rem,\n  $config-scroll-gap: .55rem,\n  $config-scroll-height: 12rem,\n  $config-compare-width: 42rem,\n  $config-compare-ratio: \"16/9\"\n);"
+      ],
+      [
+        "Galeries et ancres",
+        "Personnalisez les dimensions des galeries agrandissables et les décalages de navigation.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-lightbox-thumb: 10rem,\n  $config-lightbox-gap: .65rem,\n  $config-lightbox-width: 46rem,\n  $config-anchor-offset: 3.5rem,\n  $config-anchor-inset: .75rem\n);"
+      ],
+      [
+        "Champs répétables et recherche",
+        "Réglez la disposition des lignes répétables et les dimensions des champs de recherche.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-repeat-gap: .6rem,\n  $config-repeat-field-width: 9rem,\n  $config-repeat-padding: .6rem,\n  $config-search-width: 28rem,\n  $config-search-clear-space: 2.25rem\n);"
+      ],
+      [
+        "Champs conditionnels et fichiers",
+        "Personnalisez les espacements des groupes conditionnels et des sélecteurs de fichiers.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-conditional-gap: .6rem,\n  $config-conditional-padding: .65rem,\n  $config-file-field-width: 32rem,\n  $config-file-field-padding: .45rem .65rem\n);"
+      ],
+      [
+        "Boutons personnalisables",
+        "Réglez les hauteurs, espacements, rayons et tailles des boutons. Les boutons à icône suivent les mêmes hauteurs afin de rester carrés.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-button-gap: .5rem,\n  $config-button-height: 2.75rem,\n  $config-button-padding: .6rem 1rem,\n  $config-button-radius: .45rem,\n  $config-button-height-sm: 2rem,\n  $config-button-padding-sm: .3rem .6rem,\n  $config-button-font-sm: .875rem,\n  $config-button-height-lg: 3.25rem,\n  $config-button-padding-lg: .8rem 1.4rem,\n  $config-button-font-lg: 1.125rem\n);"
+      ],
+      [
+        "Champs et sélecteurs personnalisables",
+        "Réglez les dimensions des champs, des cases à cocher, des zones de texte et du sélecteur HTML natif.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-field-gap: .45rem,\n  $config-field-margin: 1rem,\n  $config-field-height: 2.75rem,\n  $config-field-padding: .6rem .8rem,\n  $config-field-radius: .45rem,\n  $config-textarea-height: 6rem,\n  $config-check-size: 1.2rem,\n  $config-fieldset-padding: 1rem,\n  $config-fieldset-radius: .5rem,\n  $config-select-picker-radius: .6rem,\n  $config-select-option-padding: .6rem .75rem\n);"
+      ],
+      [
+        "Cartes et densité",
+        "Personnalisez les espacements du contenu, de l’en-tête et du pied, sans perdre les variantes compacte et spacieuse.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-card-radius: .75rem,\n  $config-card-body-padding-block: .75rem,\n  $config-card-padding-inline: 1.25rem,\n  $config-card-edge-padding-block: .5rem,\n  $config-card-title-size: 1.15rem,\n  $config-card-compact-body-block: .45rem,\n  $config-card-compact-inline: .75rem,\n  $config-card-compact-edge-block: .3rem,\n  $config-card-spacious-body-block: 1.15rem,\n  $config-card-spacious-inline: 1.75rem,\n  $config-card-spacious-edge-block: .75rem,\n  $config-card-actions-gap: .5rem,\n  $config-card-media-radius: .7rem,\n  $config-card-group-min: 16rem,\n  $config-card-group-gap: 1rem\n);"
+      ],
+      [
+        "Navbars configurables",
+        "Réglez l’opacité du verre, le flou, les espacements, les rayons, la hauteur des contrôles et les dimensions du logo. Les positions et points de rupture restent identiques.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-navbar-opacity: 50%,\n  $config-navbar-blur: 10px,\n  $config-navbar-saturation: 125%,\n  $config-navbar-radius: .85rem,\n  $config-navbar-float-inline: 1rem,\n  $config-navbar-float-block: .75rem,\n  $config-navbar-padding-block: .18rem,\n  $config-navbar-padding-inline: 1rem,\n  $config-navbar-control-height: 2.75rem,\n  $config-navbar-logo-height: 2.25rem,\n  $config-navbar-logo-max-width: 11rem,\n  $config-navbar-inner-gap: .65rem,\n  $config-navbar-link-gap: .2rem\n);"
+      ],
+      [
+        "Menus déroulants configurables",
+        "Réglez les dimensions du panneau, les espacements des éléments et l’écart au déclencheur sans modifier les directions.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-dropdown-trigger-padding: .55rem .75rem,\n  $config-dropdown-min-width: 12rem,\n  $config-dropdown-max-width: 24rem,\n  $config-dropdown-panel-radius: .65rem,\n  $config-dropdown-panel-padding: .35rem,\n  $config-dropdown-gap: .3rem,\n  $config-dropdown-item-padding: .55rem .65rem\n);"
+      ],
+      [
+        "Badges et alertes configurables",
+        "Réglez les tailles et formes des badges ainsi que les espacements et rayons des alertes.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-badge-gap: .3em,\n  $config-badge-padding: .25em .6em,\n  $config-badge-radius: 100vw,\n  $config-badge-size: .8rem,\n  $config-alert-padding: 1rem,\n  $config-alert-radius: .45rem,\n  $config-alert-compact-padding: .55rem .75rem,\n  $config-alert-rounded-radius: 1rem\n);"
+      ],
+      [
+        "Notifications configurables",
+        "Ajustez la largeur et l’espacement de la pile, les rayons et les espacements des notifications.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-toast-stack-gap: .65rem,\n  $config-toast-stack-width: 24rem,\n  $config-toast-gap: .75rem,\n  $config-toast-radius: .6rem,\n  $config-toast-padding: .85rem 1rem\n);"
+      ],
+      [
+        "Progression et chargement configurables",
+        "Réglez les hauteurs, les rayons, les temps de défilement et les dimensions du spinner. Le motif conserve une tuile carrée et respecte la réduction des mouvements.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-progress-height: .8rem,\n  $config-progress-radius: 100vw,\n  $config-progress-stripe-size: 1rem,\n  $config-progress-duration: .85s,\n  $config-progress-height-sm: .45rem,\n  $config-progress-height-lg: 1.35rem,\n  $config-progress-rounded-radius: .3rem,\n  $config-spinner-size: 1.75rem,\n  $config-spinner-stroke: .18rem,\n  $config-spinner-duration: .85s,\n  $config-loading-gap: .65rem,\n  $config-spinner-size-sm: 1rem,\n  $config-spinner-stroke-sm: .125rem,\n  $config-spinner-size-lg: 3rem,\n  $config-spinner-stroke-lg: .25rem,\n  $config-loading-dot-size: .45rem,\n  $config-loading-dot-gap: .3rem,\n  $config-loading-dot-duration: 1.15s,\n  $config-skeleton-size: 1rem,\n  $config-skeleton-radius: .35rem,\n  $config-skeleton-block-height: 8rem,\n  $config-skeleton-circle-size: 3rem,\n  $config-skeleton-duration: 1.65s,\n  $config-skeleton-gap: .65rem\n);"
+      ],
+      [
+        "Onglets configurables",
+        "Réglez les onglets, les panneaux, les icônes et les dispositions jointes, soulignées et verticales.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-tabs-gap: .35rem,\n  $config-tabs-list-padding: .25rem,\n  $config-tabs-tab-padding: .65rem .9rem,\n  $config-tabs-tab-radius: .4rem,\n  $config-tabs-panel-padding: 1rem,\n  $config-tabs-panel-radius: .55rem,\n  $config-tabs-panel-spacing: .75rem,\n  $config-tabs-icon-size: 1.15em,\n  $config-tabs-icon-gap: .45rem,\n  $config-tabs-underline-gap: .15rem,\n  $config-tabs-underline-radius: .4rem,\n  $config-tabs-underline-thickness: 3px,\n  $config-tabs-joined-gap: 1px,\n  $config-tabs-joined-padding: 1px,\n  $config-tabs-joined-radius: .5rem,\n  $config-tabs-joined-edge-radius: .45rem,\n  $config-tabs-vertical-gap: .75rem,\n  $config-tabs-vertical-list-width: 10rem,\n  $config-tabs-vertical-panel-width: 19rem\n);"
+      ],
+      [
+        "Pagination configurable",
+        "Ajustez les dimensions et les espacements des liens, y compris la version compacte, ainsi que l’opacité des éléments désactivés.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-pagination-gap: .35rem,\n  $config-pagination-size: 2.5rem,\n  $config-pagination-padding: .45rem .7rem,\n  $config-pagination-radius: .4rem,\n  $config-pagination-compact-size: 2rem,\n  $config-pagination-compact-padding: .25rem .45rem,\n  $config-pagination-compact-font: .875rem,\n  $config-pagination-ellipsis-width: 1.75rem,\n  $config-pagination-disabled-opacity: .63\n);"
+      ],
+      [
+        "Navigation configurable",
+        "Personnalisez les espacements, la marque, les liens compacts et les styles soulignés sans changer le comportement responsive.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-nav-radius: .6rem,\n  $config-nav-padding: .75rem,\n  $config-nav-gap: .75rem,\n  $config-nav-brand-size: 1.1rem,\n  $config-nav-links-gap: .3rem,\n  $config-nav-link-padding: .65rem .85rem,\n  $config-nav-link-radius: .4rem,\n  $config-nav-compact-padding: .35rem,\n  $config-nav-compact-gap: .4rem,\n  $config-nav-compact-links-gap: .15rem,\n  $config-nav-compact-link-padding: .35rem .6rem,\n  $config-nav-compact-font: .875rem,\n  $config-nav-underline-thickness: 2px,\n  $config-nav-justified-width: 5rem\n);"
+      ],
+      [
+        "Navigation latérale configurable",
+        "Réglez la largeur de la colonne, les titres, les niveaux imbriqués et la densité compacte. La largeur reste surchargeable par propriété CSS.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-sidebar-width: 16rem,\n  $config-sidebar-layout-gap: 1rem,\n  $config-sidebar-radius: .65rem,\n  $config-sidebar-padding: .75rem,\n  $config-sidebar-title-margin: .6rem .5rem,\n  $config-sidebar-title-size: .8rem,\n  $config-sidebar-nested-indent: .85rem,\n  $config-sidebar-nested-margin: .25rem,\n  $config-sidebar-link-gap: .55rem,\n  $config-sidebar-link-padding: .65rem .6rem,\n  $config-sidebar-link-radius: .4rem,\n  $config-sidebar-chevron-size: .45em,\n  $config-sidebar-compact-padding: .4rem,\n  $config-sidebar-compact-font: .875rem,\n  $config-sidebar-compact-title-margin: .35rem .3rem,\n  $config-sidebar-compact-title-size: .75rem,\n  $config-sidebar-compact-link-padding: .3rem .4rem,\n  $config-sidebar-compact-link-gap: .4rem,\n  $config-sidebar-compact-nested-indent: .55rem,\n  $config-sidebar-compact-nested-margin: .15rem,\n  $config-sidebar-compact-link-size: .8rem\n);"
+      ],
+      [
+        "Panneaux coulissants configurables",
+        "Réglez les dimensions, les espacements et la durée de transition. La hauteur maximale est exprimée en pourcentage de la fenêtre, sans unité.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-drawer-width: 24rem,\n  $config-drawer-height: 24rem,\n  $config-drawer-duration: 180ms,\n  $config-drawer-header-gap: .6rem,\n  $config-drawer-padding: 1rem,\n  $config-drawer-title-size: 1.15rem,\n  $config-drawer-footer-gap: .5rem,\n  $config-drawer-max-viewport-height: 90\n);"
+      ],
+      [
+        "Infobulles et popovers configurables",
+        "Adaptez les limites de taille, les espacements et la typographie, sans modifier le placement automatique.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-tooltip-max-width: 20rem,\n  $config-tooltip-padding: .45rem .7rem,\n  $config-tooltip-radius: .45rem,\n  $config-tooltip-font-size: .875rem,\n  $config-tooltip-line-height: 1.35,\n  $config-popover-width: 20rem,\n  $config-popover-max-height: 24rem,\n  $config-popover-padding: 1rem,\n  $config-popover-radius: .7rem,\n  $config-popover-title-size: 1.1rem,\n  $config-popover-title-gap: .45rem,\n  $config-popover-body-margin: .5rem,\n  $config-popover-actions-gap: .5rem,\n  $config-popover-actions-margin: .8rem\n);"
+      ],
+      [
+        "Médias et carrousels configurables",
+        "Réglez les légendes, la galerie, les dimensions des indicateurs et les espaces du carrousel.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-media-radius: .65rem,\n  $config-figure-gap: .45rem,\n  $config-figure-caption-size: .875rem,\n  $config-gallery-min-width: 12rem,\n  $config-gallery-gap: 1rem,\n  $config-carousel-radius: .75rem,\n  $config-carousel-padding: 1rem,\n  $config-carousel-slide-gap: 1rem,\n  $config-carousel-controls-gap: .5rem,\n  $config-carousel-controls-margin: .8rem,\n  $config-carousel-indicators-gap: .35rem,\n  $config-carousel-indicator-size: 2rem,\n  $config-carousel-indicator-radius: .35rem,\n  $config-carousel-disabled-opacity: .55,\n  $config-carousel-status-margin: .6rem,\n  $config-carousel-status-size: .875rem,\n  $config-carousel-overlay-inset: .5rem,\n  $config-carousel-overlay-button-size: 2rem,\n  $config-carousel-control-opacity: 80%,\n  $config-carousel-thumbnail-width: 4rem,\n  $config-carousel-dot-size: .65rem\n);"
+      ],
+      [
+        "Tableaux configurables",
+        "Personnalisez les densités, les rayons, l’intensité du survol et les contrôles de tri. Les propriétés CSS restent utilisables.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-table-radius: .55rem,\n  $config-table-caption-padding: .75rem,\n  $config-table-cell-padding-block: .75rem,\n  $config-table-cell-padding-inline: .75rem,\n  $config-table-compact-block: .35rem,\n  $config-table-compact-inline: .55rem,\n  $config-table-spacious-block: 1.15rem,\n  $config-table-spacious-inline: 1rem,\n  $config-table-hover-strength: 12%,\n  $config-table-sort-gap: .6rem,\n  $config-table-sort-height: 2rem,\n  $config-table-sort-radius: .3rem,\n  $config-table-sort-padding: .15rem .2rem\n);"
+      ],
+      [
+        "Accordéons, blocs dépliants et dialogues",
+        "Ajustez les espacements, les rayons, les dimensions et le fond des dialogues. Les interactions HTML natives restent inchangées.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-accordion-gap: .45rem,\n  $config-disclosure-radius: .55rem,\n  $config-disclosure-margin: .65rem,\n  $config-disclosure-summary-padding: .9rem 1rem,\n  $config-disclosure-body-padding: 1rem,\n  $config-dialog-width: 36rem,\n  $config-dialog-viewport-space: 2rem,\n  $config-dialog-radius: .75rem,\n  $config-dialog-padding: 1.25rem,\n  $config-dialog-title-size: 1.25rem,\n  $config-dialog-actions-gap: .75rem,\n  $config-dialog-backdrop-opacity: .62\n);"
+      ],
+      [
+        "Listes, avatars et fil d’Ariane",
+        "Configurez la densité des listes, les tailles et formes des avatars, leur chevauchement et les séparateurs du fil d’Ariane.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-list-padding: .8rem 1rem,\n  $config-list-radius: .65rem,\n  $config-list-compact-padding: .42rem .65rem,\n  $config-list-action-gap: .7rem,\n  $config-list-action-height: 2.75rem,\n  $config-list-row-gap: .75rem,\n  $config-list-body-width: 8rem,\n  $config-list-description-size: .875em,\n  $config-avatar-size: 2.5rem,\n  $config-avatar-radius: 50%,\n  $config-avatar-font-scale: .36,\n  $config-avatar-small-size: 1.75rem,\n  $config-avatar-large-size: 3.5rem,\n  $config-avatar-xl-size: 5rem,\n  $config-avatar-rounded-radius: .6rem,\n  $config-avatar-icon-size: 58%,\n  $config-avatar-group-gap: .25rem,\n  $config-avatar-overlap: .35rem,\n  $config-avatar-overlap-border: 2px,\n  $config-breadcrumb-gap: .6rem,\n  $config-breadcrumb-row-gap: .3rem,\n  $config-breadcrumb-margin: .5rem,\n  $config-breadcrumb-chevron-size: .4rem,\n  $config-breadcrumb-chevron-thickness: 1.5px,\n  $config-breadcrumb-slash-height: 1em\n);"
+      ],
+      [
+        "Sélections, dépôt et plages de dates",
+        "Réglez la taille et la densité des sélections avec recherche, de la zone de dépôt et de la grille de dates.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-select-search-gap: .5rem,\n  $config-select-search-height: 7rem,\n  $config-dropzone-gap: .65rem,\n  $config-dropzone-padding: 1.25rem,\n  $config-dropzone-radius: .65rem,\n  $config-dropzone-border-width: 2px,\n  $config-date-range-width: 12rem,\n  $config-date-range-gap: .75rem\n);"
+      ],
+      [
+        "Contrôles et groupes configurables",
+        "Réglez les interrupteurs, curseurs, champs de fichier, groupes de boutons et champs composés. Maintenez des dimensions cohérentes entre la piste et le curseur de l’interrupteur.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-switch-gap: .65rem,\n  $config-switch-height: 2.75rem,\n  $config-switch-track-width: 2.8rem,\n  $config-switch-track-height: 1.55rem,\n  $config-switch-thumb-inset: .18rem,\n  $config-switch-thumb-size: 1.05rem,\n  $config-range-height: 2.25rem,\n  $config-range-label-size: .8rem,\n  $config-file-input-height: 2.75rem,\n  $config-file-input-radius: .45rem,\n  $config-file-input-button-padding: .65rem .8rem,\n  $config-file-input-button-gap: .6rem,\n  $config-file-input-button-height: 2.65rem,\n  $config-group-gap: .5rem,\n  $config-group-button-radius: .45rem,\n  $config-segmented-gap: .3rem,\n  $config-segmented-padding: .3rem,\n  $config-segmented-radius: .65rem,\n  $config-segmented-label-height: 2.5rem,\n  $config-segmented-label-radius: .4rem,\n  $config-segmented-label-padding: .4rem .8rem,\n  $config-input-group-radius: .45rem,\n  $config-input-group-addon-padding: .55rem .65rem,\n  $config-input-group-addon-height: 2.75rem\n);"
+      ],
+      [
+        "Libellés flottants et mots de passe configurables",
+        "Ajustez les dimensions et la transition des libellés, ainsi que la commande d’affichage du mot de passe et la jauge. Coordonnez la hauteur du champ et le retrait du libellé.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-floating-label-gap: .3rem,\n  $config-floating-label-height: 3.5rem,\n  $config-floating-label-padding: 1.55rem .45rem,\n  $config-floating-label-textarea-height: 6.25rem,\n  $config-floating-label-inset-inline: .8rem,\n  $config-floating-label-inset-block: .45rem,\n  $config-floating-label-size: .75rem,\n  $config-floating-label-rest-inset: 1.05rem,\n  $config-floating-label-rest-size: 1rem,\n  $config-floating-label-transition: .15s,\n  $config-password-gap: .35rem,\n  $config-password-input-width: 8rem,\n  $config-password-toggle-size: 2.75rem,\n  $config-password-toggle-radius: .45rem,\n  $config-password-toggle-padding: .55rem .75rem,\n  $config-password-meter-height: .8rem,\n  $config-password-meter-radius: .3rem\n);"
+      ],
+      [
+        "Chips configurables",
+        "Réglez la taille des chips, leurs variantes, les espacements et la zone de fermeture. Les choix restent des contrôles de formulaire natifs.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-chip-group-gap: .45rem,\n  $config-chip-gap: .35rem,\n  $config-chip-height: 2rem,\n  $config-chip-padding: .25rem .7rem,\n  $config-chip-radius: 100vw,\n  $config-chip-font-size: .875rem,\n  $config-chip-small-height: 1.5rem,\n  $config-chip-small-padding: .15rem .5rem,\n  $config-chip-small-font-size: .75rem,\n  $config-chip-large-height: 2.5rem,\n  $config-chip-large-padding: .4rem .9rem,\n  $config-chip-large-font-size: 1rem,\n  $config-chip-close-size: 1.5rem,\n  $config-chip-close-font-size: 1.15rem\n);"
+      ],
+      [
+        "Étapes et spoilers configurables",
+        "Adaptez la largeur, les marqueurs et les espacements des étapes, ainsi que la présentation du contenu masqué.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-stepper-gap: 1rem,\n  $config-stepper-step-width: 9rem,\n  $config-stepper-steps-gap: .55rem,\n  $config-stepper-step-gap: .5rem,\n  $config-stepper-step-radius: .5rem,\n  $config-stepper-step-padding: .55rem,\n  $config-stepper-marker-size: 1.75rem,\n  $config-stepper-actions-gap: .5rem,\n  $config-spoiler-radius: .65rem,\n  $config-spoiler-padding: .75rem,\n  $config-spoiler-content-gap: .8rem,\n  $config-spolier-blur: 3px\n);"
+      ],
+      [
+        "Positions, ordre et superposition",
+        "Les échelles Sass contrôlent les valeurs générées pour chaque seuil responsive. Les retraits zéro sont toujours disponibles ; l’ordre visuel ne modifie pas l’ordre de lecture.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-utility-insets: (25: 25%, 50: 50%, 75: 75%, 100: 100%, auto: auto),\n  $config-utility-z-indices: (auto: auto, 0: 0, 1: 1, 10: 10, 20: 20),\n  $config-utility-orders: (first: -1, 0: 0, 1: 1, 2: 2, 3: 3, last: 999)\n);"
+      ],
+      [
+        "Codes et champs temporels configurables",
+        "Réglez la taille des cellules du code, les séparateurs et les dimensions des champs natifs de date et d’heure. Le nombre de caractères reste déterminé par les attributs du champ.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-otp-cell: clamp(1.7rem,8vw,2.4rem),\n  $config-otp-font-size: 1.15rem,\n  $config-otp-height: 3rem,\n  $config-otp-compact-cell: clamp(1.6rem,6vw,1.9rem),\n  $config-otp-compact-font-size: 1rem,\n  $config-otp-compact-height: 2.5rem,\n  $config-otp-separator-width: 1px,\n  $config-temporal-compact-width: 9rem,\n  $config-temporal-wide-width: 22rem,\n  $config-temporal-mobile-font-size: .875rem,\n  $config-temporal-mobile-padding: .5rem\n);"
+      ],
+      [
+        "Durées et quantités configurables",
+        "Adaptez les variantes compactes, les champs de durée, les résultats et les boutons de quantité. Les limites et les pas natifs restent définis dans le HTML.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-duration-legend-gap: .35rem,\n  $config-duration-result-margin: .65rem,\n  $config-duration-result-gap: .35rem,\n  $config-duration-compact-gap: .25rem,\n  $config-duration-compact-width: 4rem,\n  $config-duration-vertical-multiplier: 2,\n  $config-quantity-button-width: 2.5rem,\n  $config-quantity-button-padding: .6rem,\n  $config-quantity-compact-width: 4rem,\n  $config-quantity-compact-gap: .15rem,\n  $config-quantity-compact-button-width: 2rem,\n  $config-quantity-compact-button-padding: .35rem,\n  $config-quantity-compact-input-padding: .25rem\n);"
+      ],
+      [
+        "Transferts et arborescences configurables",
+        "Réglez la densité des sélections, l’indentation des niveaux, les chevrons et les lignes de liaison. Les seuils responsives et les contrôles tactiles restent préservés.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-transfer-actions-gap: .35rem,\n  $config-transfer-status-margin: .45rem,\n  $config-transfer-status-size: .875rem,\n  $config-transfer-compact-height: 6.5rem,\n  $config-tree-row-padding: .45rem .55rem,\n  $config-tree-row-radius: .35rem,\n  $config-tree-row-gap: .5rem,\n  $config-tree-chevron-size: .45rem,\n  $config-tree-chevron-gap: .15rem,\n  $config-tree-compact-indent: .8rem,\n  $config-tree-compact-gap: .1rem,\n  $config-tree-compact-padding: .25rem .4rem,\n  $config-tree-compact-font-size: .875rem,\n  $config-tree-line-offset: .85rem,\n  $config-tree-compact-line-offset: .55rem,\n  $config-tree-box-radius: .5rem,\n  $config-tree-box-padding: .5rem\n);"
+      ],
+      [
+        "Galeries agrandissables configurables",
+        "Réglez les vignettes, les légendes, le panneau agrandi et les dimensions maximales de l’image dans la fenêtre. La navigation native reste inchangée.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-lightbox-tile-gap: .35rem,\n  $config-lightbox-tile-radius: .5rem,\n  $config-lightbox-caption-size: .875rem,\n  $config-lightbox-compact-thumb: 7rem,\n  $config-lightbox-compact-gap: .35rem,\n  $config-lightbox-dialog-radius: .7rem,\n  $config-lightbox-dialog-padding: clamp(.65rem,2vw,1.1rem),\n  $config-lightbox-viewport-margin: 1.5rem,\n  $config-lightbox-dialog-gap: .65rem,\n  $config-lightbox-control-gap: .45rem,\n  $config-lightbox-title-size: 1rem,\n  $config-lightbox-image-height: 65vh,\n  $config-lightbox-image-radius: .35rem\n);"
+      ],
+      [
+        "Touches et évaluations configurables",
+        "Personnalisez les touches, leurs légendes et les symboles d’évaluation. Les zones de sélection accessibles conservent leurs dimensions minimales.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-keys-gap: .25rem,\n  $config-key-min-width: 1.55em,\n  $config-key-min-height: 1.45em,\n  $config-key-padding: .1em .38em,\n  $config-key-edge-width: 3px,\n  $config-key-radius: .3em,\n  $config-key-compact-font-size: .75em,\n  $config-key-compact-padding: .05em .25em,\n  $config-key-sequence-gap: .4rem,\n  $config-key-legend-width: 13rem,\n  $config-key-legend-gap: .5rem 1rem,\n  $config-key-legend-row-gap: .5rem,\n  $config-key-legend-row-padding: .35rem,\n  $config-rating-small-size: 1.15rem,\n  $config-rating-small-gap: .1rem,\n  $config-rating-large-size: 2rem,\n  $config-rating-option-gap: .2rem,\n  $config-rating-option-radius: .25rem\n);"
+      ],
+      [
+        "Frises chronologiques configurables",
+        "Ajustez les traits, les marqueurs, la typographie et les dimensions des dispositions horizontales et compactes. L’ordre chronologique du HTML reste inchangé.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-timeline-line-size: 2px,\n  $config-timeline-marker-border: 2px,\n  $config-timeline-marker-font-scale: .58,\n  $config-timeline-date-size: .8rem,\n  $config-timeline-date-gap: .2rem,\n  $config-timeline-title-size: 1rem,\n  $config-timeline-title-gap: .25rem,\n  $config-timeline-paragraph-gap: .25rem,\n  $config-timeline-compact-marker: .85rem,\n  $config-timeline-compact-gap: .55rem,\n  $config-timeline-square-radius: .2rem,\n  $config-timeline-icon-marker: 2rem,\n  $config-timeline-horizontal-width: 9rem,\n  $config-timeline-horizontal-bottom: .5rem,\n  $config-timeline-horizontal-padding: .4rem\n);"
+      ],
+      [
+        "Palettes et menus contextuels configurables",
+        "Réglez la densité des commandes, les en-têtes, séparateurs et rayons. Les limites de placement et les interactions clavier restent inchangées.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-command-fallback-radius: .5rem,\n  $config-command-fallback-padding: .45rem .65rem,\n  $config-command-viewport-margin: 1rem,\n  $config-command-head-gap: .5rem,\n  $config-command-head-padding: .65rem .85rem,\n  $config-command-title-size: 1.05rem,\n  $config-command-body-padding: .6rem,\n  $config-command-search-gap: .35rem,\n  $config-command-search-margin: .55rem,\n  $config-command-search-label-size: .875rem,\n  $config-command-group-margin: .45rem,\n  $config-command-group-title-margin: .3rem .1rem,\n  $config-command-group-title-size: .8rem,\n  $config-command-item-gap: .5rem,\n  $config-command-item-radius: .35rem,\n  $config-command-item-padding: .55rem .65rem,\n  $config-command-compact-padding: .3rem .5rem,\n  $config-context-gap: .45rem,\n  $config-context-area-padding: .6rem .8rem,\n  $config-context-area-radius: .5rem,\n  $config-context-trigger-padding: .3rem .6rem,\n  $config-context-trigger-radius: .4rem,\n  $config-context-panel-padding: .3rem,\n  $config-context-panel-radius: .45rem,\n  $config-context-item-radius: .25rem,\n  $config-context-item-padding: .4rem .6rem,\n  $config-context-divider-margin: .3rem,\n  $config-context-heading-size: .8rem,\n  $config-context-heading-padding: .25rem .6rem,\n  $config-context-compact-padding: .2rem .5rem\n);"
+      ],
+      [
+        "États vides et statistiques configurables",
+        "Adaptez les tailles, les espacements et la présentation des icônes et indicateurs, y compris les variantes compactes.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-empty-gap: .45rem,\n  $config-empty-radius: .65rem,\n  $config-empty-icon-radius: .6rem,\n  $config-empty-icon-scale: 65%,\n  $config-empty-title-size: 1rem,\n  $config-empty-description-size: .875rem,\n  $config-empty-description-width: 36rem,\n  $config-empty-actions-gap: .45rem,\n  $config-empty-actions-margin: .15rem,\n  $config-empty-compact-padding: .65rem,\n  $config-empty-compact-icon-size: 2rem,\n  $config-empty-compact-gap: .3rem,\n  $config-empty-horizontal-gap: .4rem .8rem,\n  $config-stat-gap: .35rem,\n  $config-stat-radius: .6rem,\n  $config-stat-label-size: .875rem,\n  $config-stat-detail-size: .8rem,\n  $config-stat-trend-size: .85rem,\n  $config-stat-compact-padding: .45rem .65rem,\n  $config-stat-compact-value-size: 1.2rem,\n  $config-stat-inline-gap: .4rem,\n  $config-stat-icon-gap: .25rem .5rem,\n  $config-stat-icon-size: 1.5rem,\n  $config-stat-chart-width: 12rem,\n  $config-stat-chart-height: 2rem\n);"
+      ],
+      [
+        "Listes interactives configurables",
+        "Personnalisez la densité et les contrôles des listes réorganisables, filtres et sélections groupées. Les actions et la saisie clavier restent natives.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-reorder-item-gap: .45rem,\n  $config-reorder-item-padding: .45rem .65rem,\n  $config-reorder-item-radius: .45rem,\n  $config-reorder-label-width: 7rem,\n  $config-reorder-position-width: 1.6rem,\n  $config-reorder-position-size: .8rem,\n  $config-reorder-actions-gap: .25rem,\n  $config-reorder-status-margin: .4rem,\n  $config-reorder-status-size: .875rem,\n  $config-reorder-compact-padding: .25rem .4rem,\n  $config-reorder-horizontal-width: 10rem,\n  $config-filter-controls-gap: .45rem,\n  $config-filter-field-gap: .2rem,\n  $config-filter-field-width: 11rem,\n  $config-filter-count-size: .875rem,\n  $config-filter-empty-padding: .6rem,\n  $config-filter-empty-radius: .5rem,\n  $config-bulk-toolbar-gap: .45rem .8rem,\n  $config-bulk-toolbar-padding: .45rem .65rem,\n  $config-bulk-toolbar-radius: .5rem,\n  $config-bulk-check-height: 2rem,\n  $config-bulk-count-size: .875rem,\n  $config-bulk-transition: .15s,\n  $config-bulk-selected-strength: 11%,\n  $config-bulk-table-check-size: 1.2rem\n);"
+      ],
+      [
+        "Validation et édition en place configurables",
+        "Réglez les dimensions des messages, liens de validation et contrôles d’édition, sans modifier la validation HTML.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-validation-summary-radius: .5rem,\n  $config-validation-title-margin: .45rem,\n  $config-validation-title-size: 1rem,\n  $config-validation-list-indent: 1.15rem,\n  $config-validation-list-gap: .2rem,\n  $config-validation-link-padding: .15rem,\n  $config-validation-link-height: 1.5rem,\n  $config-validation-actions-gap: .5rem,\n  $config-inline-edit-panel-gap: .45rem,\n  $config-inline-edit-view-padding: .4rem .65rem,\n  $config-inline-edit-view-radius: .45rem,\n  $config-inline-edit-value-width: 8rem,\n  $config-inline-edit-field-width: 10rem,\n  $config-inline-edit-actions-gap: .4rem,\n  $config-inline-edit-compact-padding: .25rem .5rem\n);"
+      ],
+      [
+        "Copie et fichiers configurables",
+        "Réglez les espacements des actions, les listes de fichiers et leurs tailles de statut. Aucun accès au presse-papiers ou aux fichiers n’est ajouté par ces options.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-copy-toolbar-gap: .45rem .7rem,\n  $config-copy-status-height: 1.2em,\n  $config-copy-status-size: .875rem,\n  $config-file-field-gap: .45rem,\n  $config-file-field-selector-radius: .3rem,\n  $config-file-field-selector-padding: .35rem .55rem,\n  $config-file-field-selector-gap: .55rem,\n  $config-file-field-list-gap: .35rem,\n  $config-file-field-item-gap: .5rem,\n  $config-file-field-item-radius: .4rem,\n  $config-file-field-status-size: .875rem,\n  $config-file-field-compact-padding: .25rem .4rem,\n  $config-file-field-compact-width: 20rem\n);"
+      ],
+      [
+        "Champs répétables configurables",
+        "Ajustez les lignes, espacements, états et variantes compactes. Les limites de répétition et les valeurs des champs restent indépendantes de la présentation.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-repeat-row-gap: .45rem,\n  $config-repeat-row-radius: .5rem,\n  $config-repeat-compact-gap: .3rem,\n  $config-repeat-compact-padding: .4rem,\n  $config-repeat-actions-gap: .5rem,\n  $config-repeat-status-size: .875rem\n);"
+      ],
+      [
+        "Préfixe et compatibilité",
+        "Conservez le préfixe Es- pour rester compatible avec les feuilles CSS et les sélecteurs de thèmes fournis. Le préfixe personnalise les noms de propriétés CSS ; si vous le changez, adaptez également les références de votre application. Le nom historique spolier-blur reste disponible pour la compatibilité Sass.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-prefix: Es-,\n  $config-spolier-blur: 3px\n);"
       ],
       [
         "Compiler",
@@ -365,9 +671,9 @@
     "sections": [
       [
         "Installation du paquet",
-        "Sélectionnez une préversion publiée sur Packagist. Cette commande installe la distribution alpha.2 sans les sources du site.",
+        "Sélectionnez une préversion publiée sur Packagist. Cette commande cible la distribution alpha.3 sans les sources du site ; vérifiez sa disponibilité avant installation.",
         "text",
-        "composer require galactic-shrine/ender-style:1.0.0-alpha.2 --prefer-dist"
+        "composer require galactic-shrine/ender-style:1.0.0-alpha.3 --prefer-dist"
       ],
       [
         "Fichiers installés",
@@ -400,7 +706,7 @@
         "Installer les dépendances",
         "Dans un projet npm, installez la version publiée d’EnderStyle et Webpack comme outil de développement. Cet exemple est vérifié avec Node.js 24 et Webpack 5.114.5.",
         "text",
-        "npm init -y\nnpm pkg set type=module\nnpm install @galactic-shrine/ender-style@1.0.0-alpha.2\nnpm install --save-dev webpack@5.114.5 webpack-cli@8.0.0"
+        "npm init -y\nnpm pkg set type=module\nnpm install @galactic-shrine/ender-style@1.0.0-alpha.3\nnpm install --save-dev webpack@5.114.5 webpack-cli@8.0.0"
       ],
       [
         "Point d’entrée JavaScript",
@@ -446,6 +752,10 @@
         "Les nouvelles fonctionnalités sont additives. Aucun changement incompatible d’API publique n’a été identifié à ce stade. En revanche, la pagination applique maintenant ses styles aux liens et spans enfants directs des li, et le motif de progression indéterminée a été corrigé."
       ],
       [
+        "De 1.0.0-alpha.2 à 1.0.0-alpha.3",
+        "Les nouveaux composants et les options de carrousel sont additifs. Aucun changement incompatible de classes ou d’API publiques n’a été identifié dans les tests de non-régression. Les comportements natifs, le focus et la validation ont été renforcés ; vérifiez vos formulaires et les éventuelles personnalisations de composants. Les trois sources SCSS publiques se trouvent dans Src/Scss et se compilent dans Dist/Css."
+      ],
+      [
         "Documentation réorganisée",
         "Les pages Contrôles avancés et Interactions ont été réparties dans leurs rubriques dédiées. Les tableaux sont désormais dans Contenu, les formulaires dans Formulaires, et les éléments interactifs dans Composants. Les anciennes documentations restent accessibles depuis le sélecteur de version."
       ],
@@ -465,6 +775,216 @@
     "title": "Panneaux coulissants",
     "group": "Composants",
     "intro": "Utilisez des panneaux modaux natifs dans les quatre directions, avec contrôle du focus et dimensions personnalisables.",
+    "sections": []
+  },
+  "scrollspy.html": {
+    "title": "Navigation au défilement",
+    "group": "Composants",
+    "intro": "Indiquez automatiquement la section courante pendant le défilement, avec des liens HTML natifs.",
+    "sections": []
+  },
+  "otp.html": {
+    "title": "Codes temporaires",
+    "group": "Formulaires",
+    "intro": "Utilisez un champ unique pour les codes temporaires, compatible avec les fonctions natives de saisie et de collage.",
+    "sections": []
+  },
+  "composition.html": {
+    "title": "Composition",
+    "group": "Assistants",
+    "intro": "Composez des interfaces avec des empilements, des groupes adaptatifs et des zones centrées, sans JavaScript.",
+    "sections": []
+  },
+  "meters.html": {
+    "title": "Indicateurs de mesure",
+    "group": "Composants",
+    "intro": "Affichez une valeur dans une plage connue avec l’élément HTML meter. Contrairement à une progression, il représente une mesure, pas l’avancement d’une tâche.",
+    "sections": []
+  },
+  "timeline.html": {
+    "title": "Chronologies",
+    "group": "Composants",
+    "intro": "Présentez une suite d’événements datés avec une liste ordonnée native. La chronologie ne remplace pas un formulaire par étapes.",
+    "sections": []
+  },
+  "rating.html": {
+    "title": "Évaluations",
+    "group": "Formulaires",
+    "intro": "Recueillez une note avec des boutons radio natifs, ou affichez une évaluation en lecture seule. La sélection reste utilisable au clavier et sans JavaScript.",
+    "sections": []
+  },
+  "trees.html": {
+    "title": "Arborescences",
+    "group": "Composants",
+    "intro": "Organisez les dossiers, les liens ou les choix hiérarchiques avec des listes et des éléments de divulgation HTML natifs. Les branches restent utilisables au clavier sans JavaScript.",
+    "sections": []
+  },
+  "quantity.html": {
+    "title": "Quantités",
+    "group": "Formulaires",
+    "intro": "Associez des boutons d’incrémentation et de décrémentation à un champ numérique natif. Le module respecte les minimums, maximums et pas HTML ; sans JavaScript, le champ garde ses propres commandes.",
+    "sections": []
+  },
+  "duration.html": {
+    "title": "Durées",
+    "group": "Formulaires",
+    "intro": "Saisissez une durée avec des champs numériques natifs distincts. Le module calcule un aperçu dans une unité choisie, sans interpréter une durée comme une heure de la journée.",
+    "sections": []
+  },
+  "temporal.html": {
+    "title": "Dates et heures",
+    "group": "Formulaires",
+    "intro": "Utilisez les sélecteurs HTML natifs de date, d’heure, de mois et de semaine, avec leurs contraintes de validation. Les contrôles et les formats visibles dépendent du navigateur et de la langue.",
+    "sections": []
+  },
+  "split-panes.html": {
+    "title": "Panneaux redimensionnables",
+    "group": "Mise en page",
+    "intro": "Répartissez un espace entre deux panneaux grâce à un séparateur utilisable à la souris, au toucher et au clavier. Sans JavaScript, les deux panneaux restent visibles.",
+    "sections": []
+  },
+  "app-layouts.html": {
+    "title": "Dispositions applicatives",
+    "group": "Mise en page",
+    "intro": "Composez un en-tête, une navigation, une zone principale, un panneau secondaire et un pied de page avec une grille native. Les régions s’empilent automatiquement sur mobile.",
+    "sections": []
+  },
+  "filter.html": {
+    "title": "Filtrage local",
+    "group": "Composants",
+    "intro": "Filtrez une liste, un tableau ou des cartes sans serveur. Les mots sont recherchés sans tenir compte des accents ni de la casse. Sans JavaScript, tous les éléments restent accessibles.",
+    "sections": []
+  },
+  "stats.html": {
+    "title": "Cartes statistiques",
+    "group": "Composants",
+    "intro": "Présentez les indicateurs de vos tableaux de bord avec des listes de descriptions HTML natives, des valeurs compactes et des tendances explicites.",
+    "sections": []
+  },
+  "bulk-selection.html": {
+    "title": "Sélection groupée",
+    "group": "Composants",
+    "intro": "Sélectionnez des lignes avec des cases HTML natives. La case globale reflète l’état complet, partiel ou vide. Les éléments désactivés sont exclus ; par défaut la sélection globale agit sur les résultats visibles, sans perdre les choix masqués.",
+    "sections": []
+  },
+  "empty-states.html": {
+    "title": "États vides",
+    "group": "Composants",
+    "intro": "Indiquez clairement qu’une zone ne contient pas encore de données ou qu’une recherche ne renvoie aucun résultat. La structure HTML reste lisible sans JavaScript et les icônes sont décoratives.",
+    "sections": []
+  },
+  "clipboard.html": {
+    "title": "Copie de texte",
+    "group": "Composants",
+    "intro": "Copiez un texte explicitement choisi lors d’un clic ou d’une activation clavier. Le presse-papiers n’est jamais lu. Si le navigateur refuse l’écriture, le texte est sélectionné pour une copie manuelle.",
+    "sections": []
+  },
+  "validation-summary.html": {
+    "title": "Synthèse des erreurs",
+    "group": "Formulaires",
+    "intro": "Regroupez les erreurs produites par la validation native HTML. La synthèse reçoit le focus après une tentative invalide et permet de rejoindre chaque champ. Le navigateur continue à empêcher la soumission invalide ; les contraintes et messages restent natifs.",
+    "sections": []
+  },
+  "inline-edit.html": {
+    "title": "Édition en ligne",
+    "group": "Formulaires",
+    "intro": "Passez de la lecture à un champ HTML natif. La confirmation applique la valeur locale et déclenche un événement, sans envoi automatique. Annuler ou Échap rétablit la valeur précédente ; sans JavaScript, le champ reste utilisable.",
+    "sections": []
+  },
+  "context-menu.html": {
+    "title": "Menus contextuels",
+    "group": "Composants",
+    "intro": "Ouvrez les actions d’une zone par clic droit, Maj + F10 ou le déclencheur visible. Les liens et boutons restent natifs ; Échap ferme le panneau et restaure le focus. Sans JavaScript, le déclencheur HTML reste utilisable.",
+    "sections": []
+  },
+  "keyboard.html": {
+    "title": "Raccourcis clavier",
+    "group": "Assistants",
+    "intro": "Présentez les touches et les combinaisons avec l’élément HTML kbd. Ces styles documentent les raccourcis sans les enregistrer globalement ; les actions restent sous le contrôle de l’application.",
+    "sections": []
+  },
+  "command-palette.html": {
+    "title": "Palettes de commandes",
+    "group": "Composants",
+    "intro": "Filtrez des commandes locales par leur libellé et leurs mots-clés. Les flèches déplacent le focus et Entrée active une commande ; Échap ferme le dialogue. Sans JavaScript, les mêmes liens et boutons restent disponibles dans un panneau HTML natif. Aucun raccourci global imposé.",
+    "sections": []
+  },
+  "reorder.html": {
+    "title": "Listes réorganisables",
+    "group": "Composants",
+    "intro": "Modifiez l’ordre des éléments HTML avec les boutons directionnels ou Alt + flèche haute/basse sur un élément focalisé. Les nœuds natifs sont déplacés sans reconstruire leurs champs. L’événement es:reorder-change permet à l’application de récupérer l’ordre ; aucune sauvegarde automatique.",
+    "sections": []
+  },
+  "colors-picker.html": {
+    "title": "Sélecteurs de couleur",
+    "group": "Formulaires",
+    "intro": "Utilisez le champ HTML natif de couleur comme valeur de formulaire. Le code HEX et les nuanciers facultatifs se synchronisent avec lui, sans dépendance externe. Le champ natif reste disponible sans JavaScript.",
+    "sections": []
+  },
+  "transfer-lists.html": {
+    "title": "Listes de transfert",
+    "group": "Formulaires",
+    "intro": "Déplacez des choix entre deux listes HTML natives, à la souris ou au clavier. Une seule sélection multiple nommée porte les valeurs soumises, conserve les contraintes et reste utilisable sans JavaScript. Les options désactivées ne sont jamais transférées.",
+    "sections": []
+  },
+  "text-fields.html": {
+    "title": "Champs de texte adaptatifs",
+    "group": "Formulaires",
+    "intro": "Accompagnez les champs HTML natifs avec un compteur de longueur et des zones de texte qui s’ajustent au contenu. Le compteur suit exactement l’unité de maxlength : une unité de code UTF-16, donc certains emoji comptent pour deux. Les contraintes natives et la valeur de formulaire sont préservées.",
+    "sections": []
+  },
+  "detail-lists.html": {
+    "title": "Listes descriptives",
+    "group": "Contenu",
+    "intro": "Présentez les attributs, métadonnées et propriétés avec les éléments HTML dl, dt et dd. Les libellés et valeurs restent associés sémantiquement, et les colonnes se replient dans les conteneurs étroits, sans JavaScript.",
+    "sections": []
+  },
+  "scroll-regions.html": {
+    "title": "Zones défilantes",
+    "group": "Mise en page",
+    "intro": "Conservez le défilement HTML natif à la souris, au clavier et au toucher. Des boutons facultatifs indiquent les extrémités et déplacent le contenu sans détourner les événements de la page. Les variantes horizontales et verticales restent lisibles sans JavaScript.",
+    "sections": []
+  },
+  "image-compare.html": {
+    "title": "Comparaison d’images",
+    "group": "Contenu",
+    "intro": "Comparez deux images ou illustrations sur une même scène avec un curseur HTML natif. La première couche est révélée progressivement, sans recréer les images, et les deux descriptions restent accessibles. Sans JavaScript, les deux médias sont présentés côte à côte ou empilés.",
+    "sections": []
+  },
+  "lightbox.html": {
+    "title": "Galeries agrandissables",
+    "group": "Contenu",
+    "intro": "Associez des liens d’images ordinaires à un dialogue natif pour afficher un aperçu en grand. Les flèches du clavier, Début et Fin naviguent dans la galerie ; Échap ferme le dialogue. Sans JavaScript, les liens ouvrent directement les images.",
+    "sections": []
+  },
+  "anchor-navigation.html": {
+    "title": "Navigation par ancres",
+    "group": "Assistants",
+    "intro": "Utilisez les liens HTML et les fragments d’URL pour atteindre une section, revenir en haut ou ignorer une navigation répétée. Les aides CSS règlent le décalage et la position sans intercepter le défilement ni imposer JavaScript.",
+    "sections": []
+  },
+  "repeat-fields.html": {
+    "title": "Champs répétables",
+    "group": "Formulaires",
+    "intro": "Ajoutez et retirez des groupes de champs HTML natifs à partir d’un template. Remplacez le marqueur __INDEX__ dans les noms, identifiants et références de libellés ; chaque nouvelle ligne reçoit un indice stable et unique. Les limites minimales et maximales sont facultatives. La réinitialisation native restaure les valeurs des lignes présentes sans supprimer leur structure. Sans JavaScript, les champs initiaux restent utilisables.",
+    "sections": []
+  },
+  "search-fields.html": {
+    "title": "Champs de recherche",
+    "group": "Formulaires",
+    "intro": "Conservez un champ type search natif et ses comportements de formulaire. Le bouton facultatif efface uniquement la valeur, conserve le focus et émet les événements input et change, sans lancer de recherche réseau. L’envoi et le filtrage relèvent du formulaire ou de votre application. Sans JavaScript, le champ conserve son comportement natif.",
+    "sections": []
+  },
+  "conditional-fields.html": {
+    "title": "Champs conditionnels",
+    "group": "Formulaires",
+    "intro": "Affichez des groupes de champs HTML en fonction d’une sélection, de boutons radio ou de cases à cocher. Les fieldsets qui ne correspondent pas sont masqués et désactivés : leurs valeurs sont conservées, mais ne participent ni à la validation ni aux données du formulaire. data-es-condition-required rend un champ obligatoire uniquement lorsque son groupe est actif. Sans JavaScript, tous les groupes restent accessibles.",
+    "sections": []
+  },
+  "file-fields.html": {
+    "title": "Sélection de fichiers",
+    "group": "Formulaires",
+    "intro": "Conservez un champ type file natif et affichez les noms et tailles des fichiers sélectionnés. La suppression individuelle est facultative et dépend de la prise en charge de DataTransfer ; effacer la sélection entière conserve le champ d’origine. Aucun fichier n’est lu ni transmis par ce composant. Sans JavaScript, le sélecteur natif fonctionne normalement.",
     "sections": []
   }
 }

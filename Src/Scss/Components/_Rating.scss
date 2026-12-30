@@ -1,0 +1,65 @@
+@use "../Configuration/Variables" as vars;
+
+// Native radio buttons remain keyboard and form accessible; only their visible presentation changes.
+.es-rating-field {padding:0;margin:0;border:0;min-inline-size:0;}
+.es-rating {
+  --es-rating-size:#{vars.$rating-size};
+  --es-rating-gap:#{vars.$rating-gap};
+  --es-rating-color:var(--#{vars.$prefix}Theme-Accent);
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--es-rating-gap);
+  max-inline-size:100%;
+  color:var(--#{vars.$prefix}Theme-Muted);
+}
+.es-rating--sm {--es-rating-size:#{vars.$rating-small-size};--es-rating-gap:#{vars.$rating-small-gap};}
+.es-rating--lg {--es-rating-size:#{vars.$rating-large-size};}
+.es-rating--warning {--es-rating-color:var(--#{vars.$prefix}Theme-Warning);}
+.es-rating--danger {--es-rating-color:var(--#{vars.$prefix}Theme-Danger);}
+.es-rating__option {display:inline-flex;align-items:center;justify-content:center;gap:vars.$rating-option-gap;position:relative;cursor:pointer;border-radius:vars.$rating-option-radius;min-inline-size:24px;min-block-size:24px;}
+.es-rating__symbol {
+  display:block;
+  inline-size:var(--es-rating-size);
+  block-size:var(--es-rating-size);
+  flex:none;
+  stroke:currentColor;
+  fill:none;
+}
+.es-rating__symbol--filled {color:var(--es-rating-color);fill:currentColor;}
+.es-rating__option:has(input:disabled) {cursor:not-allowed;opacity:.65;}
+@supports selector(:has(*)) {
+  .es-rating__option input {
+    position:absolute;
+    inline-size:1px;
+    block-size:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    margin:0;
+  }
+  .es-rating__option:has(input:focus-visible) {
+    outline:2px solid var(--#{vars.$prefix}Theme-Focus);
+    outline-offset:3px;
+  }
+  .es-rating__option:has(input:checked) .es-rating__symbol,
+  .es-rating__option:has(~ .es-rating__option input:checked) .es-rating__symbol {
+    color:var(--es-rating-color);
+    fill:currentColor;
+  }
+  @media (hover:hover) {
+    .es-rating:has(.es-rating__option:hover input:not(:disabled)) {
+      .es-rating__option .es-rating__symbol {color:var(--#{vars.$prefix}Theme-Muted);fill:none;}
+      .es-rating__option:hover .es-rating__symbol,
+      .es-rating__option:has(~ .es-rating__option:hover input:not(:disabled)) .es-rating__symbol {
+        color:var(--es-rating-color);fill:currentColor;
+      }
+    }
+  }
+}
+@media (pointer:coarse) {
+  .es-rating__option {min-inline-size:44px;min-block-size:44px;}
+}
+@media (forced-colors:active) {
+  .es-rating {--es-rating-color:Highlight;}
+  .es-rating__option:has(input:disabled) {color:GrayText;}
+}

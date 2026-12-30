@@ -1,5 +1,5 @@
 @use "../Configuration/Variables" as vars;
-.es-field { display: grid; gap: .45rem; min-inline-size: 0; margin-block-end: 1rem; }
+.es-field { display: grid; gap: vars.$field-gap; min-inline-size: 0; margin-block-end: vars.$field-margin; }
 .es-label { font-weight: 600; }
 .es-help { font-size: .875rem; color: var(--#{vars.$prefix}Theme-Muted); line-height: 1.4; }
 .es-error { font-size: .875rem; color: var(--#{vars.$prefix}Theme-Danger); font-weight: 600; }
@@ -7,16 +7,16 @@
   box-sizing: border-box;
   min-inline-size: 0;
   inline-size: 100%;
-  min-block-size: 2.75rem;
-  padding: .6rem .8rem;
+  min-block-size: vars.$field-height;
+  padding: vars.$field-padding;
   border: 1px solid var(--#{vars.$prefix}Theme-Field-Border);
-  border-radius: .45rem;
+  border-radius: vars.$field-radius;
   background: var(--#{vars.$prefix}Theme-Panel);
   color: var(--#{vars.$prefix}Theme-Text);
   font: inherit;
   line-height: 1.4;
 }
-.es-textarea { min-block-size: 6rem; resize: vertical; }
+.es-textarea { min-block-size: vars.$textarea-height; resize: vertical; }
 .es-input::placeholder, .es-textarea::placeholder { color: var(--#{vars.$prefix}Theme-Muted); opacity: 1; }
 .es-input:focus-visible, .es-select:focus-visible, .es-textarea:focus-visible, .es-check input:focus-visible {
   outline: 3px solid var(--#{vars.$prefix}Theme-Focus);
@@ -28,9 +28,9 @@
 }
 .es-input:disabled, .es-select:disabled, .es-textarea:disabled { opacity: .63; cursor: not-allowed; }
 .es-check { display: flex; align-items: flex-start; gap:.55rem; min-block-size: 2rem; cursor: pointer; }
-.es-check input { inline-size:1.2rem; block-size:1.2rem; margin:.15rem 0 0; flex:0 0 auto; accent-color:var(--#{vars.$prefix}Theme-Accent); }
+.es-check input { inline-size:vars.$check-size; block-size:vars.$check-size; margin:.15rem 0 0; flex:0 0 auto; accent-color:var(--#{vars.$prefix}Theme-Accent); }
 .es-check:has(input:disabled) { opacity:.63; cursor:not-allowed; }
-.es-fieldset { box-sizing:border-box; min-inline-size:0; padding:1rem; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.5rem; }
+.es-fieldset { box-sizing:border-box; min-inline-size:0; padding:vars.$fieldset-padding; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$fieldset-radius; }
 .es-fieldset legend { padding-inline:.35rem; font-weight:600; }
 // Progressive enhancement: the native HTML select, including its popup, stays
 // keyboard/form accessible. Unsupported browsers retain their OS-native picker.
@@ -47,13 +47,13 @@
     position-try-order: normal;
     padding: .25rem;
     border: 1px solid var(--#{vars.$prefix}Theme-Field-Border);
-    border-radius: .6rem;
+    border-radius: vars.$select-picker-radius;
     background: var(--#{vars.$prefix}Theme-Panel);
     color: var(--#{vars.$prefix}Theme-Text);
     overflow: auto;
   }
   .es-select:not([multiple]):not([size]) option {
-    padding: .6rem .75rem;
+    padding: vars.$select-option-padding;
     border-radius: .35rem;
   }
   .es-select:not([multiple]):not([size]) option:checked {

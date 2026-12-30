@@ -1,0 +1,14 @@
+@use "../Configuration/Variables" as vars;
+[data-es-copy-button][hidden] {display:none!important;}
+.es-copy {display:grid;min-inline-size:0;gap:var(--es-copy-gap,#{vars.$copy-gap});}
+.es-copy .es-field {margin:0;}
+.es-copy__source {min-inline-size:0;overflow-wrap:anywhere;margin:0;}
+.es-copy__source:is(pre,textarea) {max-inline-size:100%;}
+.es-copy__toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:vars.$copy-toolbar-gap;min-inline-size:0;}
+.es-copy__toolbar .es-button {box-sizing:border-box;}
+.es-copy__status {margin:0;min-block-size:vars.$copy-status-height;overflow-wrap:anywhere;font-size:vars.$copy-status-size;color:var(--#{vars.$prefix}Theme-Muted);}
+[data-es-copy-state="success"] .es-copy__status {color:var(--#{vars.$prefix}Theme-Success);}
+[data-es-copy-state="error"] .es-copy__status {color:var(--#{vars.$prefix}Theme-Danger);}
+.es-copy--inline {grid-template-columns:minmax(0,1fr) auto;align-items:center;}
+.es-copy--inline .es-copy__status {grid-column:1 / -1;}
+.es-copy--inline .es-copy__toolbar {justify-content:end;align-self:end;}

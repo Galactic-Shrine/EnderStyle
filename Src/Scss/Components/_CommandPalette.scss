@@ -1,0 +1,20 @@
+@use "../Configuration/Variables" as vars;
+.es-command [hidden] {display:none!important;}
+.es-command__fallback {border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$command-fallback-radius;padding:vars.$command-fallback-padding;}
+.es-command__fallback summary {cursor:pointer;}
+.es-command__dialog {inline-size:min(var(--es-command-width,#{vars.$command-width}),calc(100% - vars.$command-viewport-margin));max-block-size:calc(100% - vars.$command-viewport-margin);}
+.es-command__head {display:flex;align-items:center;justify-content:space-between;gap:vars.$command-head-gap;padding:vars.$command-head-padding;border-block-end:1px solid var(--#{vars.$prefix}Theme-Border);}
+.es-command__head h3 {margin:0;font-size:vars.$command-title-size;}
+.es-command__body {padding:vars.$command-body-padding;min-inline-size:0;}
+.es-command__search {display:grid;gap:vars.$command-search-gap;margin-block-end:vars.$command-search-margin;}
+.es-command__search label {font-size:vars.$command-search-label-size;}
+.es-command__group {margin-block:vars.$command-group-margin;}
+.es-command__group-title {margin:vars.$command-group-title-margin;font-size:vars.$command-group-title-size;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-command__list {list-style:none;padding:0;margin:0;}
+.es-command__list :is(a,button) {display:flex;align-items:center;justify-content:space-between;gap:vars.$command-item-gap;width:100%;text-align:start;font:inherit;color:inherit;text-decoration:none;background:transparent;border:0;border-radius:vars.$command-item-radius;padding:vars.$command-item-padding;overflow-wrap:anywhere;cursor:pointer;}
+.es-command__list :is(a,button):focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:-2px;}
+.es-command__list :is(a,button):not(:disabled):hover {background:var(--#{vars.$prefix}Theme-Surface);}
+.es-command__list button:disabled {opacity:.55;cursor:not-allowed;}
+.es-command__empty,.es-command__search small {color:var(--#{vars.$prefix}Theme-Muted);}
+.es-command--compact .es-command__list :is(a,button) {padding:vars.$command-compact-padding;}
+.es-command__result:empty {display:none;}

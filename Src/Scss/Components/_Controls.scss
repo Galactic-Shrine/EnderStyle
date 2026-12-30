@@ -1,17 +1,17 @@
 @use "../Configuration/Variables" as vars;
-.es-switch { display:inline-flex; gap:.65rem; align-items:center; min-block-size:2.75rem; cursor:pointer; }
-.es-switch input { appearance:none; position:relative; flex:none; margin:0; inline-size:2.8rem; block-size:1.55rem; background:var(--#{vars.$prefix}Theme-Panel); border:2px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:99rem; cursor:pointer; }
-.es-switch input::before { content:""; position:absolute; inset-block-start:50%; inset-inline-start:.18rem; transform:translateY(-50%); inline-size:1.05rem; block-size:1.05rem; background:var(--#{vars.$prefix}Theme-Muted); border-radius:50%; }
+.es-switch { display:inline-flex; gap:vars.$switch-gap; align-items:center; min-block-size:vars.$switch-height; cursor:pointer; }
+.es-switch input { appearance:none; position:relative; flex:none; margin:0; inline-size:vars.$switch-track-width; block-size:vars.$switch-track-height; background:var(--#{vars.$prefix}Theme-Panel); border:2px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:99rem; cursor:pointer; }
+.es-switch input::before { content:""; position:absolute; inset-block-start:50%; inset-inline-start:vars.$switch-thumb-inset; transform:translateY(-50%); inline-size:vars.$switch-thumb-size; block-size:vars.$switch-thumb-size; background:var(--#{vars.$prefix}Theme-Muted); border-radius:50%; }
 .es-switch input:checked { background:var(--#{vars.$prefix}Theme-Accent); border-color:var(--#{vars.$prefix}Theme-Accent); }
-.es-switch input:checked::before { inset-inline-start:auto; inset-inline-end:.18rem; background:var(--#{vars.$prefix}Theme-On-Accent); }
+.es-switch input:checked::before { inset-inline-start:auto; inset-inline-end:vars.$switch-thumb-inset; background:var(--#{vars.$prefix}Theme-On-Accent); }
 .es-switch input:focus-visible,.es-range:focus-visible,.es-file:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:3px; }
 .es-switch:has(input:disabled) { opacity:.58; cursor:not-allowed; }
-.es-range { display:block; inline-size:100%; min-block-size:2.25rem; margin:0; accent-color:var(--#{vars.$prefix}Theme-Accent); cursor:pointer; }
+.es-range { display:block; inline-size:100%; min-block-size:vars.$range-height; margin:0; accent-color:var(--#{vars.$prefix}Theme-Accent); cursor:pointer; }
 .es-range:disabled { opacity:.58; cursor:not-allowed; }
-.es-range-labels { display:flex; justify-content:space-between; color:var(--#{vars.$prefix}Theme-Muted); font-size:.8rem; }
+.es-range-labels { display:flex; justify-content:space-between; color:var(--#{vars.$prefix}Theme-Muted); font-size:vars.$range-label-size; }
 .es-range-value { color:var(--#{vars.$prefix}Theme-Accent); font-weight:700; font-variant-numeric:tabular-nums; }
-.es-file { display:block; box-sizing:border-box; inline-size:100%; min-block-size:2.75rem; color:var(--#{vars.$prefix}Theme-Text); background:var(--#{vars.$prefix}Theme-Panel); border:1px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:.45rem; font:inherit; }
-.es-file::file-selector-button { font:inherit; font-weight:600; background:var(--#{vars.$prefix}Theme-Surface); color:var(--#{vars.$prefix}Theme-Text); border:0; border-inline-end:1px solid var(--#{vars.$prefix}Theme-Field-Border); padding:.65rem .8rem; margin-inline-end:.6rem; cursor:pointer; min-block-size:2.65rem; }
+.es-file { display:block; box-sizing:border-box; inline-size:100%; min-block-size:vars.$file-input-height; color:var(--#{vars.$prefix}Theme-Text); background:var(--#{vars.$prefix}Theme-Panel); border:1px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:vars.$file-input-radius; font:inherit; }
+.es-file::file-selector-button { font:inherit; font-weight:600; background:var(--#{vars.$prefix}Theme-Surface); color:var(--#{vars.$prefix}Theme-Text); border:0; border-inline-end:1px solid var(--#{vars.$prefix}Theme-Field-Border); padding:vars.$file-input-button-padding; margin-inline-end:vars.$file-input-button-gap; cursor:pointer; min-block-size:vars.$file-input-button-height; }
 .es-file:disabled { opacity:.58; cursor:not-allowed; }
 .es-form-validation :is(.es-input,.es-select,.es-textarea,.es-file):user-invalid { border-color:var(--#{vars.$prefix}Theme-Danger); border-width:2px; }
 .es-form-validation :is(.es-input,.es-select,.es-textarea,.es-file):user-valid { border-color:var(--#{vars.$prefix}Theme-Success); }

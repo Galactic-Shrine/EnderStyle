@@ -1,0 +1,16 @@
+@use "../Configuration/Variables" as vars;
+.es-reorder {min-inline-size:0;}
+.es-reorder__list {list-style:none;display:grid;gap:var(--es-reorder-gap,#{vars.$reorder-gap});margin:0;padding:0;}
+.es-reorder__item {min-inline-size:0;display:flex;align-items:center;flex-wrap:wrap;gap:vars.$reorder-item-gap;padding:vars.$reorder-item-padding;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$reorder-item-radius;background:var(--#{vars.$prefix}Theme-Panel);}
+.es-reorder__item:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:1px;}
+.es-reorder__label {flex:1 1 vars.$reorder-label-width;overflow-wrap:anywhere;}
+.es-reorder__position {display:inline-flex;align-items:center;justify-content:center;min-inline-size:vars.$reorder-position-width;font-size:vars.$reorder-position-size;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-reorder__actions {display:flex;gap:vars.$reorder-actions-gap;flex-wrap:wrap;}
+.es-reorder [hidden] {display:none!important;}
+.es-reorder__item[data-es-reorder-fixed] {border-style:dashed;}
+.es-reorder__status {display:block;margin-block-start:vars.$reorder-status-margin;color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$reorder-status-size;}
+.es-reorder__status:empty {display:none;}
+.es-reorder--compact .es-reorder__item {padding:vars.$reorder-compact-padding;}
+.es-reorder--horizontal .es-reorder__list {grid-template-columns:repeat(auto-fit,minmax(min(100%,vars.$reorder-horizontal-width),1fr));}
+.es-reorder--horizontal .es-reorder__item {display:grid;grid-template-columns:auto minmax(0,1fr);}
+.es-reorder--horizontal .es-reorder__actions {grid-column:1/-1;}

@@ -56,7 +56,7 @@ def check_archives(version: str, release_archive: Path, npm_bytes: bytes) -> dic
             name = "/".join(path.parts[1:])
             if not name or name in files:
                 raise ValueError("Duplicate or empty npm archive member")
-            if name.split("/")[0] not in {"Dist", "Src", "LICENSE", "CHANGELOG.md", "package.json"} and not re.fullmatch(r"README(?:\.[a-z]+)?\.md", name):
+            if name.split("/")[0] not in {"Dist", "Src", "LICENSE", "CHANGELOG.md", "package.json"} and not re.fullmatch(r"(?:README|CHANGELOG)(?:\.[a-z]+)?\.md", name):
                 raise ValueError("Unexpected file in npm archive: " + name)
             files[name] = npm.extractfile(member).read()
         manifest = json.loads(files["package.json"])
@@ -69,6 +69,17 @@ def check_archives(version: str, release_archive: Path, npm_bytes: bytes) -> dic
         for name in actual:
             if files[name] != source.read(prefix + name):
                 raise ValueError("Distribution byte mismatch: " + name)
+        # Older published manifests listed only the French changelog. For
+        # multilingual releases verify the complete root documentation as well.
+        if "CHANGELOG*.md" in manifest.get("files", []):
+            documents = {n[len(prefix):] for n in source.namelist()
+                         if n.startswith(prefix) and re.fullmatch(r"(?:README|CHANGELOG)(?:\.[a-z]+)?\.md", n[len(prefix):])}
+            packed_docs = {n for n in files if re.fullmatch(r"(?:README|CHANGELOG)(?:\.[a-z]+)?\.md", n)}
+            if packed_docs != documents:
+                raise ValueError("Multilingual documentation inventory mismatch")
+            for name in documents:
+                if files[name] != source.read(prefix + name):
+                    raise ValueError("Documentation byte mismatch: " + name)
     return files
 
 

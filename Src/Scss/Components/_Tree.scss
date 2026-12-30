@@ -1,0 +1,71 @@
+@use "../Configuration/Variables" as vars;
+
+// Native disclosure navigation: do not claim the ARIA tree role because the
+// children retain ordinary list, link, checkbox and summary keyboard behavior.
+.es-tree {
+  --es-tree-indent:#{vars.$tree-indent};
+  --es-tree-gap:#{vars.$tree-gap};
+  --es-tree-row-padding: #{vars.$tree-row-padding};
+  --es-tree-radius:#{vars.$tree-row-radius};
+  --es-tree-line:var(--#{vars.$prefix}Theme-Border);
+  margin:0;padding:0;list-style:none;min-inline-size:0;
+}
+.es-tree ul {margin:0;padding:0;padding-inline-start:var(--es-tree-indent);list-style:none;min-inline-size:0;}
+.es-tree li {margin-block:var(--es-tree-gap);min-inline-size:0;}
+.es-tree li:first-child {margin-block-start:0;}
+.es-tree li:last-child {margin-block-end:0;}
+.es-tree__row,.es-tree summary {
+  display:flex;
+  align-items:center;
+  gap:vars.$tree-row-gap;
+  box-sizing:border-box;
+  min-inline-size:0;
+  padding:var(--es-tree-row-padding);
+  border-radius:var(--es-tree-radius);
+  color:inherit;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.es-tree summary {list-style:none;font-weight:600;cursor:pointer;}
+.es-tree summary::-webkit-details-marker {display:none;}
+.es-tree summary::before {
+  content:"";
+  inline-size:vars.$tree-chevron-size;block-size:vars.$tree-chevron-size;
+  flex:none;
+  border-inline-end:2px solid currentColor;
+  border-block-end:2px solid currentColor;
+  transform:rotate(-45deg);
+  margin-inline-end:vars.$tree-chevron-gap;
+}
+.es-tree summary:dir(rtl)::before {transform:rotate(45deg);}
+.es-tree details[open] > summary::before {transform:rotate(45deg);}
+.es-tree details[open] > summary:dir(rtl)::before {transform:rotate(-45deg);}
+.es-tree :is(a.es-tree__row,button.es-tree__row,summary,label.es-tree__row):hover {
+  background:var(--#{vars.$prefix}Theme-Surface);
+}
+.es-tree :is(a.es-tree__row,button.es-tree__row,summary):focus-visible,
+.es-tree label.es-tree__row:has(input:focus-visible) {
+  outline:2px solid var(--#{vars.$prefix}Theme-Focus);
+  outline-offset:-2px;
+}
+.es-tree__row[aria-current="page"] {
+  color:var(--#{vars.$prefix}Theme-Accent);
+  background:var(--#{vars.$prefix}Theme-Surface);
+  font-weight:700;
+}
+.es-tree__row .es-icon,.es-tree summary .es-icon {flex:none;}
+.es-tree__row input[type="checkbox"] {accent-color:var(--#{vars.$prefix}Theme-Accent);flex:none;}
+.es-tree__row label {min-inline-size:0;}
+.es-tree__label {min-inline-size:0;overflow-wrap:anywhere;}
+.es-tree__meta {margin-inline-start:auto;flex:none;}
+.es-tree--compact {--es-tree-indent:#{vars.$tree-compact-indent};--es-tree-gap:#{vars.$tree-compact-gap};--es-tree-row-padding:#{vars.$tree-compact-padding};font-size:vars.$tree-compact-font-size;}
+.es-tree--lines ul {
+  border-inline-start:1px solid var(--es-tree-line);
+  margin-inline-start:vars.$tree-line-offset;
+  padding-inline-start:max(0px,calc(var(--es-tree-indent) - vars.$tree-line-offset));
+}
+.es-tree--lines.es-tree--compact ul {margin-inline-start:vars.$tree-compact-line-offset;padding-inline-start:max(0px,calc(var(--es-tree-indent) - vars.$tree-compact-line-offset));}
+.es-tree--boxed {border:1px solid var(--es-tree-line);background:var(--#{vars.$prefix}Theme-Panel);border-radius:vars.$tree-box-radius;padding:vars.$tree-box-padding;}
+@media (pointer:coarse) {
+ .es-tree :is(summary,a.es-tree__row,label.es-tree__row) {min-block-size:44px;}
+}

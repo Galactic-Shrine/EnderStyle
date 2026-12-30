@@ -1,0 +1,19 @@
+@use "../Configuration/Variables" as vars;
+
+// Native scroll containers can be combined with any EnderStyle navigation.
+.es-scrollspy-region {
+  box-sizing:border-box;
+  max-block-size:var(--es-scrollspy-height,20rem);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding:var(--es-scrollspy-padding,.75rem);
+  scroll-padding-block-start:var(--es-scrollspy-offset,.75rem);
+  background:var(--#{vars.$prefix}Theme-Panel);
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:var(--es-scrollspy-radius,.65rem);
+  color:var(--#{vars.$prefix}Theme-Text);
+  &:focus-visible {outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+}
+.es-scrollspy-region > :where(section,article) {min-inline-size:0;overflow-wrap:anywhere;}
+.es-scrollspy-region--flush {border:0;border-radius:0;padding:0;}

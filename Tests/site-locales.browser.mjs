@@ -104,3 +104,19 @@ test('version selector falls back to the same French page for pre-language relea
   assert.deepEqual(await p.locator('.es-site-language-menu a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('hreflang'))),['fr','en']);
  }finally{await p.close();}
 });
+test('public carousel demonstrations are independently numbered 01–09 in all four languages',async()=>{
+ const p=await f.browser.newPage({viewport:{width:390,height:900}});
+ try{
+  for(const lang of ['fr','en','es','pt']){
+   await p.goto(origin+(lang==='fr'?'':lang+'/')+'media.html');
+   const headings=await p.locator('main .doc-meta h2').allTextContents();
+   assert.deepEqual(headings.map(h=>h.trim().slice(0,2)),['01','02','03','04','05','06','07','08','09'],lang);
+   assert.equal(await p.locator('main #media-figure').count(),0);
+   for(const id of ['carousel-sides','carousel-bottom','carousel-thumbs','carousel-dots','carousel-story','carousel-config']){
+    assert.equal(await p.locator('#'+id+' [data-es-carousel-controls]').isVisible(),true);
+   }
+   const index=await p.evaluate(()=>globalThis.EnderDocSearchIndex.filter(r=>r.href==='media.html'&&r.heading).map(r=>r.title));
+   for(const heading of headings)assert.ok(index.includes(heading.trim()),lang+' '+heading);
+  }
+ }finally{await p.close();}
+});

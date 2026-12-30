@@ -1,0 +1,14 @@
+@use "../Configuration/Variables" as vars;
+.es-file-field {display:grid;gap:vars.$file-field-gap;min-inline-size:0;max-inline-size:var(--es-file-field-width,#{vars.$file-field-width});}
+.es-file-field [hidden] {display:none!important;}
+.es-file-field__input {inline-size:100%;min-inline-size:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;}
+.es-file-field__input::file-selector-button {font:inherit;border:0;border-radius:vars.$file-field-selector-radius;background:var(--#{vars.$prefix}Theme-Accent);color:var(--#{vars.$prefix}Theme-On-Accent);padding:vars.$file-field-selector-padding;margin-inline-end:vars.$file-field-selector-gap;cursor:pointer;}
+.es-file-field__input:disabled::file-selector-button {cursor:not-allowed;}
+.es-file-field__list {display:grid;gap:vars.$file-field-list-gap;min-inline-size:0;padding:0;margin:0;list-style:none;}
+.es-file-field__item {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:vars.$file-field-item-gap;align-items:center;min-inline-size:0;padding:var(--es-file-field-padding,#{vars.$file-field-padding});border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$file-field-item-radius;}
+.es-file-field__name {min-inline-size:0;overflow-wrap:anywhere;}
+.es-file-field__size,.es-file-field__status {color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$file-field-status-size;}
+.es-file-field__actions {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;}
+.es-file-field--compact {--es-file-field-padding:#{vars.$file-field-compact-padding};--es-file-field-width:#{vars.$file-field-compact-width};}
+.es-file-field--plain .es-file-field__item {border:0;border-block-end:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:0;}
+@media (max-width:22rem){.es-file-field__item {grid-template-columns:minmax(0,1fr) auto;}.es-file-field__item button {grid-column:1/-1;justify-self:start;}}

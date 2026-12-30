@@ -1,0 +1,23 @@
+@use "../Configuration/Variables" as vars;
+.es-duration {
+  --es-duration-gap:#{vars.$duration-gap};
+  --es-duration-unit-width:#{vars.$duration-unit-width};
+  margin:0;padding:0;border:0;min-inline-size:0;
+}
+.es-duration legend {margin-block-end:vars.$duration-legend-gap;}
+.es-duration__fields {
+  display:flex;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:var(--es-duration-gap);
+  min-inline-size:0;
+}
+.es-duration__fields > .es-field {inline-size:min(100%,var(--es-duration-unit-width));min-inline-size:0;margin-block-end:0;}
+.es-duration__fields .es-input {inline-size:100%;text-align:center;}
+.es-duration__result {margin-block-start:vars.$duration-result-margin;display:flex;align-items:baseline;gap:vars.$duration-result-gap;flex-wrap:wrap;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-duration__result output {font-weight:700;color:var(--#{vars.$prefix}Theme-Text);font-variant-numeric:tabular-nums;}
+.es-duration [hidden] {display:none!important;}
+.es-duration--compact {--es-duration-gap:#{vars.$duration-compact-gap};--es-duration-unit-width:#{vars.$duration-compact-width};}
+.es-duration--full .es-duration__fields > .es-field {flex:1 1 var(--es-duration-unit-width);}
+.es-duration--vertical .es-duration__fields {flex-direction:column;align-items:stretch;}
+.es-duration--vertical .es-duration__fields > .es-field {inline-size:min(100%,calc(var(--es-duration-unit-width)*vars.$duration-vertical-multiplier));}

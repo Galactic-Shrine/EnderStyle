@@ -1,12 +1,12 @@
 @use "../Configuration/Variables" as vars;
 .es-navbar {
   box-sizing:border-box; inline-size:100%; color:var(--es-navbar-text);
-  --es-navbar-opacity:50%; --es-navbar-blur:10px; --es-navbar-saturation:125%;
+  --es-navbar-opacity:#{vars.$navbar-opacity}; --es-navbar-blur:#{vars.$navbar-blur}; --es-navbar-saturation:#{vars.$navbar-saturation};
   --es-navbar-background:var(--#{vars.$prefix}Theme-Panel); --es-navbar-text:var(--#{vars.$prefix}Theme-Text);
   --es-navbar-hover:var(--#{vars.$prefix}Theme-Surface); --es-navbar-active-bg:var(--#{vars.$prefix}Theme-Accent);
   --es-navbar-active-text:var(--#{vars.$prefix}Theme-On-Accent); --es-navbar-focus:var(--#{vars.$prefix}Theme-Focus);
-  --es-navbar-radius:.85rem; --es-navbar-float-inline:1rem; --es-navbar-float-block:.75rem;
-  --es-navbar-padding-block:.18rem; --es-navbar-padding-inline:1rem; --es-navbar-control-height:2.75rem; --es-navbar-logo-height:2.25rem; --es-navbar-logo-max-width:11rem;
+  --es-navbar-radius:#{vars.$navbar-radius}; --es-navbar-float-inline:#{vars.$navbar-float-inline}; --es-navbar-float-block:#{vars.$navbar-float-block};
+  --es-navbar-padding-block:#{vars.$navbar-padding-block}; --es-navbar-padding-inline:#{vars.$navbar-padding-inline}; --es-navbar-control-height:#{vars.$navbar-control-height}; --es-navbar-logo-height:#{vars.$navbar-logo-height}; --es-navbar-logo-max-width:#{vars.$navbar-logo-max-width};
   background:var(--es-navbar-background); border-block-end:1px solid var(--#{vars.$prefix}Theme-Border);
   border-radius:var(--es-navbar-corner-top-left,0) var(--es-navbar-corner-top-right,0) var(--es-navbar-corner-bottom-right,0) var(--es-navbar-corner-bottom-left,0);
   z-index:40;
@@ -25,12 +25,12 @@
 .es-navbar--bottom.es-navbar--sticky,.es-navbar--bottom.es-navbar--fixed { inset-block-start:auto; inset-block-end:0; }
 .es-navbar--bottom.es-navbar--floating.es-navbar--fixed[data-es-navbar-fixed],.es-navbar--bottom.es-navbar--floating.es-navbar--sticky { inset-block-start:auto; inset-block-end:var(--es-navbar-float-block); }
 .es-navbar--flush { --es-navbar-float-block:0px; }
-.es-navbar__inner { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; inline-size:100%; padding:var(--es-navbar-padding-block) var(--es-navbar-padding-inline); box-sizing:border-box; }
+.es-navbar__inner { display:flex; flex-wrap:wrap; align-items:center; gap:vars.$navbar-inner-gap; inline-size:100%; padding:var(--es-navbar-padding-block) var(--es-navbar-padding-inline); box-sizing:border-box; }
 .es-navbar__brand { min-block-size:var(--es-navbar-control-height); color:inherit; font-weight:700; font-size:1.15rem; display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; white-space:nowrap; }
 .es-navbar__brand img,.es-navbar__logo { display:block; block-size:min(var(--es-navbar-logo-height),var(--es-navbar-control-height)); inline-size:auto; max-inline-size:var(--es-navbar-logo-max-width); object-fit:contain; flex:0 1 auto; }
 .es-navbar__brand-text { white-space:nowrap; }
 .es-navbar__panel { flex:1 1 0; min-inline-size:0; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
-.es-navbar__links,.es-navbar__actions { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem; margin:0; padding:0; list-style:none; min-inline-size:0; }
+.es-navbar__links,.es-navbar__actions { display:flex; align-items:center; flex-wrap:wrap; gap:vars.$navbar-link-gap; margin:0; padding:0; list-style:none; min-inline-size:0; }
 .es-navbar__actions { margin-inline-start:auto; }
 .es-navbar__link { display:flex; align-items:center; box-sizing:border-box; min-block-size:var(--es-navbar-control-height); padding:.35rem .65rem; border-radius:.4rem; color:inherit; text-decoration:none; overflow-wrap:anywhere; }
 .es-navbar__link:hover,.es-navbar .es-dropdown > summary:hover { background:var(--es-navbar-hover); }

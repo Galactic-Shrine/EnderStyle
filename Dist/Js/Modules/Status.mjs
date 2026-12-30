@@ -23,14 +23,16 @@
     const previousHidden=button.hidden,priorControls=button.getAttribute('aria-controls');
     button.hidden=false;
     button.setAttribute('aria-controls',target.id);
-    button.addEventListener('click',handler);
+    const isCurrent=()=>initialized.get(button)===dispose;
+    const invoke=()=>{if(isCurrent())handler(isCurrent);};
     const dispose=()=>{
-      button.removeEventListener('click',handler);
+      if(!isCurrent())return;
+      button.removeEventListener('click',invoke);
       button.hidden=previousHidden;
       priorControls===null?button.removeAttribute('aria-controls'):button.setAttribute('aria-controls',priorControls);
       initialized.delete(button);
     };
-    initialized.set(button,dispose);return dispose;
+    initialized.set(button,dispose);button.addEventListener('click',invoke);return dispose;
   }
   function initDismiss(button){
     if(!(button instanceof HTMLButtonElement))throw new TypeError('Expected dismiss button.');
@@ -39,10 +41,11 @@
     const destination=document.getElementById(button.dataset.esFocusReturn??'');
     // Keep an alert available if a reliable focus destination was not supplied.
     if(!target||!target.hasAttribute('data-es-dismissible')||!target.contains(button)||!destination||target.contains(destination))return ()=>{};
-    return connect(button,()=>{
+    return connect(button,isCurrent=>{
       if(!focusable(destination))return;
       destination.focus({preventScroll:true});
-      if(document.activeElement!==destination)return;
+      // Focus handlers may dispose or replace this enhancement synchronously.
+      if(!isCurrent()||document.activeElement!==destination)return;
       target.hidden=true;
     },target);
   }

@@ -1,5 +1,6 @@
 @use "../Layout/Grid" as grid;
-$space: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem) !default;
+@use "../Configuration/Variables" as vars;
+$space: vars.$spacing-scale !default;
 
 @mixin scale($suffix: "") {
   @each $key, $value in $space {

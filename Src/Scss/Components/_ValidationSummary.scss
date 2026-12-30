@@ -1,0 +1,12 @@
+@use "../Configuration/Variables" as vars;
+.es-validation {display:grid;min-inline-size:0;gap:var(--es-validation-gap,#{vars.$validation-gap});}
+.es-validation .es-field {margin:0;}
+.es-validation-summary {box-sizing:border-box;min-inline-size:0;padding:var(--es-validation-padding,#{vars.$validation-padding});border:1px solid var(--#{vars.$prefix}Theme-Danger);border-radius:vars.$validation-summary-radius;background:var(--#{vars.$prefix}Theme-Danger-Surface);color:var(--#{vars.$prefix}Theme-Text);overflow-wrap:anywhere;}
+.es-validation-summary[hidden] {display:none!important;}
+.es-validation-summary:focus {outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-validation-summary__title {margin:0 0 vars.$validation-title-margin;font-size:vars.$validation-title-size;color:var(--#{vars.$prefix}Theme-Danger);}
+.es-validation-summary ul {margin:0;padding-inline-start:vars.$validation-list-indent;display:grid;gap:vars.$validation-list-gap;}
+.es-validation-summary__link {display:block;max-inline-size:100%;background:transparent;border:0;padding:vars.$validation-link-padding 0;text-align:start;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;min-block-size:vars.$validation-link-height;overflow-wrap:anywhere;}
+.es-validation-summary__link:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;border-radius:.2rem;}
+.es-validation [data-doc-validation-status] {margin:0;}
+.es-validation__actions {display:flex;flex-wrap:wrap;gap:vars.$validation-actions-gap;align-items:center;}

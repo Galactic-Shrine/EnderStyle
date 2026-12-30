@@ -2,6 +2,99 @@
 
 Ce document résume les évolutions d’EnderStyle depuis sa création. Les premiers commits ont été reconstruits à partir des sauvegardes de développement et envoyés ensemble. Les changements sont regroupés par domaine, sans date de modification individuelle. Les entrées de développement ne constituent pas des versions publiées.
 
+## [1.0.0-alpha.3]
+
+### Ajouté
+- Navigation au défilement ScrollSpy native, avec trois démonstrations, suivi indépendant des zones et liens natifs.
+- 13 nouveaux motifs Fichiers et transfert en versions contour et pleine : 26 SVG originaux.
+- Champ de code temporaire HTML natif, avec six variantes visuelles et états de validation ; aucune transmission ou vérification d’authentification intégrée.
+- Assistants de composition et nouveaux utilitaires responsives (alignement, positionnement logique, débordement, largeurs et rayons), avec échelles SCSS configurables.
+- 17 motifs originaux supplémentaires pour le temps, le calendrier et la météo (34 SVG).
+- Indicateurs natifs de mesure à seuils sémantiques, sept variantes de jauge et de dimensions, distincts des barres de progression.
+- Chronologies HTML natives : six variantes verticales, horizontales, alternées et sémantiques, repères configurables.
+- 28 motifs originaux supplémentaires de communication (emails, conversations, appels et diffusion), 56 SVG.
+- Évaluations HTML natives avec boutons radio, variantes étoile/cœur, format compact et lecture seule.
+- Arborescences natives : six variantes, connecteurs, icônes, liens et cases à cocher indépendantes.
+- Champs numériques de quantité avec incrémentation/décrémentation natives, contraintes et huit variantes ; module JavaScript autonome et fallback HTML.
+- 31 motifs originaux supplémentaires de commerce, paiement et livraison, 62 SVG.
+- Champs natifs de durée et aperçu calculé dans une unité choisie, avec sept variantes et module autonome.
+- Sélecteurs HTML natifs de date, heure, mois et semaine, huit démonstrations et documentation des dimensions Sass.
+- 38 motifs originaux supplémentaires de développement et systèmes, 76 SVG.
+- Panneaux redimensionnables au clavier, à la souris et au toucher, avec six variantes et module autonome.
+- Dispositions applicatives HTML en grille réactive, six variantes avec navigation et panneaux secondaires.
+- 32 motifs originaux d’outils et maintenance, 64 SVG, catégorie dédiée.
+- Filtrage local accent-insensible de listes, tableaux et cartes, cinq variantes et module autonome.
+- Cartes statistiques natives, sept variantes et dimensions Sass configurables.
+- 37 motifs originaux supplémentaires de navigation, actions et édition, 74 SVG.
+- Sélection groupée de cases natives avec état indéterminé, filtre, tri et six variantes.
+- États vides accessibles, sept variantes de disposition et dimensions Sass configurables.
+- 40 motifs originaux d’entreprise et d’organisation, 80 SVG, catégorie dédiée.
+- Tableaux natifs à en-têtes, pieds et colonnes épinglés, six variantes supplémentaires et sens de lecture logique.
+- Copie de texte et code explicite, cinq variantes et module autonome avec sélection manuelle de secours.
+- 44 motifs originaux supplémentaires de voyages, lieux, transports et plein air, 88 SVG.
+- Synthèse accessible de validation native des formulaires, cinq variantes et module autonome.
+- Édition en ligne de champs HTML natifs, cinq variantes et module autonome avec confirmation et annulation.
+- 46 motifs originaux supplémentaires d’éducation, sciences, mathématiques et astronomie, 92 SVG.
+
+- Menus contextuels progressifs, cinq variantes et module autonome avec actions HTML natives et navigation clavier.
+- Aides de représentation des touches et raccourcis, six variantes HTML kbd, sans interception globale.
+
+- 46 motifs originaux de santé, accessibilité et vie quotidienne, 92 SVG supplémentaires.
+
+- Palettes de commandes locales, cinq variantes et module JavaScript autonome avec recherche, focus clavier et fallback natif.
+- Listes ordonnées réorganisables, cinq variantes et module autonome avec boutons accessibles, éléments fixes et préservation des champs.
+
+- 54 motifs originaux supplémentaires de sport, activités, loisirs et création, 108 SVG.
+
+- Sélecteurs de couleur HTML natifs avec saisie HEX synchronisée, nuanciers et six variantes.
+- Listes de transfert de sélection multiple native, cinq variantes et module autonome.
+
+- 58 motifs originaux supplémentaires de végétaux, jardin et animaux, 116 SVG.
+
+- Champs de texte avec compteur de longueur compatible maxlength et hauteur adaptative, sept variantes et module autonome.
+- Listes descriptives HTML natives, six variantes et dimensions Sass configurables.
+
+- 69 motifs originaux supplémentaires de fruits, légumes, alimentation, boissons et cuisine, 138 SVG.
+
+- Zones défilantes natives horizontales et verticales, six variantes et module autonome.
+- Comparaison progressive de deux illustrations avec curseur HTML natif, cinq variantes et module autonome.
+
+- 75 motifs originaux supplémentaires de sécurité, confidentialité, infrastructure et services, 150 SVG.
+
+- Galeries d’images agrandissables avec dialogue HTML natif, navigation clavier et six variantes.
+- Assistants natifs de navigation par ancres, retour en haut, décalages et liens d’évitement, six variantes.
+
+- 67 motifs originaux supplémentaires d’architecture, signalétique et logistique, 134 SVG.
+
+- Groupes de champs HTML répétables avec template natif, limites, libellés uniques et six variantes.
+- Champs de recherche natifs avec commande d’effacement accessible, sept variantes.
+
+- 85 motifs originaux supplémentaires d’environnement, énergie, industrie et périphériques informatiques, 170 SVG.
+
+- Champs conditionnels HTML natifs avec fieldsets masqués et désactivés selon la sélection, six variantes.
+- Sélecteurs de fichiers natifs avec liste de noms et tailles, retrait facultatif, six variantes.
+
+- 98 motifs originaux supplémentaires de maison et domotique, papeterie, données et formats, 196 SVG. Objectif de 2 100 SVG originaux atteint.
+
+- 93 nouvelles options Sass publiques : dimensions des boutons, formulaires, cartes, navbars, menus déroulants, badges, alertes, notifications, progression et chargement. Les valeurs par défaut existantes sont conservées.
+- Référence Sass détaillée et recherchable dans les quatre langues, 611 réglages publics au total ; utilitaires de positionnement logique, alignement, ordre et superposition.
+- Carrousels : neuf démonstrations, huit fixes et un configurateur unique. Trois types d’indicateurs (numéros, miniatures, points), huit ancrages intérieurs/extérieurs sur les quatre côtés, modification dynamique du type et de la position sans recréer les boutons ni perdre la sélection.
+- Commandes de carrousel : flèches groupées ou placées indépendamment, visibilité séparée des flèches/indicateurs et opacité des fonds ; légendes internes ou externes, titre et description, fond et couleurs réglables, texte avec ombre ou contour. Deux démonstrations en véritables images bannière 21:9.
+- Documentation courante accessible en FR/EN/ES/PT, 94 pages de référence par langue ; 44 modules JavaScript autonomes et 25 variantes de navbar.
+
+### Corrigé
+- Restauration du focus des palettes de commandes sans détourner le focus intentionnel d’un autre contrôle.
+- Affinage de huit motifs SVG après comparaison des silhouettes du catalogue complet.
+- Fermeture des menus contextuels uniquement après déplacement effectif de leur ancre lors d’un défilement.
+- Identifiant du formulaire de préférences distinct de son ancre documentaire.
+- Revue visuelle intégrale du catalogue des 2 100 SVG originaux : 1 050 motifs contour/plein, 36 catégories. Affinage de 27 motifs et régénération du sprite ; contrôles de rognage, silhouettes et lisibilité à plusieurs tailles et thèmes.
+- Cycle de vie des dialogues, menus, infobulles, notifications, alertes, onglets, accordéons, spoilers et carrousels : restauration de l’état auteur, focus intentionnel, contrôles désactivés et réinitialisation sûre lors des interactions.
+- Robustesse des formulaires HTML natifs : plages de dates, groupes conditionnels et répétables, sélections dynamiques, recherche, mots de passe, quantités, durées, champs de fichiers, validation et événements interrompus en cas de destruction.
+- Tables, groupes de sélection, listes réorganisables et de transfert : propriété des contrôles imbriqués, tri, limites, mutations dynamiques et restauration du focus.
+- Zones de défilement, comparaison et galeries d’images, panneaux redimensionnables : limites natives, réinitialisation et contrôle logique RTL, clavier et focus.
+- Thèmes, contrastes forcés, navigation responsive, palette de commandes, copies de texte, filtrage et édition en ligne : accessibilité renforcée et comportement préservé pendant les mises à jour.
+- Carrousels : placement et légende vérifiés sur mobile et en RTL, commandes regroupées lorsqu’un ancrage partagé risquerait de provoquer un recouvrement ; transparence du fond sans atténuer les glyphes.
+
 ## [1.0.0-alpha.2]
 
 ### Ajouté

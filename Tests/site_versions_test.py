@@ -19,4 +19,14 @@ class Versions(unittest.TestCase):
         self.assertEqual(merged[old+'Dist/Js/EnderStyle.js'],b'/* old snapshot */')
         self.assertNotEqual(merged['Dist/Js/EnderStyle.js'],merged[old+'Dist/Js/EnderStyle.js'])
         self.assertNotIn(b'es-site-version-menu',merged[old+'navbar-top.html'])
+    def test_candidate_guides_do_not_claim_previous_registry_publication(self):
+        current=build_files(standalone=True)
+        old='1.0.0-alpha.2'
+        historic=dict(current)
+        published={old:{'npm':True,'composer':True,'cdn':True}}
+        merged=compose(current,{old:historic},published,current_version='1.0.0-alpha.3')
+        self.assertIn('Paquet officiel prévu'.encode('utf-8'),merged['npm.html'])
+        self.assertIn('Paquet officiel prévu'.encode('utf-8'),merged['Assets/EnderDocSearch.index.js'])
+        self.assertNotIn('Paquet officiel prévu'.encode('utf-8'),merged['versions/'+old+'/npm.html'])
+        self.assertIn(b'1.0.0-alpha.2',merged['index.html'])
 if __name__=='__main__':unittest.main()

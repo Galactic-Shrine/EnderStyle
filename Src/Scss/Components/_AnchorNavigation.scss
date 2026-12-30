@@ -1,0 +1,9 @@
+@use "../Configuration/Variables" as vars;
+.es-anchor-target {scroll-margin-block-start:var(--es-anchor-offset,#{vars.$anchor-offset});}
+.es-anchor-target:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-anchor-scroll {scroll-padding-block-start:var(--es-anchor-offset,#{vars.$anchor-offset});}
+.es-anchor-scroll--smooth {scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce) {.es-anchor-scroll--smooth {scroll-behavior:auto;}}
+.es-anchor-back {display:inline-flex;align-items:center;gap:.35rem;max-inline-size:100%;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.18em;color:var(--#{vars.$prefix}Theme-Accent);}
+.es-anchor-back:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-anchor-back--sticky {position:sticky;display:flex;inline-size:max-content;margin-inline-start:auto;inset-block-end:var(--es-anchor-inset,#{vars.$anchor-inset});z-index:1;align-self:end;justify-self:end;padding:.4rem .65rem;background:var(--#{vars.$prefix}Theme-Panel);border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:.45rem;}

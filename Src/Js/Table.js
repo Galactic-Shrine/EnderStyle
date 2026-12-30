@@ -27,6 +27,8 @@
       // Do not reorder complex body rows that may have been added since initialization.
       if(!eligible())return;
       direction=active===control?-direction:1;active=control;
+      const doc=table.ownerDocument,focused=table.contains(doc.activeElement)?doc.activeElement:null;
+      const selection=focused&&typeof focused.selectionStart==='number'?[focused.selectionStart,focused.selectionEnd,focused.selectionDirection]:null;
       for(const body of table.tBodies){
         const entries=[...body.rows].map((row,index)=>({row,index,key:value(row.cells[control.index],control.type)}));
         entries.sort((a,b)=>{
@@ -34,8 +36,20 @@
           const cmp=control.type==='text'?collator.compare(a.key,b.key):(a.key>b.key?1:a.key<b.key?-1:0);
           return cmp?cmp*direction:a.index-b.index;
         });
-        // Move nodes, do not recreate cells or destroy their handlers/form state.
-        for(const entry of entries)body.append(entry.row);
+        // Move only rows that actually change position. Native moveBefore preserves
+        // focus and element state; older engines keep the original nodes as well.
+        for(let i=0;i<entries.length;i++){
+          const row=entries[i].row,current=body.rows[i]??null;
+          if(row===current)continue;
+          if(body.isConnected&&typeof body.moveBefore==='function')body.moveBefore(row,current);
+          else body.insertBefore(row,current);
+        }
+      }
+      // On older engines, moving a focused row can reset focus to the document.
+      // Never override a different control selected intentionally by application code.
+      if(focused?.isConnected&&table.contains(focused)&&(doc.activeElement===doc.body||doc.activeElement===doc.documentElement)&&!focused.matches(':disabled')&&!focused.closest('[hidden],[inert]')){
+        focused.focus({preventScroll:true});
+        if(selection&&doc.activeElement===focused)focused.setSelectionRange(...selection);
       }
       for(const c of controls){c.header.removeAttribute('aria-sort');c.button.removeAttribute('data-es-sort-direction');}
       control.header.setAttribute('aria-sort',direction===1?'ascending':'descending');
@@ -54,6 +68,7 @@
     if(!controls.length)return ()=>{};
     table.setAttribute('data-es-table-ready','');
     const dispose=()=>{
+      if(initialized.get(table)!==dispose)return;
       for(const c of controls){c.button.removeEventListener('click',c.handler);c.header.replaceChildren(...c.original);if(c.prior===null)c.header.removeAttribute('aria-sort');else c.header.setAttribute('aria-sort',c.prior);}
       table.removeAttribute('data-es-table-ready');initialized.delete(table);
     };

@@ -79,7 +79,7 @@ def switch_target(name,target_files):
     return 'index.html'
 
 
-def compose(current, archives, distribution=None):
+def compose(current, archives, distribution=None, current_version=None):
     """Keep every version's pages, search, locales, CSS, JS and images together."""
     distribution = distribution or {}
     available = {'':current, **{f'versions/{ver}/':files for ver,files in archives.items()}}
@@ -88,10 +88,13 @@ def compose(current, archives, distribution=None):
         historical_version=prefix.removeprefix('versions/').strip('/')
         version=historical_version or (next(iter(archives)) if archives else '')
         channels=distribution.get(version,{})
+        # The development homepage links the latest published release, but candidate guides
+        # must not claim availability merely because the previous version is published.
+        guide_channels=distribution.get(historical_version or current_version or version,{})
         for name,data in files.items():
             if name == 'Assets/search.css':data += CSS
             index=re.fullmatch(r'Assets/EnderDocSearch\.index(?:\.([a-z]+))?\.js',name)
-            if channels.get('npm') and index:
+            if guide_channels.get('npm') and index:
                 lang=index[1] or 'fr'
                 for before,after in NPM_COPY.get(lang,())[:1]:
                     data=data.replace(before.encode(),after.encode())
@@ -115,7 +118,7 @@ def compose(current, archives, distribution=None):
                     if channels.get('cdn'):
                         base=f'https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@{version}/Dist/'
                         enable('cdn',f'<a class="es-button es-button--secondary" href="{base}Css/EnderStyle.min.css">CSS</a> <a class="es-button es-button--secondary" href="{base}Js/EnderStyle.min.js">JavaScript</a>')
-                if channels.get('npm') and page=='npm.html':
+                if guide_channels.get('npm') and page=='npm.html':
                     for before,after in NPM_COPY[lang]:
                         html=html.replace(before,after)
                 if 'id="doc-shell-navbar"' in html:
@@ -141,4 +144,5 @@ def compose(current, archives, distribution=None):
 def assemble(root,current):
     archives={version:snapshot(root,tag) for version,tag in releases(root)}
     distribution=json.loads((root/"Site/distribution.json").read_text(encoding="utf-8")) if (root/"Site/distribution.json").exists() else {}
-    return compose(current,archives,distribution)
+    current_version=json.loads((root/'package.json').read_text(encoding='utf-8'))['version']
+    return compose(current,archives,distribution,current_version=current_version)

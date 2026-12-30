@@ -2,272 +2,219 @@
 
 # EnderStyle
 
-### La capa front-end del framework **EnderFramework**
+El framework front-end de HTML5, SCSS y JavaScript nativo de ⋞Galactic-Shrine⋟.
 
-HTML, **SCSS** y JavaScript para crear interfaces web modernas, responsivas, modulares y mantenibles.
+[![License: MIT](https://img.shields.io/badge/license-MIT-6f42c1.svg)](https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Galactic-Shrine/EnderStyle)](https://github.com/Galactic-Shrine/EnderStyle/stargazers) [![npm alpha](https://img.shields.io/npm/v/@galactic-shrine/ender-style/alpha)](https://www.npmjs.com/package/@galactic-shrine/ender-style)
 
-<br>
-
-[![Repository](https://img.shields.io/badge/GitHub-EnderStyle-181717?style=for-the-badge&logo=github)](https://github.com/Galactic-Shrine/EnderStyle)
-[![Stars](https://img.shields.io/github/stars/Galactic-Shrine/EnderStyle?style=for-the-badge)](https://github.com/Galactic-Shrine/EnderStyle/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/Galactic-Shrine/EnderStyle?style=for-the-badge)](https://github.com/Galactic-Shrine/EnderStyle/commits)
-[![Top Language](https://img.shields.io/github/languages/top/Galactic-Shrine/EnderStyle?style=for-the-badge)](https://github.com/Galactic-Shrine/EnderStyle)
-[![Repo Size](https://img.shields.io/github/repo-size/Galactic-Shrine/EnderStyle?style=for-the-badge)](https://github.com/Galactic-Shrine/EnderStyle)
-
-[![SCSS](https://img.shields.io/badge/Style-SCSS-c6538c?style=for-the-badge&logo=sass&logoColor=white)](#-scss-y-compilación)
-[![JavaScript](https://img.shields.io/badge/JavaScript-Frontend-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](#-tecnologías)
-[![Status](https://img.shields.io/badge/Status-En%20desarrollo-6a5acd?style=for-the-badge)](#-estado-del-proyecto)
+[Sitio oficial](https://enderstyle.galactic-shrine.com/) · [Repositorio GitHub](https://github.com/Galactic-Shrine/EnderStyle) · [Paquete npm](https://www.npmjs.com/package/@galactic-shrine/ender-style/v/1.0.0-alpha.3) · [Packagist](https://packagist.org/packages/galactic-shrine/ender-style) · [Versión alpha.3](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0-alpha.3)
 
 </div>
 
 ---
 
-## 🌍 Idiomas
+## Idiomas del README
 
-- [Français](README.md)
-- [English](README.en.md)
-- **Español** : `README.es.md`
-- [Italiano](README.it.md)
-- [日本語](README.ja.md)
+[Français](README.md) · [English](README.en.md) · **Español** · [Português](README.pt.md) · [Italiano](README.it.md) · [日本語](README.ja.md)
 
----
+EnderStyle complementa Ender Framework sin depender del motor de renderizado: también funciona con páginas estáticas, aplicaciones PHP, Odyssey y otros motores de plantillas. Su diseño prioriza HTML semántico, mejora progresiva y módulos autónomos, sin depender de jQuery.
 
-## 📖 Contenido
+**Versión documentada:** 1.0.0-alpha.3 (versión preliminar). Antes de instalarla, compruebe su disponibilidad en el canal elegido; la versión preliminar anterior publicada 1.0.0-alpha.2 sigue disponible. Las API pueden cambiar antes de la versión estable.
 
-- [✨ Presentación](#-presentación)
-- [🎯 Objetivos](#-objetivos)
-- [🧩 Tecnologías](#-tecnologías)
-- [📁 Estructura del proyecto](#-estructura-del-proyecto)
-- [🎨 SCSS y compilación](#-scss-y-compilación)
-- [⚙️ Flujo de trabajo](#️-flujo-de-trabajo)
-- [🚀 Inicio rápido](#-inicio-rápido)
-- [🧱 Filosofía](#-filosofía)
-- [🗺️ Hoja de ruta](#️-hoja-de-ruta)
-- [🤝 Contribución](#-contribución)
-- [👥 Autor](#-autor)
-- [📄 Licencia](#-licencia)
+## Índice
 
----
+- [Funcionalidades](#funcionalidades)
+- [Instalación](#instalación)
+- [Uso](#uso)
+- [Personalización Sass](#personalización-sass)
+- [Documentación e historial](#documentación-e-historial)
+- [Desarrollo](#desarrollo)
+- [Contribución](#contribución)
+- [Licencias](#licencias)
 
-## ✨ Presentación
+## Funcionalidades
 
-**EnderStyle** es la capa **front-end** de **EnderFramework**.
+Funcionalidades de esta versión preliminar alpha.3:
 
-El proyecto reúne:
+- **Diseño y temas:** cuadrícula CSS Grid adaptable de 12 columnas por defecto, seis niveles adaptables, cuadrículas anidadas, utilidades, diseños de aplicaciones y paneles redimensionables; temas claro, oscuro, sistema y Ender.
+- **Navegación:** 25 variantes de barra de navegación, menús desplegables, barra lateral, paneles deslizantes, migas de pan, paginación, pestañas, ScrollSpy, navegación por anclas y menús contextuales.
+- **Formularios:** controles HTML nativos, acordeones, asistentes por pasos, autocompletado, selección múltiple filtrable, arrastre y selección de archivos, fechas, duraciones, cantidades, contraseñas, códigos temporales, validación y campos repetibles o condicionales.
+- **Componentes e interacciones:** botones, tarjetas, listas, avatares, tablas ordenables y con partes fijas, alertas, toasts, diálogos, información emergente, progreso, medidores, esqueleto de carga, cronologías, valoraciones, paletas de comandos, edición en línea y copia.
+- **Multimedia:** relaciones de aspecto, galerías, comparación de imágenes, ampliación nativa y nueve carruseles (ocho ejemplos fijos y un configurador).
+- **Personalización y recursos:** 44 módulos JavaScript independientes más una entrada agregada, 611 opciones públicas de Sass, 1.050 pictogramas originales con variantes de contorno y relleno (2.100 archivos SVG, sin contar el sprite, las banderas ni las marcas).
 
-- **HTML** para la estructura;
-- **SCSS** para el diseño, la organización y el mantenimiento de estilos;
-- **JavaScript** para el comportamiento dinámico del lado del cliente.
+## Instalación
 
-Su objetivo es ofrecer una base front-end clara, modular y escalable para facilitar la creación de interfaces web modernas, responsivas y mantenibles.
+### npm
 
-Los estilos no se escriben directamente en CSS puro. Se desarrollan en **SCSS** y luego se compilan a **CSS** para su distribución.
+Cuando esta versión esté disponible en npm, instálela en su proyecto:
 
----
+```sh
+npm install --save-exact @galactic-shrine/ender-style@1.0.0-alpha.3
+```
 
-## 🎯 Objetivos
+### Composer
 
-EnderStyle fue diseñado para:
+Cuando esta versión esté indexada en Packagist, instale la distribución en su proyecto Composer:
 
-- ofrecer una base front-end limpia y estructurada;
-- centralizar la configuración visual de un proyecto;
-- mejorar la reutilización de estilos, helpers y componentes;
-- simplificar el mantenimiento gracias a **SCSS**;
-- separar claramente las **fuentes** de desarrollo de los archivos **distribuidos**;
-- servir como base para proyectos construidos con **EnderFramework**.
+```sh
+composer require galactic-shrine/ender-style:1.0.0-alpha.3 --prefer-dist
+```
 
----
+### GitHub ZIP
 
-## 🧩 Tecnologías
+Cuando la versión de GitHub esté disponible, descargue el archivo de distribución y su suma SHA-256. El paquete de usuario no incluye las fuentes del sitio ni las herramientas de desarrollo.
 
-El proyecto utiliza principalmente:
+[Archivo de distribución y suma](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0-alpha.3)
 
-- **HTML5**
-- **SCSS**
-- **CSS** *(generado a partir de SCSS)*
-- **JavaScript**
+Después de instalar mediante npm o Composer, publique únicamente el directorio `Dist/` necesario para los recursos web, manteniendo sus rutas relativas. Adapte el destino a su aplicación, por ejemplo:
 
----
+```text
+node_modules/@galactic-shrine/ender-style/Dist/ → public/assets/enderstyle/Dist/
+vendor/galactic-shrine/ender-style/Dist/         → public/assets/enderstyle/Dist/
+```
 
-## 📁 Estructura del proyecto
+No exponga nunca `node_modules/` ni `vendor/` en la raíz pública. Conserve los avisos de licencia y respete las condiciones de cada recurso.
+
+## Uso
+
+Para empezar sin herramientas de compilación, cargue el CSS y el bundle JavaScript desde jsDelivr una vez que los archivos estén disponibles, fijando la versión:
+
+```html
+<!doctype html>
+<html lang="es" data-es-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplo de EnderStyle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0-alpha.3/Dist/Css/EnderStyle.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0-alpha.3/Dist/Js/EnderStyle.min.js"></script>
+</head>
+<body class="es-surface">
+  <main class="es-container es-p-4">
+    <details class="es-dropdown" data-es-dropdown>
+      <summary>Menú de ejemplo</summary>
+      <div class="es-dropdown__panel">
+        <a class="es-dropdown__item" href="#example">Opción</a>
+      </div>
+    </details>
+    <p id="example">EnderStyle</p>
+  </main>
+</body>
+</html>
+```
+
+Con una copia local de `Dist/`, sustituya ambas URL del CDN por las rutas a `Dist/Css/EnderStyle.min.css` y `Dist/Js/EnderStyle.min.js` de su directorio público.
+
+También puede cargar solo los módulos ES necesarios, sin el bundle clásico. Por ejemplo, con un mapa de importación nativo (sirva la página mediante HTTP o HTTPS):
+
+```html
+<link rel="stylesheet" href="./assets/enderstyle/Dist/Css/EnderStyle.min.css">
+<script type="importmap">
+{
+  "imports": {
+    "enderstyle": "./assets/enderstyle/Dist/Js/Modules/EnderStyle.mjs",
+    "enderstyle/": "./assets/enderstyle/Dist/Js/Modules/"
+  }
+}
+</script>
+<script type="module">
+  import "enderstyle/Dropdown.mjs";
+</script>
+```
+
+## Personalización Sass
+
+Las opciones públicas utilizan los prefijos `config-` y `grid-`. Cree un archivo `theme.scss` en su proyecto:
+
+```scss
+@use "EnderStyle" with (
+  $grid-columns: 12,
+  $grid-gap: .75rem,
+  $config-font-family: (system-ui, sans-serif)
+);
+```
+
+Instale Sass si es necesario y compile utilizando la ruta a las fuentes del paquete npm. Este ejemplo supone que `Dist/` ya se ha copiado en `public/assets/enderstyle/Dist/`; la salida queda en su directorio `Css/` para conservar las URL relativas de recursos.
+
+```sh
+npm install --save-dev sass
+npx sass --load-path=node_modules/@galactic-shrine/ender-style/Src/Scss theme.scss public/assets/enderstyle/Dist/Css/EnderStyle-custom.css
+```
+
+Las variables CSS también permiten cambiar colores y temas sin recompilar. Para Webpack, las opciones Sass y los mapas de importación, consulte las guías de la versión que utilice.
+
+## Documentación e historial
+
+La documentación del sitio está versionada en cuatro idiomas: francés, inglés, español y portugués. Esta versión preliminar cuenta con 94 páginas por idioma, incluidas la documentación de componentes, las galerías y los ejemplos con código copiable. Las versiones anteriores conservan su propio contenido.
+
+Documentación versionada de alpha.3 (los enlaces estarán disponibles una vez desplegada esta versión):
+
+[Français](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/) · [English](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/en/) · [Español](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/) · [Português](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/pt/)
+
+[Instalación](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/installation.html) · [Módulos JavaScript](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/javascript.html) · [Guía Sass](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/scss-guide.html) · [Composer](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/composer.html) · [Webpack](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/webpack.html) · [Migración](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/migration.html)
+
+Historial de cambios por idioma:
+
+[Français](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Português](CHANGELOG.pt.md) · [Italiano](CHANGELOG.it.md) · [日本語](CHANGELOG.ja.md)
+
+## Desarrollo
+
+Para trabajar con las fuentes, utilice Git, Node.js 24, npm y Python 3.13 (para el generador y las pruebas Python, igual que en CI).
 
 ```text
 EnderStyle/
-├── .git/
-├── .vscode/
-├── Dist/
-│   ├── Css/
-│   ├── Images/
-│   └── Js/
+├── Dist/              # Archivos distribuidos: CSS, JavaScript, imágenes, fuentes
 ├── Src/
-│   ├── Configuration/
-│   ├── Mixins/
-│   └── ...
+│   ├── Scss/          # Fuentes SCSS modulares
+│   ├── Js/            # Fuentes JavaScript
+│   └── Icons/         # Catálogo de iconos y avisos
+├── Demo/              # Pruebas manuales y demostraciones
+├── Site/              # Generador y traducciones del sitio
+├── Scripts/          # Herramientas de compilación y distribución
+├── Tests/            # Pruebas unitarias, del navegador y del sitio
+└── .github/workflows/ # Flujos de trabajo de GitHub Actions
 ```
 
-### Descripción de carpetas
+Compilación reproducible y pruebas Node:
 
-#### `.vscode/`
-Contiene la configuración local del entorno de desarrollo, especialmente la configuración de compilación **SCSS** para Visual Studio Code.
+```sh
+git clone https://github.com/Galactic-Shrine/EnderStyle.git
+cd EnderStyle
+npm ci --ignore-scripts
+npm run build
+npm test
+```
 
-#### `Dist/`
-Contiene los archivos destinados a la distribución y a la integración en proyectos finales.
+Genere y verifique la documentación, y opcionalmente inicie su servidor local:
 
-- `Dist/Css/`: archivos CSS generados desde las fuentes SCSS;
-- `Dist/Images/`: recursos visuales distribuidos;
-- `Dist/Js/`: archivos JavaScript distribuibles.
+```sh
+npm run site:build
+npm run site:check
+npm run site:serve
+```
 
-#### `Src/`
-Contiene las fuentes de desarrollo del framework.
+Para las pruebas del navegador, instale los navegadores Playwright necesarios para su entorno (Chromium, o Edge en Windows según la configuración de las pruebas), y ejecute:
 
-- `Src/Scss/Configuration/`: variables, ajustes globales y configuración SCSS;
-- `Src/Scss/Mixins/`: mixins SCSS reutilizables;
-- `Src/Scss/...`: otros módulos, componentes, parciales y archivos fuente de estilo.
+```sh
+npx playwright install chromium
+npm run test:browser
+```
 
----
+La extensión opcional Live Sass Compile (`glenn2223.live-sass`) de VS Code está configurada para los tres puntos de entrada SCSS `EnderStyle.scss`, `EnderStyle-Construction.scss` y `EnderStyle-ShrineSans.scss`, con salida en `Dist/Css/`. Facilita la edición de estilos, pero no sustituye a `npm run build`, que también genera JavaScript, mapas de código fuente y SVG.
 
-## 🎨 SCSS y compilación
+Las distribuciones oficiales utilizan etiquetas firmadas y versiones validadas: GitHub Actions prepara npm mediante Trusted Publishing (OIDC), verifica la indexación de Packagist/Composer y despliega GitHub Pages por separado. La preparación o compilación local no publica ningún paquete.
 
-Los estilos del proyecto se desarrollan en **SCSS** para aprovechar una estructura más moderna y potente que el CSS simple.
+## Contribución
 
-### ¿Por qué SCSS?
+Las contribuciones y los informes de problemas son bienvenidos. Añada las pruebas y la documentación correspondientes a sus cambios, conserve la compatibilidad de los componentes nativos y los avisos de licencia, y abra una incidencia o una pull request en GitHub.
 
-SCSS permite:
+[Notificar un problema](https://github.com/Galactic-Shrine/EnderStyle/issues) · [Abrir una pull request](https://github.com/Galactic-Shrine/EnderStyle/pulls)
 
-- **variables**
-- **mixins**
-- mejor separación de archivos
-- arquitectura más limpia
-- mantenimiento más sencillo en proyectos medianos y grandes
+## Licencias
 
-### Compilación utilizada en este proyecto
+- El código original de EnderStyle se distribuye bajo la [licencia MIT](LICENSE).
+- Los 556 SVG de banderas (278 diseños, formatos 1×1 y 4×3) proceden de flag-icons 7.10.0 bajo su propia licencia MIT: [Licencia de banderas](Dist/Images/Flags/LICENSE.flag-icons.txt) · [Procedencia de banderas](Dist/Images/Flags/ORIGIN.txt).
+- Los recursos de marcas y tecnologías de terceros se rigen por sus propias licencias y pertenecen a sus titulares; no se implica ninguna afiliación: [Avisos de marcas](Dist/Images/Brands/NOTICE.txt) · [Avisos de marcas Flat](Dist/Images/Brands/Flat/NOTICE.txt).
+- Shrine Sans es opcional (por defecto se utilizan las fuentes del sistema). Su licencia independiente permite utilizarla para mostrar texto en un sitio o aplicación, pero prohíbe modificar y redistribuir los archivos de fuente: [Licencia Shrine Sans](Dist/Fonts/ShrineSans/LICENSE.txt).
 
-La compilación se realiza mediante **Visual Studio Code** con una extensión de tipo **Live Sass Compiler**.
-
-La configuración actual permite:
-
-- compilación automática al iniciar;
-- generación de:
-  - `.css`
-  - `.min.css`
-- exportación de archivos compilados desde `Src/` hacia `Dist/Css/`;
-- generación de **source maps**;
-- exclusión de carpetas como:
-  - `node_modules`
-  - `.vscode`
-  - `.git`
-
-### Salidas generadas
-
-A partir de los archivos fuente SCSS, el proyecto suele producir:
-
-- una versión estándar: `*.css`
-- una versión minificada: `*.min.css`
-
----
-
-## ⚙️ Flujo de trabajo
-
-El flujo general del proyecto es:
-
-1. desarrollar estilos dentro de `Src/`;
-2. organizar el código con configuración, mixins y módulos SCSS;
-3. compilar automáticamente con **VS Code**;
-4. generar archivos CSS en `Dist/Css/`;
-5. usar los archivos distribuidos en proyectos web.
-
-Esta separación mantiene limpia la base fuente, ordenada la distribución y facilita la evolución del framework.
-
----
-
-## 🚀 Inicio rápido
-
-### Requisitos
-
-Para trabajar en este proyecto, se recomienda utilizar:
-
-- **Visual Studio Code**
-- una extensión de compilación **SCSS / Sass**
-- un navegador moderno para pruebas front-end
-
-### Uso recomendado
-
-1. abrir la carpeta `EnderStyle` en **Visual Studio Code**;
-2. verificar que haya una extensión de tipo **Live Sass Compiler** instalada;
-3. modificar los archivos `.scss` dentro de `Src/`;
-4. dejar que la extensión genere automáticamente los archivos dentro de `Dist/Css/`.
-
-### Configuración actual
-
-El proyecto está configurado actualmente para compilar los archivos SCSS de esta manera:
-
-- formato estándar: `expanded`
-- formato minificado: `compressed`
-- destino de salida:
-  - `/Src` → `/Dist/Css`
-- generación de maps: activada
-- compilación automática al iniciar: activada
-
----
-
-## 🧱 Filosofía
-
-EnderStyle sigue un enfoque orientado a:
-
-- **modularidad**
-- **claridad**
-- **legibilidad**
-- **reutilización**
-- **escalabilidad**
-- **mantenibilidad**
-
-El objetivo no es solo reunir archivos CSS, sino construir una base front-end coherente y duradera para proyectos web basados en el framework.
-
----
-
-## 🗺️ Hoja de ruta
-
-Entre las mejoras previstas se incluyen:
-
-- componentes UI reutilizables;
-- helpers utilitarios SCSS;
-- sistema de layout / rejilla;
-- temas y variantes visuales;
-- convenciones de estructura más detalladas;
-- documentación técnica más completa;
-- ejemplos de integración y demostración.
-
----
-
-## 🤝 Contribución
-
-Las contribuciones de la comunidad son bienvenidas para mejorar **EnderStyle**.
-
-Las propuestas pueden incluir:
-
-- correcciones;
-- mejoras estructurales;
-- nuevos mixins;
-- componentes de interfaz;
-- optimizaciones SCSS;
-- documentación.
-
----
-
-## 👥 Autor
-
-**⋞Galactic-Shrine⋟ y su comunidad**
-
----
-
-## 📄 Licencia
-
-La licencia del proyecto se definirá según las decisiones tomadas para **EnderFramework** y **EnderStyle**.
-
----
-
-<div align="center">
-
-**EnderStyle** · **EnderFramework** · **⋞Galactic-Shrine⋟**
-
-</div>
+Autor: ⋞Galactic-Shrine⋟ y su comunidad.

@@ -1,22 +1,22 @@
 @use "../Configuration/Variables" as vars;
 .es-sidebar-layout {
-  --es-sidebar-width:16rem;
+  --es-sidebar-width:#{vars.$sidebar-width};
   display:grid; grid-template-columns:minmax(0,var(--es-sidebar-width)) minmax(0,1fr);
-  align-items:start; gap:1rem;
+  align-items:start; gap:vars.$sidebar-layout-gap;
 }
 .es-sidebar-layout--end { grid-template-columns:minmax(0,1fr) minmax(0,var(--es-sidebar-width)); }
 .es-sidebar-layout--end > .es-sidebar { grid-column:2; grid-row:1; }
 .es-sidebar-layout--end > .es-sidebar-content { grid-column:1; grid-row:1; }
 .es-sidebar {
   box-sizing:border-box; min-inline-size:0; color:var(--#{vars.$prefix}Theme-Text); background:var(--#{vars.$prefix}Theme-Panel);
-  border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.65rem; padding:.75rem;
+  border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$sidebar-radius; padding:vars.$sidebar-padding;
 }
 .es-sidebar--sticky { position:sticky; inset-block-start:var(--es-sidebar-top,1rem); max-block-size:calc(100vh - var(--es-sidebar-top,1rem) - 1rem); max-block-size:calc(100dvh - var(--es-sidebar-top,1rem) - 1rem); overflow:auto; }
-.es-sidebar__title { margin:.6rem .5rem; color:var(--#{vars.$prefix}Theme-Muted); font-size:.8rem; font-weight:700; }
+.es-sidebar__title { margin:vars.$sidebar-title-margin; color:var(--#{vars.$prefix}Theme-Muted); font-size:vars.$sidebar-title-size; font-weight:700; }
 .es-sidebar__list { list-style:none; padding:0; margin:0; }
-.es-sidebar__list ul { padding-inline-start:.85rem; margin:.25rem 0; border-inline-start:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-sidebar__list ul { padding-inline-start:vars.$sidebar-nested-indent; margin:vars.$sidebar-nested-margin 0; border-inline-start:1px solid var(--#{vars.$prefix}Theme-Border); }
 .es-sidebar__link,.es-sidebar__section > summary {
-  display:flex; align-items:center; gap:.55rem; padding:.65rem .6rem; border-radius:.4rem;
+  display:flex; align-items:center; gap:vars.$sidebar-link-gap; padding:vars.$sidebar-link-padding; border-radius:vars.$sidebar-link-radius;
   color:inherit; text-decoration:none; overflow-wrap:anywhere; cursor:pointer;
   &:hover { background:var(--#{vars.$prefix}Theme-Surface); }
   &:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
@@ -24,14 +24,14 @@
 .es-sidebar__link[aria-current="page"] { color:var(--#{vars.$prefix}Theme-On-Accent); background:var(--#{vars.$prefix}Theme-Accent); }
 .es-sidebar__section > summary { list-style:none; font-weight:600; }
 .es-sidebar__section > summary::-webkit-details-marker { display:none; }
-.es-sidebar__section > summary::after { content:""; inline-size:.45em; block-size:.45em; border-inline-end:2px solid currentColor; border-block-end:2px solid currentColor; transform:rotate(45deg); margin-inline-start:auto; }
+.es-sidebar__section > summary::after { content:""; inline-size:vars.$sidebar-chevron-size; block-size:vars.$sidebar-chevron-size; border-inline-end:2px solid currentColor; border-block-end:2px solid currentColor; transform:rotate(45deg); margin-inline-start:auto; }
 .es-sidebar__section[open] > summary::after { transform:rotate(225deg); }
 // Compact density is opt-in and does not change the native link or disclosure behavior.
-.es-sidebar.es-sidebar--compact { padding:.4rem; font-size:.875rem; }
-.es-sidebar.es-sidebar--compact .es-sidebar__title { margin:.35rem .3rem; font-size:.75rem; }
+.es-sidebar.es-sidebar--compact { padding:vars.$sidebar-compact-padding; font-size:vars.$sidebar-compact-font; }
+.es-sidebar.es-sidebar--compact .es-sidebar__title { margin:vars.$sidebar-compact-title-margin; font-size:vars.$sidebar-compact-title-size; }
 .es-sidebar.es-sidebar--compact .es-sidebar__link,
-.es-sidebar.es-sidebar--compact .es-sidebar__section > summary { padding:.3rem .4rem; gap:.4rem; font-size:.8rem; }
-.es-sidebar.es-sidebar--compact .es-sidebar__list ul { padding-inline-start:.55rem; margin:.15rem 0; }
+.es-sidebar.es-sidebar--compact .es-sidebar__section > summary { padding:vars.$sidebar-compact-link-padding; gap:vars.$sidebar-compact-link-gap; font-size:vars.$sidebar-compact-link-size; }
+.es-sidebar.es-sidebar--compact .es-sidebar__list ul { padding-inline-start:vars.$sidebar-compact-nested-indent; margin:vars.$sidebar-compact-nested-margin 0; }
 
 .es-sidebar-content { min-inline-size:0; }
 @media (max-width:47.999rem) {

@@ -1,0 +1,33 @@
+@use "../Configuration/Variables" as vars;
+
+// A single native field retains browser autofill, paste, selection and form validation.
+// Styling is independent of the actual code length; match it to maxlength/pattern.
+.es-otp-input {
+  --es-otp-length:6;
+  --es-otp-cell:#{vars.$otp-cell};
+  --es-otp-line:var(--#{vars.$prefix}Theme-Field-Border);
+  inline-size:min(100%,calc(var(--es-otp-length) * var(--es-otp-cell) + 2px));
+  max-inline-size:100%;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-size:vars.$otp-font-size;
+  font-weight:600;
+  line-height:1.5;
+  direction:ltr;
+  text-align:start;
+  // Reserve the trailing letter-spacing included by native input rendering.
+  letter-spacing:calc(var(--es-otp-cell) - 1ch - (var(--es-otp-cell) - 1ch)/(var(--es-otp-length)*2));
+  text-indent:calc((var(--es-otp-cell) - 1ch)/2);
+  padding-inline:0;
+  min-block-size:vars.$otp-height;
+}
+.es-otp-input--segmented {
+  background-image:repeating-linear-gradient(to right,transparent 0 calc(var(--es-otp-cell) - vars.$otp-separator-width),var(--es-otp-line) calc(var(--es-otp-cell) - vars.$otp-separator-width) var(--es-otp-cell));
+  background-repeat:no-repeat;
+  background-origin:padding-box;
+}
+.es-otp-input--length-4 {--es-otp-length:4;}
+.es-otp-input--length-8 {--es-otp-length:8;}
+.es-otp-input--compact {--es-otp-cell:#{vars.$otp-compact-cell};font-size:vars.$otp-compact-font-size;min-block-size:vars.$otp-compact-height;}
+.es-otp-input[aria-invalid="true"] {--es-otp-line:var(--#{vars.$prefix}Theme-Danger);}
+// Forced-color mode retains the native single field and does not rely on gradients.
+@media (forced-colors:active) {.es-otp-input--segmented {background-image:none;}}

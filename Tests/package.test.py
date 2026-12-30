@@ -28,6 +28,8 @@ class DistributionTests(unittest.TestCase):
             self.assertFalse((extracted / "node_modules").exists())
             self.assertFalse((extracted / "Historique").exists())
             self.assertFalse((extracted / "Documentation").exists())
+            for kind in ("night", "dawn", "sea"):
+                self.assertTrue((extracted / "Demo" / "Assets" / "Carousel" / f"{kind}-banner.svg").is_file())
             version=json.loads((emballer.ROOT / "package.json").read_text())["version"]
             nested=extracted / "Livraisons" / f"EnderStyle-{version}-local.zip"
             self.assertTrue(nested.is_file()); emballer.verify(nested)
@@ -42,7 +44,17 @@ class DistributionTests(unittest.TestCase):
                 self.assertEqual(json.loads(a.read("MANIFEST.json"))["profile"],"distribution")
                 self.assertFalse(any(n.startswith(("Demo/","Livraisons/")) for n in a.namelist()))
                 self.assertEqual(a.read("Dist/Js/EnderStyle.min.js"), (emballer.ROOT/"Dist/Js/EnderStyle.min.js").read_bytes())
-                self.assertEqual(len([n for n in a.namelist() if n.startswith("Dist/Js/Modules/") and n.endswith(".mjs")]), 15)
+                expected_modules = {"Dist/Js/Modules/" + source.stem + ".mjs"
+                                    for source in (emballer.ROOT / "Src/Js").glob("*.js")}
+                expected_modules.add("Dist/Js/Modules/EnderStyle.mjs")
+                actual_modules = {n for n in a.namelist() if n.startswith("Dist/Js/Modules/") and n.endswith(".mjs")}
+                self.assertEqual(actual_modules, expected_modules)
+                for document in ("README", "CHANGELOG"):
+                    for language in ("", ".en", ".es", ".pt", ".it", ".ja"):
+                        name=f"{document}{language}.md"
+                        self.assertIn(name, a.namelist())
+                        self.assertEqual(a.read(name), (emballer.ROOT/name).read_bytes())
+                self.assertFalse(any(n.startswith(("Site/", "Documentation/", "Historique/", "Tests/")) for n in a.namelist()))
 
     def test_modified_bytes_rejected(self):
         with tempfile.TemporaryDirectory() as work:

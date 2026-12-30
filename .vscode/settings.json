@@ -19,39 +19,33 @@
   "workbench.iconTheme": "material-icon-theme",
   "php.version": "8.5",
   "liveSassCompile.settings.formats": [
-    // This is the default.
     {
-        "format": "expanded",
-        "extensionName": ".css",
-
-        // null for all three -> denotes the same path as the SASS file
-        "savePathReplacementPairs": {
-          "/Src": "/Dist/Css"
-      }
+      "format": "expanded",
+      "extensionName": ".css",
+      "savePath": "/Dist/Css"
     },
-    // You can add more
     {
-        "format": "compressed",
-        "extensionName": ".min.css",
-
-        // / -> denotes relative to the workspace root
-        "savePathReplacementPairs": {
-          "/Src": "/Dist/Css"
-      }
+      "format": "compressed",
+      "extensionName": ".min.css",
+      "savePath": "/Dist/Css"
     }
   ],
+  "liveSassCompile.settings.includeItems": [
+    "/Src/Scss/EnderStyle.scss",
+    "/Src/Scss/EnderStyle-Construction.scss",
+    "/Src/Scss/EnderStyle-ShrineSans.scss"
+  ],
   "liveSassCompile.settings.partialsList": [
-    "/**/_*.s[ac]ss",
-    "/_Partials/_*.s[ac]ss",
-    "/**/_Partials/_*.s[ac]ss",
-    "/Src/_Partials/_*.s[ac]ss",
-    "/**/Src/_Partials/_*.s[ac]ss"
+    "/**/_*.s[ac]ss"
   ],
   "liveSassCompile.settings.watchOnLaunch": true,
   "liveSassCompile.settings.excludeList": [
     "/**/node_modules/**",
     "/.vscode/**",
-    "/.git/**"
+    "/.git/**",
+    "/Historique/**",
+    "/Livraisons/**",
+    "/Site/Public/**"
   ],
-  "liveSassCompile.settings.generateMap": true,
+  "liveSassCompile.settings.generateMap": true
 }

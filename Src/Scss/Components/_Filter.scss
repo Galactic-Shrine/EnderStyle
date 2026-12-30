@@ -1,0 +1,8 @@
+@use "../Configuration/Variables" as vars;
+[data-es-filter-excluded], [data-es-filter] :is([data-es-filter-controls],[data-es-filter-empty],[data-es-filter-reset])[hidden] {display:none!important;}
+.es-filter {display:grid;gap:var(--es-filter-gap,#{vars.$filter-gap});min-inline-size:0;}
+.es-filter__controls {display:flex;flex-wrap:wrap;gap:vars.$filter-controls-gap;align-items:end;min-inline-size:0;}
+.es-filter__controls > label {display:grid;gap:vars.$filter-field-gap;flex:1 1 vars.$filter-field-width;min-inline-size:0;}
+.es-filter__controls input {inline-size:100%;min-inline-size:0;}
+.es-filter__count {margin:0;font-size:vars.$filter-count-size;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-filter__empty {margin:0;padding:vars.$filter-empty-padding;border:1px dashed var(--#{vars.$prefix}Theme-Border);border-radius:vars.$filter-empty-radius;color:var(--#{vars.$prefix}Theme-Muted);}

@@ -3,9 +3,9 @@
   display:block;
   box-sizing:border-box;
   width:100%;
-  block-size:var(--es-progress-height,.8rem);
+  block-size:var(--es-progress-height,vars.$progress-height);
   border:1px solid var(--#{vars.$prefix}Theme-Border);
-  border-radius:var(--es-progress-radius,100vw);
+  border-radius:var(--es-progress-radius,vars.$progress-radius);
   overflow:hidden;
   color:var(--es-progress-fill,var(--#{vars.$prefix}Theme-Accent));
   background:var(--#{vars.$prefix}Theme-Surface);
@@ -14,35 +14,35 @@
 }
 .es-progress--success { --es-progress-fill: var(--#{vars.$prefix}Theme-Success); }
 .es-progress--warning { --es-progress-fill: var(--#{vars.$prefix}Theme-Warning); }
-.es-progress::-webkit-progress-bar { background:var(--#{vars.$prefix}Theme-Surface); border-radius:var(--es-progress-radius,100vw); }
-.es-progress::-webkit-progress-value { background:currentColor; border-radius:var(--es-progress-radius,100vw); }
-.es-progress::-moz-progress-bar { background:currentColor; border-radius:var(--es-progress-radius,100vw); }
+.es-progress::-webkit-progress-bar { background:var(--#{vars.$prefix}Theme-Surface); border-radius:var(--es-progress-radius,vars.$progress-radius); }
+.es-progress::-webkit-progress-value { background:currentColor; border-radius:var(--es-progress-radius,vars.$progress-radius); }
+.es-progress::-moz-progress-bar { background:currentColor; border-radius:var(--es-progress-radius,vars.$progress-radius); }
 .es-progress:indeterminate {
   // A square tile with exactly matching opposite edges prevents stripe seams.
   background-color:var(--#{vars.$prefix}Theme-Surface);
   background-image:linear-gradient(45deg,currentColor 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%);
-  background-size:1rem 1rem;
-  animation:es-progress-unknown .85s linear infinite;
+  background-size:vars.$progress-stripe-size vars.$progress-stripe-size;
+  animation:es-progress-unknown vars.$progress-duration linear infinite;
 }
 .es-progress:indeterminate::-webkit-progress-bar { background:transparent; }
 .es-progress:indeterminate::-moz-progress-bar { background:transparent; }
-@keyframes es-progress-unknown { to { background-position:1rem 0; } }
+@keyframes es-progress-unknown { to { background-position:vars.$progress-stripe-size 0; } }
 
 .es-progress--info { --es-progress-fill: var(--#{vars.$prefix}Theme-Info); }
 .es-progress--danger { --es-progress-fill: var(--#{vars.$prefix}Theme-Danger); }
-.es-progress--sm { --es-progress-height:.45rem; }
-.es-progress--lg { --es-progress-height:1.35rem; }
+.es-progress--sm { --es-progress-height:#{vars.$progress-height-sm}; }
+.es-progress--lg { --es-progress-height:#{vars.$progress-height-lg}; }
 .es-progress--square { --es-progress-radius:0; }
-.es-progress--rounded { --es-progress-radius:.3rem; }
+.es-progress--rounded { --es-progress-radius:#{vars.$progress-rounded-radius}; }
 
 @mixin es-progress-stripes {
   background-image:linear-gradient(45deg,transparent 25%,color-mix(in srgb,currentColor 65%,var(--#{vars.$prefix}Theme-Panel)) 25% 50%,transparent 50% 75%,color-mix(in srgb,currentColor 65%,var(--#{vars.$prefix}Theme-Panel)) 75%);
-  background-size:1rem 1rem;
+  background-size:vars.$progress-stripe-size vars.$progress-stripe-size;
 }
 .es-progress--striped:not(:indeterminate)::-webkit-progress-value { @include es-progress-stripes; }
 .es-progress--striped:not(:indeterminate)::-moz-progress-bar { @include es-progress-stripes; }
-.es-progress--striped.es-progress--animated:not(:indeterminate)::-webkit-progress-value { animation:es-progress-unknown .85s linear infinite; }
-.es-progress--striped.es-progress--animated:not(:indeterminate)::-moz-progress-bar { animation:es-progress-unknown .85s linear infinite; }
+.es-progress--striped.es-progress--animated:not(:indeterminate)::-webkit-progress-value { animation:es-progress-unknown vars.$progress-duration linear infinite; }
+.es-progress--striped.es-progress--animated:not(:indeterminate)::-moz-progress-bar { animation:es-progress-unknown vars.$progress-duration linear infinite; }
 @media(prefers-reduced-motion:reduce) {
   .es-progress--striped.es-progress--animated:not(:indeterminate)::-webkit-progress-value { animation:none; }
   .es-progress--striped.es-progress--animated:not(:indeterminate)::-moz-progress-bar { animation:none; }

@@ -5,7 +5,9 @@ ROOT=Path(__file__).resolve().parents[1]
 VERSION=json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']
 if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?',VERSION):raise ValueError('Invalid version')
 OUT=ROOT/'Livraisons'/'Publication'
-ALLOW={'LICENSE','CHANGELOG.md','README.md','README.en.md','README.es.md','README.it.md','README.ja.md','package.json','composer.json'}
+LANGUAGES=('en','es','pt','it','ja')
+PUBLIC_DOCS={kind+'.md' for kind in ('README','CHANGELOG')} | {f'{kind}.{language}.md' for kind in ('README','CHANGELOG') for language in LANGUAGES}
+ALLOW={'LICENSE','package.json','composer.json'} | PUBLIC_DOCS
 
 def paths():
     return sorted(p for p in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0') if p and (p in ALLOW or p.startswith(('Dist/','Src/'))))

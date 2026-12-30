@@ -1,0 +1,14 @@
+@use "../Configuration/Variables" as vars;
+.es-text-field {display:grid;gap:.35rem;min-inline-size:0;}
+.es-text-field [hidden] {display:none!important;}
+.es-text-field .es-field {margin:0;min-inline-size:0;}
+.es-text-field__meta {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:.2rem .65rem;font-size:.8rem;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-text-field__counter {margin-inline-start:auto;font-variant-numeric:tabular-nums;}
+.es-text-field[data-es-text-limit=near] .es-text-field__counter {color:var(--#{vars.$prefix}Theme-Warning);}
+.es-text-field[data-es-text-limit=full] .es-text-field__counter {font-weight:600;color:var(--#{vars.$prefix}Theme-Text);}
+.es-text-field[data-es-text-limit=over] .es-text-field__counter {color:var(--#{vars.$prefix}Theme-Danger);font-weight:600;}
+.es-text-field__status {font-size:.8rem;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-text-field--adaptive .es-textarea {min-block-size:var(--es-text-min-height,#{vars.$text-min-height});max-block-size:var(--es-text-max-height,#{vars.$text-max-height});}
+@supports (field-sizing:content){.es-text-field--adaptive .es-textarea {field-sizing:content;resize:none;overflow:auto;}}
+@supports not (field-sizing:content){.es-text-field--adaptive[data-es-text-ready] .es-textarea {resize:none;}}
+.es-text-field--compact .es-text-field__meta {font-size:.75rem;gap:.15rem .4rem;}

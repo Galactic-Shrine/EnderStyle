@@ -1,6 +1,6 @@
 {
   "name": "@galactic-shrine/ender-style",
-  "version": "1.0.0-alpha.2",
+  "version": "1.0.0-alpha.3",
   "private": false,
   "description": "EnderStyle — modular HTML, SCSS and JavaScript framework",
   "license": "MIT",
@@ -28,7 +28,7 @@
     "Dist/",
     "Src/",
     "LICENSE",
-    "CHANGELOG.md",
+    "CHANGELOG*.md",
     "README*.md"
   ],
   "publishConfig": {

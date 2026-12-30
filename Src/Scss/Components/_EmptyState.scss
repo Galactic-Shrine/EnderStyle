@@ -1,0 +1,25 @@
+@use "../Configuration/Variables" as vars;
+.es-empty-state {
+ --es-empty-padding:#{vars.$empty-padding};
+ --es-empty-icon-size:#{vars.$empty-icon-size};
+ --es-empty-tone:var(--#{vars.$prefix}Theme-Accent);
+ box-sizing:border-box;display:grid;justify-items:center;gap:vars.$empty-gap;text-align:center;min-inline-size:0;
+ padding:var(--es-empty-padding);border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$empty-radius;
+ color:var(--#{vars.$prefix}Theme-Text);background:var(--#{vars.$prefix}Theme-Panel);overflow-wrap:anywhere;
+}
+.es-empty-state[hidden] {display:none!important;}
+.es-empty-state__icon {display:grid;place-items:center;inline-size:var(--es-empty-icon-size);block-size:var(--es-empty-icon-size);color:var(--es-empty-tone);border-radius:vars.$empty-icon-radius;background:color-mix(in srgb,var(--es-empty-tone) 10%,var(--#{vars.$prefix}Theme-Panel));}
+.es-empty-state__icon svg {width:vars.$empty-icon-scale;height:vars.$empty-icon-scale;}
+.es-empty-state__title {margin:0;font-size:vars.$empty-title-size;font-weight:650;}
+.es-empty-state__description {margin:0;color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$empty-description-size;max-inline-size:vars.$empty-description-width;}
+.es-empty-state__actions {display:flex;flex-wrap:wrap;justify-content:center;gap:vars.$empty-actions-gap;margin-block-start:vars.$empty-actions-margin;}
+.es-empty-state__actions > .es-button {box-sizing:border-box;}
+.es-empty-state--compact {--es-empty-padding:#{vars.$empty-compact-padding};--es-empty-icon-size:#{vars.$empty-compact-icon-size};gap:vars.$empty-compact-gap;}
+.es-empty-state--plain {background:transparent;border-color:transparent;}
+.es-empty-state--dashed {border-style:dashed;}
+.es-empty-state--horizontal {grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:start;align-items:start;gap:vars.$empty-horizontal-gap;}
+.es-empty-state--horizontal .es-empty-state__icon {grid-row:1 / span 3;}
+.es-empty-state--horizontal :is(.es-empty-state__title,.es-empty-state__description,.es-empty-state__actions) {grid-column:2;}
+@each $state,$token in (success:Success,warning:Warning,danger:Danger,info:Info) {
+ .es-empty-state--#{$state} {--es-empty-tone:var(--#{vars.$prefix}Theme-#{$token});}
+}

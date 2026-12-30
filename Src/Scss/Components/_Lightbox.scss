@@ -1,0 +1,22 @@
+@use "../Configuration/Variables" as vars;
+.es-lightbox {min-inline-size:0;}
+.es-lightbox__grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--es-lightbox-thumb,#{vars.$lightbox-thumb})),1fr));gap:var(--es-lightbox-gap,#{vars.$lightbox-gap});}
+.es-lightbox__tile {margin:0;min-inline-size:0;display:grid;gap:vars.$lightbox-tile-gap;align-content:start;}
+.es-lightbox__tile a {display:block;border-radius:vars.$lightbox-tile-radius;overflow:hidden;border:1px solid var(--#{vars.$prefix}Theme-Border);}
+.es-lightbox__tile a:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-lightbox__tile img {display:block;inline-size:100%;block-size:auto;aspect-ratio:var(--es-lightbox-ratio,16/9);object-fit:cover;}
+.es-lightbox__tile figcaption {color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$lightbox-caption-size;overflow-wrap:anywhere;}
+.es-lightbox--compact {--es-lightbox-thumb:#{vars.$lightbox-compact-thumb};--es-lightbox-gap:#{vars.$lightbox-compact-gap};}
+.es-lightbox--compact .es-lightbox__grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--es-lightbox-thumb)),1fr));}
+.es-lightbox--square {--es-lightbox-ratio:1/1;}
+.es-lightbox__dialog {box-sizing:border-box;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:vars.$lightbox-dialog-radius;background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);padding:vars.$lightbox-dialog-padding;inline-size:min(var(--es-lightbox-width,#{vars.$lightbox-width}),calc(100% - vars.$lightbox-viewport-margin));max-block-size:calc(100% - vars.$lightbox-viewport-margin);overflow:auto;}
+.es-lightbox__dialog::backdrop {background:#080610b8;}
+.es-lightbox__dialog[open] {display:grid;gap:vars.$lightbox-dialog-gap;}
+.es-lightbox__header,.es-lightbox__controls {display:flex;align-items:center;justify-content:space-between;gap:vars.$lightbox-control-gap;flex-wrap:wrap;}
+.es-lightbox__header form {margin:0;}
+.es-lightbox__header h3 {margin:0;font-size:vars.$lightbox-title-size;}
+.es-lightbox__image {display:block;inline-size:100%;max-block-size:vars.$lightbox-image-height;object-fit:contain;min-inline-size:0;min-block-size:0;border-radius:vars.$lightbox-image-radius;background:var(--#{vars.$prefix}Theme-Surface);}
+.es-lightbox__caption {margin:0;overflow-wrap:anywhere;}
+.es-lightbox__controls [aria-disabled=true] {opacity:.55;cursor:not-allowed;}
+.es-lightbox__controls [hidden] {display:none!important;}
+.es-lightbox__status {font-variant-numeric:tabular-nums;color:var(--#{vars.$prefix}Theme-Muted);}

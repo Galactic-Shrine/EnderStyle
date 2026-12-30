@@ -9,7 +9,7 @@
 .es-doc-layout .es-sidebar__link{padding:.35rem .5rem;font-size:.85rem}
 .es-doc-sidebar .es-sidebar__title{margin:.85rem .5rem .3rem;}
 .es-doc-toc[hidden]{display:none}
-.es-doc-layout>main [id]{scroll-margin-top:4.25rem}
+.es-doc-layout>main [id]:not([data-doc-preview^="anchor-"] [id]){scroll-margin-top:4.25rem}
 @media (max-width:79.99rem){.es-doc-layout.es-sidebar-layout{grid-template-columns:minmax(0,13rem) minmax(0,1fr)}.es-doc-toc{grid-column:2;grid-row:1;position:static;max-block-size:none}.es-doc-layout>main{grid-column:2;grid-row:2}.es-doc-sidebar{grid-column:1;grid-row:1/span 2}}
 @media (max-width:55.99rem){.es-doc-layout.es-sidebar-layout{grid-template-columns:minmax(0,1fr);padding:.75rem;gap:.75rem}.es-doc-sidebar,.es-doc-toc,.es-doc-layout>main{grid-column:auto;grid-row:auto;position:static;max-block-size:none}.es-doc-toc{grid-row:2}.es-doc-layout>main{grid-row:3}.es-doc-sidebar{grid-row:1}}
 /* Independent category panels in the page outline; the outer outline can still collapse. */

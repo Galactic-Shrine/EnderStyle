@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
-const names=['Theme','Navigation','Dialog','Tabs','Status','Dropdown','Navbar','Drawer','Range','Syntax','Table','Spoiler','Overlay','Carousel','Toast','Accordion','Stepper','SelectSearch','Dropzone','DateRange', 'Chip', 'Password'];
+const names=['Theme','Navigation','Dialog','Tabs','Status','Dropdown','Navbar','Drawer','Range','Syntax','Table','Spoiler','Overlay','Carousel','Toast','Accordion','Stepper','SelectSearch','Dropzone','DateRange', 'Chip', 'Password', 'ScrollSpy', 'Quantity', 'Duration', 'SplitPane', 'Filter', 'BulkSelect', 'Clipboard', 'ValidationSummary', 'InlineEdit','ContextMenu','CommandPalette','Reorder','ColorPicker','TransferList','TextField','ScrollRegion','ImageCompare','Lightbox','Repeater','SearchField','Conditional','FileField'];
 test('ES distributions use exact same guarded sources as unchanged classic bundle',async()=>{
  const sources=await Promise.all(names.map(n=>readFile(new URL('../Src/Js/'+n+'.js',import.meta.url),'utf8')));
  const classic=await readFile(new URL('../Dist/Js/EnderStyle.js',import.meta.url),'utf8');assert.equal(classic,sources.join('\n;\n')+'\n');

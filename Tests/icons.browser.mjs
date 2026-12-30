@@ -1,6 +1,7 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {measureIconClipping} from '../Scripts/icon-clipping.mjs';
 const categories=JSON.parse(await readFile(new URL('../Src/Icons/categories.json',import.meta.url),'utf8'));
 import {fixture,openDemoTheme,closeDemoTheme} from './browser-fixture.mjs';
 let f;
@@ -27,7 +28,7 @@ test('info solid has genuine transparent i, not an overpainted background',async
   const px=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
   return {circle:px(90,120),i:px(120,130),dot:px(120,75),outside:px(1,1)};
  });assert.deepEqual(result,{circle:255,i:0,dot:0,outside:0});
- await p.getByRole('searchbox').fill('info');assert.equal(await p.locator('[data-icon-name]:visible').count(),1);
+ await p.getByRole('searchbox').fill('info');const expected=categories.flatMap(c=>c.icons.filter(name=>name.includes('info')||c.label.toLowerCase().includes('info'))).sort();assert.deepEqual((await p.locator('[data-icon-name]:visible').evaluateAll(elements=>elements.map(e=>e.dataset.iconName))).sort(),expected);assert.ok(await p.locator('[data-icon-name=info]').isVisible());
  assert.equal(await p.locator('[data-icon-name=info] svg').count(),2);
  }finally{await p.close();}
 });
@@ -68,3 +69,14 @@ test('key variants have matching head and shaft, with a transparent hole in the 
 
 // User-reported regression: hand must have four fingers and exactly one thumb.
 test('hand has four separated fingers and one left thumb, identical authored silhouette in both styles',async()=>{const p=await f.browser.newPage();try{await p.goto(f.url.replace('index.html','icons.html'));const result=await p.evaluate(async()=>{const paths=await Promise.all(['hand','hand-solid'].map(async name=>new DOMParser().parseFromString(await(await fetch('../Dist/Images/Icons/'+name+'.svg')).text(),'image/svg+xml').querySelector('path').getAttribute('d')));const img=new Image();img.src='../Dist/Images/Icons/hand-solid.svg';await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=240;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,240,240);const a=(x,y)=>ctx.getImageData(x,y,1,1).data[3];let runs=0,previous=false;for(let x=60;x<=200;x++){const ink=a(x,90)>128;if(ink&&!previous)runs++;previous=ink;}return{same:paths[0]===paths[1],runs,leftThumb:a(40,130)>128,rightSide:a(210,130)};});assert.deepEqual(result,{same:true,runs:4,leftThumb:true,rightSide:0});}finally{await p.close();}});
+
+test('all authored SVG ink stays inside its nominal 24-unit canvas',async()=>{
+ const p=await f.browser.newPage();
+ try{
+  const outline=JSON.parse(await readFile(new URL('../Src/Icons/catalogue.json',import.meta.url),'utf8')),solid=JSON.parse(await readFile(new URL('../Src/Icons/solid.json',import.meta.url),'utf8'));
+  const assets=Object.entries(outline).flatMap(([name,paths])=>[{name,paths,style:'outline'},{name:name+'-solid',paths:solid[name],style:'solid'}]);
+  const {results,boundsAll}=await measureIconClipping(p,assets);
+  assert.equal(Object.keys(boundsAll).length,assets.length);
+  assert.deepEqual(results,[],'visible ink outside viewBox');
+ }finally{await p.close();}
+});

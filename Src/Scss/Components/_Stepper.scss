@@ -1,12 +1,12 @@
 @use "../Configuration/Variables" as vars;
-.es-stepper { display:grid; gap:1rem; min-inline-size:0; }
-.es-stepper__steps { counter-reset:es-step; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr)); gap:.55rem; }
-.es-stepper__steps > li { display:flex; align-items:center; gap:.5rem; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.5rem; padding:.55rem; color:var(--#{vars.$prefix}Theme-Muted); overflow-wrap:anywhere; }
-.es-stepper__steps > li::before { counter-increment:es-step; content:counter(es-step); display:grid; place-items:center; inline-size:1.75rem; block-size:1.75rem; border-radius:50%; flex:none; background:var(--#{vars.$prefix}Theme-Surface); font-weight:700; }
+.es-stepper { display:grid; gap:vars.$stepper-gap; min-inline-size:0; }
+.es-stepper__steps { counter-reset:es-step; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(vars.$stepper-step-width,100%),1fr)); gap:vars.$stepper-steps-gap; }
+.es-stepper__steps > li { display:flex; align-items:center; gap:vars.$stepper-step-gap; border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$stepper-step-radius; padding:vars.$stepper-step-padding; color:var(--#{vars.$prefix}Theme-Muted); overflow-wrap:anywhere; }
+.es-stepper__steps > li::before { counter-increment:es-step; content:counter(es-step); display:grid; place-items:center; inline-size:vars.$stepper-marker-size; block-size:vars.$stepper-marker-size; border-radius:50%; flex:none; background:var(--#{vars.$prefix}Theme-Surface); font-weight:700; }
 .es-stepper__steps > li[aria-current=step] { border-color:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-Text); font-weight:600; }
 .es-stepper__steps > li[aria-current=step]::before { background:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-On-Accent); }
 .es-stepper__steps > li[data-es-step-completed] { color:var(--#{vars.$prefix}Theme-Success); }
 .es-stepper__steps > li[data-es-step-completed]::before { content:"✓"; }
 .es-stepper [data-es-step][hidden],.es-stepper__actions [hidden] { display:none !important; }
-.es-stepper__actions { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; }
+.es-stepper__actions { display:flex; flex-wrap:wrap; gap:vars.$stepper-actions-gap; justify-content:space-between; }
 .es-stepper [data-es-step] { min-inline-size:0; }

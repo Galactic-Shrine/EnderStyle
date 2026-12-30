@@ -12,6 +12,9 @@
     if (!list) return () => {};
     const tabs = [...list.querySelectorAll('a[data-es-tab]')].filter(el=>el.closest('[data-es-tabs]')===root);
     if (!tabs.length) return () => {};
+    const enabled=tab=>!tab.closest('[aria-disabled="true"]');
+    const firstEnabled=tabs.findIndex(enabled);
+    if(firstEnabled<0)return()=>{};
     const panels = [], ids = [], usedTabs = new Set(), usedPanels = new Set();
     for (const tab of tabs) {
       const href = tab.getAttribute('href') ?? '';
@@ -41,42 +44,64 @@
       tab.id=ids[i];tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panels[i].id);
       panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',tab.id);panels[i].tabIndex=0;
     });
-    let selected=panels.findIndex(p=>'#'+p.id===globalThis.location.hash);
-    if(selected<0)selected=0;
+    function hashIndex(){
+      let fragment;
+      try{fragment=decodeURIComponent(globalThis.location.hash.slice(1));}catch{return -1;}
+      return panels.findIndex((p,i)=>p.id===fragment&&enabled(tabs[i]));
+    }
+    let selected=hashIndex(),active=true;
+    if(selected<0)selected=firstEnabled;
     function select(index,focus=false){
-      selected=(index+tabs.length)%tabs.length;
+      if(!active||!Number.isInteger(index)||index<0||index>=tabs.length||!enabled(tabs[index]))return false;
+      selected=index;
       tabs.forEach((tab,i)=>{
-        const active=i===selected;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;panels[i].hidden=!active;
+        const current=i===selected;tab.setAttribute('aria-selected',String(current));tab.tabIndex=current?0:-1;panels[i].hidden=!current;
       });
       if(focus)tabs[selected].focus();
+      return true;
+    }
+    function guard(event){
+      if(!active||!(event.target instanceof Element))return;
+      const tab=event.target.closest('a[data-es-tab]');
+      if(tabs.includes(tab)&&!enabled(tab)){event.preventDefault();event.stopImmediatePropagation();}
     }
     function clicked(event){
-      if(!(event.target instanceof Element))return;
+      if(!active||event.defaultPrevented||!(event.target instanceof Element))return;
       const i=tabs.indexOf(event.target.closest('a[data-es-tab]'));
       if(i<0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
       event.preventDefault();select(i,true);
     }
+    function seek(index,delta){
+      for(let n=1;n<=tabs.length;n++){const i=(index+delta*n+tabs.length)%tabs.length;if(enabled(tabs[i]))return i;}
+      return -1;
+    }
     function keydown(event){
+      if(!active||event.defaultPrevented)return;
       const i=tabs.indexOf(event.target);if(i<0)return;
       const rtl=getComputedStyle(list).direction==='rtl';let next;
       switch(event.key){
-        case 'Home':next=0;break;case 'End':next=tabs.length-1;break;
-        case 'ArrowRight':if(vertical)return;next=i+(rtl?-1:1);break;
-        case 'ArrowLeft':if(vertical)return;next=i+(rtl?1:-1);break;
-        case 'ArrowDown':if(!vertical)return;next=i+1;break;
-        case 'ArrowUp':if(!vertical)return;next=i-1;break;
+        case 'Home':next=tabs.findIndex(enabled);break;
+        case 'End':next=seek(0,-1);break;
+        case 'ArrowRight':if(vertical)return;next=seek(i,rtl?-1:1);break;
+        case 'ArrowLeft':if(vertical)return;next=seek(i,rtl?1:-1);break;
+        case 'ArrowDown':if(!vertical)return;next=seek(i,1);break;
+        case 'ArrowUp':if(!vertical)return;next=seek(i,-1);break;
         case ' ':case 'Enter':next=i;break;
         default:return;
       }
       event.preventDefault();select(next,true);
     }
     const hashChanged=()=>{
-      const index=panels.findIndex(p=>'#'+p.id===globalThis.location.hash);
-      if(index>=0&&index!==selected){select(index);panels[index].scrollIntoView({block:'nearest'});}
+      if(!active)return;
+      const index=hashIndex();
+      if(index>=0&&index!==selected&&select(index))panels[index].scrollIntoView({block:'nearest'});
     };
+    list.addEventListener('click',guard,true);list.addEventListener('auxclick',guard,true);
     list.addEventListener('click',clicked);list.addEventListener('keydown',keydown);
     globalThis.addEventListener('hashchange',hashChanged);select(selected);
     const dispose=()=>{
+      if(!active)return;active=false;
+      list.removeEventListener('click',guard,true);list.removeEventListener('auxclick',guard,true);
       list.removeEventListener('click',clicked);list.removeEventListener('keydown',keydown);globalThis.removeEventListener('hashchange',hashChanged);
       for(const [element,attrs] of original)for(const [name,value] of attrs)value===null?element.removeAttribute(name):element.setAttribute(name,value);
       initialized.delete(root);

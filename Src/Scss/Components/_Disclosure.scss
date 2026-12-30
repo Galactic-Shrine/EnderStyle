@@ -1,17 +1,17 @@
 @use "../Configuration/Variables" as vars;
-.es-disclosure { border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:.55rem; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); margin-block-end:.65rem; }
-.es-disclosure summary { cursor:pointer; padding:.9rem 1rem; font-weight:600; border-radius:.55rem; }
+.es-disclosure { border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$disclosure-radius; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); margin-block-end:vars.$disclosure-margin; }
+.es-disclosure summary { cursor:pointer; padding:vars.$disclosure-summary-padding; font-weight:600; border-radius:vars.$disclosure-radius; }
 .es-disclosure summary:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
 .es-disclosure[open] summary { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); border-end-start-radius:0; border-end-end-radius:0; }
-.es-disclosure__body { padding:1rem; overflow-wrap:anywhere; }
+.es-disclosure__body { padding:vars.$disclosure-body-padding; overflow-wrap:anywhere; }
 .es-dialog {
-  box-sizing:border-box; inline-size:min(36rem, calc(100% - 2rem)); max-block-size:calc(100% - 2rem); margin:auto; padding:0; overflow:auto;
+  box-sizing:border-box; inline-size:min(vars.$dialog-width, calc(100% - vars.$dialog-viewport-space)); max-block-size:calc(100% - vars.$dialog-viewport-space); margin:auto; padding:0; overflow:auto;
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
-  border:1px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:.75rem;
+  border:1px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:vars.$dialog-radius;
 }
 .es-dialog:not([open]) { display:none; }
-.es-dialog::backdrop { background:rgba(0,0,0,.62); }
-.es-dialog__header, .es-dialog__body, .es-dialog__footer { padding:1.25rem; }
+.es-dialog::backdrop { background:rgba(0,0,0,vars.$dialog-backdrop-opacity); }
+.es-dialog__header, .es-dialog__body, .es-dialog__footer { padding:vars.$dialog-padding; }
 .es-dialog__header { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
-.es-dialog__title { margin:0; font-size:1.25rem; }
-.es-dialog__footer { display:flex; gap:.75rem; justify-content:flex-end; flex-wrap:wrap; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-dialog__title { margin:0; font-size:vars.$dialog-title-size; }
+.es-dialog__footer { display:flex; gap:vars.$dialog-actions-gap; justify-content:flex-end; flex-wrap:wrap; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); }

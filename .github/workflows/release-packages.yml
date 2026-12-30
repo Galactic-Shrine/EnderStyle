@@ -171,7 +171,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/npm-release"
           npm pack --ignore-scripts --json --pack-destination "$RUNNER_TEMP/npm-release" > "$RUNNER_TEMP/npm-pack.json"
           python - "$RUNNER_TEMP/npm-pack.json" "$RUNNER_TEMP/npm-release" "$VERSION" <<'PY'
-          import hashlib, json, sys, tarfile
+          import hashlib, json, re, sys, tarfile
           from pathlib import Path, PurePosixPath
           metadata, output, version = sys.argv[1:]
           pack = json.loads(Path(metadata).read_text(encoding="utf-8"))
@@ -190,10 +190,15 @@ jobs:
                   assert parts
                   root = parts[0]
                   assert root in {"Dist", "Src"} or (len(parts) == 1 and
-                      (root in {"package.json", "LICENSE", "CHANGELOG.md"} or root.startswith("README") and root.endswith(".md"))), member.name
+                      (root in {"package.json", "LICENSE"} or re.fullmatch(r"(?:README|CHANGELOG)(?:\.[a-z]+)?\.md", root))), member.name
                   names.add("/".join(parts))
               required = {"package.json", "LICENSE", "Dist/Css/EnderStyle.min.css",
                           "Dist/Js/EnderStyle.min.js", "Src/Scss/EnderStyle.scss"}
+              manifest = json.loads(archive.extractfile("package/package.json").read())
+              if "CHANGELOG*.md" in manifest.get("files", []):
+                  public_docs = {p.name for p in Path(".").iterdir()
+                                 if p.is_file() and re.fullmatch(r"(?:README|CHANGELOG)(?:\.[a-z]+)?\.md", p.name)}
+                  required |= public_docs
               assert required <= names
               for name in required - {"package.json"}:
                   assert archive.extractfile("package/" + name).read() == Path(name).read_bytes()

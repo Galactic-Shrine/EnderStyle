@@ -1,0 +1,44 @@
+@use "../Configuration/Variables" as vars;
+
+// Native scalar measurement: thresholds and accessibility remain browser-owned.
+// The progress component remains separate for completion of a task.
+.es-meter {
+  --es-meter-good:var(--#{vars.$prefix}Theme-Success);
+  --es-meter-fair:var(--#{vars.$prefix}Theme-Warning);
+  --es-meter-poor:var(--#{vars.$prefix}Theme-Danger);
+  display:block;
+  box-sizing:border-box;
+  inline-size:100%;
+  block-size:var(--es-meter-height, #{vars.$meter-height});
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  background:var(--#{vars.$prefix}Theme-Surface);
+  border-radius:var(--es-meter-radius, #{vars.$meter-radius});
+  overflow:hidden;
+  appearance:none;
+}
+.es-meter--sm { --es-meter-height:.5rem; }
+.es-meter--lg { --es-meter-height:1.35rem; }
+.es-meter--square { --es-meter-radius:0; }
+.es-meter--rounded { --es-meter-radius:.3rem; }
+.es-meter--neutral {
+  --es-meter-good:var(--#{vars.$prefix}Theme-Accent);
+  --es-meter-fair:var(--#{vars.$prefix}Theme-Accent);
+  --es-meter-poor:var(--#{vars.$prefix}Theme-Accent);
+}
+.es-meter::-webkit-meter-bar {
+  background:var(--#{vars.$prefix}Theme-Surface);
+  border:0;
+  border-radius:var(--es-meter-radius, #{vars.$meter-radius});
+  box-shadow:none;
+}
+.es-meter::-webkit-meter-optimum-value { background:var(--es-meter-good); }
+.es-meter::-webkit-meter-suboptimum-value { background:var(--es-meter-fair); }
+.es-meter::-webkit-meter-even-less-good-value { background:var(--es-meter-poor); }
+.es-meter::-moz-meter-bar { background:var(--es-meter-good); }
+.es-meter:-moz-meter-optimum::-moz-meter-bar { background:var(--es-meter-good); }
+.es-meter:-moz-meter-sub-optimum::-moz-meter-bar { background:var(--es-meter-fair); }
+.es-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background:var(--es-meter-poor); }
+// Leave native high-contrast color selection to the operating system.
+@media (forced-colors:active) {
+  .es-meter { appearance:auto; }
+}

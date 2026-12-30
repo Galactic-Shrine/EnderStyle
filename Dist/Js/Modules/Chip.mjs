@@ -15,9 +15,11 @@
     const previousTabIndex=group.getAttribute('tabindex');
     if(previousTabIndex===null)group.setAttribute('tabindex','-1');
     const originalButtons=new Map();
+    let active=true;
     const chipButtons=()=>Array.from(group.querySelectorAll(buttonSelector)).filter(button=>belongs(button,group)&&button.closest(chipSelector));
     // Hidden controls preserve a useful, static fallback without JavaScript.
     const reveal=()=>{
+      if(!active)return;
       for(const [button] of originalButtons)if(!group.contains(button))originalButtons.delete(button);
       for(const button of chipButtons()){
         if(!originalButtons.has(button))originalButtons.set(button,button.hidden);
@@ -32,13 +34,13 @@
     };
     function click(event){
       const button=event.target instanceof Element?event.target.closest(buttonSelector):null;
-      if(!button||!group.contains(button)||!belongs(button,group)||button.disabled)return;
+      if(!active||!button||!group.contains(button)||!belongs(button,group)||button.matches(':disabled'))return;
       const chip=button.closest(chipSelector);
       if(!chip||!group.contains(chip)||!belongs(chip,group))return;
       event.preventDefault();
       const detail={chip,group,value:chip.dataset.esChipValue??null};
       if(!chip.dispatchEvent(new CustomEvent('enderstyle:chip-before-remove',{bubbles:true,cancelable:true,detail})))return;
-      if(!chip.isConnected||!group.contains(chip))return;
+      if(!active||!chip.isConnected||!group.contains(chip)||!belongs(chip,group)||!chip.contains(button)||!belongs(button,group)||button.matches(':disabled'))return;
       const focused=chip.contains(document.activeElement);
       const chips=Array.from(group.querySelectorAll(chipSelector)).filter(item=>belongs(item,group));
       const index=chips.indexOf(chip);
@@ -46,19 +48,25 @@
       const preceding=chips.slice(0,index).reverse();
       const candidates=[...following,...preceding].flatMap(focusCandidates);
       chip.remove();
-      if(focused){
+      if(!active)return;
+      // Do not steal focus deliberately transferred by a removal or focus callback.
+      const lostFocus=()=>!document.activeElement||document.activeElement===document.body||document.activeElement===document.documentElement;
+      if(focused&&lostFocus()){
         for(const candidate of candidates){
-          if(!focusable(candidate))continue;
+          if(!focusable(candidate)||!belongs(candidate,group))continue;
           candidate.focus({preventScroll:true});
-          if(document.activeElement===candidate)break;
+          if(!active)return;
+          if(!lostFocus())break;
         }
-        if(!group.contains(document.activeElement))group.focus({preventScroll:true});
+        if(lostFocus())group.focus({preventScroll:true});
       }
+      if(!active)return;
       group.dispatchEvent(new CustomEvent('enderstyle:chip-removed',{bubbles:true,detail}));
     }
     group.addEventListener('click',click);
     const dispose=()=>{
-      observer.disconnect();
+      if(!active)return;
+      active=false;observer.disconnect();
       group.removeEventListener('click',click);
       for(const [button,hidden] of originalButtons)if(button.isConnected&&belongs(button,group))button.hidden=hidden;
       previousTabIndex===null?group.removeAttribute('tabindex'):group.setAttribute('tabindex',previousTabIndex);
