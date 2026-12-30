@@ -94,7 +94,7 @@ Este documento resume as evoluções do EnderStyle desde sua criação. Os prime
 - Áreas de rolagem, comparação e galerias de imagens, painéis redimensionáveis: limites nativos, redefinição e controle lógico RTL, teclado e foco.
 - Temas, contrastes forçados, navegação responsiva, paleta de comandos, cópia de texto, filtragem e edição em linha: acessibilidade reforçada e comportamento preservado durante as atualizações.
 - Carrosséis: posicionamento e legenda verificados em dispositivos móveis e em RTL, controles agrupados quando uma ancoragem compartilhada poderia causar sobreposição; transparência do fundo sem reduzir a opacidade dos glifos.
-- Remoção do índice duplicado de categorias de ícones por baixo da pesquisa; o índice lateral e a pesquisa continuam disponíveis.
+- Remoção do índice duplicado de categorias de ícones por baixo da pesquisa e do botão redundante do catálogo de marcas; os menus laterais e a pesquisa continuam disponíveis.
 
 ## [1.0.0-alpha.2]
 

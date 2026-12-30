@@ -94,7 +94,7 @@ Ce document résume les évolutions d’EnderStyle depuis sa création. Les prem
 - Zones de défilement, comparaison et galeries d’images, panneaux redimensionnables : limites natives, réinitialisation et contrôle logique RTL, clavier et focus.
 - Thèmes, contrastes forcés, navigation responsive, palette de commandes, copies de texte, filtrage et édition en ligne : accessibilité renforcée et comportement préservé pendant les mises à jour.
 - Carrousels : placement et légende vérifiés sur mobile et en RTL, commandes regroupées lorsqu’un ancrage partagé risquerait de provoquer un recouvrement ; transparence du fond sans atténuer les glyphes.
-- Suppression du second sommaire des catégories d’icônes sous la recherche ; le sommaire latéral et la recherche restent disponibles.
+- Suppression du second sommaire des catégories d’icônes sous la recherche et du bouton redondant vers le catalogue des marques ; les menus latéraux et la recherche restent disponibles.
 
 ## [1.0.0-alpha.2]
 

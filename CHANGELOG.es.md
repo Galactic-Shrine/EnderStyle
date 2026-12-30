@@ -94,7 +94,7 @@ Este documento resume la evolución de EnderStyle desde su creación. Los primer
 - Zonas de desplazamiento, comparadores y galerías de imágenes, paneles redimensionables: límites nativos, restablecimiento y control lógico RTL, teclado y foco.
 - Temas, contraste forzado, navegación adaptable, paleta de comandos, copias de texto, filtrado y edición en línea: accesibilidad reforzada y comportamiento preservado durante las actualizaciones.
 - Carruseles: posición y leyenda verificadas en móviles y en RTL, controles agrupados cuando compartir un anclaje podría provocar una superposición; transparencia del fondo sin atenuar los glifos.
-- Eliminado el índice duplicado de categorías de iconos bajo la búsqueda; el índice lateral y la búsqueda siguen disponibles.
+- Eliminado el índice duplicado de categorías de iconos bajo la búsqueda y el botón redundante del catálogo de marcas; los menús laterales y la búsqueda siguen disponibles.
 
 ## [1.0.0-alpha.2]
 
