@@ -27,7 +27,7 @@ def brand_group():
     count=sum(len(paths) for _,_,paths in entries)
     return count, f'<section class="doc-section" id="icons-brands" data-brand-flat-category="brands" data-icon-label="Marques"><h2>Marques <span class="es-badge es-badge--info">{count} SVG</span></h2><p>Versions flat distinctes, monochromes avec currentColor. <a href="brands.html">Logos originaux</a> · <a href="../Dist/Images/Brands/Flat/NOTICE.txt" download>Attributions des adaptations</a>. Elles ne comptent pas dans les 2 100 pictogrammes originaux.</p><div class="demo-grid">'+''.join(cards)+'</div></section>'
 def render():
-    groups=[];index=[]
+    groups=[]
     for category in categories:
         cid=category["id"];label=category["label"];cards=[]
         for name in sorted(category["icons"]):
@@ -35,11 +35,9 @@ def render():
             cells=''.join(f'<div><span class="demo-icon">{svg(paths,filled)}</span><code>{filename}</code><small>{style}</small></div>' for style,filename,paths,filled in versions)
             cards.append(f'<article class="es-card es-p-3" data-icon-name="{name}" data-icon-variants="{len(versions)}"><h3>{name}</h3><div class="icon-pair">{cells}</div></article>')
         count=sum(len(variants(n)) for n in category["icons"])
-        index.append(f'<a href="#icons-{cid}">{html.escape(label)} · {count}</a>')
         groups.append(f'<section class="doc-section" id="icons-{cid}" data-icon-category="{cid}" data-icon-label="{html.escape(label)}"><h2>{html.escape(label)} <span class="es-badge es-badge--info">{count} SVG</span></h2><div class="demo-grid">{"".join(cards)}</div></section>')
     total=sum(len(variants(n)) for n in outline)
     brand_total,brand_section=brand_group()
-    index.insert(0,f'<a href="#icons-brands">Marques · {brand_total}</a>')
     groups.append(brand_section)
     scripts="".join(f'<script defer src="Assets/{p.stem}.js"></script>' for p in sorted((ROOT/"Src/Js/Documentation").glob("EnderIconSearch.*.json")))+'<script defer src="Assets/EnderIconSearch.js"></script>'
     return '''<!doctype html>
@@ -51,7 +49,7 @@ def render():
 <div data-es-theme-switcher role="group" aria-label="Apparence" class="doc-theme"><button class="es-button es-button--secondary" data-es-theme-control="dark" type="button">Sombre</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="light">Clair</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="ender">Ender</button> <button class="es-button es-button--secondary" type="button" data-es-theme-control="auto">Système</button></div></header>
 <div class="catalog-toolbar"><span id="icon-count" role="status">'''+str(total)+''' SVG / 2 100 · '''+str(len(outline))+''' motifs</span><span id="brand-icon-count" role="status">'''+str(brand_total)+''' SVG de marques flat · hors objectif des 2 100</span></div>
 <div class="catalog-search" hidden id="catalog-search"><label for="icon-query">Rechercher un motif ou une catégorie</label><input class="es-input" type="search" id="icon-query" placeholder="info, search, fichiers…" autocomplete="off"></div>
-<nav class="doc-index" aria-label="Catégories des icônes">'''+''.join(index)+'''</nav>'''+''.join(groups)+'''
+'''+''.join(groups)+'''
 <h2>Utilisation</h2><p>Le nom historique désigne la variante contour. Ajouter -solid pour la version pleine. SVG inline ou sprite EnderStyle.svg via use href sur serveur HTTP ; fichiers individuels. Icône décorative : aria-hidden=true ; bouton sans texte : aria-label.</p></main>
 </body></html>
 '''

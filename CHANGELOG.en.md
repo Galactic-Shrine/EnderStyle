@@ -94,6 +94,7 @@ This document summarises how EnderStyle has evolved since its creation. The firs
 - Scroll areas, image comparison and galleries, resizable panels: native limits, reinitialisation and logical RTL, keyboard and focus controls.
 - Themes, forced colours, responsive navigation, command palettes, text copying, filtering and inline editing: enhanced accessibility and preserved behaviour during updates.
 - Carousels: placement and captions checked on mobile and in RTL, controls grouped when a shared anchor could cause overlap; background transparency without dimming the glyphs.
+- Removed the duplicate icon category index below the search; the side outline and search remain available.
 
 ## [1.0.0-alpha.2]
 
