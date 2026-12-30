@@ -12,5 +12,10 @@
     "composer": true,
     "npm": true,
     "cdn": true
+  },
+  "1.0.0-alpha.3": {
+    "composer": true,
+    "npm": true,
+    "cdn": true
   }
 }
