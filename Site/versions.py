@@ -1,6 +1,6 @@
 """Assemble development and immutable, tagged documentation snapshots."""
 from pathlib import Path
-import json, posixpath, re, subprocess, sys, tempfile
+import json, os, posixpath, re, shutil, subprocess, sys, tempfile
 from html import escape
 
 VERSION = re.compile(r"v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$")
@@ -33,6 +33,12 @@ def snapshot(root, tag):
         commit=git(root,'rev-parse','--verify',tag+'^{commit}').decode().strip()
         subprocess.run(['git','clone','--shared','--no-checkout','--quiet',str(root),str(folder)],check=True)
         subprocess.run(['git','-C',str(folder),'checkout','--detach','--quiet',commit],check=True)
+        # The tagged configurator vendors the browser Sass compiler from the
+        # exact dependencies recorded by that tag. A fresh checkout has none.
+        if (folder/'Site/configurator.py').is_file():
+            npm=shutil.which('npm.cmd' if os.name=='nt' else 'npm')
+            if not npm:raise RuntimeError('npm is required to build the tagged configurator: '+tag)
+            subprocess.run([npm, 'ci', '--ignore-scripts', '--include=dev', '--no-audit', '--no-fund'], cwd=folder, check=True)
         subprocess.run([sys.executable, str(folder/'Site/build.py'), '--standalone'], cwd=folder, check=True)
         public = folder/'Site/Public'
         return {p.relative_to(public).as_posix():p.read_bytes() for p in public.rglob('*') if p.is_file() and p.name not in ('.enderstyle-generated','.nojekyll')}
