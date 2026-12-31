@@ -1,4 +1,13 @@
 @charset "UTF-8";
+/*!
+ * EnderStyle v1.0.0 Shrine Sans (optional)
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 @font-face {
   font-family: "Shrine Sans";
   src: url("../Fonts/ShrineSans/ShrineSans-Light.woff2") format("woff2");
@@ -55,13 +64,6 @@
   font-style: italic;
   font-display: swap;
 }
-/*!
- * EnderStyle v1.0.0-alpha Shrine Sans (optional) 
- * https://Galactic-Shrine.com/Project/EnderStyle
- * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
- * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
- * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
- */
 :root {
   --Es-Font-Family: "Shrine Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }

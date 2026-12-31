@@ -20,6 +20,6 @@
 .es-empty-state--horizontal {grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:start;align-items:start;gap:vars.$empty-horizontal-gap;}
 .es-empty-state--horizontal .es-empty-state__icon {grid-row:1 / span 3;}
 .es-empty-state--horizontal :is(.es-empty-state__title,.es-empty-state__description,.es-empty-state__actions) {grid-column:2;}
-@each $state,$token in (success:Success,warning:Warning,danger:Danger,info:Info) {
+@each $state,$token in (primary:Primary,secondary:Secondary,success:Success,warning:Warning,danger:Danger,info:Info) {
  .es-empty-state--#{$state} {--es-empty-tone:var(--#{vars.$prefix}Theme-#{$token});}
 }

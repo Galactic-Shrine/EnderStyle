@@ -102,3 +102,16 @@ test('documented disabled tab has a distinct noninteractive style in all themes 
   assert.equal(actual.opacity,'1');assert.equal(actual.color,actual.reference);
  }finally{await p.close();}
 });
+
+
+test('spoiler reopening from summary focus does not leave content inert',async()=>{
+ const p=await page('<details class="es-spoiler es-spoiler--click" id="focus-spoiler" data-es-spoiler open><summary id="focus-summary">Summary</summary><div data-es-spoiler-content id="focus-content"><button id="inner-action">Action</button></div></details>');
+ try{
+  await p.locator('#inner-action').focus();
+  await p.evaluate(()=>{const details=document.getElementById('focus-spoiler');details.querySelector('summary').addEventListener('focus',()=>details.open=true,{once:true});details.open=false;});
+  await p.waitForFunction(()=>document.getElementById('focus-spoiler').open===true);
+  assert.equal(await p.locator('#focus-content').evaluate(e=>e.inert),false);
+  assert.equal(await p.locator('#focus-content').getAttribute('aria-hidden'),null);
+  await p.locator('#inner-action').focus();assert.ok(await p.locator('#inner-action').evaluate(e=>e===document.activeElement));
+ }finally{await p.close();}
+});

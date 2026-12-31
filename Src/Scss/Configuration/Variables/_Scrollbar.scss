@@ -1,0 +1,13 @@
+// [EN] Scrollbar configuration.
+// [FR] Configuration Scrollbar.
+@use "Core" as *;
+
+$scrollbar-thumb: var(--#{$prefix}Theme-Field-Border) !default;
+$scrollbar-track: var(--#{$prefix}Theme-Panel) !default;
+$scrollbar-hover: var(--#{$prefix}Theme-Text) !default;
+$scrollbar-size: 12px !default;
+$scrollbar-wide-size: 18px !default;
+$scrollbar-radius: 999px !default;
+$scrollbar-thumb-radius: $scrollbar-radius !default;
+$scrollbar-track-radius: 999px !default;
+$scrollbar-inset: 2px !default;

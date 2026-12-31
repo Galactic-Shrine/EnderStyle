@@ -49,14 +49,23 @@
 .es-navbar--round-top { --es-navbar-corner-top-left:var(--es-navbar-radius); --es-navbar-corner-top-right:var(--es-navbar-radius); --es-navbar-corner-bottom-right:0px; --es-navbar-corner-bottom-left:0px; }
 .es-navbar--round-bottom { --es-navbar-corner-top-left:0px; --es-navbar-corner-top-right:0px; --es-navbar-corner-bottom-right:var(--es-navbar-radius); --es-navbar-corner-bottom-left:var(--es-navbar-radius); }
 .es-navbar--square { --es-navbar-corner-top-left:0px; --es-navbar-corner-top-right:0px; --es-navbar-corner-bottom-right:0px; --es-navbar-corner-bottom-left:0px; }
-.es-navbar--shadow { box-shadow:0 .4rem 1.4rem #0003; }
+.es-navbar--shadow { box-shadow:var(--es-visual-shadow,0 .4rem 1.4rem #0003); }
 .es-navbar__subnav { flex:1 1 100%; display:flex; flex-wrap:wrap; gap:.3rem; padding-block-start:.25rem; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); }
 .es-navbar__subnav .es-navbar__link { min-block-size:2rem; font-size:.875rem; }
 .es-navbar[data-es-navbar-tone],.es-navbar--gradient {
   --es-navbar-text:#fff; --es-navbar-hover:#ffffff24; --es-navbar-active-bg:#fff; --es-navbar-active-text:#251733; --es-navbar-focus:#fff;
   background:var(--es-navbar-background); -webkit-backdrop-filter:none; backdrop-filter:none;
 }
-.es-navbar[data-es-navbar-tone="primary"] { --es-navbar-background:#50318c; }
+@each $tone,$token in (primary:Primary,secondary:Secondary) {
+  .es-navbar[data-es-navbar-tone="#{$tone}"] {
+    --es-navbar-background:var(--#{vars.$prefix}Theme-#{$token});
+    --es-navbar-text:var(--#{vars.$prefix}Theme-On-#{$token});
+    --es-navbar-hover:color-mix(in srgb,var(--es-navbar-text) 14%,transparent);
+    --es-navbar-active-bg:var(--es-navbar-text);
+    --es-navbar-active-text:var(--es-navbar-background);
+    --es-navbar-focus:var(--es-navbar-text);
+  }
+}
 .es-navbar[data-es-navbar-tone="success"] { --es-navbar-background:#145c43; }
 .es-navbar[data-es-navbar-tone="danger"] { --es-navbar-background:#8a2945; }
 .es-navbar[data-es-navbar-tone="info"] { --es-navbar-background:#205278; }

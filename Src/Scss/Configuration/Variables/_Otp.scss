@@ -1,0 +1,9 @@
+// [EN] Otp configuration.
+// [FR] Configuration Otp.
+$otp-cell: clamp(1.7rem,8vw,2.4rem) !default;
+$otp-font-size: 1.15rem !default;
+$otp-height: 3rem !default;
+$otp-compact-cell: clamp(1.6rem,6vw,1.9rem) !default;
+$otp-compact-font-size: 1rem !default;
+$otp-compact-height: 2.5rem !default;
+$otp-separator-width: 1px !default;

@@ -50,7 +50,7 @@ class DistributionTests(unittest.TestCase):
                 actual_modules = {n for n in a.namelist() if n.startswith("Dist/Js/Modules/") and n.endswith(".mjs")}
                 self.assertEqual(actual_modules, expected_modules)
                 for document in ("README", "CHANGELOG"):
-                    for language in ("", ".en", ".es", ".pt", ".it", ".ja"):
+                    for language in ("", ".en", ".es", ".pt", ".it", ".ja", ".de"):
                         name=f"{document}{language}.md"
                         self.assertIn(name, a.namelist())
                         self.assertEqual(a.read(name), (emballer.ROOT/name).read_bytes())

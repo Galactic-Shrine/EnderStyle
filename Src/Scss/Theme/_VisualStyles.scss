@@ -1,0 +1,117 @@
+@use "../Configuration/Variables" as vars;
+
+// [EN] Visual families are independent of colors and component geometry.
+// [FR] Les familles visuelles sont indépendantes des couleurs et de la géométrie.
+@mixin classic {
+  --es-visual-shadow: initial;
+  --es-visual-small-shadow: initial;
+  --es-visual-field-shadow: initial;
+  --es-visual-pressed-shadow: initial;
+}
+@mixin three-dimensional {
+  --es-visual-shadow: #{vars.$visual-3d-shadow};
+  --es-visual-small-shadow: #{vars.$visual-3d-small-shadow};
+  --es-visual-field-shadow: #{vars.$visual-3d-field-shadow};
+  --es-visual-pressed-shadow: #{vars.$visual-3d-pressed-shadow};
+}
+:where(:root) {
+  @if vars.$visual-default-style == classic { @include classic; }
+  @else if vars.$visual-default-style == 3d or vars.$visual-default-style == "3d" { @include three-dimensional; }
+  @else { @error "Unknown EnderStyle visual family: #{vars.$visual-default-style}"; }
+}
+:where([data-es-style="classic"], .es-style--classic:not([data-es-style])) { @include classic; }
+:where([data-es-style="3d"], .es-style--3d:not([data-es-style])) { @include three-dimensional; }
+
+// Zero-specificity defaults for surfaces without pre-existing elevation.
+:where(.es-dialog,.es-list,.es-alert,.es-disclosure,.es-sidebar,.es-split,.es-nav,
+  .es-table-scroll,.es-kanban__column,.es-kanban__card,.es-stat,.es-empty-state,
+  .es-calendar__panel,.es-tabs__panel,.es-stepper__steps > li,.es-carousel,.es-navbar,
+  .es-panel,.es-command__dialog,.es-timeline__content,.es-dropzone,.es-tree,.es-validation-summary,.es-inline-edit,.es-detail-list) {
+  box-shadow:var(--es-visual-shadow,none);
+}
+:where(.es-badge,.es-chip,.es-avatar,.es-pagination a,.es-pagination button,
+  .es-tabs__tab,.es-nav__links a,.es-navbar__link,.es-accordion__trigger,
+  .es-list__action,.es-calendar__day,.es-carousel__indicator) {
+  box-shadow:var(--es-visual-small-shadow,none);
+}
+:where(.es-input,.es-select,.es-textarea,.es-file,.es-field-adorn,
+  .es-tag-input,.es-transfer__list,.es-switch input,
+  .es-check input,.es-progress,.es-meter) {
+  box-shadow:var(--es-visual-field-shadow,none);
+}
+
+// OS contrast modes retain the component borders, native colors and focus outlines.
+@media (forced-colors:active) {
+  :root,:where([data-es-style],.es-style--classic,.es-style--3d) {
+    --es-visual-shadow:none;
+    --es-visual-small-shadow:none;
+    --es-visual-field-shadow:none;
+    --es-visual-pressed-shadow:none;
+  }
+}
+
+// [EN] Semantic tone and presentation are independent, and apply to any element or component region.
+// [FR] Couleur sémantique et rendu sont indépendants, applicables à tout élément ou zone de composant.
+@mixin tone($token) {
+  --es-tone-color:var(--#{vars.$prefix}Theme-#{$token});
+  @if $token == Primary or $token == Secondary {
+    --es-tone-on-color:var(--#{vars.$prefix}Theme-On-#{$token});
+    --es-tone-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+  } @else if $token == Accent {
+    --es-tone-on-color:var(--#{vars.$prefix}Theme-On-Accent);
+    --es-tone-surface:var(--#{vars.$prefix}Theme-Primary-Surface);
+  } @else {
+    --es-tone-on-color:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    --es-tone-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+  }
+}
+@mixin tone-mode($mode) {
+  @if $mode == filled {
+    background-color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+    color:var(--es-tone-on-color,var(--#{vars.$prefix}Theme-On-Accent)) !important;
+    border-color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+  } @else if $mode == soft {
+    background-color:var(--es-tone-surface,var(--#{vars.$prefix}Theme-Primary-Surface)) !important;
+    color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+    border-color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+  } @else if $mode == outline {
+    border-color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+    border-style:solid !important;
+    border-width:var(--es-tone-outline-width,#{vars.$tone-outline-width}) !important;
+    &:is(.es-button,.es-badge,.es-chip) {background-color:transparent !important;color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;}
+    &.es-list {--es-list-frame-width:var(--es-tone-outline-width,#{vars.$tone-outline-width});}
+  } @else if $mode == text {
+    color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+    &:is(.es-button,.es-badge,.es-chip) {background-color:transparent !important;border-color:transparent !important;}
+  } @else if $mode == glass {
+    background-color:var(--es-tone-surface,var(--#{vars.$prefix}Theme-Primary-Surface)) !important;
+    color:var(--es-tone-glass-text,var(--#{vars.$prefix}Theme-Text)) !important;
+    border-color:var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) !important;
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+      background-color:color-mix(in srgb,color-mix(in srgb,var(--es-tone-color,var(--#{vars.$prefix}Theme-Accent)) var(--es-tone-glass-strength,#{vars.$tone-glass-strength}),var(--es-tone-surface,var(--#{vars.$prefix}Theme-Primary-Surface))) var(--es-tone-glass-opacity,#{vars.$tone-glass-opacity}),transparent) !important;
+      -webkit-backdrop-filter:blur(var(--es-tone-glass-blur,#{vars.$tone-glass-blur}));
+      backdrop-filter:blur(var(--es-tone-glass-blur,#{vars.$tone-glass-blur}));
+    }
+  } @else { @error "Unknown EnderStyle coloration mode: #{$mode}"; }
+}
+@each $name,$token in (primary:Primary,secondary:Secondary,accent:Accent,success:Success,warning:Warning,danger:Danger,info:Info) {
+  .es-tone--#{$name} { @include tone($token); }
+  // Scoped semantic accent; the existing light/dark/Ender/custom surface palette remains intact.
+  [data-es-palette="#{$name}"] {
+    @include tone($token);
+    @if $name == accent { --#{vars.$prefix}Theme-Accent:var(--#{vars.$prefix}Theme-Primary); --#{vars.$prefix}Theme-On-Accent:var(--#{vars.$prefix}Theme-On-Primary); }
+    @else { --#{vars.$prefix}Theme-Accent:var(--es-tone-color); --#{vars.$prefix}Theme-On-Accent:var(--es-tone-on-color); }
+  }
+}
+@media (forced-colors:none) {
+  @each $mode in (soft,filled,outline,text,glass) {
+    .es-tone--#{$mode},
+    :is(thead,tbody,tfoot).es-tone--#{$mode} > tr > :not(:is(.es-tone--soft,.es-tone--filled,.es-tone--outline,.es-tone--text,.es-tone--glass)),
+    tr.es-tone--#{$mode} > :not(:is(.es-tone--soft,.es-tone--filled,.es-tone--outline,.es-tone--text,.es-tone--glass)) {
+      @include tone-mode($mode);
+    }
+  }
+}
+@media (forced-colors:active) {
+  .es-tone--glass {backdrop-filter:none;-webkit-backdrop-filter:none;}
+}

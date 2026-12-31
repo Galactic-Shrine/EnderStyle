@@ -1,8 +1,13 @@
 @use "../Configuration/Variables" as vars;
-.es-accordion { display:grid; gap:vars.$accordion-gap; }
+.es-accordion { display:grid; gap:var(--es-accordion-gap,#{vars.$accordion-gap}); }
 .es-accordion > .es-disclosure { margin:0; }
 .es-accordion--joined { gap:0; }
-.es-accordion--joined > .es-disclosure:not(:last-child) { border-end-start-radius:0; border-end-end-radius:0; border-block-end:0; }
-.es-accordion--joined > .es-disclosure:not(:first-child) { border-start-start-radius:0; border-start-end-radius:0; }
-.es-accordion--joined > .es-disclosure > summary { border-radius:inherit; }
+.es-accordion--joined > .es-disclosure:not(:last-child) { --es-disclosure-radius-es:0; --es-disclosure-radius-ee:0; border-block-end:0; }
+.es-accordion--joined > .es-disclosure:not(:first-child) { --es-disclosure-radius-ss:0; --es-disclosure-radius-se:0; }
 .es-accordion > .es-disclosure > summary { overflow-wrap:anywhere; }
+
+.es-accordion--compact > .es-disclosure > summary {padding:.4rem .65rem;}
+.es-accordion--compact > .es-disclosure > .es-disclosure__body {padding:.45rem .65rem;}
+.es-accordion--flush > .es-disclosure {border:0;--es-disclosure-radius:0;background:transparent;}
+.es-accordion--flush > .es-disclosure + .es-disclosure {border-block-start:1px solid var(--#{vars.$prefix}Theme-Border);}
+.es-accordion--flush > .es-disclosure > summary {border-radius:0;}

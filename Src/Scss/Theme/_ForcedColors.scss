@@ -12,7 +12,7 @@
   .es-sidebar__link[aria-current="page"],
   .es-tree__row[aria-current="page"],
   .es-list__action[aria-current]:not([aria-current="false"]),
-  .es-dropdown__item[aria-current="page"],
+  .es-dropdown__item:is([aria-pressed="true"],[aria-selected="true"],[aria-current]:not([aria-current="false"])),
   .es-navbar__link[aria-current="page"],
   .es-navbar__link[aria-current="location"],
   .es-carousel__indicator[aria-current="true"],
@@ -93,7 +93,7 @@
   // rather than disappearing into the same selected fill.
   .es-tree .es-tree__row[aria-current="page"]:focus-visible,
   .es-list__action[aria-current]:not([aria-current="false"]):focus-visible,
-  .es-dropdown__item[aria-current="page"]:focus-visible {
+  .es-dropdown__item:is([aria-pressed="true"],[aria-selected="true"],[aria-current]:not([aria-current="false"])):focus-visible {
     outline-color:HighlightText;
   }
   .es-segmented__option input:focus-visible + .es-segmented__label {

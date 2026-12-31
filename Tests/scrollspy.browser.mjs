@@ -27,3 +27,21 @@ test('document scrollspy tracks page scrolling, native links work without JavaSc
  }finally{await p.close();}
  const nojs=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:800}});try{await open(nojs);await nojs.locator('a[href="#s2"]').click();assert.ok(nojs.url().endsWith('#s2'));assert.equal(await nojs.locator('#spy').getAttribute('data-es-scrollspy-ready'),null);}finally{await nojs.close();}
 });
+
+test('scrollspy chooses by actual visual position even when link order differs and targets are hidden',async()=>{
+ const p=await f.browser.newPage({viewport:{width:390,height:900}});
+ try{
+  await open(p);
+  await p.locator('#spy').evaluate(nav=>{EnderStyle.scrollspy.init(nav)();const list=nav.querySelector('ul');list.prepend(list.querySelector('a[href="#s3"]').parentElement);EnderStyle.scrollspy.init(nav);});
+  const current=p.locator('#spy [aria-current="location"]');
+  assert.equal(await current.getAttribute('href'),'#s1');
+  await p.locator('#region').evaluate(e=>e.scrollTop=e.scrollHeight);
+  await p.waitForFunction(()=>document.querySelector('#spy [aria-current=location]')?.getAttribute('href')==='#s3');
+  await p.locator('#s3').evaluate(e=>e.hidden=true);
+  await p.waitForFunction(()=>document.querySelector('#spy [aria-current=location]')?.getAttribute('href')==='#s2');
+  await p.locator('#s2').evaluate(e=>e.hidden=true);
+  await p.waitForFunction(()=>document.querySelector('#spy [aria-current=location]')?.getAttribute('href')==='#s1');
+  await p.locator('#s1').evaluate(e=>e.hidden=true);
+  await p.waitForFunction(()=>!document.querySelector('#spy [aria-current=location]'));
+ }finally{await p.close();}
+});

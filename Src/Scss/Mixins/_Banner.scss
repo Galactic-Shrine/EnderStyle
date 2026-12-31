@@ -1,9 +1,20 @@
+$emit-file: null !default;
+$emit-version: "1.0.0" !default;
+$emit-date: 2024 !default;
+
 @mixin Banner($file, $version: "1.0.0", $date: 2024) {
     /*!
-     * EnderStyle v#{$version} #{$file} 
+     * EnderStyle v#{$version} #{$file}
      * https://Galactic-Shrine.com/Project/EnderStyle
      * Copyright © ⋞Galactic-Shrine⋟ 2020-#{$date}, Tous droits réservés.
      * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
-     * Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+     *
+     * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+     * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
      */
   }
+
+// Configurable emission at the first @use; preserve the existing mixin API.
+@if $emit-file != null {
+  @include Banner($emit-file, $emit-version, $emit-date);
+}

@@ -1,81 +1,139 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 Filter
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};if(ns.filter)return;
-  const roots=new WeakMap();
-  const fold=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
-  function init(root){
-    if(!(root instanceof HTMLElement))throw new TypeError('Expected filter root.');
-    if(roots.has(root))return roots.get(root);
-    const own=selector=>[...root.querySelectorAll(selector)].filter(e=>e.closest('[data-es-filter]')===root);
-    const input=own('input[data-es-filter-query]')[0];
-    if(!input)return()=>{};
-    const controls=own('[data-es-filter-controls]'),empty=own('[data-es-filter-empty]'),counts=own('[data-es-filter-count]'),resets=own('button[type=button][data-es-filter-reset]');
-    const states=new Map([...controls,...empty,...resets].map(e=>[e,e.hidden]));
-    const countText=counts.map(e=>e.textContent),form=input.form;
-    const items=new Map();
-    let active=true;
-    const belongs=element=>root.contains(element)&&element.closest('[data-es-filter]')===root;
-    const unavailable=()=>input.matches(':disabled')||input.readOnly||!belongs(input);
-    function refresh(){
-      if(!active)return;
-      const current=own('[data-es-filter-item]');
-      for(const [item,old] of items)if(!current.includes(item)){
-        item.toggleAttribute('data-es-filter-excluded',old);items.delete(item);
-      }
-      const tokens=fold(input.value).split(/\s+/).filter(Boolean);
-      let count=0;
-      for(const item of current){
-        if(!items.has(item))items.set(item,item.hasAttribute('data-es-filter-excluded'));
-        const value=fold(item.dataset.esFilterText??item.textContent);
-        const match=!item.hidden&&!items.get(item)&&tokens.every(token=>value.includes(token));
-        item.toggleAttribute('data-es-filter-excluded',!match);
-        if(match)count++;
-      }
-      counts.forEach(e=>{if(e.textContent!==String(count))e.textContent=String(count);});
-      empty.forEach(e=>e.hidden=count!==0);
-      resets.forEach(e=>{if(belongs(e))e.hidden=!input.value||unavailable()||e.matches(':disabled');});
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.filter) return;
+    const Roots = new WeakMap();
+    const Fold = (Value) => String(Value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+    /**
+     * [EN] Applies local filters to related items.
+     * [FR] Applique des filtres locaux aux éléments associés.
+     */
+    function Init(Root) {
+        if (!(Root instanceof HTMLElement)) throw new TypeError("Expected filter root.");
+        if (Roots.has(Root)) return Roots.get(Root);
+        const Own = (Selector) =>
+            [...Root.querySelectorAll(Selector)].filter((E) => E.closest("[data-es-filter]") === Root);
+        const Input = Own("input[data-es-filter-query]")[0];
+        if (!Input) return () => {};
+        const Controls = Own("[data-es-filter-controls]"),
+            Empty = Own("[data-es-filter-empty]"),
+            Counts = Own("[data-es-filter-count]"),
+            Resets = Own("button[type=button][data-es-filter-reset]");
+        const States = new Map([...Controls, ...Empty, ...Resets].map((E) => [E, E.hidden]));
+        const CountText = Counts.map((E) => E.textContent),
+            Form = Input.form;
+        const Items = new Map();
+        let Active = true;
+        const Belongs = (Element) => Root.contains(Element) && Element.closest("[data-es-filter]") === Root;
+        const Unavailable = () => Input.matches(":disabled") || Input.readOnly || !Belongs(Input);
+        function Refresh() {
+            if (!Active) return;
+            const Current = Own("[data-es-filter-item]");
+            for (const [Item, Old] of Items)
+                if (!Current.includes(Item)) {
+                    Item.toggleAttribute("data-es-filter-excluded", Old);
+                    Items.delete(Item);
+                }
+            const Tokens = Fold(Input.value).split(/\s+/).filter(Boolean);
+            let Count = 0;
+            for (const Item of Current) {
+                if (!Items.has(Item)) Items.set(Item, Item.hasAttribute("data-es-filter-excluded"));
+                const Value = Fold(Item.dataset.esFilterText ?? Item.textContent);
+                const Match =
+                    !Item.hidden && !Items.get(Item) && Tokens.every((Token) => Value.includes(Token));
+                Item.toggleAttribute("data-es-filter-excluded", !Match);
+                if (Match) Count++;
+            }
+            Counts.forEach((E) => {
+                if (E.textContent !== String(Count)) E.textContent = String(Count);
+            });
+            Empty.forEach((E) => (E.hidden = Count !== 0));
+            Resets.forEach((E) => {
+                if (Belongs(E)) E.hidden = !Input.value || Unavailable() || E.matches(":disabled");
+            });
+        }
+        function Clear(EventValue) {
+            const Button = EventValue.currentTarget;
+            if (!Active || !Belongs(Button) || Button.matches(":disabled") || Unavailable() || !Input.value)
+                return;
+            const PreviousFocus = document.activeElement;
+            Input.value = "";
+            Input.dispatchEvent(
+                new Event("input", {
+                    bubbles: true,
+                }),
+            );
+            if (!Active || Unavailable()) return;
+            // Preserve focus explicitly transferred by application callbacks.
+            const Current = document.activeElement;
+            if (
+                Current === PreviousFocus ||
+                !Current ||
+                Current === document.body ||
+                Current === document.documentElement
+            )
+                Input.focus();
+        }
+        const Reset = () => setTimeout(Refresh, 0);
+        Controls.forEach((E) => (E.hidden = false));
+        Input.addEventListener("input", Refresh);
+        Form?.addEventListener("reset", Reset);
+        Resets.forEach((E) => E.addEventListener("click", Clear));
+        const Observer = new MutationObserver(Refresh);
+        Observer.observe(Input, {
+            attributes: true,
+            attributeFilter: ["disabled", "readonly", "value"],
+        });
+        const Fieldsets = new Set();
+        for (const Control of [Input, ...Resets]) {
+            if (Control !== Input)
+                Observer.observe(Control, {
+                    attributes: true,
+                    attributeFilter: ["disabled"],
+                });
+            for (let Ancestor = Control.parentElement; Ancestor; Ancestor = Ancestor.parentElement) {
+                if (Ancestor instanceof HTMLFieldSetElement) Fieldsets.add(Ancestor);
+            }
+        }
+        for (const Fieldset of Fieldsets)
+            Observer.observe(Fieldset, {
+                attributes: true,
+                attributeFilter: ["disabled"],
+            });
+        Refresh();
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            Observer.disconnect();
+            Input.removeEventListener("input", Refresh);
+            Form?.removeEventListener("reset", Reset);
+            Resets.forEach((E) => E.removeEventListener("click", Clear));
+            for (const [E, Old] of Items) E.toggleAttribute("data-es-filter-excluded", Old);
+            for (const [E, Hidden] of States) E.hidden = Hidden;
+            Counts.forEach((E, I) => (E.textContent = CountText[I]));
+            Roots.delete(Root);
+        };
+        Dispose.refresh = Refresh;
+        Roots.set(Root, Dispose);
+        return Dispose;
     }
-    function clear(event){
-      const button=event.currentTarget;
-      if(!active||!belongs(button)||button.matches(':disabled')||unavailable()||!input.value)return;
-      const previousFocus=document.activeElement;
-      input.value='';
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      if(!active||unavailable())return;
-      // Preserve focus explicitly transferred by application callbacks.
-      const current=document.activeElement;
-      if(current===previousFocus||!current||current===document.body||current===document.documentElement)input.focus();
-    }
-    const reset=()=>setTimeout(refresh,0);
-    controls.forEach(e=>e.hidden=false);
-    input.addEventListener('input',refresh);
-    form?.addEventListener('reset',reset);
-    resets.forEach(e=>e.addEventListener('click',clear));
-    const observer=new MutationObserver(refresh);
-    observer.observe(input,{attributes:true,attributeFilter:['disabled','readonly','value']});
-    const fieldsets=new Set();
-    for(const control of [input,...resets]){
-      if(control!==input)observer.observe(control,{attributes:true,attributeFilter:['disabled']});
-      for(let ancestor=control.parentElement;ancestor;ancestor=ancestor.parentElement){
-        if(ancestor instanceof HTMLFieldSetElement)fieldsets.add(ancestor);
-      }
-    }
-    for(const fieldset of fieldsets)observer.observe(fieldset,{attributes:true,attributeFilter:['disabled']});
-    refresh();
-    const dispose=()=>{
-      if(!active)return;active=false;observer.disconnect();
-      input.removeEventListener('input',refresh);
-      form?.removeEventListener('reset',reset);
-      resets.forEach(e=>e.removeEventListener('click',clear));
-      for(const [e,old] of items)e.toggleAttribute('data-es-filter-excluded',old);
-      for(const [e,hidden] of states)e.hidden=hidden;
-      counts.forEach((e,i)=>e.textContent=countText[i]);roots.delete(root);
-    };
-    dispose.refresh=refresh;
-    roots.set(root,dispose);return dispose;
-  }
-  ns.filter=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-filter]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    Ns.filter = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("[data-es-filter]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();

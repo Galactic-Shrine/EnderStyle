@@ -1,0 +1,21 @@
+@use "../Configuration/Variables" as vars;
+
+// A real field remains responsible for native input and form semantics.
+.es-field-adorn {
+    box-sizing:border-box;display:flex;align-items:center;gap:var(--es-field-adorn-gap,#{vars.$field-adorn-gap});
+    min-inline-size:0;inline-size:100%;min-block-size:var(--es-field-adorn-height,#{vars.$field-height});
+    padding:var(--es-field-adorn-padding,#{vars.$field-adorn-padding});
+    border:1px solid var(--#{vars.$prefix}Theme-Field-Border);border-radius:var(--es-field-adorn-radius,#{vars.$field-radius});
+    background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);
+}
+.es-field-adorn > :is(.es-input,.es-select,.es-field-adorn__input) {
+    flex:1 1 0;inline-size:0;min-inline-size:0;min-block-size:0;padding:0;
+    border:0;border-radius:0;background:transparent;color:inherit;font:inherit;box-shadow:none;
+}
+.es-field-adorn > :is(.es-input,.es-select,.es-field-adorn__input):focus {outline:none;}
+.es-field-adorn:focus-within {outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-field-adorn:has(> :is(input,select)[aria-invalid=true]) {border-color:var(--#{vars.$prefix}Theme-Danger);border-width:2px;}
+.es-field-adorn:has(> :is(input,select):disabled) {opacity:.63;cursor:not-allowed;}
+.es-field-adorn__piece {display:inline-flex;flex:none;align-items:center;gap:.25rem;color:var(--#{vars.$prefix}Theme-Muted);}
+.es-field-adorn__piece > .es-icon {flex:none;}
+.es-field-adorn > .es-button {flex:none;min-block-size:1.5rem;padding:.2rem .35rem;}

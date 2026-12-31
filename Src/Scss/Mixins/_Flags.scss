@@ -1,19 +1,15 @@
 @use "../Configuration/Variables" as vars;
 
-.flags {
+.es-flags {
     background-size: contain;
     background-position: 50%;
     background-repeat: no-repeat;
     vertical-align: middle;
-    border-radius: 25%;
-    -webkit-border-radius: 25%;
-    -moz-border-radius: 25%;
-    -ms-border-radius: 25%;
-    -o-border-radius: 25%;
+    border-radius: var(--es-flag-radius, #{vars.$flag-radius});
 }
-  
-.flag {
-    @extend .flags;
+
+.es-flag {
+    @extend .es-flags;
     position: relative;
     display: inline-block;
     width: 1.333333 * 1em;
@@ -21,17 +17,21 @@
     &:before {
         content: "\00a0";
     }
-    &.square {
+    &.es-flag--square {
         width: 1em;
     }
 }
-  
+
+.es-flag--rounded {
+    border-radius: var(--es-flag-radius, #{vars.$flag-rounded-radius});
+}
+
 @mixin Flag($country) {
-    .flag-#{$country} {
+    .es-flag-#{$country} {
         background-image: url(#{vars.$flag-path}#{vars.$flag-rectangle-path}/#{$country}.svg);
 
         @if vars.$flag-use-square {
-            &.square {
+            &.es-flag--square {
                 background-image: url(#{vars.$flag-path}#{vars.$flag-square-path}/#{$country}.svg);
             }
         }

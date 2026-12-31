@@ -54,6 +54,8 @@
 .es-timeline__title { margin:0 0 vars.$timeline-title-gap; font-size:vars.$timeline-title-size; line-height:1.4; }
 .es-timeline__content > p {margin-block:vars.$timeline-paragraph-gap 0;}
 .es-timeline__content > :last-child {margin-block-end:0;}
+.es-timeline__item--primary { --es-timeline-tone:var(--#{vars.$prefix}Theme-Primary); }
+.es-timeline__item--secondary { --es-timeline-tone:var(--#{vars.$prefix}Theme-Secondary); }
 .es-timeline__item--success { --es-timeline-tone:var(--#{vars.$prefix}Theme-Success); }
 .es-timeline__item--warning { --es-timeline-tone:var(--#{vars.$prefix}Theme-Warning); }
 .es-timeline__item--danger { --es-timeline-tone:var(--#{vars.$prefix}Theme-Danger); }
@@ -100,4 +102,64 @@ $timeline-breakpoint:map.get(grid.$breakpoints,md);
     }
     .es-timeline__content {inline-size:100%;}
   }
+}
+
+// A branch is a native nested list, connected to the main release rail.
+.es-timeline--branched > .es-timeline__item:has(> .es-timeline__branch) {
+  grid-template-areas:"marker content" ". branch";
+  row-gap:var(--es-timeline-gap);
+}
+.es-timeline__branch {
+  --es-timeline-branch-tone:var(--#{vars.$prefix}Theme-Info);
+  grid-area:branch;
+  position:relative;
+  min-inline-size:0;
+  border-inline-start:var(--es-timeline-line-size) solid var(--es-timeline-branch-tone);
+  padding-inline-start:var(--es-timeline-gap);
+  overflow-wrap:anywhere;
+  &::before {
+    content:""; position:absolute;
+    inset-inline-start:calc(-1 * (var(--es-timeline-gap) + var(--es-timeline-marker-size)/2));
+    inset-block-start:calc(var(--es-timeline-marker-size)/2);
+    inline-size:calc(var(--es-timeline-gap) + var(--es-timeline-marker-size)/2);
+    block-size:var(--es-timeline-line-size);
+    background:var(--es-timeline-branch-tone);
+  }
+  &--primary { --es-timeline-branch-tone:var(--#{vars.$prefix}Theme-Primary); }
+  &--secondary { --es-timeline-branch-tone:var(--#{vars.$prefix}Theme-Secondary); }
+  &--warning { --es-timeline-branch-tone:var(--#{vars.$prefix}Theme-Warning); }
+  &--success { --es-timeline-branch-tone:var(--#{vars.$prefix}Theme-Success); }
+}
+.es-timeline__branch-title { margin:0 0 var(--es-timeline-gap); font-size:vars.$timeline-title-size; }
+.es-timeline__branch-list { list-style:none; margin:0; padding:0; display:grid; gap:var(--es-timeline-gap); }
+.es-timeline__branch-item {
+  position:relative; min-inline-size:0;
+  &::before {
+    content:""; position:absolute;
+    inset-inline-start:calc(-1 * var(--es-timeline-gap) - var(--es-timeline-marker-size)/4 - var(--es-timeline-line-size)/2);
+    inset-block-start:calc(var(--es-timeline-marker-size)/4);
+    inline-size:calc(var(--es-timeline-marker-size)/2);
+    block-size:calc(var(--es-timeline-marker-size)/2);
+    border-radius:50%; background:var(--es-timeline-branch-tone);
+  }
+}
+@media (min-width:$timeline-breakpoint) {
+  .es-timeline--branched.es-timeline--alternating > .es-timeline__item {
+    grid-template-areas:"content marker branch";
+    row-gap:0;
+  }
+  .es-timeline--branched.es-timeline--alternating > .es-timeline__item:nth-child(even) {
+    grid-template-areas:"branch marker content";
+    > .es-timeline__branch {
+      border-inline-start:0; border-inline-end:var(--es-timeline-line-size) solid var(--es-timeline-branch-tone);
+      padding-inline-start:0; padding-inline-end:var(--es-timeline-gap);
+      text-align:end;
+      &::before { inset-inline-start:auto; inset-inline-end:calc(-1 * (var(--es-timeline-gap) + var(--es-timeline-marker-size)/2)); }
+      .es-timeline__branch-item::before { inset-inline-start:auto; inset-inline-end:calc(-1 * var(--es-timeline-gap) - var(--es-timeline-marker-size)/4 - var(--es-timeline-line-size)/2); }
+    }
+  }
+}
+@media (forced-colors:active) {
+  .es-timeline__branch { --es-timeline-branch-tone:CanvasText; }
+  .es-timeline__branch::before,.es-timeline__branch-item::before { forced-color-adjust:none; background:CanvasText; }
 }

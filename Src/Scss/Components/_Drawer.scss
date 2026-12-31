@@ -5,7 +5,7 @@
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
   inset:0 auto 0 0; inline-size:min(var(--es-drawer-width),100%); max-inline-size:100%;
   block-size:100%; max-block-size:100%; overflow:auto; overscroll-behavior:contain;
-  box-shadow:0 0 1.8rem #0005;
+  box-shadow:var(--es-visual-shadow,0 0 1.8rem #0005);
   &[open] { animation:es-drawer-enter-left var(--es-drawer-duration) ease-out; }
   &:not([open]) { display:none; }
   &::backdrop { background:#0009; }
@@ -17,6 +17,8 @@
 .es-drawer__header { display:flex; align-items:center; justify-content:space-between; gap:vars.$drawer-header-gap; padding:vars.$drawer-padding; border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
 .es-drawer__header h2 { margin:0; font-size:vars.$drawer-title-size; }
 .es-drawer__body { padding:vars.$drawer-padding; }
+.es-drawer > :where(.es-drawer__header,.es-drawer__body):first-child {border-start-start-radius:inherit;border-start-end-radius:inherit;}
+.es-drawer > :where(.es-drawer__footer,.es-drawer__body):last-child {border-end-start-radius:inherit;border-end-end-radius:inherit;}
 .es-drawer__footer { padding:vars.$drawer-padding; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); display:flex; justify-content:flex-end; gap:vars.$drawer-footer-gap; flex-wrap:wrap; }
 html[data-es-drawer-lock] { overflow:hidden; }
 @keyframes es-drawer-enter-left { from { transform:translateX(-100%); } to { transform:translateX(0); } }
@@ -24,3 +26,9 @@ html[data-es-drawer-lock] { overflow:hidden; }
 @keyframes es-drawer-enter-top { from { transform:translateY(-100%); } to { transform:translateY(0); } }
 @keyframes es-drawer-enter-bottom { from { transform:translateY(100%); } to { transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) { .es-drawer[open] { animation:none; } }
+
+.es-drawer--instant[open] {animation:none;}
+.es-drawer--translucent {background:color-mix(in srgb,var(--#{vars.$prefix}Theme-Panel) var(--es-drawer-opacity,90%),transparent);backdrop-filter:blur(var(--es-drawer-blur,10px));}
+.es-drawer--sheet {border-start-start-radius:var(--es-drawer-sheet-radius,1rem);border-start-end-radius:var(--es-drawer-sheet-radius,1rem);}
+.es-drawer[data-es-drawer-mode="nonmodal"][open] {z-index:var(--es-drawer-layer,1040);}
+.es-drawer--transparent-backdrop::backdrop {background:transparent;}

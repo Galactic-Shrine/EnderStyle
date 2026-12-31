@@ -1,0 +1,9 @@
+// [EN] Flag configuration.
+// [FR] Configuration Flag.
+$flag-path:                 "../Images/Flags" !default;
+$flag-rectangle-path:            "/4x3" !default;
+$flag-square-path:          "/1x1" !default;
+$flag-use-square:           true !default;
+$flag-radius:               0 !default;
+$flag-rounded-radius:       .25em !default;
+$flags-included-countries: null !default;

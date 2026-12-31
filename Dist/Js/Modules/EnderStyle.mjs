@@ -1,3 +1,12 @@
+/*!
+ * EnderStyle v1.0.0 JavaScript
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 export { default as Theme } from './Theme.mjs';
 export { default as Navigation } from './Navigation.mjs';
 export { default as Dialog } from './Dialog.mjs';
@@ -42,3 +51,12 @@ export { default as Repeater } from './Repeater.mjs';
 export { default as SearchField } from './SearchField.mjs';
 export { default as Conditional } from './Conditional.mjs';
 export { default as FileField } from './FileField.mjs';
+export { default as Calendar } from './Calendar.mjs';
+export { default as TagInput } from './TagInput.mjs';
+export { default as Kanban } from './Kanban.mjs';
+export { default as Interval } from './Interval.mjs';
+export { default as PageList } from './PageList.mjs';
+export { default as Toggler } from './Toggler.mjs';
+export { default as NavOverflow } from './NavOverflow.mjs';
+export { default as Combobox } from './Combobox.mjs';
+export { default as DatePicker } from './DatePicker.mjs';

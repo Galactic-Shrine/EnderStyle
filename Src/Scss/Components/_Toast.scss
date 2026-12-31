@@ -8,7 +8,7 @@
   position:relative; display:flex; align-items:flex-start; gap:vars.$toast-gap;
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
   border:1px solid var(--#{vars.$prefix}Theme-Border); border-inline-start:.25rem solid var(--es-toast-tone);
-  border-radius:vars.$toast-radius; padding:vars.$toast-padding; overflow-wrap:anywhere; box-shadow:0 .35rem 1.25rem #0002;
+  border-radius:vars.$toast-radius; padding:vars.$toast-padding; overflow-wrap:anywhere; box-shadow:var(--es-visual-shadow,0 .35rem 1.25rem #0002);
 }
 .es-toast[hidden] { display:none !important; }
 .es-toast__body { flex:1; min-inline-size:0; }
@@ -29,11 +29,21 @@
   border-start-start-radius:.32rem; border-end-start-radius:.32rem; pointer-events:none;
 }
 .es-toast__icon .es-icon { inline-size:1.25rem; block-size:1.25rem; }
-@each $state,$token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+// [EN] A self-colored body fills the notification frame; padding belongs to the content zone.
+// [FR] Le corps coloré remplit le cadre ; ses espacements restent identiques.
+.es-toast:has(> .es-toast__body):not(:has(> :not(.es-toast__body,.es-toast__icon,.es-toast__close))) {
+  padding:0; align-items:stretch;
+  > .es-toast__body {padding:vars.$toast-padding;box-sizing:border-box;border-radius:inherit;}
+  &:has(> .es-toast__icon) > .es-toast__body {padding-inline-start:3.65rem;}
+  &:has(> .es-toast__close) > .es-toast__body {padding-inline-end:2.5rem;}
+}
+
+@each $state,$token in (primary:Primary,secondary:Secondary,success: Success, warning: Warning, danger: Danger, info: Info) {
   .es-toast--#{$state} {
     --es-toast-tone:var(--#{vars.$prefix}Theme-#{$token});
     --es-toast-tone-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
     --es-toast-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    @if $state == primary or $state == secondary { --es-toast-on-tone:var(--#{vars.$prefix}Theme-On-#{$token}); }
   }
 }
 
@@ -53,3 +63,26 @@
 }
 .es-toast--filled .es-toast__close:hover { background:color-mix(in srgb,currentColor 12%,transparent); }
 .es-toast--filled .es-toast__close:focus-visible { outline-color:currentColor; }
+
+// Logical placements are independently composable and adapt to the viewport.
+.es-toast-stack--fixed {
+ --es-toast-stack-inset:1rem;
+ inset-block-end:var(--es-toast-stack-inset);inset-inline-end:var(--es-toast-stack-inset);
+ inline-size:min(#{vars.$toast-stack-width},calc(100% - 2 * var(--es-toast-stack-inset)));
+ max-block-size:calc(100% - 2 * var(--es-toast-stack-inset));
+ overflow-y:auto;overscroll-behavior:contain;
+}
+.es-toast-stack[hidden] {display:none!important;}
+.es-toast-stack--fixed:has(> .es-toast):not(:has(> .es-toast:not([hidden]))) {pointer-events:none;}
+.es-toast-stack--top {inset-block-start:var(--es-toast-stack-inset,1rem);inset-block-end:auto;}
+.es-toast-stack--middle {inset-block:0;block-size:max-content;max-block-size:calc(100% - 2 * var(--es-toast-stack-inset,1rem));margin-block:auto;}
+.es-toast-stack--bottom {inset-block-start:auto;inset-block-end:var(--es-toast-stack-inset,1rem);}
+.es-toast-stack--start {inset-inline-start:var(--es-toast-stack-inset,1rem);inset-inline-end:auto;}
+.es-toast-stack--center {inset-inline:0;margin-inline:auto;}
+.es-toast-stack--end {inset-inline-start:auto;inset-inline-end:var(--es-toast-stack-inset,1rem);}
+.es-toast-stack--local {position:relative;inline-size:100%;margin-block-start:1rem;}
+.es-toast--translucent {background:color-mix(in srgb,var(--#{vars.$prefix}Theme-Panel) var(--es-toast-opacity,90%),transparent);backdrop-filter:blur(var(--es-toast-blur,10px));}
+.es-toast--animated:not([hidden]) {animation:es-toast-appear var(--es-toast-duration,.2s) ease-out;}
+.es-toast--instant:not([hidden]) {animation:none;}
+@keyframes es-toast-appear {from{opacity:0;translate:0 .4rem;}to{opacity:1;translate:0 0;}}
+@media(prefers-reduced-motion:reduce){.es-toast--animated:not([hidden]){animation:none;}}

@@ -15,6 +15,8 @@
 }
 .es-rating--sm {--es-rating-size:#{vars.$rating-small-size};--es-rating-gap:#{vars.$rating-small-gap};}
 .es-rating--lg {--es-rating-size:#{vars.$rating-large-size};}
+.es-rating--primary {--es-rating-color:var(--#{vars.$prefix}Theme-Primary);}
+.es-rating--secondary {--es-rating-color:var(--#{vars.$prefix}Theme-Secondary);}
 .es-rating--warning {--es-rating-color:var(--#{vars.$prefix}Theme-Warning);}
 .es-rating--danger {--es-rating-color:var(--#{vars.$prefix}Theme-Danger);}
 .es-rating__option {display:inline-flex;align-items:center;justify-content:center;gap:vars.$rating-option-gap;position:relative;cursor:pointer;border-radius:vars.$rating-option-radius;min-inline-size:24px;min-block-size:24px;}

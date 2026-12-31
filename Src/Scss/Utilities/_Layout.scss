@@ -1,5 +1,6 @@
 @use "../Layout/Grid" as grid;
 @use "../Configuration/Variables" as vars;
+@use "../Mixins/Shapes" as shapes;
 
 @mixin layout($suffix: "") {
   .es-hidden#{$suffix} { display: none; }
@@ -86,6 +87,10 @@
   @each $key, $value in vars.$utility-radii {
     .es-rounded#{$suffix}-#{$key} { border-radius: $value; }
   }
+  @each $key, $value in shapes.$polygons {
+    .es-shape#{$suffix}-#{$key} { border-radius: 0; clip-path: $value; }
+  }
+  .es-shape#{$suffix}-none { clip-path: none; }
   .es-text-start#{$suffix} { text-align: start; }
   .es-text-center#{$suffix} { text-align: center; }
   .es-text-end#{$suffix} { text-align: end; }

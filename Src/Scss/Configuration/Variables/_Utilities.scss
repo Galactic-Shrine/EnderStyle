@@ -1,0 +1,19 @@
+// [EN] Utilities configuration.
+// [FR] Configuration Utilities.
+$utility-radii: (none: 0, sm: .25rem, md: .5rem, lg: 1rem, pill: 9999px, circle: 50%) !default;
+$utility-widths: (25: 25%, 50: 50%, 75: 75%, auto: auto) !default;
+$utility-opacities: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1) !default;
+$utility-shadows: (none: none, sm: 0 .15rem .4rem #0002, md: 0 .4rem 1rem #0003, lg: 0 .75rem 2rem #0004) !default;
+$utility-aspects: (square: 1, video: 1.7777778, portrait: .75, classic: 1.3333333, wide: 2.3333333) !default;
+$utility-weights: (light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, "black": 900) !default;
+$utility-line-heights: (tight: 1.15, normal: 1.5, loose: 1.75) !default;
+$utility-border-widths: (0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px) !default;
+$utility-colors: (text: Text, muted: Muted, accent: Accent, on-accent: On-Accent, primary: Primary, on-primary: On-Primary, secondary: Secondary, on-secondary: On-Secondary, success: Success, warning: Warning, danger: Danger, info: Info) !default;
+$utility-backgrounds: (surface: Surface, panel: Panel, accent: Accent, primary: Primary, secondary: Secondary, primary-surface: Primary-Surface, secondary-surface: Secondary-Surface, success: Success-Surface, warning: Warning-Surface, danger: Danger-Surface, info: Info-Surface) !default;
+$hover-lift-distance: .25rem !default;
+$hover-lift-duration: .2s !default;
+$focus-ring-width: 3px !default;
+$focus-ring-offset: 3px !default;
+$utility-insets: (25: 25%, 50: 50%, 75: 75%, 100: 100%, auto: auto) !default;
+$utility-z-indices: (auto: auto, 0: 0, 1: 1, 10: 10, 20: 20) !default;
+$utility-orders: (first: -1, 0: 0, 1: 1, 2: 2, 3: 3, last: 999) !default;

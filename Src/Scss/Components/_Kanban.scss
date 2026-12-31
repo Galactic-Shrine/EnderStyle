@@ -1,0 +1,40 @@
+@use "../Configuration/Variables" as vars;
+
+// Columns organize real cards; the native status select is never replaced.
+.es-kanban {
+  --es-kanban-gap: #{vars.$kanban-gap};
+  --es-kanban-min-column: #{vars.$kanban-min-column};
+  --es-kanban-radius: #{vars.$kanban-radius};
+  --es-kanban-column-padding: #{vars.$kanban-column-padding};
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--es-kanban-min-column)),1fr));
+  gap:var(--es-kanban-gap);min-inline-size:0;max-inline-size:100%;
+  align-items:stretch;
+}
+.es-kanban--compact {--es-kanban-gap:#{vars.$kanban-compact-gap};}
+.es-kanban [hidden] {display:none!important;}
+.es-kanban__column {
+  display:flex;flex-direction:column;gap:var(--es-kanban-gap);min-inline-size:0;
+  padding:var(--es-kanban-column-padding);border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:var(--es-kanban-radius);background:var(--#{vars.$prefix}Theme-Surface);color:var(--#{vars.$prefix}Theme-Text);
+}
+.es-kanban__heading,.es-kanban__card-head {display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-inline-size:0;}
+.es-kanban__heading h3,.es-kanban__card-head h4 {margin:0;min-inline-size:0;overflow-wrap:anywhere;}
+.es-kanban__heading h3 {font-size:1rem;}
+.es-kanban__card-head h4 {font-size:.95rem;}
+.es-kanban__column[data-es-kanban-full] {border-color:var(--#{vars.$prefix}Theme-Warning);}
+.es-kanban__column[data-es-kanban-full] [data-es-kanban-count] {color:var(--#{vars.$prefix}Theme-Warning);border-color:currentColor;}
+.es-kanban__list {list-style:none;padding:0;margin:0;display:grid;align-content:start;gap:var(--es-kanban-gap);min-inline-size:0;min-block-size:3rem;flex:1;}
+.es-kanban__card {padding:.65rem;display:grid;gap:.45rem;min-inline-size:0;}
+.es-kanban--compact .es-kanban__card {padding:.45rem;gap:.3rem;}
+.es-kanban__card .es-field {margin:0;min-inline-size:0;}
+.es-kanban__card :is(input,select,textarea) {inline-size:100%;min-inline-size:0;max-inline-size:100%;}
+.es-kanban__card [data-es-kanban-handle] {display:inline-grid;place-items:center;flex:none;inline-size:1.75rem;min-block-size:1.75rem;border-radius:.3rem;color:var(--#{vars.$prefix}Theme-Muted);cursor:grab;user-select:none;}
+.es-kanban__card [data-es-kanban-handle]:active {cursor:grabbing;}
+.es-kanban__card[data-es-kanban-dragging] {opacity:.65;}
+.es-kanban__column[data-es-kanban-drop-target] {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:-2px;}
+.es-kanban__status {grid-column:1/-1;margin:0;overflow-wrap:anywhere;}
+// Keep an empty live region present in the accessibility tree.
+.es-kanban__status:empty {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media (forced-colors:active) {.es-kanban__column[data-es-kanban-drop-target] {outline-color:Highlight;}.es-kanban__column[data-es-kanban-full] {border-style:dashed;}}

@@ -2,6 +2,7 @@
 .es-media {--es-media-ratio:16/9;--es-media-fit:contain;--es-media-position:center;display:grid;place-items:center;min-inline-size:0;max-inline-size:100%;aspect-ratio:var(--es-media-ratio);background:var(--#{vars.$prefix}Theme-Surface);overflow:hidden;border-radius:vars.$media-radius;}
 .es-media--banner {--es-media-ratio:21/9;}.es-media--4x3 {--es-media-ratio:4/3;}.es-media--square {--es-media-ratio:1/1;}.es-media--cover {--es-media-fit:cover;}.es-media--contain {--es-media-fit:contain;}
 .es-media > :is(img,video,iframe,svg) {display:block;inline-size:100%;block-size:100%;min-block-size:0;min-inline-size:0;object-fit:var(--es-media-fit);object-position:var(--es-media-position);border:0;}
+.es-media-audio {display:block;inline-size:100%;max-inline-size:100%;min-inline-size:0;}
 .es-figure {display:grid;gap:vars.$figure-gap;min-inline-size:0;margin:0;}
 .es-figure figcaption {color:var(--#{vars.$prefix}Theme-Muted);font-size:vars.$figure-caption-size;overflow-wrap:anywhere;}
 .es-gallery {--es-gallery-min:#{vars.$gallery-min-width};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--es-gallery-min)),1fr));gap:vars.$gallery-gap;}
@@ -33,7 +34,7 @@
     inline-size:var(--es-carousel-overlay-button-size);block-size:var(--es-carousel-overlay-button-size);
     padding:0;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:50%;
     background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);cursor:pointer;
-    box-shadow:0 1px 5px #0005;
+    box-shadow:var(--es-visual-shadow,0 1px 5px #0005);
     svg {inline-size:1.15em;block-size:1.15em;pointer-events:none;}
     &:dir(rtl) svg {transform:scaleX(-1);}
     &:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;box-shadow:0 0 0 4px var(--#{vars.$prefix}Theme-Panel);}
@@ -46,7 +47,7 @@
   inset-inline:var(--es-carousel-overlay-inset);inset-block-end:var(--es-carousel-overlay-inset);
   flex-wrap:nowrap;justify-content:center;
   .es-carousel__indicators {flex-wrap:nowrap;gap:min(#{vars.$carousel-indicators-gap}, .25rem);}
-  .es-carousel__indicator {min-inline-size:0;inline-size:var(--es-carousel-overlay-button-size);min-block-size:var(--es-carousel-overlay-button-size);padding:0;box-shadow:0 1px 5px #0005;}
+  .es-carousel__indicator {min-inline-size:0;inline-size:var(--es-carousel-overlay-button-size);min-block-size:var(--es-carousel-overlay-button-size);padding:0;box-shadow:var(--es-visual-shadow,0 1px 5px #0005);}
 }
 @media (forced-colors:active) {
   .es-carousel:is(.es-carousel--overlay-sides,.es-carousel--overlay-bottom) .es-carousel__overlay-arrow,
@@ -300,4 +301,130 @@
 
 .es-carousel.es-carousel--rich-caption[data-es-carousel-indicator-type="thumbnail"]:is([data-es-carousel-placement="inside-start"],[data-es-carousel-placement="inside-end"])[data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__status {
   max-inline-size:calc(100% - 7 * var(--es-carousel-overlay-inset) - 2 * var(--es-carousel-overlay-button-size));
+}
+
+
+// Explicit caption anchors coexist with the independent controls grid. The
+// previous automatic path remains untouched unless a caption anchor is chosen.
+.es-carousel[data-es-carousel-ready][data-es-carousel-placement][data-es-carousel-caption-placement][data-es-carousel-effective-caption-placement] {
+  > .es-carousel__viewport {
+    grid-template-columns:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"caption-top caption-top caption-top caption-top caption-top"
+      "above above above above above"
+      "caption-start control-start media control-end caption-end"
+      "below below below below below"
+      "caption caption caption caption caption"
+      "caption-bottom caption-bottom caption-bottom caption-bottom caption-bottom";
+    > .es-carousel__status {
+      position:relative;grid-area:media;inset:auto;align-self:start;justify-self:center;inline-size:max-content;box-sizing:border-box;
+      max-inline-size:calc(100% - 2 * var(--es-carousel-overlay-inset));margin:var(--es-carousel-overlay-inset);
+      padding:.2rem .45rem;border-radius:.35rem;z-index:2;pointer-events:none;
+      translate:var(--es-carousel-caption-shift-x,0px) var(--es-carousel-caption-shift-y,0px);
+    }
+  }
+  &[data-es-carousel-placement="outside-start"] > .es-carousel__viewport {
+    grid-template-columns:auto auto minmax(0,1fr) auto auto;
+    > .es-carousel__controls,
+    > .es-carousel__controls > .es-carousel__indicators {grid-area:control-start;}
+  }
+  &[data-es-carousel-placement="outside-end"] > .es-carousel__viewport {
+    grid-template-columns:auto auto minmax(0,1fr) auto auto;
+    > .es-carousel__controls,
+    > .es-carousel__controls > .es-carousel__indicators {grid-area:control-end;}
+  }
+  // An ungrouped controls wrapper uses display:contents; its indicator owns the track.
+  &[data-es-carousel-effective-caption-placement]:not([data-es-carousel-effective-caption-placement="inside-top"]) {
+    --es-carousel-caption-space:0px;
+  }
+  &[data-es-carousel-effective-caption-placement="inside-bottom"] > .es-carousel__viewport > .es-carousel__status {align-self:end;}
+  &[data-es-carousel-effective-caption-placement="inside-start"] > .es-carousel__viewport > .es-carousel__status {align-self:center;justify-self:start;max-inline-size:min(45%,calc(100% - 2 * var(--es-carousel-overlay-inset)));}
+  &[data-es-carousel-effective-caption-placement="inside-end"] > .es-carousel__viewport > .es-carousel__status {align-self:center;justify-self:end;max-inline-size:min(45%,calc(100% - 2 * var(--es-carousel-overlay-inset)));}
+  @each $place,$area in (outside-top:caption-top,outside-bottom:caption-bottom,outside-start:caption-start,outside-end:caption-end) {
+    &[data-es-carousel-effective-caption-placement="#{$place}"] > .es-carousel__viewport > .es-carousel__status {
+      position:static;grid-area:$area;align-self:center;justify-self:center;translate:none;
+      color:var(--es-carousel-caption-text,var(--#{vars.$prefix}Theme-Text));
+      @if $place == outside-start or $place == outside-end {
+        inline-size:clamp(5rem,18cqi,12rem);max-inline-size:100%;margin-inline:.25rem;
+      } @else {
+        inline-size:auto;max-inline-size:100%;margin:.25rem 0;
+      }
+    }
+  }
+}
+// Simple mode links a button family's background and border; advanced mode
+// accepts distinct values. Neither property changes foreground opacity.
+@media (forced-colors:none) {
+  .es-carousel.es-carousel--translucent[data-es-carousel-ready][data-es-carousel-opacity-mode] {
+    --es-carousel-control-background-opacity:#{vars.$carousel-control-background-opacity};
+    --es-carousel-control-border-opacity:#{vars.$carousel-control-border-opacity};
+    .es-carousel__overlay-arrow,.es-carousel__classic-arrow,.es-carousel__indicator {
+      --es-carousel-family-background:var(--es-carousel-family-opacity,var(--es-carousel-control-opacity));
+      --es-carousel-family-border:var(--es-carousel-family-opacity,var(--es-carousel-control-opacity));
+      --es-carousel-control-border-surface:var(--#{vars.$prefix}Theme-Border);
+      background-color:color-mix(in srgb,var(--es-carousel-control-surface) var(--es-carousel-family-background),transparent);
+      border-color:color-mix(in srgb,var(--es-carousel-control-border-surface) var(--es-carousel-family-border),transparent);
+      background-clip:padding-box;
+      &:is(:hover,:focus-visible) {background-color:var(--es-carousel-control-surface);border-color:var(--es-carousel-control-border-surface);}
+    }
+    .es-carousel__indicator[aria-current="true"] {--es-carousel-control-border-surface:var(--#{vars.$prefix}Theme-Accent);}
+    &[data-es-carousel-opacity-mode="separate"] {
+      .es-carousel__overlay-arrow,.es-carousel__classic-arrow {
+        --es-carousel-family-background:var(--es-carousel-arrow-background-opacity,var(--es-carousel-control-background-opacity));
+        --es-carousel-family-border:var(--es-carousel-arrow-border-opacity,var(--es-carousel-control-border-opacity));
+      }
+      .es-carousel__indicator {
+        --es-carousel-family-background:var(--es-carousel-indicator-background-opacity,var(--es-carousel-control-background-opacity));
+        --es-carousel-family-border:var(--es-carousel-indicator-border-opacity,var(--es-carousel-control-border-opacity));
+      }
+    }
+  }
+}
+.es-carousel:not([data-es-carousel-opacity-mode="separate"]) [data-es-carousel-opacity-fields="separate"],
+.es-carousel[data-es-carousel-opacity-mode="separate"] [data-es-carousel-opacity-fields="linked"] {display:none!important;}
+.es-carousel__opacity-fields {display:flex;flex-wrap:wrap;gap:.5rem 1rem;max-inline-size:100%;min-inline-size:0;}
+
+@media (forced-colors:active) {
+  .es-carousel[data-es-carousel-ready][data-es-carousel-placement][data-es-carousel-caption-placement][data-es-carousel-effective-caption-placement] > .es-carousel__viewport > .es-carousel__status {
+    background:Canvas;color:CanvasText;border-color:CanvasText;text-shadow:none;-webkit-text-stroke:0;
+  }
+}
+
+.es-carousel__settings [data-es-carousel-opacity-value] {min-inline-size:4ch;font-variant-numeric:tabular-nums;text-align:end;}
+
+// Without an explicit caption style, an independent inside caption uses the
+// theme panel for legibility; an outside caption uses the normal page text.
+@media (forced-colors:none) {
+  .es-carousel[data-es-carousel-ready][data-es-carousel-placement][data-es-carousel-caption-placement][data-es-carousel-effective-caption-placement]:not([data-es-carousel-caption-style]) {
+    &[data-es-carousel-effective-caption-placement^="inside-"] > .es-carousel__viewport > .es-carousel__status {background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);}
+    &[data-es-carousel-effective-caption-placement^="outside-"] > .es-carousel__viewport > .es-carousel__status {background:none;color:var(--#{vars.$prefix}Theme-Text);}
+  }
+}
+
+// Opt-in groups keep all complete slides accessible; the clipped next item is inert.
+.es-carousel[data-es-carousel-ready][data-es-carousel-grouped] {
+  --es-carousel-window-gap:#{vars.$carousel-slide-gap};
+  --es-carousel-peek-size:clamp(0px,12%,4rem);
+  --es-carousel-reserved-space:calc((var(--es-carousel-window-count) - 1) * var(--es-carousel-window-gap));
+  > .es-carousel__viewport > .es-carousel__slides {
+    display:flex;gap:var(--es-carousel-window-gap);overflow:hidden;
+    > .es-carousel__slide {
+      flex:0 0 calc((100% - var(--es-carousel-reserved-space)) * var(--es-carousel-slide-share,1));
+      min-inline-size:0;
+    }
+  }
+  &[data-es-carousel-has-peek] {
+    --es-carousel-reserved-space:calc(var(--es-carousel-window-count) * var(--es-carousel-window-gap) + var(--es-carousel-peek-size));
+  }
+}
+// Native discrete display transitions keep both single slides in one grid cell
+// while their opacity changes; hidden slides are made inert by the controller.
+@supports (transition-behavior:allow-discrete) {
+ .es-carousel[data-es-carousel-fade][data-es-carousel-ready] > .es-carousel__viewport > .es-carousel__slides > .es-carousel__slide {
+   grid-area:1/1;opacity:1;transition:opacity var(--es-carousel-fade-duration,.35s) ease,display var(--es-carousel-fade-duration,.35s) allow-discrete;
+   &[hidden]{opacity:0;}
+   @starting-style {&:not([hidden]){opacity:0;}}
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ .es-carousel[data-es-carousel-fade] .es-carousel__slide {transition:none!important;}
 }

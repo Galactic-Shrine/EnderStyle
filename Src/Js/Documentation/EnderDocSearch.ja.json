@@ -1,0 +1,20 @@
+{
+  "global.open": "ドキュメントを検索",
+  "global.short": "検索",
+  "global.title": "全体検索",
+  "global.placeholder": "コンポーネント、アイコン、ページ…",
+  "global.hint": "検索語を入力してドキュメント全体を検索します。",
+  "global.empty": "検索結果がありません。",
+  "global.count": "{count} 件の結果",
+  "global.close": "閉じる",
+  "local.label": "このページの例を絞り込む",
+  "local.placeholder": "このページで検索…",
+  "local.count": "{count} 件の例",
+  "local.empty": "一致する例がありません。",
+  "copy.success": "コードをコピーしました。",
+  "copy.fallback": "コードを選択しました。Ctrl+C でコピーしてください。",
+  "catalogue.one": "{count} ページ",
+  "catalogue.many": "{count} ページ",
+  "flags.one": "{total} 件中 {count} 件の旗",
+  "flags.many": "{total} 件中 {count} 件の旗"
+}

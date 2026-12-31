@@ -1,107 +1,249 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 CommandPalette
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};if(ns.commandpalette)return;
-  const roots=new WeakMap(),fold=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
-  function init(root){
-    if(!(root instanceof HTMLElement))throw new TypeError('Expected command palette.');
-    if(roots.has(root))return roots.get(root);
-    const own=s=>[...root.querySelectorAll(s)].find(e=>e.closest('[data-es-command]')===root);
-    const fallback=own('[data-es-command-fallback]'),body=own('[data-es-command-body]'),query=own('input[data-es-command-query]'),search=own('[data-es-command-search]');
-    const dialog=own('dialog[data-es-command-dialog]'),open=own('button[type=button][data-es-command-open]'),close=own('button[type=button][data-es-command-close]'),empty=own('[data-es-command-empty]'),count=own('[data-es-command-count]');
-    if(!fallback||!body||!fallback.contains(body)||!query||!search||!body.contains(query)||!dialog||!open||!close||typeof dialog.showModal!=='function')return()=>{};
-    const holder=body.parentNode,after=body.nextSibling;
-    const original=[fallback,search,open,empty].filter(Boolean).map(e=>[e,e.hidden]);
-    const oldCount=count?.textContent;
-    const oldKeys=open.getAttribute('aria-keyshortcuts');
-    const originalQuery=query.value;
-    const changed=new Map();
-    const shortcut=root.hasAttribute('data-es-command-shortcut');
-    let active=true;
-    const entries=()=>[...body.querySelectorAll('[data-es-command-item]')].filter(e=>e.closest('[data-es-command]')===root);
-    const control=e=>e.matches('a[href],button[type=button]')?e:e.querySelector('a[href],button[type=button]');
-    const available=()=>entries().filter(e=>!e.closest('[hidden],[inert]')).map(control).filter(e=>e&&!e.matches(':disabled,[aria-disabled=true]')&&e.getClientRects().length);
-    function remember(e){if(!changed.has(e))changed.set(e,e.hidden);}
-    function refresh(){
-      if(!active)return;
-      const words=fold(query.value).split(/\s+/).filter(Boolean);
-      let visible=0;
-      for(const row of entries()){
-        remember(row);
-        const value=fold((row.textContent??'')+' '+(row.dataset.esCommandKeywords??''));
-        row.hidden=changed.get(row)||!words.every(term=>value.includes(term));
-        if(!row.hidden)visible++;
-      }
-      for(const group of body.querySelectorAll('[data-es-command-group]')){
-        if(group.closest('[data-es-command]')!==root)continue;
-        remember(group);group.hidden=changed.get(group)||![...group.querySelectorAll('[data-es-command-item]')].some(e=>e.closest('[data-es-command]')===root&&!e.hidden);
-      }
-      if(empty)empty.hidden=visible!==0;if(count)count.textContent=String(visible);
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.commandpalette) return;
+    const Roots = new WeakMap(),
+        Fold = (Value) => String(Value).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+    /**
+     * [EN] Connects command search and keyboard selection.
+     * [FR] Relie la recherche de commandes et la sélection clavier.
+     */
+    function Init(Root) {
+        if (!(Root instanceof HTMLElement)) throw new TypeError("Expected command palette.");
+        if (Roots.has(Root)) return Roots.get(Root);
+        const Own = (S) => [...Root.querySelectorAll(S)].find((E) => E.closest("[data-es-command]") === Root);
+        const Fallback = Own("[data-es-command-fallback]"),
+            Body = Own("[data-es-command-body]"),
+            Query = Own("input[data-es-command-query]"),
+            Search = Own("[data-es-command-search]");
+        const Dialog = Own("dialog[data-es-command-dialog]"),
+            Open = Own("button[type=button][data-es-command-open]"),
+            Close = Own("button[type=button][data-es-command-close]"),
+            Empty = Own("[data-es-command-empty]"),
+            Count = Own("[data-es-command-count]");
+        if (
+            !Fallback ||
+            !Body ||
+            !Fallback.contains(Body) ||
+            !Query ||
+            !Search ||
+            !Body.contains(Query) ||
+            !Dialog ||
+            !Open ||
+            !Close ||
+            typeof Dialog.showModal !== "function"
+        )
+            return () => {};
+        const Holder = Body.parentNode,
+            After = Body.nextSibling;
+        const Original = [Fallback, Search, Open, Empty].filter(Boolean).map((E) => [E, E.hidden]);
+        const OldCount = Count?.textContent;
+        const OldKeys = Open.getAttribute("aria-keyshortcuts");
+        const OriginalQuery = Query.value;
+        const Changed = new Map();
+        const Shortcut = Root.hasAttribute("data-es-command-shortcut");
+        let Active = true;
+        const Entries = () =>
+            [...Body.querySelectorAll("[data-es-command-item]")].filter(
+                (E) => E.closest("[data-es-command]") === Root,
+            );
+        const Control = (E) =>
+            E.matches("a[href],button[type=button]") ? E : E.querySelector("a[href],button[type=button]");
+        const Available = () =>
+            Entries()
+                .filter((E) => !E.closest("[hidden],[inert]"))
+                .map(Control)
+                .filter(
+                    (E) => E && !E.matches(":disabled,[aria-disabled=true]") && E.getClientRects().length,
+                );
+        function Remember(E) {
+            if (!Changed.has(E)) Changed.set(E, E.hidden);
+        }
+        function Refresh() {
+            if (!Active) return;
+            const Words = Fold(Query.value).split(/\s+/).filter(Boolean);
+            let Visible = 0;
+            for (const Row of Entries()) {
+                Remember(Row);
+                const Value = Fold((Row.textContent ?? "") + " " + (Row.dataset.esCommandKeywords ?? ""));
+                Row.hidden = Changed.get(Row) || !Words.every((Term) => Value.includes(Term));
+                if (!Row.hidden) Visible++;
+            }
+            for (const Group of Body.querySelectorAll("[data-es-command-group]")) {
+                if (Group.closest("[data-es-command]") !== Root) continue;
+                Remember(Group);
+                Group.hidden =
+                    Changed.get(Group) ||
+                    ![...Group.querySelectorAll("[data-es-command-item]")].some(
+                        (E) => E.closest("[data-es-command]") === Root && !E.hidden,
+                    );
+            }
+            if (Empty) Empty.hidden = Visible !== 0;
+            if (Count) Count.textContent = String(Visible);
+        }
+        const OpenerAvailable = () =>
+            Active &&
+            Open.isConnected &&
+            !Open.closest("[hidden],[inert]") &&
+            !Open.matches(":disabled,[aria-disabled=true]");
+        const CanOpen = () =>
+            OpenerAvailable() &&
+            Dialog.isConnected &&
+            !Dialog.open &&
+            !document.querySelector("dialog[open]");
+        function Show() {
+            if (!CanOpen()) return;
+            Query.value = "";
+            Refresh();
+            Dialog.showModal();
+            // Native autofocus can close or dispose the palette before showModal returns.
+            if (Active && Dialog.open && Dialog.contains(Query))
+                Query.focus({
+                    preventScroll: true,
+                });
+        }
+        function Restore() {
+            if (!OpenerAvailable() || Dialog.open) return;
+            const Focused = document.activeElement;
+            if (
+                Focused === Open ||
+                Focused === document.body ||
+                Focused === document.documentElement ||
+                Dialog.contains(Focused)
+            )
+                Open.focus({
+                    preventScroll: true,
+                });
+        }
+        function Hide() {
+            if (Dialog.open) {
+                Dialog.close();
+                Restore();
+            }
+        }
+        function Keys(Event) {
+            if (
+                !Active ||
+                Event.defaultPrevented ||
+                Event.isComposing ||
+                !(Event.target instanceof Element) ||
+                Event.target.closest("[data-es-command]") !== Root
+            )
+                return;
+            if (
+                Shortcut &&
+                CanOpen() &&
+                !Event.repeat &&
+                Event.altKey &&
+                !Event.ctrlKey &&
+                !Event.metaKey &&
+                !Event.shiftKey &&
+                Event.key.toLowerCase() === "k" &&
+                !Event.target.closest("input,textarea,select,[contenteditable]:not([contenteditable=false])")
+            ) {
+                Event.preventDefault();
+                Show();
+                return;
+            }
+            if (Dialog.open && Dialog.contains(Event.target) && Event.key === "Escape") {
+                Event.preventDefault();
+                Event.stopPropagation();
+                Hide();
+                return;
+            }
+            if (!Dialog.open || !Body.contains(Event.target)) return;
+            const List = Available(),
+                Index = List.indexOf(Event.target);
+            if (Event.target === Query) {
+                if (Event.key === "ArrowDown" && List.length) {
+                    Event.preventDefault();
+                    List[0].focus();
+                } else if (Event.key === "ArrowUp" && List.length) {
+                    Event.preventDefault();
+                    List.at(-1).focus();
+                } else if (Event.key === "Enter") {
+                    Event.preventDefault();
+                    List[0]?.click();
+                }
+            } else if (Index !== -1) {
+                let Next;
+                if (Event.key === "ArrowDown") Next = (Index + 1) % List.length;
+                else if (Event.key === "ArrowUp") Next = (Index + List.length - 1) % List.length;
+                else if (Event.key === "Home") Next = 0;
+                else if (Event.key === "End") Next = List.length - 1;
+                else return;
+                Event.preventDefault();
+                List[Next].focus();
+            }
+        }
+        function Action(Event) {
+            if (
+                !Active ||
+                !(Event.target instanceof Element) ||
+                Event.target.closest("[data-es-command]") !== Root
+            )
+                return;
+            const Item = Event.target.closest("a[href],button[type=button]");
+            if (Item && Available().includes(Item)) Hide();
+        }
+        Dialog.append(Body);
+        Fallback.hidden = true;
+        Open.hidden = false;
+        Search.hidden = false;
+        if (Shortcut) Open.setAttribute("aria-keyshortcuts", "Alt+K");
+        Query.addEventListener("input", Refresh);
+        Open.addEventListener("click", Show);
+        Close.addEventListener("click", Hide);
+        Dialog.addEventListener("close", Restore);
+        Body.addEventListener("click", Action);
+        Root.addEventListener("keydown", Keys);
+        Refresh();
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            Hide();
+            Query.removeEventListener("input", Refresh);
+            Open.removeEventListener("click", Show);
+            Close.removeEventListener("click", Hide);
+            Dialog.removeEventListener("close", Restore);
+            Body.removeEventListener("click", Action);
+            Root.removeEventListener("keydown", Keys);
+            Holder.insertBefore(Body, After);
+            Original.forEach(([E, V]) => (E.hidden = V));
+            Changed.forEach((V, E) => (E.hidden = V));
+            if (Count) Count.textContent = OldCount;
+            Query.value = OriginalQuery;
+            OldKeys === null
+                ? Open.removeAttribute("aria-keyshortcuts")
+                : Open.setAttribute("aria-keyshortcuts", OldKeys);
+            Roots.delete(Root);
+        };
+        Dispose.refresh = Refresh;
+        Roots.set(Root, Dispose);
+        return Dispose;
     }
-    const openerAvailable=()=>active&&open.isConnected&&!open.closest('[hidden],[inert]')&&!open.matches(':disabled,[aria-disabled=true]');
-    const canOpen=()=>openerAvailable()&&dialog.isConnected&&!dialog.open&&!document.querySelector('dialog[open]');
-    function show(){
-      if(!canOpen())return;
-      query.value='';refresh();dialog.showModal();
-      // Native autofocus can close or dispose the palette before showModal returns.
-      if(active&&dialog.open&&dialog.contains(query))query.focus({preventScroll:true});
-    }
-    function restore(){
-      if(!openerAvailable()||dialog.open)return;
-      const focused=document.activeElement;
-      if(focused===open||focused===document.body||focused===document.documentElement||dialog.contains(focused))open.focus({preventScroll:true});
-    }
-    function hide(){if(dialog.open){dialog.close();restore();}}
-    function keys(event){
-      if(!active||event.defaultPrevented||event.isComposing||!(event.target instanceof Element)||event.target.closest('[data-es-command]')!==root)return;
-      if(shortcut&&canOpen()&&!event.repeat&&event.altKey&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&event.key.toLowerCase()==='k'&&!event.target.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])')){
-        event.preventDefault();show();return;
-      }
-      if(dialog.open&&dialog.contains(event.target)&&event.key==='Escape'){event.preventDefault();event.stopPropagation();hide();return;}
-      if(!dialog.open||!body.contains(event.target))return;
-      const list=available(),index=list.indexOf(event.target);
-      if(event.target===query){
-        if(event.key==='ArrowDown'&&list.length){event.preventDefault();list[0].focus();}
-        else if(event.key==='ArrowUp'&&list.length){event.preventDefault();list.at(-1).focus();}
-        else if(event.key==='Enter'){event.preventDefault();list[0]?.click();}
-      }else if(index!==-1){
-        let next;
-        if(event.key==='ArrowDown')next=(index+1)%list.length;
-        else if(event.key==='ArrowUp')next=(index+list.length-1)%list.length;
-        else if(event.key==='Home')next=0;
-        else if(event.key==='End')next=list.length-1;
-        else return;
-        event.preventDefault();list[next].focus();
-      }
-    }
-    function action(event){
-      if(!active||!(event.target instanceof Element)||event.target.closest('[data-es-command]')!==root)return;
-      const item=event.target.closest('a[href],button[type=button]');
-      if(item&&available().includes(item))hide();
-    }
-    dialog.append(body);fallback.hidden=true;open.hidden=false;search.hidden=false;
-    if(shortcut)open.setAttribute('aria-keyshortcuts','Alt+K');
-    query.addEventListener('input',refresh);open.addEventListener('click',show);close.addEventListener('click',hide);
-    dialog.addEventListener('close',restore);body.addEventListener('click',action);root.addEventListener('keydown',keys);
-    refresh();
-    const dispose=()=>{
-      if(!active)return;active=false;hide();
-      query.removeEventListener('input',refresh);open.removeEventListener('click',show);close.removeEventListener('click',hide);
-      dialog.removeEventListener('close',restore);body.removeEventListener('click',action);root.removeEventListener('keydown',keys);
-      holder.insertBefore(body,after);original.forEach(([e,v])=>e.hidden=v);changed.forEach((v,e)=>e.hidden=v);
-      if(count)count.textContent=oldCount;query.value=originalQuery;
-      oldKeys===null?open.removeAttribute('aria-keyshortcuts'):open.setAttribute('aria-keyshortcuts',oldKeys);
-      roots.delete(root);
-    };
-    dispose.refresh=refresh;
-    roots.set(root,dispose);return dispose;
-  }
-  ns.commandpalette=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-command]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    Ns.commandpalette = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("[data-es-command]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.commandpalette;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.commandpalette;
+export default Api;
+export const init = Api.init;

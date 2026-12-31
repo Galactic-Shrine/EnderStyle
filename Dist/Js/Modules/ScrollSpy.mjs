@@ -1,76 +1,153 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 ScrollSpy
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns = globalThis.EnderStyle ??= {};
-  if (ns.scrollspy) return;
-  const initialized = new WeakMap();
-  function init(nav) {
-    if (!(nav instanceof Element)) throw new TypeError('Expected scrollspy navigation Element.');
-    if (initialized.has(nav)) return initialized.get(nav);
-    const rootId = nav.getAttribute('data-es-scrollspy-root');
-    const root = rootId ? document.getElementById(rootId) : null;
-    if (rootId && !root) return () => {};
-    const previous = new Map(), entries = [];
-    for (const link of nav.querySelectorAll('a[href^="#"]')) {
-      const owner = link.closest('[data-es-scrollspy]');
-      if (owner && owner !== nav && nav.contains(owner)) continue;
-      let id;
-      try { id = decodeURIComponent(link.getAttribute('href').slice(1)); } catch { continue; }
-      if (!id) continue;
-      const target = document.getElementById(id);
-      if (!target || (root && !root.contains(target)) || entries.some(e => e.target === target)) continue;
-      entries.push({link, target}); previous.set(link, link.getAttribute('aria-current'));
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.scrollspy) return;
+    const Initialized = new WeakMap();
+    /**
+     * [EN] Tracks navigation targets during scrolling.
+     * [FR] Suit les cibles de navigation pendant le défilement.
+     */
+    function Init(Nav) {
+        if (!(Nav instanceof Element)) throw new TypeError("Expected scrollspy navigation Element.");
+        if (Initialized.has(Nav)) return Initialized.get(Nav);
+        const RootId = Nav.getAttribute("data-es-scrollspy-root");
+        const Root = RootId ? document.getElementById(RootId) : null;
+        if (RootId && !Root) return () => {};
+        const Previous = new Map(),
+            Entries = [];
+        for (const Link of Nav.querySelectorAll('a[href^="#"]')) {
+            const Owner = Link.closest("[data-es-scrollspy]");
+            if (Owner && Owner !== Nav && Nav.contains(Owner)) continue;
+            let Id;
+            try {
+                Id = decodeURIComponent(Link.getAttribute("href").slice(1));
+            } catch {
+                continue;
+            }
+            if (!Id) continue;
+            const Target = document.getElementById(Id);
+            if (!Target || (Root && !Root.contains(Target)) || Entries.some((E) => E.target === Target))
+                continue;
+            Entries.push({
+                link: Link,
+                target: Target,
+            });
+            Previous.set(Link, Link.getAttribute("aria-current"));
+        }
+        if (!Entries.length) return () => {};
+        const ScrollTarget = Root ?? window;
+        let Frame = 0,
+            Selected,
+            Disposed = false;
+        const Raw = Number(Nav.getAttribute("data-es-scrollspy-offset") ?? 12);
+        const Offset = Number.isFinite(Raw) ? Math.max(0, Raw) : 12;
+        function Select(Link) {
+            if (Selected === Link) return;
+            Selected = Link;
+            for (const Entry of Entries) {
+                if (Entry.link === Selected) Entry.link.setAttribute("aria-current", "location");
+                else Entry.link.removeAttribute("aria-current");
+            }
+        }
+        function Update() {
+            Frame = 0;
+            if (Disposed) return;
+            const Y = Root ? Root.getBoundingClientRect().top + Root.clientTop : 0;
+            const Height = Root ? Root.clientHeight : window.innerHeight;
+            const Line = Y + Math.min(Offset, Math.max(0, Height - 1));
+            // Only a first/last heading and the one immediately preceding the
+            // viewport line are needed. Avoid allocating and sorting on every frame
+            // for long outlines (the icon catalogue alone has over a thousand links).
+            let First = null,
+                Last = null,
+                Next = null,
+                FirstTop = Infinity,
+                LastTop = -Infinity,
+                NextTop = -Infinity;
+            for (const Entry of Entries) {
+                if (!Entry.target.isConnected || !Entry.target.getClientRects().length) continue;
+                const Top = Entry.target.getBoundingClientRect().top;
+                if (Top < FirstTop) {
+                    First = Entry;
+                    FirstTop = Top;
+                }
+                if (Top >= LastTop) {
+                    Last = Entry;
+                    LastTop = Top;
+                }
+                if (Top <= Line + 1 && Top >= NextTop) {
+                    Next = Entry;
+                    NextTop = Top;
+                }
+            }
+            if (!First) {
+                Select(null);
+                return;
+            }
+            const Scrolling = Root ?? document.scrollingElement;
+            if (
+                Scrolling &&
+                Scrolling.scrollHeight > Scrolling.clientHeight + 2 &&
+                Scrolling.scrollTop + Scrolling.clientHeight >= Scrolling.scrollHeight - 2
+            )
+                Next = Last;
+            Select((Next ?? First).link);
+        }
+        function Schedule() {
+            if (!Frame && !Disposed) Frame = requestAnimationFrame(Update);
+        }
+        ScrollTarget.addEventListener("scroll", Schedule, {
+            passive: true,
+        });
+        window.addEventListener("resize", Schedule);
+        window.addEventListener("hashchange", Schedule);
+        const Observer = typeof ResizeObserver === "function" ? new ResizeObserver(Schedule) : null;
+        if (Observer) {
+            Observer.observe(Root ?? document.documentElement);
+            Entries.forEach((E) => Observer.observe(E.target));
+        }
+        function Dispose() {
+            if (Disposed) return;
+            Disposed = true;
+            if (Frame) cancelAnimationFrame(Frame);
+            ScrollTarget.removeEventListener("scroll", Schedule);
+            window.removeEventListener("resize", Schedule);
+            window.removeEventListener("hashchange", Schedule);
+            Observer?.disconnect();
+            for (const [Link, Value] of Previous) {
+                if (Value === null) Link.removeAttribute("aria-current");
+                else Link.setAttribute("aria-current", Value);
+            }
+            Nav.removeAttribute("data-es-scrollspy-ready");
+            Initialized.delete(Nav);
+        }
+        Initialized.set(Nav, Dispose);
+        Nav.setAttribute("data-es-scrollspy-ready", "");
+        Update();
+        return Dispose;
     }
-    if (!entries.length) return () => {};
-    const scrollTarget = root ?? window;
-    let frame = 0, selected, disposed = false;
-    const raw = Number(nav.getAttribute('data-es-scrollspy-offset') ?? 12);
-    const offset = Number.isFinite(raw) ? Math.max(0, raw) : 12;
-    function select(link) {
-      if(selected===link)return;
-      selected=link;
-      for(const entry of entries){
-        if(entry.link===selected)entry.link.setAttribute('aria-current','location');
-        else entry.link.removeAttribute('aria-current');
-      }
-    }
-    function update() {
-      frame = 0;
-      if (disposed) return;
-      const y = root ? root.getBoundingClientRect().top + root.clientTop : 0;
-      const height = root ? root.clientHeight : window.innerHeight;
-      const line = y + Math.min(offset, Math.max(0, height - 1));
-      const visible = entries.filter(e => e.target.isConnected && e.target.getClientRects().length)
-        .map(e => ({...e, top: e.target.getBoundingClientRect().top})).sort((a,b) => a.top-b.top);
-      if (!visible.length) {select(null);return;}
-      let next = visible[0];
-      for (const e of visible) if (e.top <= line + 1) next = e; else break;
-      const scrolling = root ?? document.scrollingElement;
-      if (scrolling && scrolling.scrollHeight > scrolling.clientHeight + 2 &&
-          scrolling.scrollTop + scrolling.clientHeight >= scrolling.scrollHeight - 2) next = visible.at(-1);
-      select(next.link);
-    }
-    function schedule() { if (!frame && !disposed) frame = requestAnimationFrame(update); }
-    scrollTarget.addEventListener('scroll', schedule, {passive:true});
-    window.addEventListener('resize', schedule);
-    window.addEventListener('hashchange', schedule);
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
-    if (observer) { observer.observe(root ?? document.documentElement); entries.forEach(e=>observer.observe(e.target)); }
-    function dispose() {
-      if(disposed)return;disposed = true; if(frame) cancelAnimationFrame(frame);
-      scrollTarget.removeEventListener('scroll',schedule); window.removeEventListener('resize',schedule); window.removeEventListener('hashchange',schedule);
-      observer?.disconnect();
-      for(const [link,value] of previous) { if(value===null) link.removeAttribute('aria-current'); else link.setAttribute('aria-current',value); }
-      nav.removeAttribute('data-es-scrollspy-ready'); initialized.delete(nav);
-    }
-    initialized.set(nav,dispose); nav.setAttribute('data-es-scrollspy-ready',''); update(); return dispose;
-  }
-  ns.scrollspy = Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-scrollspy]').forEach(nav=>init(nav));
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    Ns.scrollspy = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("[data-es-scrollspy]").forEach((Nav) => Init(Nav));
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.scrollspy;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.scrollspy;
+export default Api;
+export const init = Api.init;

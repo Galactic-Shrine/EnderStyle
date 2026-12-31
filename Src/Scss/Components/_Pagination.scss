@@ -8,7 +8,7 @@
   margin:0;
   padding:0;
 }
-.es-pagination > li > :is(a,span) {
+.es-pagination > li > :is(a,span,button) {
   display:inline-flex;align-items:center;justify-content:center;gap:vars.$pagination-gap;
   box-sizing:border-box;min-inline-size:vars.$pagination-size;min-block-size:vars.$pagination-size;
   padding:vars.$pagination-padding;
@@ -17,20 +17,27 @@
   background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);
   text-decoration:none;
 }
-.es-pagination a:hover { background:var(--#{vars.$prefix}Theme-Surface); }
+.es-pagination :is(a,button):not(:disabled):hover { background:var(--#{vars.$prefix}Theme-Surface); }
 .es-pagination [aria-current="page"] { background:var(--#{vars.$prefix}Theme-Accent); color:var(--#{vars.$prefix}Theme-On-Accent); border-color:transparent; }
 .es-pagination [aria-disabled="true"] { opacity:vars.$pagination-disabled-opacity; cursor:not-allowed; }
-.es-pagination a:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px; }
+.es-pagination :is(a,button):focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px; }
 // Presentation modifiers preserve native link and disabled semantics.
-.es-pagination--sm > li > :is(a,span) { min-inline-size:vars.$pagination-compact-size; min-block-size:vars.$pagination-compact-size; padding:vars.$pagination-compact-padding; font-size:vars.$pagination-compact-font; }
-.es-pagination--pill > li > :is(a,span) { border-radius:100vw; }
+.es-pagination--sm > li > :is(a,span,button) { min-inline-size:vars.$pagination-compact-size; min-block-size:vars.$pagination-compact-size; padding:vars.$pagination-compact-padding; font-size:vars.$pagination-compact-font; }
+.es-pagination--pill > li > :is(a,span,button) { border-radius:100vw; }
 .es-pagination--joined { gap:0; }
-.es-pagination--joined > li:not(:first-child) > :is(a,span) { margin-inline-start:-1px; }
-.es-pagination--joined > li:not(:first-child) > :is(a,span) { border-start-start-radius:0; border-end-start-radius:0; }
-.es-pagination--joined > li:not(:last-child) > :is(a,span) { border-start-end-radius:0; border-end-end-radius:0; }
-.es-pagination--joined a:focus-visible { position:relative; z-index:1; }
-.es-pagination--ghost > li > :is(a,span):not([aria-current="page"]) { background:transparent; border-color:transparent; }
+.es-pagination--joined > li:not(:first-child) > :is(a,span,button) { margin-inline-start:-1px; }
+.es-pagination--joined > li:not(:first-child) > :is(a,span,button) { border-start-start-radius:0; border-end-start-radius:0; }
+.es-pagination--joined > li:not(:last-child) > :is(a,span,button) { border-start-end-radius:0; border-end-end-radius:0; }
+.es-pagination--joined :is(a,button):focus-visible { position:relative; z-index:1; }
+.es-pagination--ghost > li > :is(a,span,button):not([aria-current="page"]) { background:transparent; border-color:transparent; }
 .es-pagination--ghost a:not([aria-current="page"]):hover { background:var(--#{vars.$prefix}Theme-Surface); }
 .es-pagination--center { justify-content:center; }
 .es-pagination--end { justify-content:flex-end; }
 .es-pagination .es-pagination__ellipsis { background:transparent; border-color:transparent; min-inline-size:vars.$pagination-ellipsis-width; }
+
+/* Native buttons are used by local pagination; ordinary links remain unchanged. */
+.es-pagination button {font:inherit;cursor:pointer;}
+.es-pagination button:disabled {opacity:vars.$pagination-disabled-opacity;cursor:not-allowed;}
+.es-page-list {display:grid;min-inline-size:0;gap:var(--es-page-list-gap,#{vars.$page-list-gap});}
+.es-page-list__controls {display:flex;flex-wrap:wrap;align-items:center;gap:var(--es-page-list-gap,#{vars.$page-list-gap});}
+.es-page-list__controls[hidden],[data-es-page-item][data-es-page-excluded] {display:none!important;}

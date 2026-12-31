@@ -14,3 +14,12 @@
 .es-reorder--horizontal .es-reorder__list {grid-template-columns:repeat(auto-fit,minmax(min(100%,vars.$reorder-horizontal-width),1fr));}
 .es-reorder--horizontal .es-reorder__item {display:grid;grid-template-columns:auto minmax(0,1fr);}
 .es-reorder--horizontal .es-reorder__actions {grid-column:1/-1;}
+
+.es-reorder__rank {
+  box-sizing:border-box; inline-size:var(--es-reorder-rank-width,#{vars.$reorder-rank-width});
+  min-inline-size:0; max-inline-size:100%; text-align:center;
+}
+.es-reorder--horizontal .es-reorder__rank { inline-size:min(100%,var(--es-reorder-rank-width,#{vars.$reorder-rank-width})); }
+
+.es-reorder__direction {display:inline-block;}
+.es-reorder--horizontal:dir(rtl) .es-reorder__direction {transform:scaleX(-1);}

@@ -1,0 +1,21 @@
+@use "../Configuration/Variables" as vars;
+.es-datepicker {--es-calendar-day-height:#{vars.$calendar-day-height};position:relative;display:grid;gap:.45rem;min-inline-size:0;}
+.es-datepicker [hidden] {display:none!important;}
+.es-datepicker__panel {
+    z-index:25;position:absolute;inset-block-start:100%;inset-inline-start:0;
+    box-sizing:border-box;inline-size:min(calc(var(--es-datepicker-months,1) * #{vars.$datepicker-month-width}),calc(100vw - 1rem));
+    max-block-size:var(--es-datepicker-available-height,70vh);overflow:auto;
+    transform:translateX(var(--es-datepicker-shift-x,0px));
+    padding:var(--es-datepicker-padding,#{vars.$datepicker-padding});border:1px solid var(--#{vars.$prefix}Theme-Border);
+    border-radius:var(--es-datepicker-radius,#{vars.$datepicker-radius});background:var(--#{vars.$prefix}Theme-Panel);color:var(--#{vars.$prefix}Theme-Text);
+    box-shadow:var(--es-visual-shadow,0 .6rem 1.6rem #0003);
+}
+.es-datepicker__panel[data-es-datepicker-above] {inset-block-start:auto;inset-block-end:100%;}
+.es-datepicker[data-es-datepicker-inline] .es-datepicker__panel {position:static;z-index:auto;transform:none;inline-size:100%;max-block-size:none;box-shadow:none;}
+.es-datepicker__grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--es-datepicker-gap,#{vars.$datepicker-gap});min-inline-size:0;}
+.es-datepicker__grid > section {min-inline-size:0;}
+.es-datepicker__month {font-size:1rem;text-align:center;margin:.45rem 0;}
+.es-datepicker__toolbar,.es-datepicker__presets {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;}
+.es-datepicker__toolbar > .es-select,.es-datepicker__toolbar > .es-input {inline-size:auto;max-inline-size:100%;flex:1 1 4rem;}
+.es-datepicker__summary {overflow-wrap:anywhere;}
+.es-datepicker .es-calendar__day[data-es-datepicker-in-range] {background:var(--#{vars.$prefix}Theme-Surface);}

@@ -106,3 +106,24 @@ test('horizontal cards respond to available component width and groups align foo
     assert.deepEqual(errors,[]);
   }finally{await p.close();}
 });
+
+test('integrated navigation, overlays, translucent cards and joined groups remain responsive',async()=>{
+ const {p}=await open({viewport:{width:1000,height:850}});
+ try{
+  assert.equal(await example(p,'content').locator('.es-card__subtitle').count(),1);
+  assert.equal(await example(p,'list').locator('.es-list--flush li').count(),3);
+  assert.equal(await example(p,'navigation').locator('nav a').count(),3);
+  const overlay=example(p,'overlay').locator('.es-card--overlay');
+  const bounds=await overlay.evaluate(e=>{const img=e.querySelector('.es-card__media').getBoundingClientRect(),body=e.querySelector('.es-card__overlay').getBoundingClientRect(),parent=e.getBoundingClientRect();return {image:img.height,inside:body.top>=parent.top&&body.bottom<=parent.bottom+1};});
+  assert.ok(bounds.image>=255&&bounds.inside,JSON.stringify(bounds));
+  assert.match(await example(p,'translucent').locator('.es-card').first().evaluate(e=>getComputedStyle(e).backdropFilter),/blur/);
+  const joined=example(p,'joined').locator('.es-card-group--joined');
+  assert.equal(await joined.evaluate(e=>getComputedStyle(e).gap),'1px');
+  const custom=example(p,'custom').locator('.es-card');
+  assert.equal(await custom.evaluate(e=>getComputedStyle(e).borderRadius),'16px');
+  assert.equal(await custom.evaluate(e=>getComputedStyle(e).borderTopWidth),'2px');
+  await p.setViewportSize({width:320,height:900});
+  assert.equal(await joined.evaluate(e=>new Set([...e.children].map(c=>Math.round(c.getBoundingClientRect().left))).size),1);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await p.close();}
+});

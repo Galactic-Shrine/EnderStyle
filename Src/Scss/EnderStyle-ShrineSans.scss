@@ -1,9 +1,7 @@
 @charset "UTF-8";
+@use "Mixins/Banner" with ($emit-file: "Shrine Sans (optional)", $emit-version: "1.0.0", $emit-date: 2026);
 @use "Configuration/Variables" as vars;
 @use "Font-Face";
-@use "Mixins/Banner" as banner;
-
-@include banner.Banner("Shrine Sans (optional)", "1.0.0-alpha", 2026);
 
 // Optional font family, licensed separately from the MIT framework.
 :root {

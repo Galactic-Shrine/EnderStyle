@@ -1,0 +1,3 @@
+#!/bin/sh
+# Validate the Galactic-Shrine JavaScript source conventions before committing.
+exec npm run format:js:check

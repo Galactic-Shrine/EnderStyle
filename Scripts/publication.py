@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 VERSION=json.loads((ROOT/'package.json').read_text(encoding='utf-8'))['version']
 if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?',VERSION):raise ValueError('Invalid version')
 OUT=ROOT/'Livraisons'/'Publication'
-LANGUAGES=('en','es','pt','it','ja')
+LANGUAGES=('en','es','pt','it','ja','de')
 PUBLIC_DOCS={kind+'.md' for kind in ('README','CHANGELOG')} | {f'{kind}.{language}.md' for kind in ('README','CHANGELOG') for language in LANGUAGES}
 ALLOW={'LICENSE','package.json','composer.json'} | PUBLIC_DOCS
 

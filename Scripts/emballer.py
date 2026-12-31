@@ -11,7 +11,7 @@ def sha(data):
 
 def members(distribution=False):
     result = {}
-    languages=("en","es","pt","it","ja")
+    languages=("en","es","pt","it","ja","de")
     docs=[kind+".md" for kind in ("README","CHANGELOG")]+[f"{kind}.{language}.md" for kind in ("README","CHANGELOG") for language in languages]
     paths = [ROOT / "LICENSE", *(ROOT / name for name in docs if (ROOT / name).is_file())]
     for directory, suffixes in FOLDERS.items():

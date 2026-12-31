@@ -96,3 +96,42 @@ test('scroll disposal restores only enhancement attributes, not application-owne
   assert.equal(await p.locator('#next').getAttribute('aria-disabled'),null);
  }finally{await p.close();}
 });
+
+const rgba='<form id="rgba" data-es-color><fieldset id="rgbaField"><input id="rgb" type="color" name="color" value="#123456" data-es-color-input></fieldset><input id="rgbhex" type="text" data-es-color-hex value="Authored"><fieldset id="alphaField"><input id="alpha" type="range" min="0" max="100" step="1" value="50" name="opacity" data-es-color-alpha></fieldset><output id="alphaOutput" data-es-color-alpha-output>Authored opacity</output><output id="rgbaOutput" data-es-color-output>Authored RGBA</output><span id="rgbaPreview" data-es-color-preview style="--es-color-preview:purple"></span><button id="rgbaSwatch" type="button" data-es-color-value="#abcdef">Swatch</button><button type="reset">Reset</button></form>';
+test('optional alpha synchronizes CSS RGBA, keeps native form values and restores defaults',async()=>{
+ const p=await page(rgba);
+ try{
+  const result=p.locator('#rgbaOutput'),alpha=p.locator('#alpha');
+  assert.equal(await result.textContent(),'rgba(18, 52, 86, 0.5)');
+  assert.equal(await p.locator('#rgbaPreview').evaluate(e=>e.style.getPropertyValue('--es-color-preview')),'rgba(18, 52, 86, 0.5)');
+  await alpha.fill('0');assert.equal(await result.textContent(),'rgba(18, 52, 86, 0)');assert.equal(await p.locator('#alphaOutput').textContent(),'0%');
+  await alpha.fill('100');assert.equal(await result.textContent(),'rgba(18, 52, 86, 1)');
+  await alpha.focus();await p.keyboard.press('ArrowLeft');assert.equal(await alpha.inputValue(),'99');assert.equal(await result.textContent(),'rgba(18, 52, 86, 0.99)');
+  await p.locator('#rgbhex').fill('#draft');await alpha.fill('25');assert.equal(await p.locator('#rgbhex').inputValue(),'#draft');assert.equal(await p.locator('#rgbhex').getAttribute('aria-invalid'),'true');
+  await p.locator('#rgbaSwatch').click();assert.equal(await result.textContent(),'rgba(171, 205, 239, 0.25)');
+  assert.deepEqual(await p.locator('#rgba').evaluate(e=>[...new FormData(e)]),[['color','#abcdef'],['opacity','25']]);
+  await p.locator('#rgbhex').fill('#223344');assert.equal(await result.textContent(),'rgba(34, 51, 68, 0.25)');
+  await p.getByRole('button',{name:'Reset'}).click();await p.waitForFunction(()=>document.querySelector('#rgbaOutput').textContent==='rgba(18, 52, 86, 0.5)');
+  assert.equal(await alpha.inputValue(),'50');assert.equal(await p.locator('#rgbhex').inputValue(),'#123456');
+ }finally{await p.close();}
+});
+test('alpha follows disabled color and preserves author disabled state, disposal and reinitialization',async()=>{
+ const p=await page(rgba);
+ try{
+  const a=p.locator('#alpha');
+  await p.locator('#rgbaField').evaluate(e=>e.disabled=true);await p.waitForTimeout(80);assert.ok(await a.isDisabled());
+  await p.locator('#rgbaField').evaluate(e=>e.disabled=false);await p.waitForTimeout(80);assert.ok(!await a.isDisabled());
+  await p.locator('#alphaField').evaluate(e=>e.disabled=true);
+  await p.locator('#rgb').evaluate(e=>e.disabled=true);await p.waitForTimeout(50);
+  await p.locator('#alphaField').evaluate(e=>e.disabled=false);await p.waitForTimeout(50);assert.ok(await a.isDisabled());
+  await p.locator('#rgb').evaluate(e=>e.disabled=false);await p.waitForTimeout(50);assert.ok(!await a.isDisabled());
+  await a.evaluate(e=>e.disabled=true);await p.locator('#rgb').evaluate(e=>e.disabled=true);await p.waitForTimeout(50);
+  await p.locator('#rgb').evaluate(e=>e.disabled=false);await p.waitForTimeout(50);assert.ok(await a.isDisabled());
+  await a.evaluate(e=>e.disabled=false);await a.fill('40');
+  await p.evaluate(()=>EnderStyle.colorpicker.init(document.getElementById('rgba'))());
+  assert.equal(await a.inputValue(),'40');assert.equal(await p.locator('#alphaOutput').textContent(),'Authored opacity');assert.equal(await p.locator('#rgbaOutput').textContent(),'Authored RGBA');
+  assert.equal(await p.locator('#rgbaPreview').evaluate(e=>e.style.getPropertyValue('--es-color-preview')),'purple');
+  await p.evaluate(()=>EnderStyle.colorpicker.init(document.getElementById('rgba')));
+  assert.equal(await p.locator('#rgbaOutput').textContent(),'rgba(18, 52, 86, 0.4)');
+ }finally{await p.close();}
+});

@@ -6,13 +6,14 @@ import {readFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {fixture} from './browser-fixture.mjs';
+import {sendMedia} from './media-response.mjs';
 
 const root=fileURLToPath(new URL('../Site/Public/',import.meta.url));
 const packageVersion=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version;
 const config=JSON.parse(await readFile(new URL('../Site/site.json',import.meta.url),'utf8'));
 const guides=JSON.parse(await readFile(new URL('../Site/pages.json',import.meta.url),'utf8'));
 const pages=[...config.pages,...Object.keys(guides)];
-const mime={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.mjs':'application/javascript;charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain;charset=utf-8','.map':'application/json'};
+const mime={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.mjs':'application/javascript;charset=utf-8','.json':'application/json;charset=utf-8','.png':'image/png','.webm':'video/webm','.wav':'audio/wav','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain;charset=utf-8','.map':'application/json'};
 let f,server,origin;
 before(async()=>{
   f=await fixture();
@@ -24,6 +25,7 @@ before(async()=>{
       const path=resolve(root,'.'+pathname);
       if(!path.startsWith(resolve(root)+sep)||!mime[extname(path)])throw Error('Forbidden path');
       const bytes=await readFile(path);
+      if(sendMedia(req,res,bytes,mime[extname(path)]))return;
       res.writeHead(200,{'Content-Type':mime[extname(path)]});
       res.end(bytes);
     }catch{if(!res.headersSent)res.writeHead(404);res.end();}
@@ -34,20 +36,44 @@ after(async()=>{if(server)await new Promise(ok=>server.close(ok));if(f)await f.c
 
 test('each public page loads under a GitHub Pages project subpath with no broken resources',async()=>{
   const p=await f.browser.newPage({viewport:{width:1440,height:900}});
-  const failures=[];p.on('pageerror',e=>failures.push(e.message));p.on('requestfailed',r=>failures.push(r.url()+' '+r.failure()?.errorText));p.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});
+  const cdp=f.browser.browserType().name()==='chromium'?await p.context().newCDPSession(p):null;
+  const namedRoles=new Set(['button','link','checkbox','radio','combobox','textbox','spinbutton','slider','switch','tab','menuitem','menuitemcheckbox','menuitemradio','treeitem','searchbox','listbox','scrollbar','dialog','alertdialog','image','meter','progressbar']);
+  const failures=[],accessibilityFailures=[],metadataAborts=new Set(),verifiedMedia=new Set();p.on('pageerror',e=>failures.push(e.message));p.on('requestfailed',r=>{
+    // Chromium can cancel the remaining byte range once preload=metadata is satisfied.
+    if(r.resourceType()==='media'&&r.failure()?.errorText==='net::ERR_ABORTED'&&/\/Assets\/Media\/(orbit\.webm|taps\.wav)$/.test(r.url()))metadataAborts.add(r.url());
+    else failures.push(r.url()+' '+r.failure()?.errorText);
+  });p.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url());});
   try{
     for(const name of pages){
       const response=await p.goto(origin+'/EnderStyle/'+name,{waitUntil:'networkidle'});
       assert.equal(response.status(),200,name);
       await p.evaluate(()=>document.fonts.ready);
+      if(name==='media-players.html'){
+        for(const node of await p.locator('main video,main audio').all()){
+          await p.waitForFunction(e=>e.readyState>=1||e.error,await node.elementHandle());
+          const info=await node.evaluate(e=>({src:e.currentSrc,error:e.error?.message,duration:e.duration}));
+          assert.ok(!info.error&&Number.isFinite(info.duration)&&info.duration>0,JSON.stringify(info));verifiedMedia.add(info.src);
+        }
+      }
       assert.ok(await p.locator('main').isVisible(),name);
+      if(cdp){const {nodes}=await cdp.send('Accessibility.getFullAXTree');const unnamed=nodes.filter(n=>!n.ignored&&namedRoles.has(n.role?.value)&&!String(n.name?.value||'').trim());for(const node of unnamed){let detail='';if(node.backendDOMNodeId)try{const {node:dom}=await cdp.send('DOM.describeNode',{backendNodeId:node.backendDOMNodeId});detail=dom.nodeName+' '+JSON.stringify(dom.attributes??[]);}catch{}accessibilityFailures.push(name+' unnamed '+node.role.value+' '+detail);}}
+      const references=await p.evaluate(()=>{
+        const violations=[];
+        for(const e of document.querySelectorAll('main label[for],main [tabindex],main [aria-labelledby],main [aria-describedby],main [aria-controls],main [aria-owns],main [aria-activedescendant],main [aria-hidden=true] :is(button,input,select,textarea,a[href],[tabindex])')){
+          if(!e.getClientRects().length||e.closest('[hidden],[inert]'))continue;
+          if(e.matches('label[for]')&&!document.getElementById(e.htmlFor))violations.push('label: '+e.htmlFor);
+          if(e.tabIndex>0)violations.push('positive tabindex: '+e.outerHTML.slice(0,100));
+          if(e.tabIndex>=0&&e.closest('[aria-hidden=true]')&&!e.matches(':disabled'))violations.push('focus inside aria-hidden: '+e.outerHTML.slice(0,100));
+          for(const attr of ['aria-labelledby','aria-describedby','aria-controls','aria-owns','aria-activedescendant'])if(e.hasAttribute(attr)){for(const id of e.getAttribute(attr).trim().split(/\s+/))if(id&&!document.getElementById(id))violations.push(attr+': '+id);}
+        }return violations;
+      });assert.deepEqual(references,[],name+' invalid accessible references');
       assert.ok(await p.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);return ids.length===new Set(ids).size;}),name+' duplicate ID');
       assert.equal(await p.locator('a[href*="odyssey.html"],a[href*="navbar-edges.html"],a[href*="catalogue.html"],a[href*="Livraisons/"]').count(),0,name);
       if(await p.locator('#doc-shell-navbar').count()){
         assert.match(await p.evaluate(()=>getComputedStyle(document.body).fontFamily),/Shrine Sans/,name);
       }
     }
-    assert.deepEqual(failures,[]);
+    assert.deepEqual({failures,accessibilityFailures},{failures:[],accessibilityFailures:[]});assert.ok([...metadataAborts].every(url=>verifiedMedia.has(url)),JSON.stringify([...metadataAborts]));
   }finally{await p.close();}
 });
 
@@ -58,7 +84,7 @@ test('homepage, search, responsive navbar and native modules work at root and pr
     for(const prefix of ['/','/EnderStyle/']){
       await p.goto(origin+prefix);
       assert.ok(await p.getByRole('heading',{level:1,name:/EnderStyle/}).isVisible());
-      assert.deepEqual(await p.locator('#doc-shell-navbar .es-navbar__links a').allTextContents(),['Docs','Exemples','Icônes','Drapeaux']);
+      assert.deepEqual(await p.locator('#doc-shell-navbar .es-navbar__links a').allTextContents(),['Docs','Exemples','Icônes','Drapeaux','Configurateur']);
       assert.equal(await p.locator('#local-download').count(),0);
       const available=await p.locator('[data-channel][data-status="available"]').count();
       assert.equal(await p.locator('[data-status="planned"]').count(),4-available);
@@ -83,21 +109,21 @@ test('homepage, search, responsive navbar and native modules work at root and pr
 });
 
 
-test('documentation navigation separates four public areas and includes real starting guides',async()=>{
+test('documentation navigation separates five public areas and includes real starting guides',async()=>{
  const p=await f.browser.newPage({viewport:{width:1440,height:900}});
  try{
-  await p.goto(origin+'/');await p.locator('#doc-shell-navbar a[href="docs.html"]').click();assert.match(p.url(),/docs\.html$/);assert.equal(await p.locator('main [data-doc-index-category]').count(),9);assert.ok(await p.locator('main .es-doc-local-search').evaluate(e=>e.nextElementSibling?.classList.contains('es-doc-index-grid') && e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));const standalone=new Set(['brands.html','construction-exemple.html','docs.html','examples.html','flags.html','icons.html','importmap-exemple.html','index.html','navbar-bottom.html','navbar-top.html','navbar.html']);assert.deepEqual((await p.locator('main [data-doc-index-category] a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))).sort(),pages.filter(x=>!standalone.has(x)).sort());await p.locator('main a[href="installation.html"]').click();assert.match(p.url(),/installation\.html$/);
+  await p.goto(origin+'/');await p.locator('#doc-shell-navbar a[href="docs.html"]').click();assert.match(p.url(),/docs\.html$/);assert.equal(await p.locator('main [data-doc-index-category]').count(),9);assert.ok(await p.locator('main .es-doc-local-search').evaluate(e=>e.nextElementSibling?.classList.contains('es-doc-index-grid') && e.getBoundingClientRect().bottom<=e.nextElementSibling.getBoundingClientRect().top));const standalone=new Set(['brands.html','construction-exemple.html','configurator.html','docs.html','examples.html','flags.html','icons.html','importmap-exemple.html','index.html','navbar-bottom.html','navbar-top.html','navbar.html']);assert.deepEqual((await p.locator('main [data-doc-index-category] a').evaluateAll(as=>as.map(a=>a.getAttribute('href')))).sort(),pages.filter(x=>!standalone.has(x)).sort());await p.locator('main a[href="installation.html"]').click();assert.match(p.url(),/installation\.html$/);
   const side=p.locator('.es-doc-sidebar');
   const start=side.locator('section').filter({has:p.getByRole('heading',{name:'Démarrage',exact:true})});
   assert.deepEqual(await start.locator('a').allTextContents(),['Installation','À propos','Variables CSS','JavaScript','Navigateurs et appareils','Accessibilité']);
   const guides=side.locator('section').filter({has:p.getByRole('heading',{name:'Guides',exact:true})});
-  assert.deepEqual(await guides.locator('a').allTextContents(),['Quick start','npm','Composer','Webpack','Import maps','Migration']);
+  assert.deepEqual(await guides.locator('a').allTextContents(),['Démarrage rapide','npm','Composer','Webpack','Vite','Parcel','Import maps','Migration']);
   assert.deepEqual(await side.locator('section > details.es-doc-nav-group > summary').allTextContents(),['Démarrage', 'Guides', 'Personnalisation', 'Mise en page', 'Contenu', 'Formulaires', 'Composants', 'Assistants', 'Utilitaires']);
   assert.ok(await side.locator('.es-doc-nav-group > summary').evaluateAll(summaries=>summaries.every(summary=>getComputedStyle(summary).display==='flex' && getComputedStyle(summary).alignItems==='center' && getComputedStyle(summary,'::after').content!== 'none' && summary.querySelector('h2').getBoundingClientRect().height<summary.getBoundingClientRect().height)));
   await start.locator('summary').click();assert.equal(await start.locator('details').getAttribute('open'),null);
   assert.equal(await start.locator('a').first().isVisible(),false);assert.equal(await guides.locator('a').first().isVisible(),true);
   await start.locator('summary').click();assert.equal(await start.locator('a').first().isVisible(),true);
-  assert.equal(await side.locator('a[href="icons.html"],a[href="flags.html"],a[href="examples.html"]').count(),0);
+  assert.equal(await side.locator('a[href="icons.html"],a[href="flags.html"],a[href="examples.html"],a[href="configurator.html"]').count(),0);
   await p.locator('#doc-shell-navbar a[href="icons.html"]').click();
   assert.deepEqual(await p.locator('.es-doc-sidebar a').allTextContents(),['Icônes EnderStyle','Marques et technologies']);
   await p.locator('#doc-shell-navbar a[href="flags.html"]').click();
@@ -139,10 +165,10 @@ test('French and English share document routes, search, attribution and native i
 test('advanced components are linked, searchable and interactive in both languages',async()=>{
  const p=await f.browser.newPage({viewport:{width:390,height:900}});try{
   await p.goto(origin+'/EnderStyle/docs.html');await p.locator('main a[href="notifications.html"]').click();
-  assert.equal(await p.locator('main h1').textContent(),'Notifications');assert.equal(await p.locator('main .doc-card').count(),10);
+  assert.equal(await p.locator('main h1').textContent(),'Notifications');assert.equal(await p.locator('main .doc-card').count(),14);
   await p.locator('[data-es-toast-show=example-toast]').click();assert.ok(await p.locator('#example-toast').isVisible());await p.locator('#example-toast [data-es-toast-close]').click();
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await p.goto(origin+'/EnderStyle/en/forms-advanced.html');assert.equal(await p.locator('main h1').textContent(),'Forms');assert.equal(await p.locator('main .doc-card').count(),10);
+  await p.goto(origin+'/EnderStyle/en/forms-advanced.html');assert.equal(await p.locator('main h1').textContent(),'Forms');assert.equal(await p.locator('main .doc-card').count(),17);
   const en=await p.evaluate(()=>globalThis.EnderDocSearchIndex);assert.ok(en.some(r=>r.href==='forms-advanced.html'&&r.title==='Forms' && en.some(x=>x.href==='accordions.html')));
  }finally{await p.close();}
 });
@@ -160,7 +186,7 @@ test('former advanced controls are present in their thematic public pages',async
 
 test('separated component pages expose their demos, including all pagination variants',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:900}});try{
- const expected={'tabs.html':10,'navigation.html':10,'progress.html':6,'pagination.html':21,'cards.html':9,'badges.html':9,'typography.html':7,'prose.html':1,'images.html':3,'tables.html':10,'dialogs.html':1,'helpers.html':4,'themes.html':2,'floating-labels.html':4,'chips.html':4,'password.html':3,'alerts.html':23,'notifications.html':10,'sidebar.html':7,'drawers.html':6,'scrollspy.html':3,'otp.html':6,'utilities.html':15,'composition.html':6,'meters.html':7,'timeline.html':6,'rating.html':6,'trees.html':6,'quantity.html':8,'duration.html':7,'temporal.html':8,'split-panes.html':6,'app-layouts.html':6,'filter.html':5,'stats.html':7,'bulk-selection.html':6,'empty-states.html':7,'clipboard.html':5,'validation-summary.html':5,'inline-edit.html':5,'context-menu.html':5,'keyboard.html':6,'command-palette.html':5,'reorder.html':5,'colors-picker.html':6,'transfer-lists.html':5,'text-fields.html':7,'detail-lists.html':6,'scroll-regions.html':6,'image-compare.html':5};
+ const expected={'tabs.html':11,'navigation.html':11,'progress.html':7,'pagination.html':24,'cards.html':16,'badges.html':10,'typography.html':7,'prose.html':1,'images.html':3,'tables.html':15,'dialogs.html':15,'helpers.html':8,'themes.html':2,'floating-labels.html':4,'chips.html':4,'password.html':3,'alerts.html':23,'notifications.html':14,'sidebar.html':7,'drawers.html':8,'scrollspy.html':3,'otp.html':6,'utilities.html':20,'composition.html':6,'meters.html':7,'timeline.html':7,'rating.html':6,'trees.html':6,'quantity.html':8,'interval.html':4,'duration.html':7,'temporal.html':8,'calendar.html':4,'tag-input.html':4,'kanban.html':4,'split-panes.html':6,'app-layouts.html':6,'filter.html':5,'stats.html':7,'bulk-selection.html':6,'empty-states.html':7,'clipboard.html':5,'validation-summary.html':5,'inline-edit.html':5,'context-menu.html':5,'keyboard.html':6,'command-palette.html':5,'reorder.html':7,'colors-picker.html':8,'transfer-lists.html':5,'text-fields.html':7,'detail-lists.html':6,'scroll-regions.html':6,'scrollbars.html':8,'image-compare.html':5};
  for(const [name,count] of Object.entries(expected)){
   await p.goto(origin+'/EnderStyle/'+name);assert.equal(await p.locator('main .doc-card').count(),count);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -232,7 +258,7 @@ test('Webpack and migration guides are accessible in all four languages',async()
    assert.match(await p.locator('#guide-code-1').textContent(),/Dropdown\.mjs/);
    assert.match(await p.locator('#guide-code-2').textContent(),/css\/global/);
    await p.locator('.es-doc-sidebar a[href="migration.html"]').click();
-   assert.match(p.url(),/migration\.html$/);assert.equal(await p.locator('main .doc-card').count(),guides['migration.html'].sections.length);assert.ok((await p.locator('main .doc-card h2').allTextContents()).some(h=>h.includes('1.0.0-alpha.2')&&h.includes(packageVersion)));
+   assert.match(p.url(),/migration\.html$/);assert.equal(await p.locator('main .doc-card').count(),guides['migration.html'].sections.length);assert.ok((await p.locator('main .doc-card h2').allTextContents()).some(h=>h.includes(packageVersion)));assert.doesNotMatch(await p.locator('main').textContent(),/1\.0\.0-alpha\.[012]\b/);
   }
  }finally{await p.close();}
 });
@@ -255,7 +281,7 @@ test('public navigation and tab variants remain usable on mobile and desktop',as
   await p.goto(origin+'/EnderStyle/navigation.html');
   assert.equal(await p.locator('main .es-nav').count(),10);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.goto(origin+'/EnderStyle/tabs.html');
-  assert.equal(await p.locator('main [data-es-tabs-ready]').count(),10);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await p.locator('main [data-es-tabs-ready]').count(),11);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const vertical=p.locator('#tabs-vertical [role=tablist]');assert.equal(await vertical.getAttribute('aria-orientation'),'vertical');
   await vertical.getByRole('tab').first().focus();await p.keyboard.press('ArrowDown');assert.equal(await vertical.getByRole('tab').nth(1).getAttribute('aria-selected'),'true');
   const unavailable=p.locator('#tabs-disabled [role=tab]');assert.equal(await unavailable.count(),3);
@@ -281,7 +307,7 @@ test('alerts have distinct contextual appearances and restore focus when dismiss
 test('public sidebar and sliding drawer recipes are separate and work on narrow screens',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:900}});try{
   await p.goto(origin+'/EnderStyle/sidebar.html');assert.equal(await p.locator('dialog.es-drawer').count(),0);assert.equal(await p.locator('main .doc-card').count(),7);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await p.goto(origin+'/EnderStyle/drawers.html');assert.equal(await p.locator('dialog.es-drawer').count(),7);
+  await p.goto(origin+'/EnderStyle/drawers.html');assert.equal(await p.locator('dialog.es-drawer').count(),9);
   const open=p.locator('[data-es-drawer-open=drawer-demo-left]');await open.click();assert.ok(await p.locator('#drawer-demo-left').evaluate(e=>e.open));await p.keyboard.press('Escape');assert.equal(await p.locator('#drawer-demo-left').evaluate(e=>e.open),false);assert.ok(await open.evaluate(e=>document.activeElement===e));
  }finally{await p.close();}
 });
@@ -297,7 +323,7 @@ test('form dropdown needs no unrelated external action button',async()=>{
 test('dropdown combines top and bottom directions with left and right alignment',async()=>{
  const p=await f.browser.newPage({viewport:{width:1600,height:1000}});try{
   await p.goto(origin+'/EnderStyle/dropdown.html');
-  assert.equal(await p.locator('main .doc-card').count(),11);
+  assert.equal(await p.locator('main .doc-card').count(),17);
   for(const [direction,horizontal] of [['above','left'],['above','right'],['below','left'],['below','right']]){
    const menu=p.locator('#dropdown-'+direction+'-'+horizontal+' details.es-dropdown');
    await menu.evaluate(e=>e.scrollIntoView({block:'center'}));await menu.locator('summary').click();
@@ -451,21 +477,25 @@ test('native timelines retain order, semantic labels and responsive rails',async
  const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
  const axis=(e)=>{const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return {marker:a.x+a.width/2,content:b.x+b.width/2,markerY:a.y,contentY:b.y};};
  try{
-  await p.goto(origin+'/EnderStyle/timeline.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);
-  assert.equal(await p.locator('main ol.es-timeline').count(),6);
-  assert.ok(await p.locator('main ol.es-timeline').evaluateAll(lists=>lists.every(list=>list.children.length===3&&[...list.querySelectorAll('time')].map(e=>e.dateTime).join(',')==='2026-03-01,2026-03-18,2026-04-04')));
+  await p.goto(origin+'/EnderStyle/timeline.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);
+  assert.equal(await p.locator('main ol.es-timeline').count(),7);
+  assert.ok(await p.locator('main ol.es-timeline:not(.es-timeline--branched)').evaluateAll(lists=>lists.every(list=>list.children.length===3&&[...list.querySelectorAll('time')].map(e=>e.dateTime).join(',')==='2026-03-01,2026-03-18,2026-04-04')));
   const first=p.locator('#timeline-list-basic > li').first(),end=p.locator('#timeline-list-end > li').first();
   const a=await first.evaluate(axis),b=await end.evaluate(axis);assert.ok(a.marker<a.content);assert.ok(b.marker>b.content);
   assert.ok(await p.locator('#timeline-list-basic > li').last().evaluate(e=>getComputedStyle(e,'::before').content==='none'));
+  assert.equal(await p.locator('#timeline-list-branched .es-timeline__branch').count(),2);
+  assert.equal(await p.locator('#timeline-list-branched .es-timeline__branch-item').count(),4);
   const horizontal=p.locator('#timeline-list-horizontal > li').first();
   assert.ok(await horizontal.evaluate(e=>getComputedStyle(e).gridTemplateAreas.includes('marker content')));
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.setViewportSize({width:1280,height:900});
   const alternates=await p.locator('#timeline-list-alternating > li').evaluateAll(es=>es.map(e=>{const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return b.x+b.width/2<a.x+a.width/2;}));
   assert.deepEqual(alternates,[true,false,true]);
+  const branches=await p.locator('#timeline-list-branched > li').evaluateAll(items=>items.slice(0,2).map(item=>{const b=item.querySelector('.es-timeline__branch').getBoundingClientRect(),m=item.querySelector('.es-timeline__marker').getBoundingClientRect();return b.x+b.width/2>m.x+m.width/2;}));
+  assert.deepEqual(branches,[true,false]);
   const h=await horizontal.evaluate(axis);assert.ok(h.contentY>h.markerY);assert.ok(await horizontal.evaluate(e=>getComputedStyle(e.parentElement).gridAutoFlow==='column'));
   assert.ok(await first.evaluate(e=>{e.parentElement.style.direction='rtl';const a=e.querySelector('.es-timeline__marker').getBoundingClientRect(),b=e.querySelector('.es-timeline__content').getBoundingClientRect();return a.x>b.x;}));
-  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'timeline.html');assert.equal(await p.locator('main ol.es-timeline').count(),6);}
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'timeline.html');assert.equal(await p.locator('main ol.es-timeline').count(),7);}
  }finally{await p.close();}
 });
 
@@ -709,7 +739,7 @@ test('sticky table headings and logical edge columns work with native scrolling 
   const rtl=p.locator('#demo-table-pin-rtl');const rtlValue=await rtl.evaluate(e=>{e.style.inlineSize='22rem';e.scrollLeft=-150;const b=e.getBoundingClientRect(),c=e.querySelector('tbody tr th').getBoundingClientRect();return {delta:b.right-c.right,scroll:e.scrollLeft};});assert.ok(rtlValue.scroll<0&&Math.abs(rtlValue.delta)<=3);
   await head.getByRole('button',{name:'Projet'}).click();assert.equal(await head.locator('tbody tr th').first().textContent(),'Altair');
   await p.setViewportSize({width:320,height:900});await p.goto(origin+'/EnderStyle/tables.html');assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'tables.html');assert.equal(await p.locator('main [data-doc-preview]').count(),10);}
+  for(const lang of ['en/','es/','pt/','it/','ja/','de/']){await p.goto(origin+'/EnderStyle/'+lang+'tables.html');assert.equal(await p.locator('main [data-doc-preview]').count(),15);}
  }finally{await p.close();}
  const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:900}});
  try{await native.goto(origin+'/EnderStyle/tables.html');assert.equal(await native.locator('#demo-table-sticky-head thead').evaluate(e=>getComputedStyle(e).position),'sticky');assert.equal(await native.locator('#demo-table-pin-start tbody tr th').first().evaluate(e=>getComputedStyle(e).position),'sticky');}
@@ -861,7 +891,7 @@ test('reorder lists move native nodes, keep focus, fixed boundaries and field va
   const locked=p.locator('#demo-reorder-locked');assert.ok(await locked.locator('[data-es-reorder-item=b] [data-es-reorder-up]').isDisabled());assert.ok(await locked.locator('[data-es-reorder-item=a] [data-es-reorder-down]').isDisabled());assert.ok(await locked.locator('[data-es-reorder-item=c] [data-es-reorder-up]').isDisabled());await locked.locator('[data-es-reorder-item=d] [data-es-reorder-up]').click();assert.deepEqual(await order(locked),['a','b','d','c']);
   const fields=p.locator('#demo-reorder-fields'),input=fields.locator('[data-es-reorder-item=a] input');await input.fill('Valeur modifiée');await p.keyboard.press('Alt+ArrowDown');assert.deepEqual(await order(fields),['a','b']);await fields.locator('[data-es-reorder-item=a] [data-es-reorder-down]').click();assert.deepEqual(await order(fields),['b','a']);assert.equal(await input.inputValue(),'Valeur modifiée');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'reorder.html');assert.equal(await p.locator('main [data-doc-preview]').count(),5);}
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'reorder.html');assert.equal(await p.locator('main [data-doc-preview]').count(),7);}
  }finally{await p.close();}
  const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
  try{await native.goto(origin+'/EnderStyle/reorder.html');assert.ok(await native.locator('#demo-reorder-basic [data-es-reorder-item=a]').isVisible());assert.ok(await native.locator('#demo-reorder-basic [data-es-reorder-up]').first().isHidden());}
@@ -880,10 +910,10 @@ test('native color fields synchronize valid hex and swatches, preserve invalid i
   const disabled=p.locator('#demo-color-disabled');assert.ok(await disabled.locator('[data-es-color-hex]').isDisabled());assert.ok(await disabled.locator('[data-es-color-value]').first().isDisabled());
   const reset=p.locator('#demo-color-reset');await reset.locator('[data-es-color-hex]').fill('#223344');await reset.getByRole('button',{name:'Réinitialiser'}).click();await p.waitForFunction(()=>document.querySelector('#demo-color-reset [data-es-color-hex]').value==='#E5C074');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'colors-picker.html');assert.equal(await p.locator('main [data-doc-preview]').count(),6);}
+  for(const lang of ['en/','es/','pt/']){await p.goto(origin+'/EnderStyle/'+lang+'colors-picker.html');assert.equal(await p.locator('main [data-doc-preview]').count(),8);}
  }finally{await p.close();}
  const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:780}});
- try{await native.goto(origin+'/EnderStyle/colors-picker.html');assert.ok(await native.locator('#demo-color-hex input[type=color]').isVisible());assert.ok(await native.locator('#demo-color-hex input[type=text]').isHidden());}finally{await native.close();}
+ try{await native.goto(origin+'/EnderStyle/colors-picker.html');assert.ok(await native.locator('#demo-color-hex input[type=color]').isVisible());assert.ok(await native.locator('#demo-color-hex input[type=text]').isHidden());assert.ok(await native.locator('#demo-color-rgba input[type=range]').isVisible());assert.deepEqual(await native.locator('#demo-color-rgba').evaluate(e=>[...new FormData(e)]),[['color','#2767b1'],['opacity','50']]);}finally{await native.close();}
 });
 test('transfer lists submit only the native selection, preserve disabled choices and validation',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:780}});
@@ -1087,7 +1117,7 @@ test('new logical positioning utility demos and Sass scales are available in all
  try{
   for(const lang of ['','en/','es/','pt/']){
    await p.goto(origin+'/EnderStyle/'+lang+'utilities.html');
-   assert.equal(await p.locator('main .doc-card').count(),15);
+   assert.equal(await p.locator('main .doc-card').count(),20);
    for(const id of ['util-inset-responsive','util-inset-axis','util-grid-align','util-grid-content','util-order','util-stacking']){
     const card=p.locator('#'+id);assert.equal(await card.count(),1);assert.equal(await card.locator('[data-doc-preview]').count(),1);
    }
@@ -1117,13 +1147,50 @@ test('Sass variable names are searchable in each locale and link to their exact 
 
 test('public accessibility examples expose forced-color current state and native progress in every locale',async()=>{
  const p=await f.browser.newPage({viewport:{width:320,height:900},forcedColors:'active',reducedMotion:'reduce'});
- try{for(const lang of ['','en/','es/','pt/']){
+ try{for(const lang of ['','en/','es/','pt/','it/','ja/','de/']){
   await p.goto(origin+'/EnderStyle/'+lang+'helpers.html');
-  assert.equal(await p.locator('main .doc-card').count(),4);
+  assert.equal(await p.locator('main .doc-card').count(),8);
   const current=p.locator('#accessibility-current [aria-current=page]'),other=p.locator('#accessibility-current a').last();
   assert.notEqual(await current.evaluate(e=>getComputedStyle(e).backgroundColor),await other.evaluate(e=>getComputedStyle(e).backgroundColor));
   const progress=p.locator('#accessibility-progress-value');assert.equal(await progress.evaluate(e=>getComputedStyle(e).appearance),'auto');
   assert.equal(await progress.evaluate(e=>e.value),60);assert.equal(await p.locator('#accessibility-loading .es-spinner').evaluate(e=>getComputedStyle(e).animationName),'none');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }}finally{await p.close();}
+});
+
+
+test('native media players keep original controls, load local files and fit all themes and languages',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:900}});
+ try{
+  for(const lang of ['','en/','es/','pt/','it/','ja/','de/']){
+   await p.goto(origin+'/EnderStyle/'+lang+'media-players.html');
+   assert.equal(await p.locator('main [data-doc-preview]').count(),3);
+   const media=p.locator('main video,main audio');assert.equal(await media.count(),3);
+   for(const node of await media.all()){
+    await node.evaluate(e=>{e.muted=true;});
+    await p.waitForFunction(e=>e.readyState>=1||e.error,await node.elementHandle());
+    const state=await node.evaluate(e=>({paused:e.paused,controls:e.controls,autoplay:e.autoplay,error:e.error?.message,src:e.currentSrc,description:document.getElementById(e.getAttribute('aria-describedby'))?.textContent}));
+    assert.ok(state.paused&&state.controls&&!state.autoplay&&!state.error&&state.description,JSON.stringify(state));
+    assert.match(state.src,/\/EnderStyle\/Assets\/Media\/(orbit\.webm|taps\.wav)$/);
+    const id=await node.evaluate(e=>e.closest('[data-doc-preview]').dataset.docPreview);
+    const snippet=await p.locator('#source-'+id).textContent();assert.ok(snippet.includes(await node.getAttribute('aria-label'))&&snippet.includes(state.description));
+   }
+  }
+  for(const theme of ['light','dark','ender']){
+   await p.evaluate(t=>document.documentElement.dataset.esTheme=t,theme);
+   await p.setViewportSize({width:320,height:900});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   assert.ok(await p.locator('main video,main audio').evaluateAll(nodes=>nodes.every(e=>{const b=e.getBoundingClientRect(),c=e.closest('figure').getBoundingClientRect();return b.width>0&&b.left>=c.left-1&&b.right<=c.right+1;})));
+  }
+  await p.setViewportSize({width:1440,height:900});
+  const video=p.locator('#native-video video');const audio=p.locator('#native-audio audio');
+  for(const node of [video,audio]){
+   await node.evaluate(async e=>{e.muted=true;await e.play();});
+   await p.waitForFunction(e=>e.currentTime>.15,await node.elementHandle());
+   await node.evaluate(e=>e.pause());assert.ok(await node.evaluate(e=>e.paused));
+   await node.evaluate(e=>{e.currentTime=.8;});await p.waitForFunction(e=>!e.seeking&&Math.abs(e.currentTime-.8)<.2,await node.elementHandle(),{timeout:5000});
+  }
+  assert.ok(await video.evaluate(e=>e.videoWidth===640&&e.videoHeight===360));
+ }finally{await p.close();}
+ const native=await f.browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:900}});
+ try{await native.goto(origin+'/EnderStyle/media-players.html');assert.equal(await native.locator('main video[controls],main audio[controls]').count(),3);assert.ok(await native.locator('#native-video figcaption').isVisible());}finally{await native.close();}
 });

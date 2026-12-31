@@ -1,12 +1,21 @@
 @use "Configuration/Variables" as vars;
 @use "Configuration/Colors-Map" as palette;
+@use "sass:color";
 
 
 // fusv-enable
 :root {
 
-  @each $color, $value in palette.$colors {
+  @each $color, $value in palette.$palette {
+    @if $value != null {
     --#{vars.$prefix}Color-#{$color}: #{$value};
+    }
+  }
+
+  @each $name, $scale in palette.$color-scales {
+    @each $stop, $value in $scale {
+      --#{vars.$prefix}Color-#{$name}-#{$stop}: rgb(#{color.channel($value, "red", $space: rgb)}, #{color.channel($value, "green", $space: rgb)}, #{color.channel($value, "blue", $space: rgb)});
+    }
   }
 
   @each $color, $value in palette.$colors-html {

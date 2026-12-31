@@ -5,7 +5,7 @@ from html import escape
 
 VERSION = re.compile(r"v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$")
 MENU = re.compile(r'<li class="es-site-version">.*?</li>', re.S)
-CSS = b'\n#doc-shell-navbar .es-site-version-menu>summary{min-block-size:2rem;padding:.3rem .5rem;gap:.45rem;white-space:nowrap} #doc-shell-navbar .es-site-version-menu>.es-dropdown__panel{min-inline-size:12rem}\n'
+CSS = b'\n#doc-shell-navbar .es-site-version-menu>summary{min-block-size:2rem;padding:.3rem .5rem;gap:.45rem;white-space:nowrap} #doc-shell-navbar .es-site-version-menu>.es-dropdown__panel{min-inline-size:12rem} #doc-shell-navbar .es-site-version-label{padding:.35rem .65rem;font-size:.75rem;font-weight:600;opacity:.85} #doc-shell-navbar .es-site-version-group{border-block-start:1px solid currentColor;border-block-start-color:color-mix(in srgb,currentColor 20%,transparent);padding-block-start:.2rem;margin-block-start:.2rem}\n'
 
 
 def git(root, *args):
@@ -14,7 +14,14 @@ def git(root, *args):
 
 def releases(root):
     tags = git(root, 'tag', '--list', 'v*', '--sort=-version:refname').decode().splitlines()
-    return [(VERSION.fullmatch(tag)[1], tag) for tag in tags if VERSION.fullmatch(tag)]
+    return sorted(((VERSION.fullmatch(tag)[1], tag) for tag in tags if VERSION.fullmatch(tag)), key=lambda entry: semver_key(entry[0]), reverse=True)
+
+
+def semver_key(version):
+    core, sep, suffix = version.partition('-')
+    # Stable outranks a prerelease with the same core; numeric identifiers sort numerically.
+    identifiers = tuple((0, int(piece)) if piece.isdigit() else (1, piece) for piece in suffix.split('.')) if sep else ()
+    return tuple(map(int, core.split('.'))), not sep, identifiers
 
 
 def snapshot(root, tag):
@@ -38,6 +45,18 @@ COPY = {
     'en': dict(zip='Download ZIP',package='View package',version='Version',dev='Development',short='Dev'),
     'es': dict(zip='Descargar el ZIP',package='Ver el paquete',version='Versión',dev='Desarrollo',short='Des.'),
     'pt': dict(zip='Transferir o ZIP',package='Ver o pacote',version='Versão',dev='Desenvolvimento',short='Desenv.'),
+    'it': dict(zip='Scarica lo ZIP',package='Vedi il pacchetto',version='Versione',dev='Sviluppo',short='Svil.'),
+    'ja': dict(zip='ZIPをダウンロード',package='パッケージを見る',version='バージョン',dev='開発版',short='開発'),
+    'de': dict(zip='ZIP herunterladen',package='Paket ansehen',version='Version',dev='Entwicklung',short='Entw.'),
+}
+GROUP_COPY = {
+    'fr': ('Versions stables', 'Préversions'),
+    'en': ('Stable releases', 'Prereleases'),
+    'es': ('Versiones estables', 'Versiones preliminares'),
+    'pt': ('Versões estáveis', 'Pré-lançamentos'),
+    'it': ('Versioni stabili', 'Versioni preliminari'),
+    'ja': ('安定版', 'プレリリース'),
+    'de': ('Stabile Versionen', 'Vorabversionen'),
 }
 NPM_COPY = {
     'fr': (
@@ -60,7 +79,25 @@ NPM_COPY = {
         ('a partir da versão prevista','com a versão'),
         ('O comando a seguir corresponde ao nome e à versão previstos. Poderá ser utilizado após a publicação oficial no npm; a disponibilidade é anunciada na página inicial.','Instale esta pré-versão oficial a partir do registro npm.'),
     ),
+    'it': (
+        ('Pacchetto ufficiale previsto', 'Pacchetto ufficiale'),
+        ('a partire dalla versione prevista', 'con la versione'),
+        ('Il comando seguente corrisponde al nome e alla versione previsti del pacchetto. Sarà utilizzabile dopo la pubblicazione ufficiale su npm; la disponibilità sarà annunciata nella pagina iniziale.', 'Installa questa versione preliminare ufficiale dal registro npm.'),
+    ),
+    'ja': (
+        ('提供予定の公式パッケージ', '公式パッケージ'),
+        ('予定バージョンから', 'バージョン'),
+        ('次のコマンドは予定されているパッケージ名とバージョンに対応しています。npmでの正式公開後に使用できるようになり、利用可能になったことはトップページでお知らせします。', 'この公式プレリリースをnpmレジストリからインストールします。'),
+    ),
+    'de': (
+        ('Geplantes offizielles Paket', 'Offizielles Paket'),
+        ('ab der geplanten Version', 'mit Version'),
+        ('Der folgende Befehl entspricht dem geplanten Paketnamen und der geplanten Version. Er kann nach der offiziellen Veröffentlichung auf npm verwendet werden; die Verfügbarkeit wird auf der Startseite bekannt gegeben.', 'Installieren Sie diese offizielle Vorabversion aus der npm-Registry.'),
+    ),
 }
+
+
+STABLE_NPM_COPY = {'fr': 'Installez cette version stable officielle depuis le registre npm.', 'en': 'Install this official stable release from the npm registry.', 'es': 'Instala esta versión estable oficial desde el registro npm.', 'pt': 'Instale esta versão estável oficial a partir do registo npm.', 'it': 'Installa questa versione stabile ufficiale dal registro npm.', 'ja': 'この公式安定版を npm レジストリからインストールします。', 'de': 'Installieren Sie diese offizielle stabile Version aus der npm-Registry.'}
 
 
 def split_locale(name):
@@ -82,11 +119,15 @@ def switch_target(name,target_files):
 def compose(current, archives, distribution=None, current_version=None):
     """Keep every version's pages, search, locales, CSS, JS and images together."""
     distribution = distribution or {}
-    available = {'':current, **{f'versions/{ver}/':files for ver,files in archives.items()}}
+    ordered=sorted(archives, key=semver_key, reverse=True)
+    stable=[ver for ver in ordered if '-' not in ver]
+    prerelease=[ver for ver in ordered if '-' in ver]
+    latest=next(iter(stable or prerelease), '')
+    available = {'':current, **{f'versions/{ver}/':archives[ver] for ver in stable+prerelease}}
     merged = {}
     for prefix, files in available.items():
         historical_version=prefix.removeprefix('versions/').strip('/')
-        version=historical_version or (next(iter(archives)) if archives else '')
+        version=historical_version or latest
         channels=distribution.get(version,{})
         # The development homepage links the latest published release, but candidate guides
         # must not claim availability merely because the previous version is published.
@@ -119,12 +160,14 @@ def compose(current, archives, distribution=None, current_version=None):
                         base=f'https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@{version}/Dist/'
                         enable('cdn',f'<a class="es-button es-button--secondary" href="{base}Css/EnderStyle.min.css">CSS</a> <a class="es-button es-button--secondary" href="{base}Js/EnderStyle.min.js">JavaScript</a>')
                 if guide_channels.get('npm') and page=='npm.html':
-                    for before,after in NPM_COPY[lang]:
+                    for index,(before,after) in enumerate(NPM_COPY[lang]):
+                        if index==2 and '-' not in (historical_version or current_version or version):
+                            after=STABLE_NPM_COPY[lang]
                         html=html.replace(before,after)
                 if 'id="doc-shell-navbar"' in html:
                     label=copy['version']
                     title=historical_version or copy['short']
-                    links = []
+                    links = {}
                     for target, target_files in available.items():
                         target_name=switch_target(name,target_files)
                         href=posixpath.relpath(target+target_name, posixpath.dirname(prefix+name) or '.')
@@ -132,8 +175,13 @@ def compose(current, archives, distribution=None, current_version=None):
                         selected=' aria-current="page"' if target==prefix else ''
                         target_lang,_=split_locale(target_name)
                         if target_lang!=lang:text+=f' ({target_lang.upper()})'
-                        links.append(f'<a class="es-dropdown__item" href="{escape(href,quote=True)}"{selected}>{escape(text)}</a>')
-                    menu=(f'<li class="es-site-version"><details class="es-dropdown es-site-version-menu" data-es-dropdown><summary aria-label="{label}" title="{label}">{escape(title)}</summary><div class="es-dropdown__panel">'+''.join(links)+'</div></details></li>')
+                        links[target]=f'<a class="es-dropdown__item" href="{escape(href,quote=True)}"{selected}>{escape(text)}</a>'
+                    groups=[links['']]
+                    for kind, versions, group_label in [('stable',stable,GROUP_COPY[lang][0]),('prerelease',prerelease,GROUP_COPY[lang][1])]:
+                        if not versions:continue
+                        items=''.join(links[f'versions/{ver}/'] for ver in versions)
+                        groups.append(f'<div class="es-site-version-group" data-es-version-group="{kind}" role="group" aria-label="{escape(group_label,quote=True)}"><div class="es-site-version-label" aria-hidden="true">{escape(group_label)}</div>{items}</div>')
+                    menu=(f'<li class="es-site-version"><details class="es-dropdown es-site-version-menu" data-es-dropdown><summary aria-label="{label}" title="{label}">{escape(title)}</summary><div class="es-dropdown__panel">'+''.join(groups)+'</div></details></li>')
                     html,n=re.subn(r'(<li class="es-site-language">)',lambda m:menu+m[0],html,count=1)
                     if n!=1:raise ValueError('Missing language selector: '+name)
                 data=html.encode('utf-8')

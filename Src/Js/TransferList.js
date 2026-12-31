@@ -1,92 +1,256 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 TransferList
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};if(ns.transferlist)return;
-  const roots=new WeakMap();
-  function init(root){
-    if(!(root instanceof HTMLElement))throw new TypeError('Expected transfer list.');
-    if(roots.has(root))return roots.get(root);
-    const own=s=>[...root.querySelectorAll(s)].find(e=>e.closest('[data-es-transfer]')===root);
-    const source=own('select[multiple][data-es-transfer-source]'),fallback=own('[data-es-transfer-fallback]'),panel=own('[data-es-transfer-panel]'),left=own('select[multiple][data-es-transfer-available]'),right=own('select[multiple][data-es-transfer-selected]');
-    const add=own('button[type=button][data-es-transfer-add]'),remove=own('button[type=button][data-es-transfer-remove]'),all=own('button[type=button][data-es-transfer-add-all]'),none=own('button[type=button][data-es-transfer-remove-all]');
-    const count=own('[data-es-transfer-count]'),error=own('[data-es-transfer-error]'),status=own('[data-es-transfer-status]');
-    if(!source||!fallback||!fallback.contains(source)||!panel||!left||!right||!add||!remove||left.name||right.name||source.required&&!error)return()=>{};
-    const saved=[fallback,panel,error,status].filter(Boolean).map(e=>[e,e.hidden]);
-    const buttons=[add,remove,all,none].filter(Boolean),originalDisabled=new Map([left,right,...buttons].map(e=>[e,e.disabled]));
-    const countText=count?.textContent,errorText=error?.textContent,originalLeft=[...left.childNodes],originalRight=[...right.childNodes];
-    const form=source.form,doc=root.ownerDocument;
-    let active=true,options=[];
-    const belongs=()=>active&&source.closest('[data-es-transfer]')===root;
-    const unusable=o=>o.disabled||o.hidden||o.parentElement?.matches('optgroup[disabled],optgroup[hidden]');
-    function available(select,onlySelected){return [...select.options].filter(o=>!o.disabled&&!o.hidden&&(!onlySelected||o.selected));}
-    function controls(){
-      const disabled=source.matches(':disabled');
-      left.disabled=disabled||originalDisabled.get(left);right.disabled=disabled||originalDisabled.get(right);
-      for(const [b,select,selected] of [[add,left,true],[remove,right,true],[all,left,false],[none,right,false]])if(b)b.disabled=disabled||originalDisabled.get(b)||select.matches(':disabled')||!available(select,selected).length;
-    }
-    function refresh(){
-      if(!belongs())return;
-      // Preserve the temporary highlights by the source option identity, not its
-      // index, which may change when application code inserts or renames options.
-      const highlighted=new Map([left,right].map(select=>[select,new Set([...select.selectedOptions].map(o=>options[Number(o.value)]))]));
-      options=[...source.options];
-      // The named native select remains the only submitted field.
-      for(const [select,selected] of [[left,false],[right,true]]){
-        const nodes=options.flatMap((o,i)=>{
-          if(o.selected!==selected||o.hidden||o.parentElement?.matches('optgroup[hidden]'))return [];
-          const n=document.createElement('option');n.value=String(i);n.textContent=o.label;n.disabled=unusable(o);n.selected=!n.disabled&&highlighted.get(select).has(o);return[n];
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.transferlist) return;
+    const Roots = new WeakMap();
+    /**
+     * [EN] Connects selection and transfers between lists.
+     * [FR] Relie la sélection et les transferts entre listes.
+     */
+    function Init(Root) {
+        if (!(Root instanceof HTMLElement)) throw new TypeError("Expected transfer list.");
+        if (Roots.has(Root)) return Roots.get(Root);
+        const Own = (S) =>
+            [...Root.querySelectorAll(S)].find((E) => E.closest("[data-es-transfer]") === Root);
+        const Source = Own("select[multiple][data-es-transfer-source]"),
+            Fallback = Own("[data-es-transfer-fallback]"),
+            Panel = Own("[data-es-transfer-panel]"),
+            Left = Own("select[multiple][data-es-transfer-available]"),
+            Right = Own("select[multiple][data-es-transfer-selected]");
+        const Add = Own("button[type=button][data-es-transfer-add]"),
+            Remove = Own("button[type=button][data-es-transfer-remove]"),
+            All = Own("button[type=button][data-es-transfer-add-all]"),
+            None = Own("button[type=button][data-es-transfer-remove-all]");
+        const Count = Own("[data-es-transfer-count]"),
+            ErrorValue = Own("[data-es-transfer-error]"),
+            Status = Own("[data-es-transfer-status]");
+        if (
+            !Source ||
+            !Fallback ||
+            !Fallback.contains(Source) ||
+            !Panel ||
+            !Left ||
+            !Right ||
+            !Add ||
+            !Remove ||
+            Left.name ||
+            Right.name ||
+            (Source.required && !ErrorValue)
+        )
+            return () => {};
+        const Saved = [Fallback, Panel, ErrorValue, Status].filter(Boolean).map((E) => [E, E.hidden]);
+        const Buttons = [Add, Remove, All, None].filter(Boolean),
+            OriginalDisabled = new Map([Left, Right, ...Buttons].map((E) => [E, E.disabled]));
+        const CountText = Count?.textContent,
+            ErrorText = ErrorValue?.textContent,
+            OriginalLeft = [...Left.childNodes],
+            OriginalRight = [...Right.childNodes];
+        const Form = Source.form,
+            Doc = Root.ownerDocument;
+        let Active = true,
+            Options = [];
+        const Belongs = () => Active && Source.closest("[data-es-transfer]") === Root;
+        const Unusable = (O) =>
+            O.disabled || O.hidden || O.parentElement?.matches("optgroup[disabled],optgroup[hidden]");
+        function Available(Select, OnlySelected) {
+            return [...Select.options].filter(
+                (O) => !O.disabled && !O.hidden && (!OnlySelected || O.selected),
+            );
+        }
+        function Controls() {
+            const Disabled = Source.matches(":disabled");
+            Left.disabled = Disabled || OriginalDisabled.get(Left);
+            Right.disabled = Disabled || OriginalDisabled.get(Right);
+            for (const [B, Select, Selected] of [
+                [Add, Left, true],
+                [Remove, Right, true],
+                [All, Left, false],
+                [None, Right, false],
+            ])
+                if (B)
+                    B.disabled =
+                        Disabled ||
+                        OriginalDisabled.get(B) ||
+                        Select.matches(":disabled") ||
+                        !Available(Select, Selected).length;
+        }
+        function Refresh() {
+            if (!Belongs()) return;
+            // Preserve the temporary highlights by the source option identity, not its
+            // index, which may change when application code inserts or renames options.
+            const Highlighted = new Map(
+                [Left, Right].map((Select) => [
+                    Select,
+                    new Set([...Select.selectedOptions].map((O) => Options[Number(O.value)])),
+                ]),
+            );
+            Options = [...Source.options];
+            // The named native select remains the only submitted field.
+            for (const [Select, Selected] of [
+                [Left, false],
+                [Right, true],
+            ]) {
+                const Nodes = Options.flatMap((O, I) => {
+                    if (O.selected !== Selected || O.hidden || O.parentElement?.matches("optgroup[hidden]"))
+                        return [];
+                    const N = document.createElement("option");
+                    N.value = String(I);
+                    N.textContent = O.label;
+                    N.disabled = Unusable(O);
+                    N.selected = !N.disabled && Highlighted.get(Select).has(O);
+                    return [N];
+                });
+                Select.replaceChildren(...Nodes);
+            }
+            if (Count) Count.textContent = String(Options.filter((O) => O.selected && !Unusable(O)).length);
+            if (ErrorValue && Source.validity.valid) {
+                ErrorValue.hidden = true;
+                ErrorValue.textContent = "";
+            }
+            Controls();
+        }
+        function Move(From, To, OnlySelected) {
+            if (!Belongs() || Source.matches(":disabled") || From.matches(":disabled")) return;
+            const Before = Doc.activeElement;
+            const Chosen = Available(From, OnlySelected)
+                .map((O) => Options[Number(O.value)])
+                .filter((O) => O && O.closest("select") === Source && !Unusable(O));
+            if (!Chosen.length) return;
+            Chosen.forEach((O) => (O.selected = To));
+            Source.dispatchEvent(
+                new Event("input", {
+                    bubbles: true,
+                }),
+            );
+            if (!Belongs()) return;
+            Source.dispatchEvent(
+                new Event("change", {
+                    bubbles: true,
+                }),
+            );
+            if (!Belongs()) return;
+            const Current = Doc.activeElement,
+                Destination = To ? Right : Left;
+            if (
+                (Current === Before || Current === Doc.body || Current === Doc.documentElement) &&
+                !Destination.matches(":disabled")
+            )
+                Destination.focus({
+                    preventScroll: true,
+                });
+        }
+        const Bind = (From, To, Selected) => (EventValue) => {
+            const B = EventValue.currentTarget;
+            if (B.closest("[data-es-transfer]") === Root && !B.matches(":disabled")) Move(From, To, Selected);
+        };
+        const Listeners = [
+            [Add, Bind(Left, true, true)],
+            [Remove, Bind(Right, false, true)],
+            [All, Bind(Left, true, false)],
+            [None, Bind(Right, false, false)],
+        ].filter(([E]) => E);
+        const Invalid = (EventValue) => {
+            if (!ErrorValue) return;
+            EventValue.preventDefault();
+            ErrorValue.textContent = Source.validationMessage;
+            ErrorValue.hidden = false;
+            if (![Left, Right].includes(document.activeElement))
+                Left.focus({
+                    preventScroll: false,
+                });
+        };
+        const Reset = () =>
+            setTimeout(() => {
+                if (Active) {
+                    if (ErrorValue) {
+                        ErrorValue.hidden = true;
+                        ErrorValue.textContent = "";
+                    }
+                    Refresh();
+                }
+            }, 0);
+        Fallback.hidden = true;
+        Panel.hidden = false;
+        if (Status) Status.hidden = false;
+        Listeners.forEach(([E, Fn]) => E.addEventListener("click", Fn));
+        Left.addEventListener("change", Controls);
+        Right.addEventListener("change", Controls);
+        Source.addEventListener("input", Refresh);
+        Source.addEventListener("change", Refresh);
+        Source.addEventListener("invalid", Invalid);
+        Form?.addEventListener("reset", Reset);
+        const Observer = new MutationObserver((Records) => {
+            if (!Belongs()) return;
+            // Source/fieldset disabled changes need only update controls; option changes
+            // rebuild the mirrors while preserving selected identities.
+            if (
+                Records.some((R) =>
+                    R.target === Source
+                        ? R.type !== "attributes" || R.attributeName !== "disabled"
+                        : Source.contains(R.target),
+                )
+            )
+                Refresh();
+            else Controls();
         });
-        select.replaceChildren(...nodes);
-      }
-      if(count)count.textContent=String(options.filter(o=>o.selected&&!unusable(o)).length);
-      if(error&&source.validity.valid){error.hidden=true;error.textContent='';}
-      controls();
+        Observer.observe(Source, {
+            subtree: true,
+            childList: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["disabled", "hidden", "label", "selected", "value"],
+        });
+        const Fieldsets = new Set();
+        for (const Element of [Source, Left, Right, ...Buttons])
+            for (let Ancestor = Element.parentElement; Ancestor; Ancestor = Ancestor.parentElement)
+                if (Ancestor instanceof HTMLFieldSetElement) Fieldsets.add(Ancestor);
+        Fieldsets.forEach((E) =>
+            Observer.observe(E, {
+                attributes: true,
+                attributeFilter: ["disabled"],
+            }),
+        );
+        Refresh();
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            Observer.disconnect();
+            Listeners.forEach(([E, Fn]) => E.removeEventListener("click", Fn));
+            Left.removeEventListener("change", Controls);
+            Right.removeEventListener("change", Controls);
+            Source.removeEventListener("input", Refresh);
+            Source.removeEventListener("change", Refresh);
+            Source.removeEventListener("invalid", Invalid);
+            Form?.removeEventListener("reset", Reset);
+            Left.replaceChildren(...OriginalLeft);
+            Right.replaceChildren(...OriginalRight);
+            Saved.forEach(([E, V]) => (E.hidden = V));
+            OriginalDisabled.forEach((V, E) => (E.disabled = V));
+            if (Count) Count.textContent = CountText;
+            if (ErrorValue) ErrorValue.textContent = ErrorText;
+            Roots.delete(Root);
+        };
+        Dispose.refresh = Refresh;
+        Roots.set(Root, Dispose);
+        return Dispose;
     }
-    function move(from,to,onlySelected){
-      if(!belongs()||source.matches(':disabled')||from.matches(':disabled'))return;
-      const before=doc.activeElement;
-      const chosen=available(from,onlySelected).map(o=>options[Number(o.value)]).filter(o=>o&&o.closest('select')===source&&!unusable(o));
-      if(!chosen.length)return;
-      chosen.forEach(o=>o.selected=to);
-      source.dispatchEvent(new Event('input',{bubbles:true}));
-      if(!belongs())return;
-      source.dispatchEvent(new Event('change',{bubbles:true}));
-      if(!belongs())return;
-      const current=doc.activeElement,destination=to?right:left;
-      if((current===before||current===doc.body||current===doc.documentElement)&&!destination.matches(':disabled'))destination.focus({preventScroll:true});
-    }
-    const bind=(from,to,selected)=>event=>{
-      const b=event.currentTarget;if(b.closest('[data-es-transfer]')===root&&!b.matches(':disabled'))move(from,to,selected);
-    };
-    const listeners=[[add,bind(left,true,true)],[remove,bind(right,false,true)],[all,bind(left,true,false)],[none,bind(right,false,false)]].filter(([e])=>e);
-    const invalid=event=>{if(!error)return;event.preventDefault();error.textContent=source.validationMessage;error.hidden=false;
-      if(![left,right].includes(document.activeElement))left.focus({preventScroll:false});};
-    const reset=()=>setTimeout(()=>{if(active){if(error){error.hidden=true;error.textContent='';}refresh();}},0);
-    fallback.hidden=true;panel.hidden=false;if(status)status.hidden=false;
-    listeners.forEach(([e,fn])=>e.addEventListener('click',fn));left.addEventListener('change',controls);right.addEventListener('change',controls);
-    source.addEventListener('input',refresh);source.addEventListener('change',refresh);source.addEventListener('invalid',invalid);form?.addEventListener('reset',reset);
-    const observer=new MutationObserver(records=>{
-      if(!belongs())return;
-      // Source/fieldset disabled changes need only update controls; option changes
-      // rebuild the mirrors while preserving selected identities.
-      if(records.some(r=>r.target===source?r.type!=='attributes'||r.attributeName!=='disabled':source.contains(r.target)))refresh();
-      else controls();
+    Ns.transferlist = Object.freeze({
+        init: Init,
     });
-    observer.observe(source,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','hidden','label','selected','value']});
-    const fieldsets=new Set();
-    for(const element of [source,left,right,...buttons])for(let ancestor=element.parentElement;ancestor;ancestor=ancestor.parentElement)if(ancestor instanceof HTMLFieldSetElement)fieldsets.add(ancestor);
-    fieldsets.forEach(e=>observer.observe(e,{attributes:true,attributeFilter:['disabled']}));
-    refresh();
-    const dispose=()=>{
-      if(!active)return;active=false;observer.disconnect();listeners.forEach(([e,fn])=>e.removeEventListener('click',fn));left.removeEventListener('change',controls);right.removeEventListener('change',controls);
-      source.removeEventListener('input',refresh);source.removeEventListener('change',refresh);source.removeEventListener('invalid',invalid);form?.removeEventListener('reset',reset);
-      left.replaceChildren(...originalLeft);right.replaceChildren(...originalRight);
-      saved.forEach(([e,v])=>e.hidden=v);originalDisabled.forEach((v,e)=>e.disabled=v);
-      if(count)count.textContent=countText;if(error)error.textContent=errorText;roots.delete(root);
-    };
-    dispose.refresh=refresh;roots.set(root,dispose);return dispose;
-  }
-  ns.transferlist=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-transfer]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    const Boot = () => document.querySelectorAll("[data-es-transfer]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();

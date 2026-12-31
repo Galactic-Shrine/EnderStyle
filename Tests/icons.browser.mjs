@@ -80,3 +80,22 @@ test('all authored SVG ink stays inside its nominal 24-unit canvas',async()=>{
   assert.deepEqual(results,[],'visible ink outside viewBox');
  }finally{await p.close();}
 });
+
+
+test('horizontal sliders are a distinct readable pair, searchable by localized keywords and present in the sprite',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900}});try{
+  await p.goto(f.url.replace('index.html','icons.html'));const q=p.locator('#icon-query');await q.fill('curseurs horizontaux');assert.deepEqual(await p.locator('[data-icon-name]:visible').evaluateAll(nodes=>nodes.map(e=>e.dataset.iconName)),['sliders-horizontal']);const card=p.locator('[data-icon-name="sliders-horizontal"]');assert.equal(await card.locator('svg').count(),2);assert.match(await p.locator('#icon-count').textContent(),/2 SVG affichés/);
+  await q.fill('');const expected=categories.flatMap(c=>c.icons).length;assert.equal(await p.locator('[data-icon-name]:visible').count(),expected);assert.match(await p.locator('#icon-count').textContent(),new RegExp((expected*2)+' SVG'));assert.ok(!(await p.locator('#icon-count').textContent()).includes('/ 2 100'));
+  const results=await p.evaluate(async()=>{const canvas=document.createElement('canvas'),out=[];for(const size of [16,24,48]){const samples=[];for(const name of ['sliders-horizontal','sliders-horizontal-solid']){const img=new Image();img.src='../Dist/Images/Icons/'+name+'.svg';await img.decode();canvas.width=canvas.height=size;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,size,size);samples.push(Array.from(ctx.getImageData(0,0,size,size).data).filter((_,i)=>i%4===3));}const a=samples[0],b=samples[1];out.push({size,outline:a.filter(x=>x>110).length,solid:b.filter(x=>x>110).length,clearA:a.filter(x=>x===0).length,clearB:b.filter(x=>x===0).length,different:a.some((x,i)=>(x>110)!==(b[i]>110))});}const sprite=await(await fetch('../Dist/Images/Icons/EnderStyle.svg')).text();return {out,outline:sprite.includes('id="es-sliders-horizontal"'),solid:sprite.includes('id="es-sliders-horizontal-solid"')};});
+  assert.ok(results.outline&&results.solid);assert.ok(results.out.every(x=>x.outline>8&&x.solid>8&&x.clearA>8&&x.clearB>8&&x.different),JSON.stringify(results));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }finally{await p.close();}
+});
+
+test('static icon catalogue defaults to 24px with the interactive size selector hidden',async()=>{
+ const p=await f.browser.newPage({viewport:{width:320,height:900},javaScriptEnabled:false});
+ try{
+  await p.goto(f.url.replace('index.html','icons.html'));
+  assert.equal(await p.locator('#icon-size-field').isVisible(),false);
+  assert.equal(await p.locator('[data-icon-name=info] svg').first().evaluate(e=>e.getBoundingClientRect().width),24);
+ }finally{await p.close();}
+});

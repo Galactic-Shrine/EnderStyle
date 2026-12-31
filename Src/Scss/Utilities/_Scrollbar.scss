@@ -1,0 +1,87 @@
+@use "../Configuration/Variables" as vars;
+
+// Appearance only: the author retains the native overflow behavior.
+.es-scrollbar {
+  scrollbar-width: var(--es-scrollbar-width, auto);
+  scrollbar-color: var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb}) var(--es-scrollbar-track, #{vars.$scrollbar-track});
+}
+.es-scrollbar--thin { --es-scrollbar-width: thin; --es-scrollbar-size: 8px; }
+.es-scrollbar--accent { --es-scrollbar-thumb: var(--#{vars.$prefix}Theme-Accent); }
+.es-scrollbar--wide { --es-scrollbar-size: #{vars.$scrollbar-wide-size}; }
+.es-scrollbar--square { --es-scrollbar-radius: 0px; --es-scrollbar-thumb-radius: 0px; --es-scrollbar-track-radius: 0px; }
+.es-scrollbar--stable { scrollbar-gutter: stable; }
+// Optional padded outer frame: the native scrollbar belongs to its inner scroll region.
+.es-scrollbar-frame {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: var(--es-scrollbar-frame-inset, 6px);
+  min-width: 0;
+}
+.es-scrollbar-frame > .es-scrollbar {
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+
+// Detailed styling is opt-in. Standards-only engines retain the colors
+// and width keyword. Never replace the native scrollbar with JavaScript.
+@supports selector(::-webkit-scrollbar) {
+  @media (forced-colors: none) {
+    .es-scrollbar.es-scrollbar--detailed {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    .es-scrollbar.es-scrollbar--detailed::-webkit-scrollbar {
+      width: var(--es-scrollbar-size, #{vars.$scrollbar-size});
+      height: var(--es-scrollbar-size, #{vars.$scrollbar-size});
+    }
+    .es-scrollbar.es-scrollbar--detailed::-webkit-scrollbar-track {
+      background: var(--es-scrollbar-track, #{vars.$scrollbar-track});
+      border-radius: var(--es-scrollbar-track-radius, #{vars.$scrollbar-track-radius});
+    }
+    .es-scrollbar.es-scrollbar--detailed::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    .es-scrollbar.es-scrollbar--detailed::-webkit-scrollbar-thumb {
+      background: var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb});
+      border: var(--es-scrollbar-inset, #{vars.$scrollbar-inset}) solid var(--es-scrollbar-track, #{vars.$scrollbar-track});
+      border-radius: var(--es-scrollbar-thumb-radius, var(--es-scrollbar-radius, #{vars.$scrollbar-thumb-radius}));
+    }
+    // Restore native step buttons where the engine supports them.
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button {
+      display: none;
+    }
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button:single-button {
+      display: block;
+      width: var(--es-scrollbar-size, #{vars.$scrollbar-size});
+      height: var(--es-scrollbar-size, #{vars.$scrollbar-size});
+      background-color: var(--es-scrollbar-track, #{vars.$scrollbar-track});
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 70% 70%;
+      border-radius: var(--es-scrollbar-track-radius, #{vars.$scrollbar-track-radius});
+    }
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: conic-gradient(from 135deg at 50% 25%, var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb}) 0deg 90deg, transparent 90deg);
+    }
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: conic-gradient(from 315deg at 50% 75%, var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb}) 0deg 90deg, transparent 90deg);
+    }
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button:single-button:horizontal:decrement {
+      background-image: conic-gradient(from 45deg at 25% 50%, var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb}) 0deg 90deg, transparent 90deg);
+    }
+    .es-scrollbar.es-scrollbar--detailed.es-scrollbar--arrows::-webkit-scrollbar-button:single-button:horizontal:increment {
+      background-image: conic-gradient(from 225deg at 75% 50%, var(--es-scrollbar-thumb, #{vars.$scrollbar-thumb}) 0deg 90deg, transparent 90deg);
+    }
+    .es-scrollbar.es-scrollbar--detailed::-webkit-scrollbar-thumb:hover {
+      background: var(--es-scrollbar-hover, #{vars.$scrollbar-hover});
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .es-scrollbar { scrollbar-color: auto !important; scrollbar-width: auto !important; }
+}

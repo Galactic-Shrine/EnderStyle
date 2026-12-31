@@ -1,118 +1,275 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 Tabs
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns = globalThis.EnderStyle ??= {};
-  if (ns.tabs) return;
-  const initialized = new WeakMap();
+    "use strict";
 
-  function init(root) {
-    if (!(root instanceof Element)) throw new TypeError('Expected tabs Element.');
-    if (initialized.has(root)) return initialized.get(root);
-    const list = [...root.querySelectorAll('[data-es-tablist]')].find(el=>el.closest('[data-es-tabs]')===root);
-    if (!list) return () => {};
-    const tabs = [...list.querySelectorAll('a[data-es-tab]')].filter(el=>el.closest('[data-es-tabs]')===root);
-    if (!tabs.length) return () => {};
-    const enabled=tab=>!tab.closest('[aria-disabled="true"]');
-    const firstEnabled=tabs.findIndex(enabled);
-    if(firstEnabled<0)return()=>{};
-    const panels = [], ids = [], usedTabs = new Set(), usedPanels = new Set();
-    for (const tab of tabs) {
-      const href = tab.getAttribute('href') ?? '';
-      if (!href.startsWith('#') || href.length < 2) return () => {};
-      let target;
-      try { target = decodeURIComponent(href.slice(1)); } catch { return () => {}; }
-      const panel = document.getElementById(target);
-      if (!panel || panel.closest('[data-es-tabs]') !== root || !panel.hasAttribute('data-es-tabpanel') || usedPanels.has(panel)) return () => {};
-      const id = tab.id || target + '-tab';
-      const existing = document.getElementById(id);
-      if ((existing && existing !== tab) || usedTabs.has(id)) return () => {};
-      usedPanels.add(panel); usedTabs.add(id); panels.push(panel); ids.push(id);
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.tabs) return;
+    const Initialized = new WeakMap();
+    /**
+     * [EN] Manages tab selection, panels and keyboard navigation.
+     * [FR] Gère la sélection des onglets, les panneaux et le clavier.
+     */
+    function Init(Root) {
+        if (!(Root instanceof Element)) throw new TypeError("Expected tabs Element.");
+        if (Initialized.has(Root)) return Initialized.get(Root);
+        const List = [...Root.querySelectorAll("[data-es-tablist]")].find(
+            (El) => El.closest("[data-es-tabs]") === Root,
+        );
+        if (!List) return () => {};
+        const Tabs = [...List.querySelectorAll("a[data-es-tab]")].filter(
+            (El) => El.closest("[data-es-tabs]") === Root,
+        );
+        if (!Tabs.length) return () => {};
+        const Enabled = (Tab) => {
+            if (Tab.closest('[aria-disabled="true"]')) return false;
+            const Hidden = Tab.closest("[hidden],[inert]");
+            return !Hidden || Hidden === Root || !Root.contains(Hidden);
+        };
+        const Blocked = (Tab) => !Enabled(Tab) || !!Tab.closest("[hidden],[inert]");
+        const FirstEnabled = Tabs.findIndex(Enabled);
+        if (FirstEnabled < 0) return () => {};
+        const Panels = [],
+            Ids = [],
+            UsedTabs = new Set(),
+            UsedPanels = new Set();
+        for (const Tab of Tabs) {
+            const Href = Tab.getAttribute("href") ?? "";
+            if (!Href.startsWith("#") || Href.length < 2) return () => {};
+            let Target;
+            try {
+                Target = decodeURIComponent(Href.slice(1));
+            } catch {
+                return () => {};
+            }
+            const Panel = document.getElementById(Target);
+            if (
+                !Panel ||
+                Panel.closest("[data-es-tabs]") !== Root ||
+                !Panel.hasAttribute("data-es-tabpanel") ||
+                UsedPanels.has(Panel)
+            )
+                return () => {};
+            const Id = Tab.id || Target + "-tab";
+            const Existing = document.getElementById(Id);
+            if ((Existing && Existing !== Tab) || UsedTabs.has(Id)) return () => {};
+            UsedPanels.add(Panel);
+            UsedTabs.add(Id);
+            Panels.push(Panel);
+            Ids.push(Id);
+        }
+        const Original = new Map();
+        function Remember(ElementValue, Names) {
+            Original.set(
+                ElementValue,
+                Names.map((Name) => [Name, ElementValue.getAttribute(Name)]),
+            );
+        }
+        Remember(Root, ["data-es-tabs-ready"]);
+        Remember(List, ["role", "aria-orientation"]);
+        const Vertical =
+            List.dataset.esOrientation === "vertical" || Root.classList.contains("es-tabs--vertical");
+        List.setAttribute("role", "tablist");
+        List.setAttribute("aria-orientation", Vertical ? "vertical" : "horizontal");
+        Root.setAttribute("data-es-tabs-ready", "");
+        Tabs.forEach((Tab, I) => {
+            Remember(Tab, ["id", "role", "aria-controls", "aria-selected", "tabindex"]);
+            Remember(Panels[I], ["role", "aria-labelledby", "tabindex", "hidden"]);
+            Tab.id = Ids[I];
+            Tab.setAttribute("role", "tab");
+            Tab.setAttribute("aria-controls", Panels[I].id);
+            Panels[I].setAttribute("role", "tabpanel");
+            Panels[I].setAttribute("aria-labelledby", Tab.id);
+            Panels[I].tabIndex = 0;
+        });
+        function HashIndex() {
+            let Fragment;
+            try {
+                Fragment = decodeURIComponent(globalThis.location.hash.slice(1));
+            } catch {
+                return -1;
+            }
+            return Panels.findIndex((P, I) => P.id === Fragment && Enabled(Tabs[I]));
+        }
+        const Focused = document.activeElement;
+        const FocusedIndex = Tabs.findIndex(
+            (Tab, I) => Enabled(Tab) && (Tab === Focused || Panels[I].contains(Focused)),
+        );
+        let Selected = FocusedIndex >= 0 ? FocusedIndex : HashIndex(),
+            Active = true;
+        if (Selected < 0) Selected = FirstEnabled;
+        function Select(Index, Focus = false) {
+            if (
+                !Active ||
+                !Number.isInteger(Index) ||
+                Index < 0 ||
+                Index >= Tabs.length ||
+                !Enabled(Tabs[Index])
+            )
+                return false;
+            const PreviousFocus = document.activeElement;
+            const RecoverFocus = Tabs.some(
+                (Tab, I) => I !== Index && (Tab === PreviousFocus || Panels[I].contains(PreviousFocus)),
+            );
+            Selected = Index;
+            Tabs.forEach((Tab, I) => {
+                const Current = I === Selected;
+                Tab.setAttribute("aria-selected", String(Current));
+                Tab.tabIndex = Current ? 0 : -1;
+                Panels[I].hidden = !Current;
+            });
+            if (Active && Root.classList.contains("es-tabs--scroll")) {
+                const Box = List.getBoundingClientRect(),
+                    Tab = Tabs[Selected].getBoundingClientRect();
+                const Shift =
+                    Tab.left < Box.left
+                        ? Tab.left - Box.left
+                        : Tab.right > Box.right
+                          ? Tab.right - Box.right
+                          : 0;
+                if (Shift)
+                    List.scrollBy({
+                        left: Shift,
+                        behavior: "instant",
+                    });
+            }
+            if (
+                Active &&
+                (Focus ||
+                    (RecoverFocus &&
+                        (document.activeElement === PreviousFocus ||
+                            document.activeElement === document.body)))
+            )
+                Tabs[Selected].focus();
+            return true;
+        }
+        function Guard(Event) {
+            if (!Active || !(Event.target instanceof Element)) return;
+            const Tab = Event.target.closest("a[data-es-tab]");
+            if (Tabs.includes(Tab) && Blocked(Tab)) {
+                Event.preventDefault();
+                Event.stopImmediatePropagation();
+            }
+        }
+        function Clicked(Event) {
+            if (!Active || Event.defaultPrevented || !(Event.target instanceof Element)) return;
+            const I = Tabs.indexOf(Event.target.closest("a[data-es-tab]"));
+            if (I < 0 || Event.ctrlKey || Event.metaKey || Event.altKey || Event.shiftKey) return;
+            Event.preventDefault();
+            Select(I, true);
+        }
+        function Seek(Index, Delta) {
+            for (let N = 1; N <= Tabs.length; N++) {
+                const I = (Index + Delta * N + Tabs.length) % Tabs.length;
+                if (Enabled(Tabs[I])) return I;
+            }
+            return -1;
+        }
+        function Keydown(Event) {
+            if (!Active || Event.defaultPrevented) return;
+            const I = Tabs.indexOf(Event.target);
+            if (I < 0 || Blocked(Tabs[I])) return;
+            const Rtl = getComputedStyle(List).direction === "rtl";
+            let Next;
+            switch (Event.key) {
+                case "Home":
+                    Next = Tabs.findIndex(Enabled);
+                    break;
+                case "End":
+                    Next = Seek(0, -1);
+                    break;
+                case "ArrowRight":
+                    if (Vertical) return;
+                    Next = Seek(I, Rtl ? -1 : 1);
+                    break;
+                case "ArrowLeft":
+                    if (Vertical) return;
+                    Next = Seek(I, Rtl ? 1 : -1);
+                    break;
+                case "ArrowDown":
+                    if (!Vertical) return;
+                    Next = Seek(I, 1);
+                    break;
+                case "ArrowUp":
+                    if (!Vertical) return;
+                    Next = Seek(I, -1);
+                    break;
+                case " ":
+                case "Enter":
+                    Next = I;
+                    break;
+                default:
+                    return;
+            }
+            Event.preventDefault();
+            Select(Next, true);
+        }
+        // Native fragment navigation can blur the old panel before hashchange.
+        let LastHash = globalThis.location.hash,
+            BlurredForHash = null;
+        const Focusout = (Event) => {
+            const Hash = globalThis.location.hash;
+            if (!Active || Event.relatedTarget || Hash === LastHash || HashIndex() < 0) return;
+            if (Tabs.some((Tab, I) => Tab === Event.target || Panels[I].contains(Event.target)))
+                BlurredForHash = Hash;
+        };
+        const HashChanged = () => {
+            if (!Active) return;
+            const Hash = globalThis.location.hash;
+            const Recover = BlurredForHash === Hash && document.activeElement === document.body;
+            LastHash = Hash;
+            BlurredForHash = null;
+            const Index = HashIndex();
+            if (Index >= 0 && Index !== Selected && Select(Index, Recover) && Active)
+                Panels[Index].scrollIntoView({
+                    block: "nearest",
+                });
+        };
+        List.addEventListener("click", Guard, true);
+        List.addEventListener("auxclick", Guard, true);
+        List.addEventListener("click", Clicked);
+        List.addEventListener("keydown", Keydown);
+        Root.addEventListener("focusout", Focusout);
+        globalThis.addEventListener("hashchange", HashChanged);
+        Select(Selected);
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            List.removeEventListener("click", Guard, true);
+            List.removeEventListener("auxclick", Guard, true);
+            List.removeEventListener("click", Clicked);
+            List.removeEventListener("keydown", Keydown);
+            globalThis.removeEventListener("hashchange", HashChanged);
+            Root.removeEventListener("focusout", Focusout);
+            for (const [ElementValue, Attrs] of Original)
+                for (const [Name, Value] of Attrs)
+                    Value === null
+                        ? ElementValue.removeAttribute(Name)
+                        : ElementValue.setAttribute(Name, Value);
+            Initialized.delete(Root);
+        };
+        Initialized.set(Root, Dispose);
+        return Dispose;
     }
-    const original = new Map();
-    function remember(element, names) {
-      original.set(element, names.map(name=>[name,element.getAttribute(name)]));
-    }
-    remember(root,['data-es-tabs-ready']);
-    remember(list,['role','aria-orientation']);
-    const vertical = list.dataset.esOrientation === 'vertical' || root.classList.contains('es-tabs--vertical');
-    list.setAttribute('role','tablist');
-    list.setAttribute('aria-orientation',vertical?'vertical':'horizontal');
-    root.setAttribute('data-es-tabs-ready','');
-    tabs.forEach((tab,i)=>{
-      remember(tab,['id','role','aria-controls','aria-selected','tabindex']);
-      remember(panels[i],['role','aria-labelledby','tabindex','hidden']);
-      tab.id=ids[i];tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panels[i].id);
-      panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',tab.id);panels[i].tabIndex=0;
+    Ns.tabs = Object.freeze({
+        init: Init,
     });
-    function hashIndex(){
-      let fragment;
-      try{fragment=decodeURIComponent(globalThis.location.hash.slice(1));}catch{return -1;}
-      return panels.findIndex((p,i)=>p.id===fragment&&enabled(tabs[i]));
-    }
-    let selected=hashIndex(),active=true;
-    if(selected<0)selected=firstEnabled;
-    function select(index,focus=false){
-      if(!active||!Number.isInteger(index)||index<0||index>=tabs.length||!enabled(tabs[index]))return false;
-      selected=index;
-      tabs.forEach((tab,i)=>{
-        const current=i===selected;tab.setAttribute('aria-selected',String(current));tab.tabIndex=current?0:-1;panels[i].hidden=!current;
-      });
-      if(focus)tabs[selected].focus();
-      return true;
-    }
-    function guard(event){
-      if(!active||!(event.target instanceof Element))return;
-      const tab=event.target.closest('a[data-es-tab]');
-      if(tabs.includes(tab)&&!enabled(tab)){event.preventDefault();event.stopImmediatePropagation();}
-    }
-    function clicked(event){
-      if(!active||event.defaultPrevented||!(event.target instanceof Element))return;
-      const i=tabs.indexOf(event.target.closest('a[data-es-tab]'));
-      if(i<0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
-      event.preventDefault();select(i,true);
-    }
-    function seek(index,delta){
-      for(let n=1;n<=tabs.length;n++){const i=(index+delta*n+tabs.length)%tabs.length;if(enabled(tabs[i]))return i;}
-      return -1;
-    }
-    function keydown(event){
-      if(!active||event.defaultPrevented)return;
-      const i=tabs.indexOf(event.target);if(i<0)return;
-      const rtl=getComputedStyle(list).direction==='rtl';let next;
-      switch(event.key){
-        case 'Home':next=tabs.findIndex(enabled);break;
-        case 'End':next=seek(0,-1);break;
-        case 'ArrowRight':if(vertical)return;next=seek(i,rtl?-1:1);break;
-        case 'ArrowLeft':if(vertical)return;next=seek(i,rtl?1:-1);break;
-        case 'ArrowDown':if(!vertical)return;next=seek(i,1);break;
-        case 'ArrowUp':if(!vertical)return;next=seek(i,-1);break;
-        case ' ':case 'Enter':next=i;break;
-        default:return;
-      }
-      event.preventDefault();select(next,true);
-    }
-    const hashChanged=()=>{
-      if(!active)return;
-      const index=hashIndex();
-      if(index>=0&&index!==selected&&select(index))panels[index].scrollIntoView({block:'nearest'});
-    };
-    list.addEventListener('click',guard,true);list.addEventListener('auxclick',guard,true);
-    list.addEventListener('click',clicked);list.addEventListener('keydown',keydown);
-    globalThis.addEventListener('hashchange',hashChanged);select(selected);
-    const dispose=()=>{
-      if(!active)return;active=false;
-      list.removeEventListener('click',guard,true);list.removeEventListener('auxclick',guard,true);
-      list.removeEventListener('click',clicked);list.removeEventListener('keydown',keydown);globalThis.removeEventListener('hashchange',hashChanged);
-      for(const [element,attrs] of original)for(const [name,value] of attrs)value===null?element.removeAttribute(name):element.setAttribute(name,value);
-      initialized.delete(root);
-    };
-    initialized.set(root,dispose);return dispose;
-  }
-  ns.tabs=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-tabs]').forEach(root=>init(root));
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    const Boot = () => document.querySelectorAll("[data-es-tabs]").forEach((Root) => Init(Root));
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
+
 ;
-const api = globalThis.EnderStyle.tabs;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.tabs;
+export default Api;
+export const init = Api.init;

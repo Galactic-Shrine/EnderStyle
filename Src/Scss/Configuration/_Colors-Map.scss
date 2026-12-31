@@ -1,4 +1,9 @@
 @use "Colors" as *;
+@use "Variables" as vars;
+@use "sass:map";
+@use "sass:color";
+@use "sass:math";
+@use "sass:meta";
 
 
 $colors: (
@@ -84,3 +89,23 @@ $white-rgba: (
   "900": $alfa-white-900,
   "950": $alfa-white-950
 ) !default;
+// [EN] Generate each scale from the original palette and user-defined stops.
+// [FR] Génère chaque échelle depuis la palette et les niveaux personnalisés.
+$palette: map.merge($colors, vars.$palette-colors);
+$color-scales: ();
+@function mix-rgb($base, $other, $weight) {
+  $mixed: color.mix($other, $base, $weight: $weight, $method: rgb);
+  @return rgb(math.round(color.channel($mixed, "red", $space: rgb)), math.round(color.channel($mixed, "green", $space: rgb)), math.round(color.channel($mixed, "blue", $space: rgb)));
+}
+@each $name, $value in $palette {
+  @if $value != null {
+    @if meta.type-of($value) != color or color.alpha($value) != 1 { @error "Palette colors must be opaque Sass colors: #{$name}"; }
+    @if $name != "White" and $name != "Black" {
+      $scale: ();
+      @each $stop, $weight in vars.$palette-tints { $scale: map.set($scale, $stop, mix-rgb($value, vars.$palette-tint-color, $weight)); }
+      $scale: map.set($scale, "500", mix-rgb($value, vars.$palette-tint-color, 0%));
+      @each $stop, $weight in vars.$palette-shades { $scale: map.set($scale, $stop, mix-rgb($value, vars.$palette-shade-color, $weight)); }
+      $color-scales: map.set($color-scales, $name, $scale);
+    }
+  }
+}

@@ -98,3 +98,13 @@
 .es-tabs--vertical > .es-tabs__panels { flex:3 1 vars.$tabs-vertical-panel-width; }
 .es-tabs--vertical > .es-tabs__panels > .es-tabs__panel:first-child,
 .es-tabs--vertical[data-es-tabs-ready] > .es-tabs__panels > .es-tabs__panel:not([hidden]) { margin-block-start:0; }
+
+.es-tabs--scroll > .es-tabs__list {
+ flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;justify-content:flex-start;
+}
+.es-tabs--scroll > .es-tabs__list > .es-tabs__tab {flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;}
+.es-tabs--fade[data-es-tabs-ready] .es-tabs__panel:not([hidden]) {
+ animation:es-tabs-fade var(--es-tabs-duration,.22s) ease-out;
+}
+@keyframes es-tabs-fade {from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.es-tabs--fade .es-tabs__panel{animation:none!important;}}

@@ -1,0 +1,7 @@
+// [EN] VisualStyles configuration.
+// [FR] Configuration VisualStyles.
+$visual-default-style: classic !default;
+$visual-3d-shadow: (inset 0 1px 0 #ffffff66, inset 0 -.22rem 0 #00000030, 0 .24rem .4rem #00000026) !default;
+$visual-3d-small-shadow: (inset 0 1px 0 #ffffff66, inset 0 -.13rem 0 #00000030, 0 .12rem .22rem #00000026) !default;
+$visual-3d-field-shadow: (inset 0 .15rem .3rem #00000026, inset 0 -1px 0 #ffffff38) !default;
+$visual-3d-pressed-shadow: (inset 0 .15rem .25rem #00000035, inset 0 -1px 0 #ffffff22) !default;

@@ -23,8 +23,8 @@
         "Quatre thèmes sont disponibles : clair, sombre, Ender et système. La police, les couleurs et les options SCSS peuvent être adaptées à chaque projet."
       ],
       [
-        "Une première alpha",
-        "La version 1.0.0-alpha.3 est en développement. Les API peuvent évoluer avant la version stable."
+        "Une première version stable",
+        "EnderStyle 1.0.0 constitue la première version stable. Les préversions restent accessibles dans leurs archives."
       ]
     ]
   },
@@ -35,9 +35,9 @@
     "sections": [
       [
         "Couleurs et surfaces",
-        "Les variables de thème permettent de changer les surfaces, le texte, les accents et les états.",
+        "Les couleurs Primary et Secondary, leurs textes et surfaces, sont indépendantes. Les variables Accent historiques restent compatibles.",
         "css",
-        ":root { --Es-Theme-Accent: #6f42c1; --Es-Theme-On-Accent: #fff; }"
+        ":root {\n  --Es-Theme-Primary: #6f42c1;\n  --Es-Theme-On-Primary: #fff;\n  --Es-Theme-Primary-Surface: #f1e9ff;\n  --Es-Theme-Secondary: #5c5868;\n  --Es-Theme-On-Secondary: #fff;\n  --Es-Theme-Secondary-Surface: #eeeaf2;\n  --Es-Theme-Accent: var(--Es-Theme-Primary);\n  --Es-Theme-On-Accent: var(--Es-Theme-On-Primary);\n}"
       ],
       [
         "Police de caractères",
@@ -133,7 +133,7 @@
     ]
   },
   "quickstart.html": {
-    "title": "Quick start",
+    "title": "Démarrage rapide",
     "group": "Guides",
     "intro": "Votre première page HTML avec EnderStyle.",
     "sections": [
@@ -146,25 +146,19 @@
         "Ajoutez la feuille CSS, puis le JavaScript uniquement si vous avez besoin des interactions.",
         "html",
         "<!doctype html>\n<html lang=\"fr\" data-es-theme=\"auto\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"stylesheet\" href=\"./Dist/Css/EnderStyle.min.css\">\n  <script defer src=\"./Dist/Js/EnderStyle.min.js\"></script>\n</head>\n<body class=\"es-surface\"><main class=\"es-container\"><h1>Bonjour EnderStyle</h1><button class=\"es-button\">Continuer</button></main></body>\n</html>"
-      ],
-      [
-        "Servir votre page",
-        "Pour les modules natifs et les import maps, servez votre projet via HTTP plutôt que file://.",
-        "text",
-        "python -m http.server 8000 --bind 127.0.0.1"
       ]
     ]
   },
   "npm.html": {
     "title": "npm",
     "group": "Guides",
-    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0-alpha.3.",
+    "intro": "Installation et compilation avec npm, à partir de la version prévue 1.0.0.",
     "sections": [
       [
         "Paquet officiel prévu",
         "La commande suivante correspond au nom et à la version prévus. Elle sera utilisable après publication officielle sur npm ; la disponibilité est annoncée sur l’accueil.",
         "text",
-        "npm install @galactic-shrine/ender-style@1.0.0-alpha.3"
+        "npm install @galactic-shrine/ender-style@1.0.0"
       ],
       [
         "Compiler depuis les sources",
@@ -252,7 +246,7 @@
         "Dimensions des composants",
         "Configurez les dimensions des nouvelles familles de composants à la compilation. Les unités CSS et les facteurs gardent leur sens ; les contrôles HTML conservent leurs contraintes natives.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-meter-height: .8rem,\n  $config-timeline-marker-size: 1.5rem,\n  $config-rating-size: 1.65rem,\n  $config-tree-indent: 1.15rem,\n  $config-quantity-width: 6rem,\n  $config-duration-unit-width: 5.5rem,\n  $config-temporal-width: 13rem,\n  $config-meter-radius: 100vw,\n  $config-rating-gap: .3rem,\n  $config-timeline-gap: 1rem,\n  $config-tree-gap: .15rem,\n  $config-quantity-gap: .3rem,\n  $config-duration-gap: .5rem,\n  $config-temporal-gap: .75rem,\n  $config-split-height: 18rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-meter-height: .8rem,\n  $config-timeline-marker-size: 1.5rem,\n  $config-rating-size: 1.65rem,\n  $config-tree-indent: 1.15rem,\n  $config-quantity-width: 6rem,\n  $config-duration-unit-width: 5.5rem,\n  $config-temporal-width: 13rem,\n  $config-calendar-gap: .75rem,\n  $config-calendar-radius: .65rem,\n  $config-calendar-day-height: 2.75rem,\n  $config-calendar-compact-day-height: 2.1rem,\n  $config-meter-radius: 100vw,\n  $config-rating-gap: .3rem,\n  $config-timeline-gap: 1rem,\n  $config-tree-gap: .15rem,\n  $config-quantity-gap: .3rem,\n  $config-duration-gap: .5rem,\n  $config-temporal-gap: .75rem,\n  $config-split-height: 18rem\n);"
       ],
       [
         "Tableaux de bord",
@@ -270,7 +264,7 @@
         "Tableaux et copie",
         "Ajustez la hauteur des zones défilantes, les largeurs de colonnes épinglées et les espacements de copie.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-table-scroll-height: 15rem,\n  $config-table-wide-min-width: 42rem,\n  $config-table-pin-max: 12rem,\n  $config-copy-gap: .5rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-table-scroll-height: 15rem,\n  $config-table-wide-min-width: 42rem,\n  $config-table-pin-max: 12rem,\n  $config-table-columns-gap: .65rem,\n  $config-table-width-control-min: 12rem,\n  $config-copy-gap: .5rem\n);"
       ],
       [
         "Validation et édition",
@@ -301,6 +295,12 @@
         "Ajustez les hauteurs des zones de texte et les dimensions des listes descriptives.",
         "scss",
         "@use \"EnderStyle\" with (\n  $config-text-min-height: 3rem,\n  $config-text-max-height: 12rem,\n  $config-detail-label-width: 10rem,\n  $config-detail-padding: .55rem .75rem\n);"
+      ],
+      [
+        "Barres de défilement personnalisables",
+        "Configurez les couleurs, l’épaisseur, l’arrondi et la bordure du curseur à la compilation SCSS.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-scrollbar-thumb: #8054d0,\n  $config-scrollbar-track: #211f29,\n  $config-scrollbar-hover: #b99df5,\n  $config-scrollbar-size: 12px,\n  $config-scrollbar-wide-size: 18px,\n  $config-scrollbar-radius: 999px,\n  $config-scrollbar-thumb-radius: 999px,\n  $config-scrollbar-track-radius: 999px,\n  $config-scrollbar-inset: 2px\n);"
       ],
       [
         "Défilement et comparaison",
@@ -354,7 +354,7 @@
         "Menus déroulants configurables",
         "Réglez les dimensions du panneau, les espacements des éléments et l’écart au déclencheur sans modifier les directions.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-dropdown-trigger-padding: .55rem .75rem,\n  $config-dropdown-min-width: 12rem,\n  $config-dropdown-max-width: 24rem,\n  $config-dropdown-panel-radius: .65rem,\n  $config-dropdown-panel-padding: .35rem,\n  $config-dropdown-gap: .3rem,\n  $config-dropdown-item-padding: .55rem .65rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-dropdown-trigger-padding: .55rem .75rem,\n  $config-dropdown-min-width: 12rem,\n  $config-dropdown-max-width: 24rem,\n  $config-dropdown-panel-radius: .65rem,\n  $config-dropdown-panel-padding: .35rem,\n  $config-dropdown-gap: .3rem,\n  $config-dropdown-item-padding: .55rem .65rem,\n  $config-dropdown-submenu-indent: .65rem\n);"
       ],
       [
         "Badges et alertes configurables",
@@ -384,7 +384,7 @@
         "Pagination configurable",
         "Ajustez les dimensions et les espacements des liens, y compris la version compacte, ainsi que l’opacité des éléments désactivés.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-pagination-gap: .35rem,\n  $config-pagination-size: 2.5rem,\n  $config-pagination-padding: .45rem .7rem,\n  $config-pagination-radius: .4rem,\n  $config-pagination-compact-size: 2rem,\n  $config-pagination-compact-padding: .25rem .45rem,\n  $config-pagination-compact-font: .875rem,\n  $config-pagination-ellipsis-width: 1.75rem,\n  $config-pagination-disabled-opacity: .63\n);"
+        "@use \"EnderStyle\" with (\n  $config-pagination-gap: .35rem,\n  $config-page-list-gap: .75rem,\n  $config-pagination-size: 2.5rem,\n  $config-pagination-padding: .45rem .7rem,\n  $config-pagination-radius: .4rem,\n  $config-pagination-compact-size: 2rem,\n  $config-pagination-compact-padding: .25rem .45rem,\n  $config-pagination-compact-font: .875rem,\n  $config-pagination-ellipsis-width: 1.75rem,\n  $config-pagination-disabled-opacity: .63\n);"
       ],
       [
         "Navigation configurable",
@@ -414,7 +414,7 @@
         "Médias et carrousels configurables",
         "Réglez les légendes, la galerie, les dimensions des indicateurs et les espaces du carrousel.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-media-radius: .65rem,\n  $config-figure-gap: .45rem,\n  $config-figure-caption-size: .875rem,\n  $config-gallery-min-width: 12rem,\n  $config-gallery-gap: 1rem,\n  $config-carousel-radius: .75rem,\n  $config-carousel-padding: 1rem,\n  $config-carousel-slide-gap: 1rem,\n  $config-carousel-controls-gap: .5rem,\n  $config-carousel-controls-margin: .8rem,\n  $config-carousel-indicators-gap: .35rem,\n  $config-carousel-indicator-size: 2rem,\n  $config-carousel-indicator-radius: .35rem,\n  $config-carousel-disabled-opacity: .55,\n  $config-carousel-status-margin: .6rem,\n  $config-carousel-status-size: .875rem,\n  $config-carousel-overlay-inset: .5rem,\n  $config-carousel-overlay-button-size: 2rem,\n  $config-carousel-control-opacity: 80%,\n  $config-carousel-thumbnail-width: 4rem,\n  $config-carousel-dot-size: .65rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-media-radius: .65rem,\n  $config-figure-gap: .45rem,\n  $config-figure-caption-size: .875rem,\n  $config-gallery-min-width: 12rem,\n  $config-gallery-gap: 1rem,\n  $config-carousel-radius: .75rem,\n  $config-carousel-padding: 1rem,\n  $config-carousel-slide-gap: 1rem,\n  $config-carousel-controls-gap: .5rem,\n  $config-carousel-controls-margin: .8rem,\n  $config-carousel-indicators-gap: .35rem,\n  $config-carousel-indicator-size: 2rem,\n  $config-carousel-indicator-radius: .35rem,\n  $config-carousel-disabled-opacity: .55,\n  $config-carousel-status-margin: .6rem,\n  $config-carousel-status-size: .875rem,\n  $config-carousel-overlay-inset: .5rem,\n  $config-carousel-overlay-button-size: 2rem,\n  $config-carousel-control-opacity: 80%,\n  $config-carousel-control-background-opacity: 80%,\n  $config-carousel-control-border-opacity: 80%,\n  $config-carousel-thumbnail-width: 4rem,\n  $config-carousel-dot-size: .65rem\n);"
       ],
       [
         "Tableaux configurables",
@@ -426,7 +426,7 @@
         "Accordéons, blocs dépliants et dialogues",
         "Ajustez les espacements, les rayons, les dimensions et le fond des dialogues. Les interactions HTML natives restent inchangées.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-accordion-gap: .45rem,\n  $config-disclosure-radius: .55rem,\n  $config-disclosure-margin: .65rem,\n  $config-disclosure-summary-padding: .9rem 1rem,\n  $config-disclosure-body-padding: 1rem,\n  $config-dialog-width: 36rem,\n  $config-dialog-viewport-space: 2rem,\n  $config-dialog-radius: .75rem,\n  $config-dialog-padding: 1.25rem,\n  $config-dialog-title-size: 1.25rem,\n  $config-dialog-actions-gap: .75rem,\n  $config-dialog-backdrop-opacity: .62\n);"
+        "@use \"EnderStyle\" with (\n  $config-accordion-gap: .45rem,\n  $config-disclosure-radius: .55rem,\n  $config-disclosure-margin: .65rem,\n  $config-disclosure-summary-padding: .9rem 1rem,\n  $config-disclosure-body-padding: 1rem,\n  $config-dialog-width: 36rem,\n  $config-dialog-small-width: 24rem,\n  $config-dialog-large-width: 52rem,\n  $config-dialog-viewport-space: 2rem,\n  $config-dialog-radius: .75rem,\n  $config-dialog-padding: 1.25rem,\n  $config-dialog-title-size: 1.25rem,\n  $config-dialog-actions-gap: .75rem,\n  $config-dialog-backdrop-opacity: .62\n);"
       ],
       [
         "Listes, avatars et fil d’Ariane",
@@ -456,7 +456,7 @@
         "Chips configurables",
         "Réglez la taille des chips, leurs variantes, les espacements et la zone de fermeture. Les choix restent des contrôles de formulaire natifs.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-chip-group-gap: .45rem,\n  $config-chip-gap: .35rem,\n  $config-chip-height: 2rem,\n  $config-chip-padding: .25rem .7rem,\n  $config-chip-radius: 100vw,\n  $config-chip-font-size: .875rem,\n  $config-chip-small-height: 1.5rem,\n  $config-chip-small-padding: .15rem .5rem,\n  $config-chip-small-font-size: .75rem,\n  $config-chip-large-height: 2.5rem,\n  $config-chip-large-padding: .4rem .9rem,\n  $config-chip-large-font-size: 1rem,\n  $config-chip-close-size: 1.5rem,\n  $config-chip-close-font-size: 1.15rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-chip-group-gap: .45rem,\n  $config-tag-input-gap: .5rem,\n  $config-interval-gap: .65rem,\n  $config-interval-thumb-size: 1.4rem,\n  $config-interval-track-height: .4rem,\n  $config-interval-control-height: 2rem,\n  $config-interval-compact-thumb-size: 1.1rem,\n  $config-kanban-gap: .75rem,\n  $config-kanban-min-column: 14rem,\n  $config-kanban-radius: .65rem,\n  $config-kanban-column-padding: .65rem,\n  $config-kanban-compact-gap: .4rem,\n  $config-tag-input-radius: .55rem,\n  $config-tag-input-min-width: 10rem,\n  $config-tag-input-compact-gap: .25rem,\n  $config-chip-gap: .35rem,\n  $config-chip-height: 2rem,\n  $config-chip-padding: .25rem .7rem,\n  $config-chip-radius: 100vw,\n  $config-chip-font-size: .875rem,\n  $config-chip-small-height: 1.5rem,\n  $config-chip-small-padding: .15rem .5rem,\n  $config-chip-small-font-size: .75rem,\n  $config-chip-large-height: 2.5rem,\n  $config-chip-large-padding: .4rem .9rem,\n  $config-chip-large-font-size: 1rem,\n  $config-chip-close-size: 1.5rem,\n  $config-chip-close-font-size: 1.15rem\n);"
       ],
       [
         "Étapes et spoilers configurables",
@@ -522,7 +522,7 @@
         "Listes interactives configurables",
         "Personnalisez la densité et les contrôles des listes réorganisables, filtres et sélections groupées. Les actions et la saisie clavier restent natives.",
         "scss",
-        "@use \"EnderStyle\" with (\n  $config-reorder-item-gap: .45rem,\n  $config-reorder-item-padding: .45rem .65rem,\n  $config-reorder-item-radius: .45rem,\n  $config-reorder-label-width: 7rem,\n  $config-reorder-position-width: 1.6rem,\n  $config-reorder-position-size: .8rem,\n  $config-reorder-actions-gap: .25rem,\n  $config-reorder-status-margin: .4rem,\n  $config-reorder-status-size: .875rem,\n  $config-reorder-compact-padding: .25rem .4rem,\n  $config-reorder-horizontal-width: 10rem,\n  $config-filter-controls-gap: .45rem,\n  $config-filter-field-gap: .2rem,\n  $config-filter-field-width: 11rem,\n  $config-filter-count-size: .875rem,\n  $config-filter-empty-padding: .6rem,\n  $config-filter-empty-radius: .5rem,\n  $config-bulk-toolbar-gap: .45rem .8rem,\n  $config-bulk-toolbar-padding: .45rem .65rem,\n  $config-bulk-toolbar-radius: .5rem,\n  $config-bulk-check-height: 2rem,\n  $config-bulk-count-size: .875rem,\n  $config-bulk-transition: .15s,\n  $config-bulk-selected-strength: 11%,\n  $config-bulk-table-check-size: 1.2rem\n);"
+        "@use \"EnderStyle\" with (\n  $config-reorder-item-gap: .45rem,\n  $config-reorder-item-padding: .45rem .65rem,\n  $config-reorder-item-radius: .45rem,\n  $config-reorder-label-width: 7rem,\n  $config-reorder-position-width: 1.6rem,\n  $config-reorder-rank-width: 5rem,\n  $config-reorder-position-size: .8rem,\n  $config-reorder-actions-gap: .25rem,\n  $config-reorder-status-margin: .4rem,\n  $config-reorder-status-size: .875rem,\n  $config-reorder-compact-padding: .25rem .4rem,\n  $config-reorder-horizontal-width: 10rem,\n  $config-filter-controls-gap: .45rem,\n  $config-filter-field-gap: .2rem,\n  $config-filter-field-width: 11rem,\n  $config-filter-count-size: .875rem,\n  $config-filter-empty-padding: .6rem,\n  $config-filter-empty-radius: .5rem,\n  $config-bulk-toolbar-gap: .45rem .8rem,\n  $config-bulk-toolbar-padding: .45rem .65rem,\n  $config-bulk-toolbar-radius: .5rem,\n  $config-bulk-check-height: 2rem,\n  $config-bulk-count-size: .875rem,\n  $config-bulk-transition: .15s,\n  $config-bulk-selected-strength: 11%,\n  $config-bulk-table-check-size: 1.2rem\n);"
       ],
       [
         "Validation et édition en place configurables",
@@ -549,23 +549,59 @@
         "@use \"EnderStyle\" with (\n  $config-prefix: Es-,\n  $config-spolier-blur: 3px\n);"
       ],
       [
+        "Arrondis des drapeaux",
+        "Les arrondis par défaut et facultatifs restent réglables sans modifier les SVG.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-flag-radius: 0,\n  $config-flag-rounded-radius: .25em\n);"
+      ],
+      [
+        "Contrôles avancés et tailles",
+        "Personnalisez les cinq niveaux, les champs décorés, la combobox et le sélecteur de dates.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-control-scales: (xs: .75, sm: .875, md: 1, lg: 1.18, xl: 1.36),\n  $config-control-font-scales: (xs: .8, sm: .9, md: 1, lg: 1.1, xl: 1.2),\n  $config-combobox-padding: .35rem,\n  $config-combobox-radius: .45rem,\n  $config-combobox-max-height: min(50vh,18rem),\n  $config-combobox-option-padding: .45rem .65rem,\n  $config-datepicker-padding: .6rem,\n  $config-datepicker-radius: .55rem,\n  $config-datepicker-gap: .5rem,\n  $config-datepicker-month-width: 18rem,\n  $config-field-adorn-gap: .5rem,\n  $config-field-adorn-padding: .45rem .8rem\n);"
+      ],
+      [
+        "Cartes complémentaires",
+        "Réglez les sous-titres, la superposition et le rendu translucide.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-card-subtitle-size: .95rem,\n  $config-card-overlay-height: 12rem,\n  $config-card-overlay-background: rgba(0,0,0,.78),\n  $config-card-translucent-opacity: 76%,\n  $config-card-translucent-blur: 8px\n);"
+      ],
+      [
+        "Utilitaires de présentation et interactions",
+        "Les échelles de couleurs, bordures, dimensions, ombres et effets sont configurables.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-utility-opacities: (0: 0, 25: .25, 50: .5, 75: .75, 100: 1),\n  $config-utility-shadows: (none: none, sm: 0 .15rem .4rem #0002, md: 0 .4rem 1rem #0003, lg: 0 .75rem 2rem #0004),\n  $config-utility-aspects: (square: 1, video: 1.7777778, portrait: .75, classic: 1.3333333, wide: 2.3333333),\n  $config-utility-weights: (light: 300, normal: 400, medium: 500, semibold: 600, bold: 700, \"black\": 900),\n  $config-utility-line-heights: (tight: 1.15, normal: 1.5, loose: 1.75),\n  $config-utility-border-widths: (0: 0, 1: 1px, 2: 2px, 3: 3px, 4: 4px),\n  $config-utility-colors: (text: Text, muted: Muted, accent: Accent, on-accent: On-Accent, primary: Primary, on-primary: On-Primary, secondary: Secondary, on-secondary: On-Secondary, success: Success, warning: Warning, danger: Danger, info: Info),\n  $config-utility-backgrounds: (surface: Surface, panel: Panel, accent: Accent, primary: Primary, secondary: Secondary, primary-surface: Primary-Surface, secondary-surface: Secondary-Surface, success: Success-Surface, warning: Warning-Surface, danger: Danger-Surface, info: Info-Surface),\n  $config-hover-lift-distance: .25rem,\n  $config-hover-lift-duration: .2s,\n  $config-focus-ring-width: 3px,\n  $config-focus-ring-offset: 3px\n);"
+      ],
+      [
+        "Familles visuelles et palettes",
+        "Configurez la famille par défaut, le relief et les couleurs de chaque thème indépendamment. Les styles restent sélectionnables dans le HTML.",
+        "scss",
+        "@use \"EnderStyle\" with (\n    $config-visual-default-style: \"classic\",\n    $config-tone-glass-opacity: 76%,\n    $config-tone-glass-strength: 22%,\n    $config-tone-glass-blur: 10px,\n    $config-tone-outline-width: 1px,\n    $config-visual-3d-shadow: (inset 0 1px 0 #ffffff66, inset 0 -3px 0 #0003, 0 3px 5px #0003),\n    $config-visual-3d-small-shadow: (inset 0 1px 0 #ffffff66, 0 2px 3px #0003),\n    $config-visual-3d-field-shadow: inset 0 2px 4px #0003,\n    $config-visual-3d-pressed-shadow: inset 0 2px 3px #0004,\n    $config-theme-light-overrides: (Primary: #245c93, On-Primary: #fff, Secondary: #5c5868, On-Secondary: #fff, Focus: #245c93),\n    $config-theme-dark-overrides: (Primary: #a9d2fb, On-Primary: #15141a, Secondary: #bfb9cf, On-Secondary: #211f29),\n    $config-theme-ender-overrides: (Primary: #c58bff, On-Primary: #1c1029, Secondary: #c9bfd7, On-Secondary: #20152e)\n);"
+      ],
+      [
         "Compiler",
         "Le dépôt utilise Sass et les scripts de construction npm. Les imports Sass doivent être résolus avec Src/Scss comme chemin de recherche.",
         "text",
         "npx sass --load-path=Src/Scss mon-theme.scss mon-theme.css"
+      ],
+      [
+        "Nuancier Sass",
+        "Personnalisez les couleurs de base et les niveaux de nuances avant la compilation.",
+        "scss",
+        "@use \"EnderStyle\" with (\n  $config-palette-colors: (\"Blue\": #2463eb, \"Slate\": #60758d),\n  $config-palette-tints: (\"100\": 80%, \"300\": 40%),\n  $config-palette-shades: (\"700\": 30%, \"900\": 60%),\n  $config-palette-tint-color: #fff,\n  $config-palette-shade-color: #000\n);"
       ]
     ]
   },
   "notifications.html": {
     "title": "Notifications",
     "group": "Composants",
-    "intro": "Notifications non modales et messages de confirmation.",
+    "intro": "Notifications non modales et messages de confirmation. Les nouveaux boutons associés à une notification initialisée deviennent automatiquement disponibles.",
     "sections": []
   },
   "accordions.html": {
     "title": "Accordéons",
     "group": "Composants",
-    "intro": "Groupez les sections repliables avec des comportements exclusifs ou indépendants.",
+    "intro": "Groupez les sections repliables avec des comportements exclusifs ou indépendants. Le passage dynamique au mode single conserve la section ouverte qui contient le focus, ou la première section ouverte. Lors d’une fermeture programmée, le focus revient à l’en-tête si nécessaire. Pour changer de mode, évitez un attribut name commun aux éléments details.",
     "sections": []
   },
   "forms-advanced.html": {
@@ -577,7 +613,7 @@
   "tabs.html": {
     "title": "Onglets",
     "group": "Composants",
-    "intro": "Navigation par onglets, avec panneaux associés et comportement natif de repli.",
+    "intro": "Navigation par onglets, avec panneaux associés et comportement natif de repli. Une activation tardive conserve le panneau qui contient le focus ; un changement de fragment rétablit le focus si le panneau précédent le perd. Les onglets masqués ou inertes sont ignorés.",
     "sections": []
   },
   "progress.html": {
@@ -625,7 +661,7 @@
   "tables.html": {
     "title": "Tableaux",
     "group": "Contenu",
-    "intro": "Présentez les données avec des tableaux natifs, responsives et triables.",
+    "intro": "Présentez les données avec des tableaux natifs, responsives et triables. Le tri suit les en-têtes actuels et les réglages optionnels respectent la réinitialisation du formulaire associé.",
     "sections": []
   },
   "dialogs.html": {
@@ -661,7 +697,7 @@
   "password.html": {
     "title": "Mots de passe",
     "group": "Formulaires",
-    "intro": "Ajoutez des commandes de visibilité et une estimation facultative de robustesse, sans transmission de la saisie.",
+    "intro": "Ajoutez des commandes de visibilité et une estimation facultative de robustesse, sans transmission de la saisie. Le mot de passe est masqué lorsque le champ ou sa commande devient indisponible, après la réinitialisation de son formulaire actuel ou au retrait du composant.",
     "sections": []
   },
   "composer.html": {
@@ -671,9 +707,9 @@
     "sections": [
       [
         "Installation du paquet",
-        "Sélectionnez une préversion publiée sur Packagist. Cette commande cible la distribution alpha.3 sans les sources du site ; vérifiez sa disponibilité avant installation.",
+        "La commande cible la distribution 1.0.0 sans les sources du site ; vérifiez sa disponibilité sur Packagist avant installation.",
         "text",
-        "composer require galactic-shrine/ender-style:1.0.0-alpha.3 --prefer-dist"
+        "composer require galactic-shrine/ender-style:1.0.0 --prefer-dist"
       ],
       [
         "Fichiers installés",
@@ -706,7 +742,7 @@
         "Installer les dépendances",
         "Dans un projet npm, installez la version publiée d’EnderStyle et Webpack comme outil de développement. Cet exemple est vérifié avec Node.js 24 et Webpack 5.114.5.",
         "text",
-        "npm init -y\nnpm pkg set type=module\nnpm install @galactic-shrine/ender-style@1.0.0-alpha.3\nnpm install --save-dev webpack@5.114.5 webpack-cli@8.0.0"
+        "npm init -y\nnpm pkg set type=module\nnpm install @galactic-shrine/ender-style@1.0.0\nnpm install --save-dev webpack@5.114.5 webpack-cli@8.0.0"
       ],
       [
         "Point d’entrée JavaScript",
@@ -730,7 +766,7 @@
         "Page HTML compilée",
         "Dans dist/index.html, chargez les deux fichiers générés. Le menu déroulant est initialisé automatiquement par son module. Servez le dossier dist par HTTP.",
         "html",
-        "<!doctype html>\n<html lang=\"fr\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"stylesheet\" href=\"./app.css\">\n<script defer src=\"./app.js\"></script>\n</head><body class=\"es-surface\">\n<details class=\"es-dropdown\" data-es-dropdown>\n  <summary>Menu</summary>\n  <div class=\"es-dropdown__panel\">\n    <a class=\"es-dropdown__item\" href=\"#\">Action</a>\n  </div>\n</details>\n<span class=\"flag flag-fr\" role=\"img\" aria-label=\"France\"></span>\n</body></html>"
+        "<!doctype html>\n<html lang=\"fr\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"stylesheet\" href=\"./app.css\">\n<script defer src=\"./app.js\"></script>\n</head><body class=\"es-surface\">\n<details class=\"es-dropdown\" data-es-dropdown>\n  <summary>Menu</summary>\n  <div class=\"es-dropdown__panel\">\n    <a class=\"es-dropdown__item\" href=\"#\">Action</a>\n  </div>\n</details>\n<span class=\"es-flag es-flag-fr\" role=\"img\" aria-label=\"France\"></span>\n</body></html>"
       ],
       [
         "Ressources externes et licences",
@@ -743,22 +779,40 @@
     "group": "Guides",
     "intro": "Retrouvez les écarts entre les versions d’EnderStyle et les adaptations nécessaires à une mise à jour.",
     "sections": [
-      [
-        "De 1.0.0-alpha.0 à 1.0.0-alpha.1",
-        "Aucun écart d’API ou de classes à signaler pour le moment. La distribution Composer a été allégée : les sources du site et les recettes internes ne font plus partie de cette archive."
-      ],
-      [
-        "De 1.0.0-alpha.1 à 1.0.0-alpha.2",
-        "Les nouvelles fonctionnalités sont additives. Aucun changement incompatible d’API publique n’a été identifié à ce stade. En revanche, la pagination applique maintenant ses styles aux liens et spans enfants directs des li, et le motif de progression indéterminée a été corrigé."
-      ],
-      [
-        "De 1.0.0-alpha.2 à 1.0.0-alpha.3",
-        "Les nouveaux composants et les options de carrousel sont additifs. Aucun changement incompatible de classes ou d’API publiques n’a été identifié dans les tests de non-régression. Les comportements natifs, le focus et la validation ont été renforcés ; vérifiez vos formulaires et les éventuelles personnalisations de composants. Les trois sources SCSS publiques se trouvent dans Src/Scss et se compilent dans Dist/Css."
-      ],
-      [
-        "Documentation réorganisée",
-        "Les pages Contrôles avancés et Interactions ont été réparties dans leurs rubriques dédiées. Les tableaux sont désormais dans Contenu, les formulaires dans Formulaires, et les éléments interactifs dans Composants. Les anciennes documentations restent accessibles depuis le sélecteur de version."
-      ],
+      {
+        "heading": "De 1.0.0-alpha.3 à 1.0.0",
+        "paragraph": "Cette section décrit les adaptations nécessaires pour passer de la dernière alpha à la première version stable.",
+        "children": [
+          [
+            "CSS et composants",
+            "Les classes des drapeaux utilisent maintenant le préfixe es- : remplacez flag et flag-{code} par es-flag et es-flag-{code}, square par es-flag--square et flags par es-flags. Les coins ne sont plus arrondis par défaut ; pour conserver exactement l’ancien rayon de 25 %, définissez --es-flag-radius. Primary et Secondary possèdent des couleurs indépendantes ; vérifiez les personnalisations qui reposaient sur l’ancienne couleur Accent ou sur les panneaux. Les modes de coloration, les formes et le style 3D sont facultatifs.",
+            [
+              [
+                "Avant la migration",
+                "html",
+                "<span class=\"flag flag-fr\" role=\"img\" aria-label=\"France\"></span>"
+              ],
+              [
+                "Après la migration",
+                "html",
+                "<span class=\"es-flag es-flag-fr\" style=\"--es-flag-radius:25%\" role=\"img\" aria-label=\"France\"></span>"
+              ]
+            ]
+          ],
+          [
+            "Sass",
+            "Les déclarations sont réparties dans des fichiers dédiés sous Configuration/Variables. Le point d’entrée EnderStyle et les noms config-* restent utilisables. Aucune modification à faire pour les imports documentés. Les extensions qui lisent directement le contenu du fichier de variables doivent parcourir les modules dédiés."
+          ],
+          [
+            "JavaScript",
+            "Les nouveaux modules JavaScript sont facultatifs. Aucune modification à faire pour les usages documentés ; mettez à jour les fichiers CSS et JavaScript ensemble."
+          ],
+          [
+            "Distribution",
+            "Le configurateur permet de générer une distribution sélective ; la distribution complète reste disponible. Réinstallez ou recompilez les fichiers choisis ensemble lors de la migration vers 1.0.0."
+          ]
+        ]
+      },
       [
         "Liste de vérification avant mise à jour",
         "Choisissez une version publiée précise, mettez à jour le fichier de verrouillage de votre gestionnaire de paquets, recompilez ou recopiez la distribution, puis vérifiez les formulaires, la navigation et vos personnalisations CSS."
@@ -768,7 +822,7 @@
   "alerts.html": {
     "title": "Alertes",
     "group": "Composants",
-    "intro": "Présentez des messages contextuels persistants, avec plusieurs tons et présentations.",
+    "intro": "Présentez des messages contextuels persistants, avec plusieurs tons et présentations. Les commandes suivent leurs cibles même si elles sont remplacées ou ajoutées plus tard. Une commande indisponible ne peut pas fermer ni rouvrir le message, et les annonces ignorent les régions masquées ou inertes.",
     "sections": []
   },
   "drawers.html": {
@@ -918,7 +972,7 @@
   "colors-picker.html": {
     "title": "Sélecteurs de couleur",
     "group": "Formulaires",
-    "intro": "Utilisez le champ HTML natif de couleur comme valeur de formulaire. Le code HEX et les nuanciers facultatifs se synchronisent avec lui, sans dépendance externe. Le champ natif reste disponible sans JavaScript.",
+    "intro": "Utilisez le champ HTML natif de couleur comme valeur de formulaire. Le code HEX et les nuanciers facultatifs se synchronisent avec lui, sans dépendance externe. Le champ natif reste disponible sans JavaScript. Les commandes suivent la disponibilité du champ et la réinitialisation de son formulaire associé, même après un déplacement.",
     "sections": []
   },
   "transfer-lists.html": {
@@ -942,19 +996,25 @@
   "scroll-regions.html": {
     "title": "Zones défilantes",
     "group": "Mise en page",
-    "intro": "Conservez le défilement HTML natif à la souris, au clavier et au toucher. Des boutons facultatifs indiquent les extrémités et déplacent le contenu sans détourner les événements de la page. Les variantes horizontales et verticales restent lisibles sans JavaScript.",
+    "intro": "Conservez le défilement HTML natif à la souris, au clavier et au toucher. Des boutons facultatifs indiquent les extrémités et déplacent le contenu sans détourner les événements de la page. Les variantes horizontales et verticales restent lisibles sans JavaScript. Les commandes suivent également l’axe, l’identifiant et la disponibilité actuels de la zone défilante.",
+    "sections": []
+  },
+  "scrollbars.html": {
+    "title": "Barres de défilement",
+    "group": "Mise en page",
+    "intro": "Personnalisez les barres natives sans modifier le comportement du défilement. Les couleurs et la largeur fine sont standard ; les dimensions précises, les arrondis et les bordures sont des améliorations facultatives dans les navigateurs compatibles. Les couleurs forcées conservent le rendu système.",
     "sections": []
   },
   "image-compare.html": {
     "title": "Comparaison d’images",
     "group": "Contenu",
-    "intro": "Comparez deux images ou illustrations sur une même scène avec un curseur HTML natif. La première couche est révélée progressivement, sans recréer les images, et les deux descriptions restent accessibles. Sans JavaScript, les deux médias sont présentés côte à côte ou empilés.",
+    "intro": "Comparez deux images ou illustrations sur une même scène avec un curseur HTML natif. La première couche est révélée progressivement, sans recréer les images, et les deux descriptions restent accessibles. Sans JavaScript, les deux médias sont présentés côte à côte ou empilés. Le résultat suit les limites natives du curseur et la réinitialisation de son formulaire associé.",
     "sections": []
   },
   "lightbox.html": {
     "title": "Galeries agrandissables",
     "group": "Contenu",
-    "intro": "Associez des liens d’images ordinaires à un dialogue natif pour afficher un aperçu en grand. Les flèches du clavier, Début et Fin naviguent dans la galerie ; Échap ferme le dialogue. Sans JavaScript, les liens ouvrent directement les images.",
+    "intro": "Associez des liens d’images ordinaires à un dialogue natif pour afficher un aperçu en grand. Les flèches du clavier, Début et Fin naviguent dans la galerie ; Échap ferme le dialogue. Sans JavaScript, les liens ouvrent directement les images. L’ajout, la suppression et la réorganisation des vignettes actualisent le dialogue en conservant l’image sélectionnée tant qu’elle existe.",
     "sections": []
   },
   "anchor-navigation.html": {
@@ -972,7 +1032,7 @@
   "search-fields.html": {
     "title": "Champs de recherche",
     "group": "Formulaires",
-    "intro": "Conservez un champ type search natif et ses comportements de formulaire. Le bouton facultatif efface uniquement la valeur, conserve le focus et émet les événements input et change, sans lancer de recherche réseau. L’envoi et le filtrage relèvent du formulaire ou de votre application. Sans JavaScript, le champ conserve son comportement natif.",
+    "intro": "Conservez un champ type search natif et ses comportements de formulaire. Le bouton facultatif efface uniquement la valeur, conserve le focus et émet les événements input et change, sans lancer de recherche réseau. L’envoi et le filtrage relèvent du formulaire ou de votre application. Sans JavaScript, le champ conserve son comportement natif. La commande suit les états indisponibles, les changements de formulaire et l’identifiant du champ, même après un déplacement dans la page.",
     "sections": []
   },
   "conditional-fields.html": {
@@ -985,6 +1045,164 @@
     "title": "Sélection de fichiers",
     "group": "Formulaires",
     "intro": "Conservez un champ type file natif et affichez les noms et tailles des fichiers sélectionnés. La suppression individuelle est facultative et dépend de la prise en charge de DataTransfer ; effacer la sélection entière conserve le champ d’origine. Aucun fichier n’est lu ni transmis par ce composant. Sans JavaScript, le sélecteur natif fonctionne normalement.",
+    "sections": []
+  },
+  "calendar.html": {
+    "title": "Calendriers",
+    "group": "Composants",
+    "intro": "Consultez un mois avec une sélection de date native et des événements fournis par l’application. Les jours et les mois suivent la langue de la page ; le formulaire et la liste des événements restent utilisables sans script.",
+    "sections": []
+  },
+  "tag-input.html": {
+    "title": "Saisie d’étiquettes",
+    "group": "Formulaires",
+    "intro": "Créez des étiquettes libres et retirez-les sans perdre les valeurs du formulaire. Un champ texte multiligne nommé contient une étiquette par ligne, même sans JavaScript.",
+    "sections": []
+  },
+  "kanban.html": {
+    "title": "Tableau Kanban",
+    "group": "Composants",
+    "intro": "Organisez les tâches dans des colonnes et déplacez les cartes entre les états. Chaque sélection HTML native conserve la valeur du formulaire ; le glisser-déposer est une option supplémentaire, jamais obligatoire.",
+    "sections": []
+  },
+  "interval.html": {
+    "title": "Intervalles numériques",
+    "group": "Formulaires",
+    "intro": "Sélectionnez une borne basse et une borne haute avec deux curseurs HTML natifs. La piste commune est une amélioration facultative : les valeurs de formulaire et les deux commandes restent disponibles sans JavaScript.",
+    "sections": []
+  },
+  "media-players.html": {
+    "title": "Lecteurs vidéo et audio",
+    "group": "Contenu",
+    "intro": "Intégrez des médias locaux avec les commandes natives du navigateur et une mise en page responsive, sans JavaScript ni lecture automatique.",
+    "sections": []
+  },
+  "toggler.html": {
+    "title": "Bascule d’attributs",
+    "group": "Composants",
+    "intro": "Basculez des classes ou des attributs HTML avec un bouton, sans écrire de script spécifique.",
+    "sections": []
+  },
+  "nav-overflow.html": {
+    "title": "Navigation à débordement",
+    "group": "Composants",
+    "intro": "Déplacez automatiquement les liens excédentaires dans un menu Plus, selon la largeur disponible.",
+    "sections": []
+  },
+  "combobox.html": {
+    "title": "Combobox",
+    "group": "Formulaires",
+    "intro": "Recherchez et sélectionnez une ou plusieurs options, avec saisie libre facultative et contrôle natif de formulaire.",
+    "sections": []
+  },
+  "datepicker.html": {
+    "title": "Sélecteur de dates",
+    "group": "Formulaires",
+    "intro": "Sélectionnez une date, une période ou plusieurs dates à l’aide d’un calendrier contextuel ou intégré.",
+    "sections": []
+  },
+  "collapse.html": {
+    "title": "Panneaux repliables",
+    "group": "Composants",
+    "intro": "Basculez des zones de contenu depuis des commandes externes, verticalement ou horizontalement.",
+    "sections": []
+  },
+  "vite.html": {
+    "title": "Vite",
+    "group": "Guides",
+    "intro": "Intégrez EnderStyle à une application compilée avec Vite, sans modifier le framework.",
+    "sections": [
+      [
+        "Installer les dépendances",
+        "Dans un projet npm, installez EnderStyle et Vite comme outil de développement. Cet exemple est vérifié avec Node.js 24 et Vite 8.4.6.",
+        "text",
+        "npm init -y\nnpm pkg set type=module\nnpm pkg set private=true --json\nnpm pkg delete main\nnpm install @galactic-shrine/ender-style@1.0.0\nnpm install --save-dev vite@8.4.6"
+      ],
+      [
+        "Point d’entrée JavaScript",
+        "Créez main.js et importez la feuille compilée puis uniquement les modules nécessaires. Ne chargez pas en parallèle le bundle classique.",
+        "javascript",
+        "import '@galactic-shrine/ender-style/Dist/Css/EnderStyle.min.css';\nimport '@galactic-shrine/ender-style/Dist/Js/Modules/Dropdown.mjs';"
+      ],
+      [
+        "Page HTML",
+        "Dans index.html, utilisez le module JavaScript et le balisage natif du composant.",
+        "html",
+        "<!doctype html>\n<html lang=\"fr\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>EnderStyle</title>\n<script type=\"module\" src=\"./main.js\"></script>\n</head><body class=\"es-surface\">\n<details class=\"es-dropdown\" data-es-dropdown>\n  <summary>Menu</summary>\n  <div class=\"es-dropdown__panel\">\n    <button class=\"es-dropdown__item\" type=\"button\">Action</button>\n  </div>\n</details>\n<span class=\"es-flag es-flag-fr es-flag--square\" role=\"img\" aria-label=\"France\" style=\"font-size:40px\"></span>\n</body></html>"
+      ],
+      [
+        "Configuration Vite",
+        "Créez vite.config.js avec une base relative pour un déploiement sous un chemin de serveur.",
+        "javascript",
+        "export default { base: './', build: { assetsInlineLimit: 0, outDir: 'dist' } };"
+      ],
+      [
+        "Compiler votre application",
+        "Le dossier dist contient les fichiers HTML, CSS, JavaScript et ressources. Déployez ce dossier sur votre serveur web.",
+        "text",
+        "npx vite build"
+      ],
+      [
+        "Ressources externes et licences",
+        "Conservez les notices de licence des ressources distribuées. La compilation est facultative ; EnderStyle peut également être intégré directement sur un serveur."
+      ]
+    ]
+  },
+  "parcel.html": {
+    "title": "Parcel",
+    "group": "Guides",
+    "intro": "Intégrez EnderStyle à une application compilée avec Parcel, sans modifier le framework.",
+    "sections": [
+      [
+        "Installer les dépendances",
+        "Dans un projet npm, installez EnderStyle et Parcel comme outil de développement. Cet exemple est vérifié avec Node.js 24 et Parcel 2.16.4.",
+        "text",
+        "npm init -y\nnpm pkg set type=module\nnpm pkg set private=true --json\nnpm pkg delete main\nnpm install @galactic-shrine/ender-style@1.0.0\nnpm pkg set \"overrides.@lezer/lr=1.4.2\"\nnpm install --save-dev parcel@2.16.4"
+      ],
+      [
+        "Compatibilité de Parcel",
+        "Parcel 2.16.4 utilise une dépendance transitive dont la version 1.4.14 échoue avec le dialecte JSON. La surcharge de version 1.4.2 est vérifiée dans ce guide ; elle concerne uniquement le projet de compilation, pas EnderStyle."
+      ],
+      [
+        "Point d’entrée JavaScript",
+        "Créez main.js et importez la feuille compilée puis uniquement les modules nécessaires. Ne chargez pas en parallèle le bundle classique.",
+        "javascript",
+        "import '@galactic-shrine/ender-style/Dist/Css/EnderStyle.min.css';\nimport '@galactic-shrine/ender-style/Dist/Js/Modules/Dropdown.mjs';"
+      ],
+      [
+        "Page HTML",
+        "Dans index.html, utilisez le module JavaScript et le balisage natif du composant.",
+        "html",
+        "<!doctype html>\n<html lang=\"fr\"><head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>EnderStyle</title>\n<script type=\"module\" src=\"./main.js\"></script>\n</head><body class=\"es-surface\">\n<details class=\"es-dropdown\" data-es-dropdown>\n  <summary>Menu</summary>\n  <div class=\"es-dropdown__panel\">\n    <button class=\"es-dropdown__item\" type=\"button\">Action</button>\n  </div>\n</details>\n<span class=\"es-flag es-flag-fr es-flag--square\" role=\"img\" aria-label=\"France\" style=\"font-size:40px\"></span>\n</body></html>"
+      ],
+      [
+        "Compiler votre application",
+        "Parcel suit les importations de la page HTML et adapte les URL des ressources. Déployez le dossier dist sur votre serveur web.",
+        "text",
+        "npx parcel build index.html --dist-dir dist --public-url ./"
+      ],
+      [
+        "Ressources externes et licences",
+        "Conservez les notices de licence des ressources distribuées. La compilation est facultative ; EnderStyle peut également être intégré directement sur un serveur."
+      ]
+    ]
+  },
+  "styles.html": {
+    "title": "Familles visuelles",
+    "group": "Personnalisation",
+    "intro": "Combinez une famille visuelle et un thème de couleurs. Le style global peut être remplacé sur chaque composant, sans changer le balisage.",
+    "sections": []
+  },
+  "configurator.html": {
+    "title": "Configurateur",
+    "group": "Personnalisation",
+    "intro": "Composez votre propre distribution EnderStyle et observez le résultat en direct.",
+    "sections": []
+  },
+  "colors.html": {
+    "title": "Couleurs",
+    "group": "Personnalisation",
+    "intro": "Combinez une couleur sémantique, un rendu et une zone. Le thème et le style classique ou 3D restent indépendants.",
     "sections": []
   }
 }

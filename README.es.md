@@ -4,9 +4,9 @@
 
 El framework front-end de HTML5, SCSS y JavaScript nativo de ⋞Galactic-Shrine⋟.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-6f42c1.svg)](https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Galactic-Shrine/EnderStyle)](https://github.com/Galactic-Shrine/EnderStyle/stargazers) [![npm alpha](https://img.shields.io/npm/v/@galactic-shrine/ender-style/alpha)](https://www.npmjs.com/package/@galactic-shrine/ender-style)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6f42c1.svg)](https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/Galactic-Shrine/EnderStyle)](https://github.com/Galactic-Shrine/EnderStyle/stargazers) [![npm latest](https://img.shields.io/npm/v/@galactic-shrine/ender-style/latest)](https://www.npmjs.com/package/@galactic-shrine/ender-style)
 
-[Sitio oficial](https://enderstyle.galactic-shrine.com/) · [Repositorio GitHub](https://github.com/Galactic-Shrine/EnderStyle) · [Paquete npm](https://www.npmjs.com/package/@galactic-shrine/ender-style/v/1.0.0-alpha.3) · [Packagist](https://packagist.org/packages/galactic-shrine/ender-style) · [Versión alpha.3](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0-alpha.3)
+[Sitio oficial](https://enderstyle.galactic-shrine.com/) · [Repositorio GitHub](https://github.com/Galactic-Shrine/EnderStyle) · [Paquete npm](https://www.npmjs.com/package/@galactic-shrine/ender-style/v/1.0.0) · [Packagist](https://packagist.org/packages/galactic-shrine/ender-style) · [Versión 1.0.0](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0)
 
 </div>
 
@@ -14,11 +14,11 @@ El framework front-end de HTML5, SCSS y JavaScript nativo de ⋞Galactic-Shrine�
 
 ## Idiomas del README
 
-[Français](README.md) · [English](README.en.md) · **Español** · [Português](README.pt.md) · [Italiano](README.it.md) · [日本語](README.ja.md)
+[Français](README.md) · [English](README.en.md) · **Español** · [Português](README.pt.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
 
 EnderStyle complementa Ender Framework sin depender del motor de renderizado: también funciona con páginas estáticas, aplicaciones PHP, Odyssey y otros motores de plantillas. Su diseño prioriza HTML semántico, mejora progresiva y módulos autónomos, sin depender de jQuery.
 
-**Versión documentada:** 1.0.0-alpha.3 (versión preliminar). Antes de instalarla, compruebe su disponibilidad en el canal elegido; la versión preliminar anterior publicada 1.0.0-alpha.2 sigue disponible. Las API pueden cambiar antes de la versión estable.
+**Versión documentada:** 1.0.0 (primera versión estable).
 
 ## Índice
 
@@ -33,14 +33,16 @@ EnderStyle complementa Ender Framework sin depender del motor de renderizado: ta
 
 ## Funcionalidades
 
-Funcionalidades de esta versión preliminar alpha.3:
+Funcionalidades de V1:
 
 - **Diseño y temas:** cuadrícula CSS Grid adaptable de 12 columnas por defecto, seis niveles adaptables, cuadrículas anidadas, utilidades, diseños de aplicaciones y paneles redimensionables; temas claro, oscuro, sistema y Ender.
 - **Navegación:** 25 variantes de barra de navegación, menús desplegables, barra lateral, paneles deslizantes, migas de pan, paginación, pestañas, ScrollSpy, navegación por anclas y menús contextuales.
 - **Formularios:** controles HTML nativos, acordeones, asistentes por pasos, autocompletado, selección múltiple filtrable, arrastre y selección de archivos, fechas, duraciones, cantidades, contraseñas, códigos temporales, validación y campos repetibles o condicionales.
 - **Componentes e interacciones:** botones, tarjetas, listas, avatares, tablas ordenables y con partes fijas, alertas, toasts, diálogos, información emergente, progreso, medidores, esqueleto de carga, cronologías, valoraciones, paletas de comandos, edición en línea y copia.
 - **Multimedia:** relaciones de aspecto, galerías, comparación de imágenes, ampliación nativa y nueve carruseles (ocho ejemplos fijos y un configurador).
-- **Personalización y recursos:** 44 módulos JavaScript independientes más una entrada agregada, 611 opciones públicas de Sass, 1.050 pictogramas originales con variantes de contorno y relleno (2.100 archivos SVG, sin contar el sprite, las banderas ni las marcas).
+- **Personalización y recursos:** 53 módulos JavaScript independientes más una entrada agregada, 695 opciones públicas de Sass, 1.051 pictogramas originales con variantes de contorno y relleno (2.102 archivos SVG, sin contar el sprite, las banderas ni las marcas).
+
+El configurador en línea crea distribuciones a medida y temas, y compila ajustes Sass con vistas previas en directo. Los iconos y la fuente son opcionales.
 
 ## Instalación
 
@@ -49,7 +51,7 @@ Funcionalidades de esta versión preliminar alpha.3:
 Cuando esta versión esté disponible en npm, instálela en su proyecto:
 
 ```sh
-npm install --save-exact @galactic-shrine/ender-style@1.0.0-alpha.3
+npm install --save-exact @galactic-shrine/ender-style@1.0.0
 ```
 
 ### Composer
@@ -57,14 +59,14 @@ npm install --save-exact @galactic-shrine/ender-style@1.0.0-alpha.3
 Cuando esta versión esté indexada en Packagist, instale la distribución en su proyecto Composer:
 
 ```sh
-composer require galactic-shrine/ender-style:1.0.0-alpha.3 --prefer-dist
+composer require galactic-shrine/ender-style:1.0.0 --prefer-dist
 ```
 
 ### GitHub ZIP
 
 Cuando la versión de GitHub esté disponible, descargue el archivo de distribución y su suma SHA-256. El paquete de usuario no incluye las fuentes del sitio ni las herramientas de desarrollo.
 
-[Archivo de distribución y suma](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0-alpha.3)
+[Archivo de distribución y suma](https://github.com/Galactic-Shrine/EnderStyle/releases/tag/v1.0.0)
 
 Después de instalar mediante npm o Composer, publique únicamente el directorio `Dist/` necesario para los recursos web, manteniendo sus rutas relativas. Adapte el destino a su aplicación, por ejemplo:
 
@@ -86,8 +88,8 @@ Para empezar sin herramientas de compilación, cargue el CSS y el bundle JavaScr
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ejemplo de EnderStyle</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0-alpha.3/Dist/Css/EnderStyle.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0-alpha.3/Dist/Js/EnderStyle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0/Dist/Css/EnderStyle.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@galactic-shrine/ender-style@1.0.0/Dist/Js/EnderStyle.min.js"></script>
 </head>
 <body class="es-surface">
   <main class="es-container es-p-4">
@@ -145,17 +147,17 @@ Las variables CSS también permiten cambiar colores y temas sin recompilar. Para
 
 ## Documentación e historial
 
-La documentación del sitio está versionada en cuatro idiomas: francés, inglés, español y portugués. Esta versión preliminar cuenta con 94 páginas por idioma, incluidas la documentación de componentes, las galerías y los ejemplos con código copiable. Las versiones anteriores conservan su propio contenido.
+La documentación versionada está disponible en siete idiomas: francés, inglés, español, portugués, italiano, japonés y alemán. Las versiones anteriores conservan sus propios contenidos.
 
-Documentación versionada de alpha.3 (los enlaces estarán disponibles una vez desplegada esta versión):
+Documentación versionada 1.0.0:
 
-[Français](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/) · [English](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/en/) · [Español](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/) · [Português](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/pt/)
+[Français](https://enderstyle.galactic-shrine.com/versions/1.0.0/) · [English](https://enderstyle.galactic-shrine.com/versions/1.0.0/en/) · [Español](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/) · [Português](https://enderstyle.galactic-shrine.com/versions/1.0.0/pt/) · [Italiano](https://enderstyle.galactic-shrine.com/versions/1.0.0/it/) · [日本語](https://enderstyle.galactic-shrine.com/versions/1.0.0/ja/) · [Deutsch](https://enderstyle.galactic-shrine.com/versions/1.0.0/de/)
 
-[Instalación](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/installation.html) · [Módulos JavaScript](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/javascript.html) · [Guía Sass](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/scss-guide.html) · [Composer](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/composer.html) · [Webpack](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/webpack.html) · [Migración](https://enderstyle.galactic-shrine.com/versions/1.0.0-alpha.3/es/migration.html)
+[Instalación](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/installation.html) · [Módulos JavaScript](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/javascript.html) · [Guía Sass](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/scss-guide.html) · [Composer](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/composer.html) · [Webpack](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/webpack.html) · [Migración](https://enderstyle.galactic-shrine.com/versions/1.0.0/es/migration.html)
 
 Historial de cambios por idioma:
 
-[Français](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Português](CHANGELOG.pt.md) · [Italiano](CHANGELOG.it.md) · [日本語](CHANGELOG.ja.md)
+[Français](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Español](CHANGELOG.es.md) · [Português](CHANGELOG.pt.md) · [Italiano](CHANGELOG.it.md) · [日本語](CHANGELOG.ja.md) · [Deutsch](CHANGELOG.de.md)
 
 ## Desarrollo
 

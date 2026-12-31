@@ -35,15 +35,15 @@ def write(files, name, data):
 
 
 START_LINKS=(("installation.html","Installation"),("about.html","À propos"),("css-variables.html","Variables CSS"),("javascript.html","JavaScript"),("browsers.html","Navigateurs et appareils"),("accessibility.html","Accessibilité"))
-GUIDE_LINKS=(("quickstart.html","Quick start"),("npm.html","npm"),("composer.html","Composer"),("webpack.html","Webpack"),("import-maps.html","Import maps"),("migration.html","Migration"))
+GUIDE_LINKS=(("quickstart.html","Démarrage rapide"),("npm.html","npm"),("composer.html","Composer"),("webpack.html","Webpack"),("vite.html","Vite"),("parcel.html","Parcel"),("import-maps.html","Import maps"),("migration.html","Migration"))
 DOC_GROUPS=(
     ("Démarrage",START_LINKS,"Installer EnderStyle et découvrir ses principes."),
     ("Guides",GUIDE_LINKS,"Intégrer EnderStyle à vos projets."),
-    ("Personnalisation",(("scss-guide.html","Personnalisation SCSS"),("themes.html","Thèmes et polices")),"Adapter les thèmes, les polices et la compilation."),
-    ("Mise en page",(("grid.html","Grille"),("split-panes.html","Panneaux redimensionnables"),("app-layouts.html","Dispositions applicatives"),("scroll-regions.html","Zones défilantes")),"Organiser les conteneurs et colonnes responsives."),
-    ("Contenu",(("typography.html","Typographie"),("prose.html","Prose"),("images.html","Images et figures"),("image-compare.html","Comparaison d’images"),("lightbox.html","Galeries agrandissables"),("tables.html","Tableaux"),("detail-lists.html","Listes descriptives"),("syntax.html","Coloration syntaxique")),"Mettre en forme les contenus HTML, les images et les tableaux."),
-    ("Formulaires",(("forms-advanced.html","Formulaires"),("validation-summary.html","Synthèse des erreurs"),("inline-edit.html","Édition en ligne"),("floating-labels.html","Libellés flottants"),("password.html","Mots de passe"),("otp.html","Codes temporaires"),("rating.html","Évaluations"),("quantity.html","Quantités"),("duration.html","Durées"),("temporal.html","Dates et heures"),("colors-picker.html","Sélecteurs de couleur"),("transfer-lists.html","Listes de transfert"),("text-fields.html","Champs de texte adaptatifs"),("repeat-fields.html","Champs répétables"),("search-fields.html","Champs de recherche"),("conditional-fields.html","Champs conditionnels"),("file-fields.html","Sélection de fichiers")),"Construire des champs et formulaires accessibles."),
-    ("Composants",(("accordions.html","Accordéons"),("trees.html","Arborescences"),("alerts.html","Alertes"),("badges.html","Badges"),("buttons.html","Boutons"),("cards.html","Cartes"),("stats.html","Cartes statistiques"),("filter.html","Filtrage local"),("bulk-selection.html","Sélection groupée"),("empty-states.html","États vides"),("clipboard.html","Copie de texte"),("media.html","Carrousels"),("loading.html","Chargement"),("timeline.html","Chronologies"),("chips.html","Chips"),("construction.html","Construction"),("dialogs.html","Dialogues"),("overlays.html","Infobulles et popovers"),("meters.html","Indicateurs de mesure"),("lists.html","Listes et avatars"),("dropdown.html","Menus déroulants"),("context-menu.html","Menus contextuels"),("command-palette.html","Palettes de commandes"),("reorder.html","Listes réorganisables"),("navbar-variantes.html","Navbars"),("navigation.html","Navigation"),("scrollspy.html","Navigation au défilement"),("sidebar.html","Navigation latérale"),("notifications.html","Notifications"),("tabs.html","Onglets"),("pagination.html","Pagination"),("drawers.html","Panneaux coulissants"),("positionnement.html","Positionnement des navbars"),("progress.html","Progression"),("spoilers.html","Spoilers")),"Explorer les composants interactifs et leurs variantes."),
+    ("Personnalisation",(("scss-guide.html","Personnalisation SCSS"),("themes.html","Thèmes et polices"),("styles.html","Familles visuelles"),("colors.html","Couleurs")),"Adapter les thèmes, les polices et la compilation."),
+    ("Mise en page",(("grid.html","Grille"),("split-panes.html","Panneaux redimensionnables"),("app-layouts.html","Dispositions applicatives"),("scroll-regions.html","Zones défilantes"),("scrollbars.html","Barres de défilement")),"Organiser les conteneurs et colonnes responsives."),
+    ("Contenu",(("typography.html","Typographie"),("prose.html","Prose"),("images.html","Images et figures"),("media-players.html","Lecteurs vidéo et audio"),("image-compare.html","Comparaison d’images"),("lightbox.html","Galeries agrandissables"),("tables.html","Tableaux"),("detail-lists.html","Listes descriptives"),("syntax.html","Coloration syntaxique")),"Mettre en forme les contenus HTML, les images et les tableaux."),
+    ("Formulaires",(("forms-advanced.html","Formulaires"),("combobox.html","Combobox"),("datepicker.html","Sélecteur de dates"),("validation-summary.html","Synthèse des erreurs"),("inline-edit.html","Édition en ligne"),("floating-labels.html","Libellés flottants"),("password.html","Mots de passe"),("otp.html","Codes temporaires"),("rating.html","Évaluations"),("quantity.html","Quantités"),("interval.html","Intervalles numériques"),("duration.html","Durées"),("temporal.html","Dates et heures"),("colors-picker.html","Sélecteurs de couleur"),("transfer-lists.html","Listes de transfert"),("text-fields.html","Champs de texte adaptatifs"),("tag-input.html","Saisie d’étiquettes"),("repeat-fields.html","Champs répétables"),("search-fields.html","Champs de recherche"),("conditional-fields.html","Champs conditionnels"),("file-fields.html","Sélection de fichiers")),"Construire des champs et formulaires accessibles."),
+    ("Composants",(("accordions.html","Accordéons"),("trees.html","Arborescences"),("alerts.html","Alertes"),("badges.html","Badges"),("buttons.html","Boutons"),("cards.html","Cartes"),("stats.html","Cartes statistiques"),("filter.html","Filtrage local"),("bulk-selection.html","Sélection groupée"),("empty-states.html","États vides"),("clipboard.html","Copie de texte"),("toggler.html","Bascule d’attributs"),("collapse.html","Panneaux repliables"),("media.html","Carrousels"),("loading.html","Chargement"),("timeline.html","Chronologies"),("calendar.html","Calendriers"),("kanban.html","Tableau Kanban"),("chips.html","Chips"),("construction.html","Construction"),("dialogs.html","Dialogues"),("overlays.html","Infobulles et popovers"),("meters.html","Indicateurs de mesure"),("lists.html","Listes et avatars"),("dropdown.html","Menus déroulants"),("context-menu.html","Menus contextuels"),("command-palette.html","Palettes de commandes"),("reorder.html","Listes réorganisables"),("navbar-variantes.html","Navbars"),("navigation.html","Navigation"),("nav-overflow.html","Navigation à débordement"),("scrollspy.html","Navigation au défilement"),("sidebar.html","Navigation latérale"),("notifications.html","Notifications"),("tabs.html","Onglets"),("pagination.html","Pagination"),("drawers.html","Panneaux coulissants"),("positionnement.html","Positionnement des navbars"),("progress.html","Progression"),("spoilers.html","Spoilers")),"Explorer les composants interactifs et leurs variantes."),
     ("Assistants",(("helpers.html","Accessibilité visuelle"),("composition.html","Composition"),("keyboard.html","Raccourcis clavier"),("anchor-navigation.html","Navigation par ancres")),"Utiliser les aides de composition et d’accessibilité."),
     ("Utilitaires",(("utilities.html","Utilitaires"),),"Ajuster les espacements, la visibilité et la disposition."),
 )
@@ -53,8 +53,8 @@ def group(label, links, page):
     return '<section><h2 class="es-sidebar__title">'+escape(label)+'</h2><ul class="es-sidebar__list">'+children+'</ul></section>'
 
 def navigation(name,source):
-    section=("icons" if name in ("icons.html","brands.html") else "flags" if name=="flags.html" else "examples" if name=="examples.html" else "home" if name=="index.html" else "docs")
-    global_links=(("docs","docs.html","Docs"),("examples","examples.html","Exemples"),("icons","icons.html","Icônes"),("flags","flags.html","Drapeaux"))
+    section=("icons" if name in ("icons.html","brands.html") else "flags" if name=="flags.html" else "configurator" if name=="configurator.html" else "examples" if name=="examples.html" else "home" if name=="index.html" else "docs")
+    global_links=(("docs","docs.html","Docs"),("examples","examples.html","Exemples"),("icons","icons.html","Icônes"),("flags","flags.html","Drapeaux"),("configurator","configurator.html","Configurateur"))
     def navbar(match):
         nav=match.group(0)
         links="".join(f'<li><a class="es-navbar__link" href="{href}"'+(' aria-current="page"' if name==href else ' aria-current="location"' if section==key else '')+f'>{text}</a></li>' for key,href,text in global_links)
@@ -100,6 +100,17 @@ def generated_source(page,entry):
     template=re.sub(r'<title>.*?</title>',lambda _: '<title>EnderStyle — '+escape(entry["title"])+'</title>',template,count=1,flags=re.S)
     cards=[]
     for i,chapter in enumerate(entry["sections"]):
+        if isinstance(chapter,dict):
+            parts=[]
+            for j,child in enumerate(chapter["children"]):
+                subheading,description=child[:2]
+                blocks=[]
+                for k,(label,lang,example) in enumerate(child[2] if len(child)>2 else []):
+                    key=f"guide-code-{i}-{j}-{k}"
+                    blocks.append(f'<h4>{escape(label)}</h4><pre class="es-code-block"><code id="{key}" data-es-language="{escape(lang)}">{escape(example)}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="{key}" hidden>Copier le code</button><span role="status" aria-live="polite"></span>')
+                parts.append(f'<h3>{escape(subheading)}</h3><p>{escape(description)}</p>'+"".join(blocks))
+            cards.append(f'<section class="doc-card es-p-4" id="guide-{i}"><h2>{escape(chapter["heading"])}</h2><p>{escape(chapter["paragraph"])}</p>'+"".join(parts)+'</section>')
+            continue
         heading,paragraph=chapter[:2]
         code=""
         if len(chapter)>2:
@@ -118,7 +129,14 @@ def generated_source(page,entry):
         for i,(label,links,description) in enumerate(DOC_GROUPS):
             items="".join(f'<li><a class="es-sidebar__link" href="{href}">{escape(text)}</a></li>' for href,text in links)
             cards.append(f'<section class="doc-card es-p-4" data-doc-index-category="{i}"><h2 id="docs-category-{i}">{escape(label)}</h2><p>{escape(description)}</p><ul class="es-sidebar__list es-doc-index-links">{items}</ul></section>')
+    if page=="configurator.html":
+        cards.append(read_asset(SITE/"Assets/configurator/interface.html").decode("utf-8-sig"))
+        template=template.replace("</head>",'<link rel="stylesheet" href="Assets/configurator/interface.css"><script type="module" src="Assets/configurator/interface.mjs"></script></head>',1)
     main='<main class="doc-shell"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / '+escape(entry["group"].upper())+'</p><h1>'+escape(entry["title"])+'</h1><p>'+escape(entry["intro"])+'</p></div></header>'+('<div class="es-doc-index-grid">'+''.join(cards)+'</div>' if page=="docs.html" else ''.join(cards))+'</main>'
+    if page=="configurator.html":
+        template=re.sub(r'<!-- es-doc-layout:open -->.*?<!-- es-doc-layout:left -->.*?<!-- es-doc-layout:left -->\n?','',template,flags=re.S)
+        template=re.sub(r'\n?<!-- es-doc-layout:right -->.*?<!-- es-doc-layout:close -->','',template,flags=re.S)
+        main=main.replace('class="doc-shell"','class="doc-shell cfg-page"',1)
     return re.sub(r'<main\b[^>]*>.*?</main>',lambda _:main,template,count=1,flags=re.S)
 
 
@@ -127,22 +145,31 @@ def flag_catalogue(source):
     rect={p.stem for p in (directory/"4x3").glob("*.svg")}
     square={p.stem for p in (directory/"1x1").glob("*.svg")}
     if rect!=square or not rect: raise ValueError("Flag variants are not paired")
+    regions=json.loads((SITE/"flag-regions.json").read_text(encoding="utf-8"))["regions"]
+    if set(regions)!=rect:raise ValueError("Flag region mapping must cover every flag exactly once")
     groups=[]
-    for lo,hi in (("a","h"),("i","p"),("q","z")):
+    continent_names=(("africa","Afrique"),("north-america","Amérique du Nord"),("south-america","Amérique du Sud"),("asia","Asie"),("europe","Europe"),("oceania","Océanie"),("antarctica","Antarctique"),("international","Organisations et drapeaux internationaux"))
+    for region,title in continent_names:
         cards=[]
-        for code in sorted(x for x in rect if lo<=x[0]<=hi):
+        for code in sorted(x for x in rect if regions[x]==region):
             if not re.fullmatch(r"[a-z0-9-]+",code):raise ValueError(code)
-            cards.append(f'<article class="es-card es-p-3 flag-card" id="flag-{code}" data-flag-card="{code}"><h3><span data-flag-name>{code.upper()}</span> <code>{code}</code></h3><div class="flag-samples"><a href="./Dist/Images/Flags/4x3/{code}.svg" title="SVG 4:3"><img src="./Dist/Images/Flags/4x3/{code}.svg" alt="" width="128" height="96" loading="lazy"><small>4:3 SVG</small></a><a href="./Dist/Images/Flags/1x1/{code}.svg" title="SVG 1:1"><img src="./Dist/Images/Flags/1x1/{code}.svg" alt="" width="96" height="96" loading="lazy"><small>1:1 SVG</small></a></div></article>')
-        groups.append(f'<section class="doc-section" data-flag-group id="flags-{lo}-{hi}"><h2>{lo.upper()}–{hi.upper()} <span class="es-badge es-badge--info">{len(cards)} drapeaux</span></h2><div class="flag-grid">{"".join(cards)}</div></section>')
-    code=escape('<span class="flag flag-fr" role="img" aria-label="France"></span>\n<span class="flag flag-fr square" role="img" aria-label="France"></span>')
+            html=escape(f'<img src="./Dist/Images/Flags/4x3/{code}.svg" alt="{code.upper()}" width="32" height="24">\n<img src="./Dist/Images/Flags/1x1/{code}.svg" alt="{code.upper()}" width="24" height="24">')
+            classes=escape(f'<span class="es-flag es-flag-{code}" role="img" aria-label="{code.upper()}" style="font-size:24px"></span>\n<span class="es-flag es-flag-{code} es-flag--square" role="img" aria-label="{code.upper()}" style="font-size:24px"></span>')
+            details=(f'<details class="doc-code"><summary>Afficher le code HTML</summary><p>Image SVG</p><pre class="es-code-block"><code id="flag-image-{code}" data-flag-code="image">{html}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="flag-image-{code}" hidden>Copier le code</button><span role="status" aria-live="polite"></span><p>Classes CSS</p><pre class="es-code-block"><code id="flag-classes-{code}" data-flag-code="classes">{classes}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="flag-classes-{code}" hidden>Copier le code</button><span role="status" aria-live="polite"></span></details>')
+            cards.append(f'<article class="es-card es-p-3 flag-card" id="flag-{code}" data-flag-card="{code}"><h3><span data-flag-name>{code.upper()}</span> <code>{code}</code></h3><div class="flag-samples"><a href="./Dist/Images/Flags/4x3/{code}.svg" title="SVG 4:3"><img src="./Dist/Images/Flags/4x3/{code}.svg" alt="" width="128" height="96" loading="lazy"><small>4:3 SVG</small></a><a href="./Dist/Images/Flags/1x1/{code}.svg" title="SVG 1:1"><img src="./Dist/Images/Flags/1x1/{code}.svg" alt="" width="96" height="96" loading="lazy"><small>1:1 SVG</small></a></div>{details}</article>')
+        if cards:
+            count_label=f"{len(cards)} drapeau"+("x" if len(cards)!=1 else "")
+            groups.append(f'<section class="doc-section" data-flag-group id="flags-{region}"><h2>{escape(title)} <span class="es-badge es-badge--info">{count_label}</span></h2><div class="flag-grid">{"".join(cards)}</div></section>')
+    code=escape('<span class="es-flag es-flag-fr" role="img" aria-label="France"></span>\n<span class="es-flag es-flag-fr es-flag--square" role="img" aria-label="France"></span>')
     main=('<main class="doc-shell"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / DRAPEAUX</p><h1>Catalogue des drapeaux</h1>'
           +f'<p>{len(rect)} drapeaux disponibles en deux formats, soit {len(rect)*2} SVG. Les dessins proviennent de flag-icons 7.10.0, sous licence MIT.</p>'
           +'<p><a href="about.html#flags-provenance">Provenance et licence des drapeaux</a></p></div></header>'
           +'<div class="es-field"><label class="es-label" for="flag-search">Rechercher un drapeau</label><input id="flag-search" class="es-input" type="search" placeholder="Nom ou code du pays"><p id="flag-result" role="status" aria-live="polite"></p></div>'
+          +'<div class="flag-toolbar"><div class="es-field"><label class="es-label" for="flag-size">Dimension des drapeaux</label><select class="es-select" id="flag-size"><option value="16">16 px</option><option value="20">20 px</option><option value="24" selected>24 px</option><option value="32">32 px</option><option value="40">40 px</option></select></div><div class="es-field"><label class="es-label" for="flag-radius">Arrondi du format 4:3</label><select class="es-select" id="flag-radius"><option value="">Aucun arrondi</option><option value="es-rounded-sm">Petit arrondi</option><option value="es-rounded-md">Arrondi moyen</option><option value="es-rounded-lg">Grand arrondi</option><option value="es-rounded-pill">Pilule</option></select></div><div class="es-field"><label class="es-label" for="flag-shape">Forme du format 1:1</label><select class="es-select" id="flag-shape"><option value="">Carré</option><option value="es-rounded-sm">Carré légèrement arrondi</option><option value="es-rounded-md">Carré moyennement arrondi</option><option value="es-rounded-lg">Carré très arrondi</option><option value="es-rounded-circle">Cercle</option><option value="es-shape-hexagon">Hexagone</option><option value="es-shape-octagon">Octogone</option><option value="es-shape-diamond">Losange</option><option value="es-shape-pentagon">Pentagone</option><option value="es-shape-shield">Bouclier</option></select></div></div>'
           +''.join(groups)
           +'<section class="doc-card es-p-4" id="flag-usage"><h2>Utilisation</h2><p>Utilisez les classes EnderStyle pour les deux formats, ou les SVG indépendants.</p><pre class="es-code-block"><code id="flag-example" data-es-language="html">'+code+'</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="flag-example" hidden>Copier le code</button><span role="status"></span></section></main>')
     source=re.sub(r'<main\b[^>]*>.*?</main>',lambda _:main,source,count=1,flags=re.S)
-    return source.replace('</head>','<link rel="stylesheet" href="Assets/flags.css"><script defer src="Assets/flags.js"></script></head>',1)
+    return source.replace('</head>','<link rel="stylesheet" href="Assets/flags.css"><script defer src="Assets/flags.js"></script><script defer src="Assets/catalogue.js"></script></head>',1)
 
 
 def layout_cards(entries):
@@ -186,6 +213,23 @@ def dropdown_documentation(source):
         example=f'<details class="es-dropdown" data-es-dropdown data-es-dropdown-direction="{direction}" data-es-dropdown-corner="{horizontal}" data-es-dropdown-mode="fixed" style="display:table;margin-inline:auto"><summary>{label}</summary><div class="es-dropdown__panel"><a class="es-dropdown__item" href="#">Première action</a><a class="es-dropdown__item" href="#">Deuxième action</a></div></details>'
         description="Le panneau entier part du coin supérieur gauche du déclencheur." if direction=="above" and horizontal=="left" else "Le panneau entier part du coin supérieur droit du déclencheur." if direction=="above" else "Le panneau entier part du coin inférieur gauche du déclencheur." if horizontal=="left" else "Le panneau entier part du coin inférieur droit du déclencheur."
         cards.append(card(direction+"-"+horizontal,f"{i:02} · {label}",description,example,"Positionnement"))
+    def submenu(ident,label,content,options=""):
+        return f'<details class="es-dropdown" id="{ident}" data-es-dropdown{options}><summary>{label}</summary><div class="es-dropdown__panel">{content}</div></details>'
+    def links(*labels):
+        return ''.join(f'<a href="#" class="es-dropdown__item">{escape(label)}</a>' for label in labels)
+    for i,(ident,title,description,multiple,deep,rtl) in enumerate((
+        ("nested-single","Sous-menus frères","Ouvrez une branche à la fois, sans fermer le menu principal.",False,False,False),
+        ("nested-multiple","Ouvertures multiples","Autorisez plusieurs branches ouvertes simultanément avec data-es-dropdown-multiple.",True,False,False),
+        ("nested-deep","Trois niveaux de navigation","Développez des branches sur plusieurs niveaux avec un défilement natif dans le panneau principal.",False,True,False),
+        ("nested-rtl","Sous-menus et sens RTL","L’indentation et les flèches du clavier suivent le sens de lecture.",True,True,True),
+    ),12):
+        branch=links("Catalogue","Offres")
+        if deep:branch+=submenu(ident+"-deep","Catégories",links("Accueil","Documentation"))
+        body=submenu(ident+"-services","Services",branch)+submenu(ident+"-account","Compte",links("Profil","Préférences"))+links("Contact")
+        example=submenu(ident+"-root","Menu",body,(' data-es-dropdown-multiple' if multiple else '')+(' dir="rtl"' if rtl else ''))
+        cards.append(card(ident,f"{i:02} · {title}",description,example,"Contenu"))
+    for item in json.loads((SITE/"layout.json").read_text(encoding="utf-8"))["dropdown-examples"]["cards"]:
+        cards.append(card(item["id"],item["title"],item["description"],item["html"],item["category"]))
     replacement='<main class="doc-shell"><header class="doc-header"><div><p class="doc-eyebrow">ENDERSTYLE / BIBLIOTHÈQUE DE COMPOSANTS</p><h1>Menus déroulants</h1><p>Menus à liens, formulaires et actions, avec navigation au clavier et positionnement adaptatif. Chaque exemple fournit son code HTML réutilisable.</p></div></header>'+''.join(cards)+'</main>'
     source=source[:main.start()]+replacement+source[main.end():]
     source=re.sub(r'<style>body\{margin:0;min-height:100vh\}\.demo-row.*?</style>','',source,count=1,flags=re.S)
@@ -229,7 +273,12 @@ def render(name, source, excluded):
         source=re.sub(r'<dialog\b[^>]*class="es-drawer[^"]*"[^>]*>.*?</dialog>','',source,flags=re.S)
         source=source.replace('<style>body{margin:0;min-height:180vh}.demo-demo{min-height:60vh}</style>','',1)
         source=source.replace('class="es-surface es-demo-page"','class="es-surface es-doc es-demo-page"',1)
-    if name in ("grid.html","utilities.html","notifications.html","accordions.html","forms-advanced.html","tabs.html","progress.html","pagination.html","cards.html","badges.html","typography.html","prose.html","images.html","tables.html","dialogs.html","helpers.html","themes.html","floating-labels.html","chips.html","password.html","alerts.html","sidebar.html","drawers.html","scrollspy.html","otp.html","composition.html","meters.html","timeline.html","rating.html","trees.html","quantity.html","duration.html","temporal.html","split-panes.html","app-layouts.html","filter.html","stats.html","bulk-selection.html","empty-states.html","clipboard.html","validation-summary.html","inline-edit.html","context-menu.html","keyboard.html","command-palette.html","reorder.html","colors-picker.html","transfer-lists.html","text-fields.html","detail-lists.html","scroll-regions.html","image-compare.html","lightbox.html","anchor-navigation.html","repeat-fields.html","search-fields.html","conditional-fields.html","file-fields.html"): source=layout_documentation(name,source)
+    if name in ("colors.html","grid.html","utilities.html","notifications.html","accordions.html","forms-advanced.html","combobox.html","datepicker.html","tabs.html","progress.html","pagination.html","cards.html","badges.html","typography.html","prose.html","images.html","media-players.html","tables.html","dialogs.html","helpers.html","themes.html","styles.html","floating-labels.html","chips.html","password.html","alerts.html","sidebar.html","drawers.html","scrollspy.html","otp.html","composition.html","meters.html","timeline.html","rating.html","trees.html","quantity.html","interval.html","duration.html","temporal.html","calendar.html","kanban.html","split-panes.html","app-layouts.html","filter.html","stats.html","bulk-selection.html","empty-states.html","clipboard.html","toggler.html","collapse.html","nav-overflow.html","validation-summary.html","inline-edit.html","context-menu.html","keyboard.html","command-palette.html","reorder.html","colors-picker.html","transfer-lists.html","text-fields.html","detail-lists.html","scroll-regions.html","scrollbars.html","image-compare.html","lightbox.html","anchor-navigation.html","repeat-fields.html","tag-input.html","search-fields.html","conditional-fields.html","file-fields.html"): source=layout_documentation(name,source)
+    if name=="colors.html":
+        from palette import section,STYLE
+        palette_section=section((ROOT/"Dist/Css/EnderStyle.css").read_text(encoding="utf-8-sig"))
+        source=re.sub(r'(<header class="doc-header">.*?</header>)',lambda m:m[0]+palette_section,source,count=1,flags=re.S)
+        source=source.replace("</head>",STYLE+"</head>",1)
     # The raw recipes stay available for local regression tests; public content is classified once.
     if name in ("navigation.html","media.html"):
         moved=("responsive-table","sortable-table","table-density","empty-table","native-modal","accordion") if name=="navigation.html" else ("media-figure","media-ratios","media-gallery")
@@ -275,6 +324,7 @@ def render(name, source, excluded):
             elif name=="brands.html":ancestors.append(("Icônes","icons.html"));title="Marques et technologies"
             elif name=="flags.html":title="Drapeaux"
             elif name=="docs.html":title="Docs"
+            elif name=="configurator.html":title="Configurateur"
             else:
                 ancestors.append(("Docs","docs.html"))
                 sidebar=re.search(r'<nav aria-label="Rubriques de documentation">(.*?)</nav>',source,re.S)
@@ -360,6 +410,8 @@ def public_index(files,pages,generated,old_entries):
         entries.append(dict(href=page,page=title,title=title,heading=False,aliases=" ".join((page.removesuffix(".html"),category,aliases.get((page,title),""),*re.findall(r'<a class="es-sidebar__link" href="'+re.escape(page)+r'" aria-current="page">([^<]+)</a>',source)))))
         # Catalogue tiles already lead to canonical pages; never return a second search result for them.
         duplicate_tiles=[m.span() for m in re.finditer(r'<a href="([a-z0-9-]+\.html)" class="doc-tile"[^>]*>.*?</a>',raw,re.S) if m.group(1) in pages and m.group(1)!=page]
+        duplicate_tiles.extend(m.span() for m in re.finditer(r'<template\b[^>]*>.*?</template>',raw,re.S|re.I))
+        icon_keywords={name:unescape(words) for name,words in re.findall(r'data-icon-name="([^"]+)"[^>]*data-icon-keywords="([^"]+)"',raw)} if page=="icons.html" else {}
         seen=set()
         existing=set(re.findall(r'\bid="([^"]+)"',source))
         counter=0
@@ -369,6 +421,8 @@ def public_index(files,pages,generated,old_entries):
             value=plain(inner)
             if level=="1" or not value or len(value)>130 or value in seen:return match.group(0)
             if page=="docs.html" or (page=="flags.html" and level=="3"):return match.group(0)
+            # Modal titles and inert visual previews are not navigable headings.
+            if page=="dialogs.html" and re.search(r'\bclass="[^"]*\bes-dialog__title\b',attrs):return match.group(0)
             seen.add(value)
             m=re.search(r'\bid="([a-zA-Z0-9_-]+)"',attrs)
             if m:
@@ -379,7 +433,11 @@ def public_index(files,pages,generated,old_entries):
                     if ident not in existing:break
                 existing.add(ident);attrs+=f' id="{ident}"'
             if not any(start<=match.start()<end for start,end in duplicate_tiles):
-                entries.append(dict(href=page,page=title,title=value,heading=True,anchor=ident,aliases=aliases.get((page,value),"")))
+                record=dict(href=page,page=title,title=value,heading=True,anchor=ident,aliases=aliases.get((page,value),""))
+                if value in icon_keywords:
+                    record["iconKeywords"]=icon_keywords[value]
+                    record["aliases"]=" ".join([record["aliases"],icon_keywords[value]]).strip()
+                entries.append(record)
             return f'<h{level}{attrs}>{inner}</h{level}>'
         raw=re.sub(r'<h([123])\b([^>]*)>(.*?)</h\1>',heading,raw,flags=re.S|re.I)
         if page=="flags.html":
@@ -407,7 +465,7 @@ def build_files(standalone=False):
         if not p.is_file(): continue
         rel = p.relative_to(DEMO/"Assets").as_posix()
         if rel in cfg["private_assets"]:continue
-        if p.suffix.lower() not in (".png",".css",".js",".svg"):raise ValueError(f"Unknown asset {p}")
+        if p.suffix.lower() not in (".png",".css",".js",".svg",".webm",".wav"):raise ValueError(f"Unknown asset {p}")
         data = read_asset(p)
         if rel.endswith(".css"):
             data = data.replace(b"../../Dist/",b"../Dist/")
@@ -420,23 +478,6 @@ def build_files(standalone=False):
             entries = public_index(files,pages,generated,items)
             assert {item["href"] for item in entries} == set(pages)
             data = (prefix+json.dumps(entries,ensure_ascii=False,separators=(",",":"))+";\n").encode()
-        if rel=="EnderDocSearch.js":
-            original=b"const index=globalThis.EnderDocSearchIndex;"
-            replacement=b"const index=Array.isArray(globalThis.EnderDocSearchIndex)?globalThis.EnderDocSearchIndex.map(record=>record.flagCode?{...record,title:(globalThis.EnderStyleFlagName?.(record.flagCode)??record.flagCode.toUpperCase())+' ('+record.flagCode.toUpperCase()+')'}:record):null;"
-            if original not in data:raise ValueError("Search index consumer changed")
-            data=data.replace(original,replacement,1)
-            original=b"a.href=record.href+(record.heading?'#es-find='+encodeURIComponent(record.title):'');"
-            replacement=b"a.href=record.href+(record.anchor&&/^[a-zA-Z0-9_-]+$/.test(record.anchor)?'#'+record.anchor:record.heading?'#es-find='+encodeURIComponent(record.title):'');"
-            if original not in data:raise ValueError("Search link consumer changed")
-            data=data.replace(original,replacement,1)
-            original=b".sort((a,b)=>Number(normalize(b.title).startsWith(normalize(query)))-Number(normalize(a.title).startsWith(normalize(query))))"
-            replacement=b".sort((a,b)=>{const q=normalize(query);const score=r=>Number(normalize(r.title)===q||r.flagCode===q)*100+Number(normalize(r.title).startsWith(q))*40+Number(matches(r.title,q))*20+Number(!r.heading)*(matches(r.title,q)?15:0)+Number(normalize(r.aliases).includes(q))*10;return score(b)-score(a);})"
-            if original not in data:raise ValueError("Search ranking consumer changed")
-            data=data.replace(original,replacement,1)
-            original=b"a.addEventListener('click',()=>{dialog.close();});"
-            replacement=b"a.addEventListener('click',()=>{dialog.close();if(record.anchor&&new URL(a.href).pathname===location.pathname)document.dispatchEvent(new CustomEvent('enderstyle:search-navigate',{detail:record.anchor}));});"
-            if original not in data:raise ValueError("Search activation consumer changed")
-            data=data.replace(original,replacement,1)
         write(files,"Assets/"+rel,data)
     for name in ("flags.js","flags.css","search.js","search.css","flag-names.js","favicon.png"):
         write(files,"Assets/"+name,read_asset(SITE/"Assets"/name))
@@ -444,6 +485,9 @@ def build_files(standalone=False):
         if not p.is_file():continue
         if p.suffix.lower() not in (".css",".map",".js",".mjs",".svg",".woff2",".txt"):raise ValueError(f"Unknown distribution asset: {p}")
         write(files,p.relative_to(ROOT).as_posix(),read_asset(p))
+    from configurator import assets as configurator_assets
+    for name,data in configurator_assets(ROOT).items():
+        write(files,name,data)
     write(files,"favicon.ico",read_asset(SITE/"Assets"/"favicon.ico"))
     write(files,"LICENSE.txt",read_asset(ROOT/"LICENSE"))
     write(files,".nojekyll",b"")

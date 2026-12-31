@@ -260,3 +260,85 @@ test('configurator avoids collisions across all indicator and arrow placement co
   }
  }finally{await p.close();}
 });
+
+test('independent captions use all eight anchors without overlapping controls, including narrow RTL fallback',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:900}});
+ try{
+  await p.goto(f.url.replace('index.html','media.html'));
+  await p.locator('#carousel-config [data-es-carousel-go="1"]').click();
+  for(const width of [1440,320]){
+   await p.setViewportSize({width,height:900});
+   const result=await p.evaluate(async()=>{
+    const el=document.querySelector('#carousel-config'),placements=['inside-top','inside-bottom','inside-start','inside-end','outside-top','outside-bottom','outside-start','outside-end'];
+    const button=el.querySelector('[data-es-carousel-go="1"]'),caption=el.querySelector('[data-es-carousel-status]');
+    const box=e=>{let r=e.getBoundingClientRect();return {x:r.x,y:r.y,r:r.right,b:r.bottom,w:r.width,h:r.height};};
+    const overlap=(a,b)=>Math.min(a.r,b.r)-Math.max(a.x,b.x)>1&&Math.min(a.b,b.b)-Math.max(a.y,b.y)>1;
+    const errors=[];let count=0,fallback=0;
+    for(const dir of ['ltr','rtl'])for(const kind of ['number','thumbnail','dot'])for(const arrows of ['group','top-center','sides'])for(const controls of placements)for(const request of placements){
+     el.dir=dir;el.dataset.esCarouselPlacement=controls;el.dataset.esCarouselCaptionPlacement=request;el.dataset.esCarouselIndicatorType=kind;el.dataset.esCarouselArrowPlacement=arrows;
+     await Promise.resolve();await Promise.resolve();
+     const effective=el.dataset.esCarouselEffectiveCaptionPlacement,media=box(el.querySelector('[data-es-carousel-slide]:not([hidden]) .es-media')),text=box(caption);
+     const ui=[...el.querySelectorAll('[data-es-carousel-prev],[data-es-carousel-next],[data-es-carousel-go]')].filter(e=>!e.hidden&&e.getBoundingClientRect().width>0).map(box);
+     const inner=effective.startsWith('inside-'),inside=text.x>=media.x-1&&text.r<=media.r+1&&text.y>=media.y-1&&text.b<=media.b+1;
+     const outsideSide=effective==='outside-start'?(dir==='ltr'?text.r<=media.x+1:text.x>=media.r-1):effective==='outside-end'?(dir==='ltr'?text.x>=media.r-1:text.r<=media.x+1):effective==='outside-top'?text.b<=media.y+1:text.y>=media.b-1;
+     if(!(inner?inside:outsideSide)||ui.some(u=>overlap(u,text))||document.documentElement.scrollWidth>innerWidth+1||(innerWidth>=1440&&effective!==request))
+      errors.push({dir,kind,arrows,controls,request,effective,media,text,ui});
+     count++;if(request!==effective)fallback++;
+    }
+    return {count,fallback,errors:errors.slice(0,6),errorCount:errors.length,retained:button===el.querySelector('[data-es-carousel-go="1"]')&&button.getAttribute('aria-current')==='true'&&caption.querySelector('[data-es-carousel-status-title]').textContent==='Aube'};
+   });
+   assert.equal(result.count,1152);
+   assert.equal(result.errorCount,0,JSON.stringify({width,result}));
+   assert.ok(result.retained);
+  }
+  await p.locator('#carousel-config [data-es-carousel-config="caption-placement"]').selectOption('auto');
+  assert.equal(await p.locator('#carousel-config').getAttribute('data-es-carousel-effective-caption-placement'),null);
+ }finally{await p.close();}
+});
+test('linked or separate background and border opacity never dims control text or icons',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:900}});
+ try{
+  await p.goto(f.url.replace('index.html','media.html'));
+  const root=p.locator('#carousel-config'),arrow=root.locator('[data-es-carousel-prev]'),indicator=root.locator('[data-es-carousel-go="1"]');
+  const field=k=>root.locator('[data-es-carousel-style="'+k+'"]');
+  const set=async(k,v)=>field(k).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+  const css=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.color,s.opacity,s.backgroundClip]});
+  await set('arrow-opacity','50');await set('indicator-opacity','65');
+  await p.mouse.move(0,0);await field('arrow-opacity').focus();
+  let a=await css(arrow),i=await css(indicator);
+  assert.match(a[0],/\/ 0\.5\)/);assert.match(a[1],/\/ 0\.5\)/);
+  assert.match(i[0],/\/ 0\.65\)/);assert.match(i[1],/\/ 0\.65\)/);
+  assert.equal(a[3],'1');assert.equal(i[3],'1');assert.equal(a[4],'padding-box');
+  await root.locator('[data-es-carousel-config="opacity-mode"]').selectOption('separate');
+  assert.ok(await field('arrow-opacity').isHidden());assert.ok(await field('arrow-border-opacity').isVisible());
+  for(const [k,v] of [['arrow-background-opacity','50'],['arrow-border-opacity','10'],['indicator-background-opacity','25'],['indicator-border-opacity','75']])await set(k,v);
+  assert.equal(await field('arrow-border-opacity').getAttribute('aria-valuetext'),'10%');
+  assert.equal(await field('arrow-border-opacity').locator('..').locator('[data-es-carousel-opacity-value]').textContent(),'10%');
+  await p.mouse.move(0,0);await field('arrow-border-opacity').focus();
+  const aa=await css(arrow),ii=await css(indicator);
+  assert.match(aa[0],/\/ 0\.5\)/);assert.match(aa[1],/\/ 0\.1\)/);
+  assert.match(ii[0],/\/ 0\.25\)/);assert.match(ii[1],/\/ 0\.75\)/);
+  assert.deepEqual(aa.slice(2,4),a.slice(2,4));assert.deepEqual(ii.slice(2,4),i.slice(2,4));
+  await arrow.focus();let focused=await css(arrow);assert.doesNotMatch(focused[0],/\/ 0\./);assert.doesNotMatch(focused[1],/\/ 0\./);
+  await root.locator('[data-es-carousel-config="opacity-mode"]').selectOption('linked');
+  assert.ok(await field('arrow-opacity').isVisible());assert.ok(await field('arrow-border-opacity').isHidden());
+  await field('arrow-opacity').focus();assert.match((await css(arrow))[1],/\/ 0\.5\)/);
+  await p.emulateMedia({forcedColors:'active'});a=await css(arrow);assert.notEqual(a[0],a[2]);assert.equal(a[3],'1');
+ }finally{await p.close();}
+});
+
+test('independent captions use readable defaults even without the configurator or a caption style attribute',async()=>{
+ const p=await f.browser.newPage({viewport:{width:1440,height:900}});
+ try{
+  await p.goto(f.url.replace('index.html','media.html'));
+  const root=p.locator('#carousel-story'),status=root.locator('[data-es-carousel-status]');
+  assert.equal(await root.getAttribute('data-es-carousel-caption-style'),null);
+  for(const theme of ['light','dark','ender']){
+   await p.locator('html').evaluate((e,t)=>e.setAttribute('data-es-theme',t),theme);
+   await root.evaluate(e=>{e.dataset.esCarouselPlacement='outside-bottom';e.dataset.esCarouselCaptionPlacement='inside-top';});
+   assert.notEqual(await status.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+   await root.evaluate(e=>{e.dataset.esCarouselPlacement='inside-bottom';e.dataset.esCarouselCaptionPlacement='outside-top';});
+   assert.equal(await status.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+  }
+ }finally{await p.close();}
+});

@@ -1,0 +1,20 @@
+{
+  "global.open": "Cerca nella documentazione",
+  "global.short": "Cerca",
+  "global.title": "Ricerca globale",
+  "global.placeholder": "Componente, icona, pagina…",
+  "global.hint": "Inserisci un termine per cercare in tutta la documentazione.",
+  "global.empty": "Nessun risultato.",
+  "global.count": "{count} risultati",
+  "global.close": "Chiudi",
+  "local.label": "Filtra gli esempi in questa pagina",
+  "local.placeholder": "Cerca in questa pagina…",
+  "local.count": "{count} esempi",
+  "local.empty": "Nessun esempio corrispondente.",
+  "copy.success": "Codice copiato.",
+  "copy.fallback": "Codice selezionato. Copia con Ctrl+C.",
+  "catalogue.one": "{count} pagina",
+  "catalogue.many": "{count} pagine",
+  "flags.one": "{count} bandiera su {total}",
+  "flags.many": "{count} bandiere su {total}"
+}

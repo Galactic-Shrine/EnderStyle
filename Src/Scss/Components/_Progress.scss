@@ -12,6 +12,8 @@
   accent-color:currentColor;
   appearance:none;
 }
+.es-progress--primary { --es-progress-fill: var(--#{vars.$prefix}Theme-Primary); }
+.es-progress--secondary { --es-progress-fill: var(--#{vars.$prefix}Theme-Secondary); }
 .es-progress--success { --es-progress-fill: var(--#{vars.$prefix}Theme-Success); }
 .es-progress--warning { --es-progress-fill: var(--#{vars.$prefix}Theme-Warning); }
 .es-progress::-webkit-progress-bar { background:var(--#{vars.$prefix}Theme-Surface); border-radius:var(--es-progress-radius,vars.$progress-radius); }
@@ -61,3 +63,10 @@
 @media(prefers-reduced-motion:reduce) {
   .es-progress:indeterminate,.es-spinner { animation:none; }
 }
+// Each segment exposes its own accessible value without replacing native progress.
+.es-progress-group {display:flex;box-sizing:border-box;inline-size:100%;min-block-size:var(--es-progress-height,#{vars.$progress-height});overflow:hidden;background:var(--#{vars.$prefix}Theme-Surface);border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:var(--es-progress-radius,#{vars.$progress-radius});}
+.es-progress-segment {box-sizing:border-box;flex:0 1 clamp(0%,var(--es-progress-value,0%),100%);min-inline-size:0;background:var(--es-progress-fill,var(--#{vars.$prefix}Theme-Accent));}
+.es-progress-segment.es-progress--striped {color:var(--es-progress-fill,var(--#{vars.$prefix}Theme-Accent));@include es-progress-stripes;}
+.es-progress-segment.es-progress--animated {animation:es-progress-unknown vars.$progress-duration linear infinite;}
+@media(prefers-reduced-motion:reduce){.es-progress-segment.es-progress--animated{animation:none;}}
+.es-progress-label {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem;overflow-wrap:anywhere;}

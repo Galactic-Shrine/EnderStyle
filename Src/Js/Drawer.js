@@ -1,66 +1,192 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 Drawer
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};
-  if(ns.drawer)return;
-  const initialized=new WeakMap(), states=new WeakMap(), active=new Set();
-  let removalObserver=null;
-  function unlock(dialog){
-    active.delete(dialog);
-    if(!active.size){document.documentElement.removeAttribute('data-es-drawer-lock');removalObserver?.disconnect();removalObserver=null;}
-  }
-  function lock(dialog){
-    active.add(dialog);document.documentElement.setAttribute('data-es-drawer-lock','');
-    // A framework host may unmount a dialog without invoking close().
-    if(!removalObserver){
-      removalObserver=new MutationObserver(()=>{
-        for(const panel of [...active])if(!panel.isConnected){
-          if(panel.open)panel.close();
-          states.get(panel)?.closed();
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.drawer) return;
+    const Initialized = new WeakMap(),
+        States = new WeakMap(),
+        Active = new Set();
+    const Locked = new Set();
+    let RemovalObserver = null;
+    const Available = (Button) =>
+        Button.isConnected &&
+        !Button.closest("[hidden],[inert]") &&
+        !Button.matches(":disabled,[aria-disabled=true]");
+    function Unlock(Dialog) {
+        Active.delete(Dialog);
+        Locked.delete(Dialog);
+        if (!Locked.size) document.documentElement.removeAttribute("data-es-drawer-lock");
+        if (!Active.size) {
+            RemovalObserver?.disconnect();
+            RemovalObserver = null;
         }
-      });
-      removalObserver.observe(document.documentElement,{childList:true,subtree:true});
     }
-  }
-  function state(dialog){
-    if(states.has(dialog))return states.get(dialog);
-    let opener=null,startedOutside=false;
-    const controls=new Set();
-    function outside(e){const r=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);}
-    function pointer(e){startedOutside=outside(e);}
-    function click(e){if(dialog.dataset.esDrawerDismiss==='outside'&&startedOutside&&outside(e))dialog.close();startedOutside=false;}
-    function closed(){
-      // Ignore a queued close event if this dialog was already reopened.
-      if(dialog.open&&dialog.isConnected)return;
-      unlock(dialog);controls.forEach(b=>b.setAttribute('aria-expanded','false'));
-      const focused=document.activeElement;
-      if(opener?.isConnected&&!opener.hidden&&!opener.disabled&&(!focused||focused===document.body||focused===document.documentElement||dialog.contains(focused)))opener.focus({preventScroll:true});
-      opener=null;startedOutside=false;
+    function Lock(Dialog) {
+        Active.add(Dialog);
+        if (Dialog.dataset.esDrawerScroll !== "allow" && Dialog.dataset.esDrawerMode !== "nonmodal") {
+            Locked.add(Dialog);
+            document.documentElement.setAttribute("data-es-drawer-lock", "");
+        }
+        // A framework host may unmount a dialog without invoking close().
+        if (!RemovalObserver) {
+            RemovalObserver = new MutationObserver(() => {
+                for (const Panel of [...Active])
+                    if (!Panel.isConnected) {
+                        if (Panel.open) Panel.close();
+                        States.get(Panel)?.closed();
+                    }
+            });
+            RemovalObserver.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+            });
+        }
     }
-    dialog.addEventListener('pointerdown',pointer);dialog.addEventListener('click',click);dialog.addEventListener('close',closed);
-    const value={controls,closed,open(button){
-      if(dialog.open||button.disabled||!dialog.isConnected)return;
-      opener=button;startedOutside=false;dialog.showModal();lock(dialog);
-      controls.forEach(b=>b.setAttribute('aria-expanded','true'));
-    },remove(){
-      if(controls.size)return;
-      if(dialog.open)dialog.close();
-      unlock(dialog);dialog.removeEventListener('pointerdown',pointer);dialog.removeEventListener('click',click);dialog.removeEventListener('close',closed);states.delete(dialog);
-    }};
-    states.set(dialog,value);return value;
-  }
-  function init(button){
-    if(!(button instanceof HTMLButtonElement))throw new TypeError('Expected drawer opener button.');
-    if(initialized.has(button))return initialized.get(button);
-    const dialog=document.getElementById(button.dataset.esDrawerOpen??'');
-    if(typeof HTMLDialogElement==='undefined'||!(dialog instanceof HTMLDialogElement)||!dialog.classList.contains('es-drawer')||typeof dialog.showModal!=='function')return()=>{};
-    const s=state(dialog);s.controls.add(button);
-    const open=()=>s.open(button);
-    button.hidden=false;button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',dialog.id);button.setAttribute('aria-expanded',String(dialog.open));button.addEventListener('click',open);
-    const dispose=()=>{button.removeEventListener('click',open);button.hidden=true;button.setAttribute('aria-expanded','false');s.controls.delete(button);s.remove();initialized.delete(button);};
-    initialized.set(button,dispose);return dispose;
-  }
-  ns.drawer=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('button[data-es-drawer-open]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    function State(Dialog) {
+        if (States.has(Dialog)) return States.get(Dialog);
+        let Opener = null,
+            StartedOutside = false;
+        const Controls = new Set();
+        function Outside(E) {
+            const R = Dialog.getBoundingClientRect();
+            return (
+                E.target === Dialog &&
+                (E.clientX < R.left || E.clientX > R.right || E.clientY < R.top || E.clientY > R.bottom)
+            );
+        }
+        function Pointer(E) {
+            StartedOutside = Outside(E);
+        }
+        function Click(E) {
+            if (
+                Dialog.dataset.esDrawerDismiss === "outside" &&
+                !Dialog.hasAttribute("data-es-drawer-static") &&
+                StartedOutside &&
+                Outside(E)
+            )
+                Dialog.close();
+            StartedOutside = false;
+        }
+        function OnCancel(E) {
+            if (Dialog.hasAttribute("data-es-drawer-static")) E.preventDefault();
+        }
+        function Closed() {
+            // Ignore a queued close event if this dialog was already reopened.
+            if (Dialog.open && Dialog.isConnected) return;
+            if (States.get(Dialog) !== Value) return;
+            Unlock(Dialog);
+            Controls.forEach((B) => B.setAttribute("aria-expanded", "false"));
+            const Focused = document.activeElement,
+                Destination = Opener;
+            Opener = null;
+            StartedOutside = false;
+            // A focus callback can synchronously reopen the same drawer.
+            if (
+                Destination &&
+                Controls.has(Destination) &&
+                Available(Destination) &&
+                (!Focused ||
+                    Focused === document.body ||
+                    Focused === document.documentElement ||
+                    Dialog.contains(Focused))
+            )
+                Destination.focus({
+                    preventScroll: true,
+                });
+        }
+        Dialog.addEventListener("pointerdown", Pointer);
+        Dialog.addEventListener("click", Click);
+        Dialog.addEventListener("close", Closed);
+        Dialog.addEventListener("cancel", OnCancel);
+        const Value = {
+            controls: Controls,
+            closed: Closed,
+            open(Button) {
+                if (Dialog.open || !Controls.has(Button) || !Available(Button) || !Dialog.isConnected) return;
+                Opener = Button;
+                StartedOutside = false;
+                if (Dialog.dataset.esDrawerMode === "nonmodal") Dialog.show();
+                else Dialog.showModal();
+                // Native autofocus can close, dispose, or replace this state synchronously.
+                if (States.get(Dialog) !== Value || !Dialog.open || !Dialog.isConnected || !Controls.size)
+                    return;
+                Lock(Dialog);
+                Controls.forEach((B) => B.setAttribute("aria-expanded", "true"));
+            },
+            remove() {
+                if (Controls.size || States.get(Dialog) !== Value) return;
+                // Remove ownership and unlock before close(), which may reinitialize during focus restoration.
+                States.delete(Dialog);
+                Unlock(Dialog);
+                Dialog.removeEventListener("pointerdown", Pointer);
+                Dialog.removeEventListener("click", Click);
+                Dialog.removeEventListener("close", Closed);
+                Dialog.removeEventListener("cancel", OnCancel);
+                if (Dialog.open) Dialog.close();
+            },
+        };
+        States.set(Dialog, Value);
+        return Value;
+    }
+    /**
+     * [EN] Connects drawer controls and focus management.
+     * [FR] Relie les contrôles de panneaux coulissants et la gestion du focus.
+     */
+    function Init(Button) {
+        if (!(Button instanceof HTMLButtonElement)) throw new TypeError("Expected drawer opener button.");
+        if (Initialized.has(Button)) return Initialized.get(Button);
+        const Dialog = document.getElementById(Button.dataset.esDrawerOpen ?? "");
+        if (
+            typeof HTMLDialogElement === "undefined" ||
+            !(Dialog instanceof HTMLDialogElement) ||
+            !Dialog.classList.contains("es-drawer") ||
+            typeof Dialog.showModal !== "function"
+        )
+            return () => {};
+        const Original = ["hidden", "aria-haspopup", "aria-controls", "aria-expanded"].map((Name) => [
+            Name,
+            Button.getAttribute(Name),
+        ]);
+        const S = State(Dialog);
+        S.controls.add(Button);
+        let ActiveValue = true;
+        const Open = () => {
+            if (ActiveValue && Available(Button)) S.open(Button);
+        };
+        Button.hidden = false;
+        Button.setAttribute("aria-haspopup", "dialog");
+        Button.setAttribute("aria-controls", Dialog.id);
+        Button.setAttribute("aria-expanded", String(Dialog.open));
+        Button.addEventListener("click", Open);
+        const Dispose = () => {
+            if (!ActiveValue) return;
+            ActiveValue = false;
+            Button.removeEventListener("click", Open);
+            for (const [Name, Value] of Original)
+                Value === null ? Button.removeAttribute(Name) : Button.setAttribute(Name, Value);
+            Initialized.delete(Button);
+            S.controls.delete(Button);
+            S.remove();
+        };
+        Initialized.set(Button, Dispose);
+        return Dispose;
+    }
+    Ns.drawer = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("button[data-es-drawer-open]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();

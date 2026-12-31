@@ -1,0 +1,56 @@
+@use "../Configuration/Variables" as vars;
+
+// A month overview with native date field and authored agenda entries.
+.es-calendar {
+  --es-calendar-gap: #{vars.$calendar-gap};
+  --es-calendar-radius: #{vars.$calendar-radius};
+  --es-calendar-day-height: #{vars.$calendar-day-height};
+  display:grid;
+  gap:var(--es-calendar-gap);
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+.es-calendar--compact { --es-calendar-day-height: #{vars.$calendar-compact-day-height}; }
+.es-calendar__panel {
+  display:grid;
+  gap:var(--es-calendar-gap);
+  min-inline-size:0;
+  padding:clamp(.25rem,2vw,.75rem);
+  border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:var(--es-calendar-radius);
+  background:var(--#{vars.$prefix}Theme-Panel);
+  color:var(--#{vars.$prefix}Theme-Text);
+}
+.es-calendar [hidden] {display:none!important;}
+.es-calendar__toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.es-calendar__heading {font-weight:600;min-inline-size:0;overflow-wrap:anywhere;}
+.es-calendar__controls {display:flex;gap:.25rem;flex-wrap:wrap;}
+.es-calendar__table {border-collapse:separate;border-spacing:.15rem;table-layout:fixed;width:100%;}
+.es-calendar__table th {font-size:clamp(.7rem,2vw,.85rem);font-weight:600;text-align:center;overflow-wrap:anywhere;}
+.es-calendar__table td {padding:0;vertical-align:middle;}
+.es-calendar__day {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.2rem;
+  width:100%;min-block-size:var(--es-calendar-day-height);min-inline-size:0;
+  padding:.15rem .05rem;font:inherit;line-height:1.15;
+  background:transparent;color:inherit;border:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:calc(var(--es-calendar-radius) * .65);cursor:pointer;
+}
+.es-calendar__day:hover:not(:disabled) {background:color-mix(in srgb,var(--#{vars.$prefix}Theme-Accent) 12%,transparent);}
+.es-calendar__day[aria-current=date] {text-decoration:underline;text-underline-offset:.2em;font-weight:700;}
+.es-calendar__day[aria-pressed=true] {background:var(--#{vars.$prefix}Theme-Accent);color:var(--#{vars.$prefix}Theme-On-Accent);border-color:currentColor;font-weight:700;}
+.es-calendar__day[aria-pressed=true]:hover:not(:disabled) {background:var(--#{vars.$prefix}Theme-Accent);}
+.es-calendar__day:disabled {opacity:.55;cursor:not-allowed;}
+.es-calendar__day:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:1px;position:relative;z-index:1;}
+.es-calendar__event-dot {inline-size:.4rem;block-size:.4rem;border-radius:50%;background:currentColor;flex:none;}
+.es-calendar__agenda {list-style:none;padding:0;margin:0;display:grid;gap:.35rem;}
+.es-calendar__agenda li {display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;min-inline-size:0;border-inline-start:2px solid var(--#{vars.$prefix}Theme-Accent);padding:.25rem .5rem;overflow-wrap:anywhere;}
+.es-calendar__agenda time {font-variant-numeric:tabular-nums;font-weight:600;}
+@media (max-width:31rem) {
+  .es-calendar__table {border-spacing:.1rem;}
+  .es-calendar__day {font-size:.875rem;}
+  .es-calendar__toolbar {justify-content:flex-start;}
+}
+@media (forced-colors:active) {
+  .es-calendar__day[aria-pressed=true] {background:Highlight;color:HighlightText;border-color:HighlightText;forced-color-adjust:none;}
+  .es-calendar__event-dot {background:currentColor;forced-color-adjust:none;}
+}

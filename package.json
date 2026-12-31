@@ -1,6 +1,6 @@
 {
   "name": "@galactic-shrine/ender-style",
-  "version": "1.0.0-alpha.3",
+  "version": "1.0.0",
   "private": false,
   "description": "EnderStyle — modular HTML, SCSS and JavaScript framework",
   "license": "MIT",
@@ -10,10 +10,17 @@
     "test:browser": "node --test Tests/*.browser.mjs",
     "site:build": "node Scripts/build.mjs && node Scripts/site.mjs build",
     "site:check": "node Scripts/site.mjs check",
-    "site:serve": "node Scripts/site.mjs serve"
+    "site:serve": "node Scripts/site.mjs serve",
+    "format:js": "node Scripts/format-javascript.mjs --write",
+    "format:js:check": "node Scripts/format-javascript.mjs",
+    "pretest": "npm run format:js:check"
   },
   "devDependencies": {
+    "@babel/generator": "8.1.9",
+    "@babel/parser": "8.1.9",
+    "@babel/traverse": "8.1.8",
     "playwright": "1.65.0",
+    "prettier": "3.10.3",
     "sass": "1.104.1",
     "terser": "5.51.3"
   },

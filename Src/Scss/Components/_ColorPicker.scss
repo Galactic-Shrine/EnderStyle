@@ -15,3 +15,17 @@
 .es-color__swatch[aria-pressed=true]::after {content:"✓";font-size:1rem;font-weight:bold;color:white;text-shadow:0 1px 3px #000,0 -1px 3px #000;}
 .es-color--compact .es-color__input {block-size:2rem;inline-size:3.5rem;}
 .es-color--compact .es-color__preview {block-size:2rem;}
+
+// Native opacity input and checkerboard preview are opt-in. The original RGB display is unchanged.
+.es-color__alpha {box-sizing:border-box;display:block;inline-size:min(12rem,100%);min-inline-size:0;accent-color:var(--#{vars.$prefix}Theme-Accent);}
+.es-color__alpha:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;}
+.es-color__alpha:disabled {opacity:.55;cursor:not-allowed;}
+.es-color__preview--alpha {
+  background:linear-gradient(var(--es-color-preview,transparent),var(--es-color-preview,transparent)),
+    repeating-conic-gradient(#fff 0 25%, #b8b8b8 0 50%) 0 0/12px 12px;
+}
+.es-color__alpha-label {max-inline-size:100%;min-inline-size:0;}
+.es-color__output {overflow-wrap:anywhere;max-inline-size:100%;}
+@media (forced-colors:active) {
+  .es-color__preview--alpha {forced-color-adjust:none;}
+}

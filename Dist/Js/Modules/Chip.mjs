@@ -1,86 +1,168 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 Chip
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};
-  if(ns.chip)return;
-  const initialized=new WeakMap();
-  const groupSelector='[data-es-chip-group]';
-  const chipSelector='[data-es-chip]';
-  const buttonSelector='button[data-es-chip-remove]';
-  const belongs=(element,group)=>element.closest(groupSelector)===group;
-  const focusable=element=>element instanceof HTMLElement&&element.isConnected&&!element.closest('[hidden],[inert]')&&!element.matches(':disabled')&&element.getClientRects().length>0;
-  function init(group){
-    if(!(group instanceof HTMLElement)||!group.matches(groupSelector))throw new TypeError('Expected chip group.');
-    if(initialized.has(group))return initialized.get(group);
-    const previousTabIndex=group.getAttribute('tabindex');
-    if(previousTabIndex===null)group.setAttribute('tabindex','-1');
-    const originalButtons=new Map();
-    let active=true;
-    const chipButtons=()=>Array.from(group.querySelectorAll(buttonSelector)).filter(button=>belongs(button,group)&&button.closest(chipSelector));
-    // Hidden controls preserve a useful, static fallback without JavaScript.
-    const reveal=()=>{
-      if(!active)return;
-      for(const [button] of originalButtons)if(!group.contains(button))originalButtons.delete(button);
-      for(const button of chipButtons()){
-        if(!originalButtons.has(button))originalButtons.set(button,button.hidden);
-        button.hidden=false;
-      }
-    };
-    const observer=new MutationObserver(reveal);
-    observer.observe(group,{childList:true,subtree:true});
-    reveal();
-    const focusCandidates=chip=>{
-      return Array.from(chip.querySelectorAll(buttonSelector+', input, button, a[href], [tabindex]')).filter(e=>e.closest(chipSelector)===chip&&focusable(e)&&e.tabIndex>=0);
-    };
-    function click(event){
-      const button=event.target instanceof Element?event.target.closest(buttonSelector):null;
-      if(!active||!button||!group.contains(button)||!belongs(button,group)||button.matches(':disabled'))return;
-      const chip=button.closest(chipSelector);
-      if(!chip||!group.contains(chip)||!belongs(chip,group))return;
-      event.preventDefault();
-      const detail={chip,group,value:chip.dataset.esChipValue??null};
-      if(!chip.dispatchEvent(new CustomEvent('enderstyle:chip-before-remove',{bubbles:true,cancelable:true,detail})))return;
-      if(!active||!chip.isConnected||!group.contains(chip)||!belongs(chip,group)||!chip.contains(button)||!belongs(button,group)||button.matches(':disabled'))return;
-      const focused=chip.contains(document.activeElement);
-      const chips=Array.from(group.querySelectorAll(chipSelector)).filter(item=>belongs(item,group));
-      const index=chips.indexOf(chip);
-      const following=chips.slice(index+1);
-      const preceding=chips.slice(0,index).reverse();
-      const candidates=[...following,...preceding].flatMap(focusCandidates);
-      chip.remove();
-      if(!active)return;
-      // Do not steal focus deliberately transferred by a removal or focus callback.
-      const lostFocus=()=>!document.activeElement||document.activeElement===document.body||document.activeElement===document.documentElement;
-      if(focused&&lostFocus()){
-        for(const candidate of candidates){
-          if(!focusable(candidate)||!belongs(candidate,group))continue;
-          candidate.focus({preventScroll:true});
-          if(!active)return;
-          if(!lostFocus())break;
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.chip) return;
+    const Initialized = new WeakMap();
+    const GroupSelector = "[data-es-chip-group]";
+    const ChipSelector = "[data-es-chip]";
+    const ButtonSelector = "button[data-es-chip-remove]";
+    const Belongs = (ElementValue, Group) => ElementValue.closest(GroupSelector) === Group;
+    const Focusable = (ElementValue) =>
+        ElementValue instanceof HTMLElement &&
+        ElementValue.isConnected &&
+        !ElementValue.closest("[hidden],[inert]") &&
+        !ElementValue.matches(":disabled") &&
+        ElementValue.getClientRects().length > 0;
+    /**
+     * [EN] Connects removable and selectable chips.
+     * [FR] Relie les puces supprimables et sélectionnables.
+     */
+    function Init(Group) {
+        if (!(Group instanceof HTMLElement) || !Group.matches(GroupSelector))
+            throw new TypeError("Expected chip group.");
+        if (Initialized.has(Group)) return Initialized.get(Group);
+        const PreviousTabIndex = Group.getAttribute("tabindex");
+        if (PreviousTabIndex === null) Group.setAttribute("tabindex", "-1");
+        const OriginalButtons = new Map();
+        let Active = true;
+        const ChipButtons = () =>
+            Array.from(Group.querySelectorAll(ButtonSelector)).filter(
+                (Button) => Belongs(Button, Group) && Button.closest(ChipSelector),
+            );
+        // Hidden controls preserve a useful, static fallback without JavaScript.
+        const Reveal = () => {
+            if (!Active) return;
+            for (const [Button] of OriginalButtons)
+                if (!Group.contains(Button)) OriginalButtons.delete(Button);
+            for (const Button of ChipButtons()) {
+                if (!OriginalButtons.has(Button)) OriginalButtons.set(Button, Button.hidden);
+                Button.hidden = false;
+            }
+        };
+        const Observer = new MutationObserver(Reveal);
+        Observer.observe(Group, {
+            childList: true,
+            subtree: true,
+        });
+        Reveal();
+        const FocusCandidates = (Chip) => {
+            return Array.from(
+                Chip.querySelectorAll(ButtonSelector + ", input, button, a[href], [tabindex]"),
+            ).filter((E) => E.closest(ChipSelector) === Chip && Focusable(E) && E.tabIndex >= 0);
+        };
+        function Click(Event) {
+            const Button = Event.target instanceof Element ? Event.target.closest(ButtonSelector) : null;
+            if (
+                !Active ||
+                !Button ||
+                !Group.contains(Button) ||
+                !Belongs(Button, Group) ||
+                Button.matches(":disabled")
+            )
+                return;
+            const Chip = Button.closest(ChipSelector);
+            if (!Chip || !Group.contains(Chip) || !Belongs(Chip, Group)) return;
+            Event.preventDefault();
+            const Detail = {
+                chip: Chip,
+                group: Group,
+                value: Chip.dataset.esChipValue ?? null,
+            };
+            if (
+                !Chip.dispatchEvent(
+                    new CustomEvent("enderstyle:chip-before-remove", {
+                        bubbles: true,
+                        cancelable: true,
+                        detail: Detail,
+                    }),
+                )
+            )
+                return;
+            if (
+                !Active ||
+                !Chip.isConnected ||
+                !Group.contains(Chip) ||
+                !Belongs(Chip, Group) ||
+                !Chip.contains(Button) ||
+                !Belongs(Button, Group) ||
+                Button.matches(":disabled")
+            )
+                return;
+            const Focused = Chip.contains(document.activeElement);
+            const Chips = Array.from(Group.querySelectorAll(ChipSelector)).filter((Item) =>
+                Belongs(Item, Group),
+            );
+            const Index = Chips.indexOf(Chip);
+            const Following = Chips.slice(Index + 1);
+            const Preceding = Chips.slice(0, Index).reverse();
+            const Candidates = [...Following, ...Preceding].flatMap(FocusCandidates);
+            Chip.remove();
+            if (!Active) return;
+            // Do not steal focus deliberately transferred by a removal or focus callback.
+            const LostFocus = () =>
+                !document.activeElement ||
+                document.activeElement === document.body ||
+                document.activeElement === document.documentElement;
+            if (Focused && LostFocus()) {
+                for (const Candidate of Candidates) {
+                    if (!Focusable(Candidate) || !Belongs(Candidate, Group)) continue;
+                    Candidate.focus({
+                        preventScroll: true,
+                    });
+                    if (!Active) return;
+                    if (!LostFocus()) break;
+                }
+                if (LostFocus())
+                    Group.focus({
+                        preventScroll: true,
+                    });
+            }
+            if (!Active) return;
+            Group.dispatchEvent(
+                new CustomEvent("enderstyle:chip-removed", {
+                    bubbles: true,
+                    detail: Detail,
+                }),
+            );
         }
-        if(lostFocus())group.focus({preventScroll:true});
-      }
-      if(!active)return;
-      group.dispatchEvent(new CustomEvent('enderstyle:chip-removed',{bubbles:true,detail}));
+        Group.addEventListener("click", Click);
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            Observer.disconnect();
+            Group.removeEventListener("click", Click);
+            for (const [Button, Hidden] of OriginalButtons)
+                if (Button.isConnected && Belongs(Button, Group)) Button.hidden = Hidden;
+            PreviousTabIndex === null
+                ? Group.removeAttribute("tabindex")
+                : Group.setAttribute("tabindex", PreviousTabIndex);
+            Initialized.delete(Group);
+        };
+        Initialized.set(Group, Dispose);
+        return Dispose;
     }
-    group.addEventListener('click',click);
-    const dispose=()=>{
-      if(!active)return;
-      active=false;observer.disconnect();
-      group.removeEventListener('click',click);
-      for(const [button,hidden] of originalButtons)if(button.isConnected&&belongs(button,group))button.hidden=hidden;
-      previousTabIndex===null?group.removeAttribute('tabindex'):group.setAttribute('tabindex',previousTabIndex);
-      initialized.delete(group);
-    };
-    initialized.set(group,dispose);
-    return dispose;
-  }
-  ns.chip=Object.freeze({init});
-  const boot=()=>document.querySelectorAll(groupSelector).forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    Ns.chip = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll(GroupSelector).forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.chip;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.chip;
+export default Api;
+export const init = Api.init;

@@ -1,0 +1,159 @@
+@use "sass:list";
+@use "sass:map";
+@use "../Configuration/Variables" as vars;
+
+// Apply a shared opt-in density to a control or its containing field/group.
+// Custom properties inherit so a nested size can deliberately override its parent.
+@each $size, $scale in vars.$control-scales {
+  .es-control--#{$size} {
+    --es-control-scale: #{$scale};
+    --es-control-font-scale: #{map.get(vars.$control-font-scales,$size)};
+  }
+  @if list.index(xs md xl,$size) {
+    $direct-scale:$scale;
+    @if $size == xs {$direct-scale:$scale * .85;}
+    .es-button--#{$size} {--es-control-scale:#{$direct-scale};--es-control-font-scale:#{map.get(vars.$control-font-scales,$size)};}
+  }
+}
+$scopes: ();
+@each $size, $scale in vars.$control-scales {
+  $scopes: list.append($scopes, ".es-control--#{$size}", comma);
+  @if list.index(xs md xl,$size) {$scopes:list.append($scopes,".es-button--#{$size}",comma);}
+}
+@function scaled($value) {
+  $result: ();
+  @each $part in $value {
+    $result: list.append($result, calc(#{$part} * var(--es-control-scale)), space);
+  }
+  @return $result;
+}
+@mixin sized($selector) {
+  :is(#{$scopes}):is(#{$selector}), :is(#{$scopes}) :is(#{$selector}) {
+    @content;
+  }
+}
+@include sized(".es-input,.es-select,.es-textarea") {
+  min-block-size: scaled(vars.$field-height);
+  padding: scaled(vars.$field-padding);
+  font-size: calc(1rem * var(--es-control-font-scale));
+}
+@include sized(".es-field-adorn") {
+  min-block-size: scaled(vars.$field-height);
+  padding: scaled(vars.$field-adorn-padding);
+  font-size: calc(1rem * var(--es-control-font-scale));
+  > :is(.es-input,.es-select,.es-field-adorn__input) {min-block-size:0;padding:0;font:inherit;}
+  > .es-button {min-block-size:scaled(1.5rem);padding:scaled(.2rem .35rem);}
+}
+@include sized(".es-textarea") { min-block-size: scaled(vars.$textarea-height); }
+@include sized(".es-label,.es-fieldset legend,.es-check,.es-switch,.es-input-group__addon,.es-rating__option") {
+  font-size: calc(1rem * var(--es-control-font-scale));
+}
+@include sized(".es-input-group__addon") {
+  min-block-size: scaled(vars.$input-group-addon-height);
+  padding: scaled(vars.$input-group-addon-padding);
+}
+@include sized(".es-button") {
+  min-block-size: scaled(vars.$button-height);
+  padding: scaled(vars.$button-padding);
+  font-size: calc(1rem * var(--es-control-font-scale));
+}
+@include sized(".es-button--icon") {
+  min-inline-size: scaled(vars.$button-height);
+  inline-size: scaled(vars.$button-height);
+  padding: 0;
+}
+@include sized(".es-check") {
+  min-block-size: scaled(2rem);
+  input { inline-size: scaled(vars.$check-size); block-size: scaled(vars.$check-size); }
+}
+@include sized(".es-switch") {
+  min-block-size: scaled(vars.$switch-height);
+  input { inline-size: scaled(vars.$switch-track-width); block-size: scaled(vars.$switch-track-height); }
+  input::before {
+    inline-size: scaled(vars.$switch-thumb-size);
+    block-size: scaled(vars.$switch-thumb-size);
+    inset-inline-start: scaled(vars.$switch-thumb-inset);
+  }
+  input:checked::before { inset-inline-start: auto; inset-inline-end: scaled(vars.$switch-thumb-inset); }
+}
+@include sized(".es-range") { min-block-size: scaled(vars.$range-height); }
+@include sized(".es-file") {
+  min-block-size: scaled(vars.$file-input-height);
+  font-size: calc(1rem * var(--es-control-font-scale));
+  &::file-selector-button {
+    padding: scaled(vars.$file-input-button-padding);
+    min-block-size: scaled(vars.$file-input-button-height);
+  }
+}
+@include sized(".es-file-field__input") {
+  font-size: calc(1rem * var(--es-control-font-scale));
+  &::file-selector-button { padding: scaled(vars.$file-field-selector-padding); }
+}
+@include sized(".es-segmented__label") {
+  min-block-size: scaled(vars.$segmented-label-height);
+  padding: scaled(vars.$segmented-label-padding);
+  font-size: calc(1rem * var(--es-control-font-scale));
+}
+@include sized(".es-password__toggle") {
+  min-inline-size: scaled(vars.$password-toggle-size);
+  min-block-size: scaled(vars.$password-toggle-size);
+  padding: scaled(vars.$password-toggle-padding);
+  font-size: calc(1rem * var(--es-control-font-scale));
+}
+@include sized(".es-select-search .es-select[multiple],.es-select-search .es-select[size]") {
+  min-block-size: scaled(vars.$select-search-height);
+}
+@include sized(".es-quantity > .es-button") {
+  min-inline-size: scaled(vars.$quantity-button-width);
+  padding-inline: scaled(vars.$quantity-button-padding);
+}
+@include sized(".es-otp-input") {
+  --es-otp-cell: #{scaled(vars.$otp-cell)};
+  font-size: scaled(vars.$otp-font-size);
+  min-block-size: scaled(vars.$otp-height);
+  padding-inline: 0;
+}
+@include sized(".es-rating") { --es-rating-size: #{scaled(vars.$rating-size)}; }
+@include sized(".es-interval") {
+  --es-interval-thumb-size: #{scaled(vars.$interval-thumb-size)};
+  --es-interval-track-height: #{scaled(vars.$interval-track-height)};
+  --es-interval-control-height: #{scaled(vars.$interval-control-height)};
+}
+@include sized(".es-calendar,.es-datepicker") { --es-calendar-day-height: #{scaled(vars.$calendar-day-height)}; }
+@include sized(".es-color__input,.es-color__preview") { block-size: scaled(2.5rem); }
+@include sized(".es-color__swatch") { inline-size: scaled(2.25rem); block-size: scaled(2.25rem); }
+@include sized(".es-color__alpha") { min-block-size: scaled(vars.$range-height); }
+@include sized(".es-text-field--adaptive .es-textarea") { min-block-size: scaled(vars.$text-min-height); }
+@supports selector(input:placeholder-shown) {
+  @include sized(".es-floating-label") {
+    > :is(.es-input,.es-select,.es-textarea) {
+      min-block-size: scaled(vars.$floating-label-height);
+      padding-block: scaled(vars.$floating-label-padding);
+    }
+    > .es-textarea { min-block-size: scaled(vars.$floating-label-textarea-height); }
+    > .es-label {
+      font-size: scaled(vars.$floating-label-size);
+      inset-block-start: scaled(vars.$floating-label-inset-block);
+    }
+    > :is(.es-input,.es-textarea):placeholder-shown:not(:focus) + .es-label {
+      font-size: scaled(vars.$floating-label-rest-size);
+      inset-block-start: scaled(vars.$floating-label-rest-inset);
+    }
+    > :is(.es-input,.es-textarea):autofill + .es-label {
+      font-size: scaled(vars.$floating-label-size);
+      inset-block-start: scaled(vars.$floating-label-inset-block);
+    }
+  }
+}
+@media (pointer:coarse) {
+  @include sized(".es-quantity > .es-button,.es-button--icon,.es-password__toggle") {
+    min-block-size: max(44px, #{scaled(vars.$button-height)});
+    min-inline-size: max(44px, #{scaled(vars.$button-height)});
+  }
+}
+@media (forced-colors:active) {
+  @include sized(".es-switch") {
+    input { appearance:auto; inline-size: scaled(vars.$check-size); block-size: scaled(vars.$check-size); }
+    input::before { display:none; }
+  }
+}

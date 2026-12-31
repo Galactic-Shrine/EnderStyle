@@ -1,0 +1,33 @@
+@use "../Configuration/Variables" as vars;
+
+// Free text tags use a native named textarea (one value per line).
+.es-tag-input {
+  --es-tag-input-gap: #{vars.$tag-input-gap};
+  --es-tag-input-radius: #{vars.$tag-input-radius};
+  --es-tag-input-min-width: #{vars.$tag-input-min-width};
+  min-inline-size:0;
+  max-inline-size:100%;
+  display:grid;
+  gap:var(--es-tag-input-gap);
+}
+.es-tag-input--compact { --es-tag-input-gap: #{vars.$tag-input-compact-gap}; }
+.es-tag-input [hidden] {display:none!important;}
+.es-tag-input__enhanced {position:relative;display:grid;min-inline-size:0;gap:var(--es-tag-input-gap);}
+.es-tag-input__editor {display:flex;align-items:stretch;flex-wrap:wrap;gap:.35rem;min-inline-size:0;}
+.es-tag-input__editor > input {flex:1 1 var(--es-tag-input-min-width);inline-size:auto;min-inline-size:0;}
+.es-tag-input__editor > button {flex:none;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;}
+.es-tag-input__list {display:flex;flex-wrap:wrap;align-items:center;gap:var(--es-tag-input-gap);list-style:none;padding:.55rem;margin:0;min-inline-size:0;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:var(--es-tag-input-radius);background:var(--#{vars.$prefix}Theme-Panel);}
+.es-tag-input__list:empty {display:none;}
+.es-tag-input__list > li {max-inline-size:100%;}
+.es-tag-input__source {min-inline-size:0;border:1px solid var(--#{vars.$prefix}Theme-Border);border-radius:var(--es-tag-input-radius);padding:.5rem .75rem;}
+.es-tag-input__source > summary {cursor:pointer;overflow-wrap:anywhere;font-weight:600;}
+.es-tag-input__source[open] > summary {margin-block-end:.5rem;}
+.es-tag-input__source > summary:focus-visible {outline:2px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:2px;border-radius:.2rem;}
+.es-tag-input__source textarea {max-inline-size:100%;min-inline-size:0;resize:vertical;}
+.es-tag-input__status {margin:0;overflow-wrap:anywhere;}
+.es-tag-input__status[data-es-tag-error] {color:var(--#{vars.$prefix}Theme-Danger);}
+// Keep the empty live region in the accessibility tree without adding layout space.
+.es-tag-input__status:empty {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.es-tag-input__help {margin:0;overflow-wrap:anywhere;}
+.es-tag-input--compact .es-chip {min-block-size:#{vars.$chip-small-height};padding:#{vars.$chip-small-padding};font-size:#{vars.$chip-small-font-size};}
+@media (forced-colors:active) {.es-tag-input__list,.es-tag-input__source {border-color:CanvasText;}}

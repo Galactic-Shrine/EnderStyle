@@ -10,3 +10,12 @@
 .es-stepper [data-es-step][hidden],.es-stepper__actions [hidden] { display:none !important; }
 .es-stepper__actions { display:flex; flex-wrap:wrap; gap:vars.$stepper-actions-gap; justify-content:space-between; }
 .es-stepper [data-es-step] { min-inline-size:0; }
+
+.es-stepper--scroll > .es-stepper__steps {
+ display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;min-inline-size:0;
+}
+.es-stepper--scroll > .es-stepper__steps > li {flex:0 0 max-content;}
+.es-stepper--vertical > .es-stepper__steps {grid-template-columns:1fr;}
+.es-stepper--center > .es-stepper__steps > li {justify-content:center;text-align:center;}
+.es-stepper--actions-center > .es-stepper__actions {justify-content:center;}
+.es-stepper--actions-end > .es-stepper__actions {justify-content:flex-end;}

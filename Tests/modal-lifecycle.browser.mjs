@@ -48,3 +48,32 @@ test('removing an active drawer releases the page scroll lock and expanded state
  assert.equal(await p.locator('#drawer-other').getAttribute('aria-expanded'),'false');
  }finally{await f.close();}
 });
+
+
+test('drawer teardown restores authored opener attributes and stale disposers cannot erase a replacement',async()=>{
+ const f=await fixture();try{const p=await ready(f);
+ const state=await p.evaluate(()=>{const b=document.getElementById('drawer-open');EnderStyle.drawer.init(b)();b.hidden=false;b.setAttribute('aria-controls','authored');b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','mixed');const old=EnderStyle.drawer.init(b);old();const restored=[b.hidden,b.getAttribute('aria-controls'),b.getAttribute('aria-haspopup'),b.getAttribute('aria-expanded')];const fresh=EnderStyle.drawer.init(b);old();return {restored,same:EnderStyle.drawer.init(b)===fresh,visible:!b.hidden,controls:b.getAttribute('aria-controls')};});
+ assert.deepEqual(state,{restored:[false,'authored','menu','mixed'],same:true,visible:true,controls:'drawer'});await p.locator('#drawer-open').click();assert.ok(await p.locator('#drawer').evaluate(d=>d.open));
+ }finally{await f.close();}
+});
+test('drawer disposal during the native autofocus never leaves a scroll lock behind',async()=>{
+ const f=await fixture();try{const p=await ready(f);
+ await p.evaluate(()=>{const b=document.getElementById('drawer-open'),other=document.getElementById('drawer-other'),d=document.getElementById('drawer');EnderStyle.drawer.init(other)();const stop=EnderStyle.drawer.init(b);d.querySelector('[autofocus]').addEventListener('focus',()=>stop(),{once:true});b.click();});await frame(p);
+ assert.equal(await p.locator('#drawer').evaluate(d=>d.open),false);assert.equal(await p.evaluate(()=>document.documentElement.hasAttribute('data-es-drawer-lock')),false);
+ }finally{await f.close();}
+});
+test('drawer rejects synthetic opening from inherited disabled, aria-disabled and inert triggers',async()=>{
+ const f=await fixture();try{const p=await ready(f);
+ for(const state of ['fieldset','aria','inert']){
+  const open=await p.evaluate(state=>{const b=document.getElementById('drawer-open'),d=document.getElementById('drawer');const field=document.createElement(state==='fieldset'?'fieldset':'div');b.before(field);field.append(b);if(state==='fieldset')field.disabled=true;if(state==='inert')field.inert=true;if(state==='aria')b.setAttribute('aria-disabled','true');b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));const opened=d.open;if(opened)d.close();field.before(b);field.remove();b.removeAttribute('aria-disabled');return opened;},state);assert.equal(open,false,state);
+ }await p.locator('#drawer-open').click();assert.ok(await p.locator('#drawer').evaluate(d=>d.open));
+ }finally{await f.close();}
+});
+
+
+test('drawer replacement created during native autofocus keeps its own lock and controls',async()=>{
+ const f=await fixture();try{const p=await ready(f);
+ const result=await p.evaluate(()=>{const b=document.getElementById('drawer-open'),other=document.getElementById('drawer-other'),d=document.getElementById('drawer');EnderStyle.drawer.init(other)();const stop=EnderStyle.drawer.init(b);let fresh;d.querySelector('[autofocus]').addEventListener('focus',()=>{stop();fresh=EnderStyle.drawer.init(b);b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},{once:true});b.click();stop();return {same:EnderStyle.drawer.init(b)===fresh,open:d.open,expanded:b.getAttribute('aria-expanded'),locked:document.documentElement.hasAttribute('data-es-drawer-lock')};});
+ assert.deepEqual(result,{same:true,open:true,expanded:'true',locked:true});await p.locator('#drawer').evaluate(d=>d.close());await frame(p);assert.equal(await p.evaluate(()=>document.documentElement.hasAttribute('data-es-drawer-lock')),false);
+ }finally{await f.close();}
+});

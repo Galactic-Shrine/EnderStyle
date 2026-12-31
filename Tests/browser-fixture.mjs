@@ -8,6 +8,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const mime = { '.html': 'text/html;charset=utf-8', '.css': 'text/css;charset=utf-8', '.js': 'application/javascript;charset=utf-8', '.mjs': 'application/javascript;charset=utf-8',
   '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.zip':'application/zip', '.sha256':'text/plain;charset=utf-8' };
 
+// Use the same browser selection for ordinary recipes and the offline configurator.
+export async function launchRecipeBrowser() {
+  const engineName=process.env.ENDERSTYLE_ENGINE || 'chromium';
+  const engine={chromium,firefox,webkit}[engineName];if(!engine)throw new Error('Unsupported browser engine: '+engineName);
+  return engine.launch({headless:true,...(process.env.ENDERSTYLE_BROWSER?{executablePath:process.env.ENDERSTYLE_BROWSER}:process.platform==='win32'&&engineName==='chromium'?{channel:'msedge'}:{})});
+}
+
 export async function fixture(rootOverride = process.env.ENDERSTYLE_RECIPE_ROOT || root) {
   const server = createServer(async (req, res) => {
     try {
@@ -24,10 +31,7 @@ export async function fixture(rootOverride = process.env.ENDERSTYLE_RECIPE_ROOT 
   await new Promise((ok, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', ok); });
   let browser;
   try {
-    const engineName=process.env.ENDERSTYLE_ENGINE || 'chromium';
-    const engine={chromium,firefox,webkit}[engineName];if(!engine)throw new Error('Unsupported browser engine: '+engineName);
-    browser = await engine.launch({ headless: true, ...(process.env.ENDERSTYLE_BROWSER ? { executablePath: process.env.ENDERSTYLE_BROWSER } :
-      process.platform === 'win32' && engineName==='chromium' ? { channel: 'msedge' } : {}) });
+    browser = await launchRecipeBrowser();
     return { browser, url: 'http://127.0.0.1:' + server.address().port + '/Demo/index.html',
       close: async () => { try { await browser.close(); } finally { await new Promise(ok => server.close(ok)); } } };
   } catch (error) { await new Promise(ok => server.close(ok)); throw error; }

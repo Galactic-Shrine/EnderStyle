@@ -19,7 +19,7 @@ test('existing color variables and legacy styles are preserved', () => {
   assert.match(css, /--Es-Color-Purple:\s*#6f42c1/i);
   assert.match(css, /\.GsMember\b/);
   assert.match(css, /\.spolier:hover/);
-  assert.match(css, /\.flag-fr\b/);
+  assert.match(css, /\.es-flag-fr\b/);
 });
 test('Shrine Sans is optional, with eight styles and licensed assets', async () => {
   assert.doesNotMatch(css, /@font-face|ShrineSans.*\.woff2/);
@@ -38,8 +38,14 @@ test('all generated flag URL assets resolve from Dist/Css', async () => {
 });
 test('source maps are relocatable, minified CSS retains license banner', async () => {
   for (const name of ['EnderStyle', 'EnderStyle-Construction', 'EnderStyle-ShrineSans']) {
-    const min = await readFile(resolve(root, 'Dist/Css', name + '.min.css'), 'utf8');
-    assert.match(min, /\/\*!/);
+    for (const suffix of ['', '.min']) {
+      const css = await readFile(resolve(root, 'Dist/Css', name + suffix + '.css'), 'utf8');
+      const body=css.replace(/^﻿/,'').replace(/^@charset "UTF-8";\s*/,'');
+      assert.match(body, /^\/\*!/);
+      assert.match(body.slice(0,body.indexOf('*/')), /\[EN\]/);
+      assert.match(body.slice(0,body.indexOf('*/')), /\[FR\]/);
+      assert.equal((css.match(/EnderStyle v/g)||[]).length,1);
+    }
     const map = JSON.parse(await readFile(resolve(root, 'Dist/Css', name + '.css.map'), 'utf8'));
     for (const source of map.sources) {
       assert.ok(source.startsWith('../../Src/Scss/'));

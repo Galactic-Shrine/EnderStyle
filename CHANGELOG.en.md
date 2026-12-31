@@ -2,6 +2,25 @@
 
 This document summarises how EnderStyle has evolved since its creation. The first commits were reconstructed from development backups and pushed together. Changes are grouped by area, without individual modification dates. Development entries do not represent published releases.
 
+## [1.0.0]
+
+### Added
+- Documentation and examples in seven languages; stable and prerelease version selector.
+- Dedicated configurator: selective CSS, SCSS, JS/MJS and assets; custom themes, two synchronized previews and per-component Sass settings.
+- Independent Primary and Secondary colors, Sass-generated palette, global or per-zone solid, soft, outline, text and glass tones.
+- Flags grouped by continent, two formats, five sizes, reusable shapes and image/class examples; five icon sizes.
+- Modules and variants: ScrollSpy, numeric ranges, calendars, tag inputs, Kanban, component previews, utilities, expanded cards and forms.
+- Customizable scrollbars, global shapes, invisible button and combined visual mode.
+
+### Changed
+- Sass variables organized by function; standalone core, optional icons and font.
+- Flag classes prefixed es-; current-version migration only, with before/after examples.
+- JavaScript sources formatted consistently; classic JS and ESM distribution.
+
+### Fixed
+- Accessibility, focus, keyboard, RTL, mobile layout and dynamic component lifecycle.
+- Button/link alignment; colored and rounded notifications, cards, lists and accordions without overlap.
+
 ## [1.0.0-alpha.3]
 
 ### Added

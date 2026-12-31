@@ -104,3 +104,13 @@ test('a command palette refresh cannot change a nested palette group',async()=>{
   assert.equal(result,true);
  }finally{await p.close();}
 });
+
+
+test('exported custom theme identifiers can be switched without altering built-in themes',async()=>{
+ const p=await page('<div id="target" data-es-theme="custom-ocean"></div><div data-es-theme-switcher data-es-theme-target="target"><button id="ocean" data-es-theme-control="custom-ocean">Ocean</button><button id="light" data-es-theme-control="light">Light</button></div>');
+ try{
+  const target=p.locator('#target');assert.equal(await target.getAttribute('data-es-theme'),'custom-ocean');assert.equal(await p.locator('#ocean').getAttribute('aria-pressed'),'true');
+  await p.locator('#light').click();assert.equal(await target.getAttribute('data-es-theme'),'light');await p.locator('#ocean').click();assert.equal(await target.getAttribute('data-es-theme'),'custom-ocean');
+  assert.equal(await target.evaluate(e=>EnderStyle.theme.set(e,'custom-<script>')),false);assert.equal(await target.getAttribute('data-es-theme'),'custom-ocean');
+ }finally{await p.close();}
+});

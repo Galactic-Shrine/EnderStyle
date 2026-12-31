@@ -1,5 +1,5 @@
 @charset "UTF-8";
-@use "Mixins/Banner" as banner;
+@use "Mixins/Banner" with ($emit-file: "Construction", $emit-version: "1.0.0", $emit-date: 2026);
 
 
 @use "Configuration/Colors";
@@ -8,8 +8,6 @@
 
 // Layout & components
 @use "root";
-
-@include banner.Banner("Construction", "1.0.0-alpha", 2026);
 
 html, body{
 	height: 100%;
@@ -20,6 +18,8 @@ html, body{
 body{
 	font-family:'Oswald', Arial;
 	color:var(--#{vars.$prefix}Color-Purple);
+	// Retain the historical violet while lifting its contrast on black.
+	color:color-mix(in srgb,var(--#{vars.$prefix}Color-Purple) 55%,var(--#{vars.$prefix}Color-White));
 	background:var(--#{vars.$prefix}Construction-Background, none) top center no-repeat var(--#{vars.$prefix}Color-Black);
 	text-align:center;
 	display: flex;
@@ -42,6 +42,7 @@ body{
 }
 
 #defaultCountdown{
+  padding-block-end:.5rem;
   z-index:2;
   margin:0 auto;
   display:table;
@@ -107,6 +108,7 @@ h1 span{
 .active{
 	font-weight: bold;
 	color: var(--#{vars.$prefix}Color-Purple);
+	color:color-mix(in srgb,var(--#{vars.$prefix}Color-Purple) 55%,var(--#{vars.$prefix}Color-White));
 }
 
 .gold{
@@ -168,6 +170,11 @@ footer.copyright a{
 /* Responsive styles */
 /*------------------------------------------------*/
 
+@media (max-width: 720px) {
+  // The labels sit below the fixed-size circles. Reserve their own vertical space.
+  #defaultCountdown { padding-block-end: 2.75rem; }
+  .countdown-period { font-size:.875rem; line-height:1.3; margin-block-start:.25rem; overflow-wrap:anywhere; }
+}
 @media (min-width: 561px) and (max-width: 720px) {
   .countdown-section { margin: 5px; }
 }
@@ -180,6 +187,7 @@ footer.copyright a{
 }
 
 @media (max-width: 420px){
+  .countdown-period { font-size:.75rem; }
 		
 	.image-align-header{
 		padding-top: 20px;

@@ -8,13 +8,13 @@ test('all sixteen additional flag SVGs load with correct dimensions and labels',
  const page=await f.browser.newPage({viewport:{width:375,height:900}});
  try{
   await page.goto(f.url.replace('index.html','flags.html'));
-  const flags=await page.locator('.flag').evaluateAll(async elements=>{
+  const flags=await page.locator('.es-flag').evaluateAll(async elements=>{
    const results=[];
    for(const element of elements){
     const value=getComputedStyle(element).backgroundImage;
     const url=value.slice(5,-2);
     const img=new Image();img.src=url;await img.decode();
-    results.push({url,w:img.naturalWidth,h:img.naturalHeight,hidden:element.getAttribute('aria-hidden'),square:element.classList.contains('square')});
+    results.push({url,w:img.naturalWidth,h:img.naturalHeight,hidden:element.getAttribute('aria-hidden'),square:element.classList.contains('es-flag--square')});
    } return results;
   });
   assert.equal(flags.length,16);

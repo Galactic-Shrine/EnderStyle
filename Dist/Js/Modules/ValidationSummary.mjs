@@ -1,94 +1,197 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 ValidationSummary
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};if(ns.validationsummary)return;
-  const roots=new WeakMap();
-  function init(form){
-    if(!(form instanceof HTMLFormElement))throw new TypeError('Expected validation form.');
-    if(roots.has(form))return roots.get(form);
-    const box=form.querySelector('[data-es-validation-summary]');
-    const list=box?.querySelector('[data-es-validation-list]');
-    if(!box||!list)return()=>{};
-    const originalHidden=box.hidden,originalTab=box.getAttribute('tabindex'),originalNodes=[...list.childNodes];
-    const originalInvalid=new Map();
-    const doc=form.ownerDocument;
-    let attempted=false,timer=null,active=true;
-    const restore=(e,n,v)=>v===null?e.removeAttribute(n):e.setAttribute(n,v);
-    const fields=()=>[...form.elements].filter(e=>(e instanceof HTMLInputElement||e instanceof HTMLSelectElement||e instanceof HTMLTextAreaElement)&&e.willValidate);
-    const canFocus=e=>e.isConnected&&!e.matches(':disabled')&&!e.closest('[hidden],[inert]')&&e.getClientRects().length>0&&getComputedStyle(e).visibility==='visible';
-    function label(e){
-      const explicit=e.getAttribute('data-es-validation-label');
-      if(explicit)return explicit;
-      const clean=node=>{
-        const copy=node.cloneNode(true);
-        copy.querySelectorAll('input,select,textarea,button,[aria-hidden="true"]').forEach(child=>child.remove());
-        return copy.textContent.replace(/\s+/g,' ').trim();
-      };
-      const references=(e.getAttribute('aria-labelledby')??'').trim().split(/\s+/).filter(Boolean).map(id=>doc.getElementById(id)).filter(Boolean);
-      return references.map(clean).filter(Boolean).join(' ')||e.getAttribute('aria-label')||[...e.labels??[]].map(clean).filter(Boolean).join(' / ')||e.name||e.id||'';
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.validationsummary) return;
+    const Roots = new WeakMap();
+    /**
+     * [EN] Coordinates native validation messages and summary links.
+     * [FR] Coordonne les messages de validation native et les liens de synthèse.
+     */
+    function Init(Form) {
+        if (!(Form instanceof HTMLFormElement)) throw new TypeError("Expected validation form.");
+        if (Roots.has(Form)) return Roots.get(Form);
+        const Box = Form.querySelector("[data-es-validation-summary]");
+        const List = Box?.querySelector("[data-es-validation-list]");
+        if (!Box || !List) return () => {};
+        const OriginalHidden = Box.hidden,
+            OriginalTab = Box.getAttribute("tabindex"),
+            OriginalNodes = [...List.childNodes];
+        const OriginalInvalid = new Map();
+        const Doc = Form.ownerDocument;
+        let Attempted = false,
+            Timer = null,
+            Active = true;
+        const Restore = (E, N, V) => (V === null ? E.removeAttribute(N) : E.setAttribute(N, V));
+        const Fields = () =>
+            [...Form.elements].filter(
+                (E) =>
+                    (E instanceof HTMLInputElement ||
+                        E instanceof HTMLSelectElement ||
+                        E instanceof HTMLTextAreaElement) &&
+                    E.willValidate,
+            );
+        const CanFocus = (E) =>
+            E.isConnected &&
+            !E.matches(":disabled") &&
+            !E.closest("[hidden],[inert]") &&
+            E.getClientRects().length > 0 &&
+            getComputedStyle(E).visibility === "visible";
+        function Label(E) {
+            const Explicit = E.getAttribute("data-es-validation-label");
+            if (Explicit) return Explicit;
+            const Clean = (Node) => {
+                const Copy = Node.cloneNode(true);
+                Copy.querySelectorAll('input,select,textarea,button,[aria-hidden="true"]').forEach((Child) =>
+                    Child.remove(),
+                );
+                return Copy.textContent.replace(/\s+/g, " ").trim();
+            };
+            const References = (E.getAttribute("aria-labelledby") ?? "")
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .map((Id) => Doc.getElementById(Id))
+                .filter(Boolean);
+            return (
+                References.map(Clean).filter(Boolean).join(" ") ||
+                E.getAttribute("aria-label") ||
+                [...(E.labels ?? [])].map(Clean).filter(Boolean).join(" / ") ||
+                E.name ||
+                E.id ||
+                ""
+            );
+        }
+        const InvalidFields = () => Fields().filter((E) => !E.validity.valid);
+        function Clear() {
+            for (const [E, V] of OriginalInvalid) Restore(E, "aria-invalid", V);
+            OriginalInvalid.clear();
+            List.replaceChildren();
+            Box.hidden = true;
+        }
+        function Render(Focus = false) {
+            if (!Active || !Attempted) return;
+            const InvalidValue = InvalidFields(),
+                SetValue = new Set(InvalidValue);
+            for (const [E, V] of OriginalInvalid)
+                if (!SetValue.has(E)) {
+                    Restore(E, "aria-invalid", V);
+                    OriginalInvalid.delete(E);
+                }
+            if (!InvalidValue.length) {
+                Box.hidden = true;
+                List.replaceChildren();
+                return;
+            }
+            const Groups = new Map(),
+                Nodes = [];
+            for (const E of InvalidValue) {
+                if (!OriginalInvalid.has(E)) OriginalInvalid.set(E, E.getAttribute("aria-invalid"));
+                E.setAttribute("aria-invalid", "true");
+                const Key =
+                    E instanceof HTMLInputElement && E.type === "radio" && E.name ? "radio:" + E.name : E;
+                if (!Groups.has(Key)) Groups.set(Key, []);
+                Groups.get(Key).push(E);
+            }
+            for (const Members of Groups.values()) {
+                // An invalid radio group can start with a visually hidden native input.
+                // Retain one error, but target an actual visible control in that group.
+                const First = Members[0],
+                    Target = Members.find(CanFocus);
+                const Named =
+                    Members.find((E) => E.hasAttribute("data-es-validation-label")) ?? Target ?? First;
+                const Item = Doc.createElement("li"),
+                    Text = [Label(Named), First.validationMessage].filter(Boolean).join(" : ");
+                if (Target) {
+                    const Button = Doc.createElement("button");
+                    Button.type = "button";
+                    Button.className = "es-validation-summary__link";
+                    Button.textContent = Text;
+                    Button.addEventListener("click", () => Members.find(CanFocus)?.focus());
+                    Item.append(Button);
+                } else Item.textContent = Text;
+                Nodes.push(Item);
+            }
+            List.replaceChildren(...Nodes);
+            Box.hidden = false;
+            if (Focus) Box.focus();
+        }
+        const Invalid = (Event) => {
+            const E = Event.target;
+            if (E.form !== Form || !Fields().includes(E)) return;
+            // The browser still blocks invalid submission; only the popup is replaced.
+            Event.preventDefault();
+            Attempted = true;
+            if (Timer !== null) clearTimeout(Timer);
+            Timer = setTimeout(() => {
+                Timer = null;
+                Render(true);
+            }, 0);
+        };
+        const Change = (Event) => {
+            if (Event.target.form === Form && Attempted) Render();
+        };
+        const Reset = (Event) => {
+            if (Event.target !== Form) return;
+            if (Timer !== null) {
+                clearTimeout(Timer);
+                Timer = null;
+            }
+            Attempted = false;
+            Clear();
+        };
+        const Submit = (Event) => {
+            if (Event.target === Form) {
+                Attempted = false;
+                Clear();
+            }
+        };
+        if (OriginalTab === null) Box.tabIndex = -1;
+        Doc.addEventListener("invalid", Invalid, true);
+        Doc.addEventListener("input", Change);
+        Doc.addEventListener("change", Change);
+        Form.addEventListener("reset", Reset);
+        Form.addEventListener("submit", Submit);
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            if (Timer !== null) clearTimeout(Timer);
+            Doc.removeEventListener("invalid", Invalid, true);
+            Doc.removeEventListener("input", Change);
+            Doc.removeEventListener("change", Change);
+            Form.removeEventListener("reset", Reset);
+            Form.removeEventListener("submit", Submit);
+            Clear();
+            Box.hidden = OriginalHidden;
+            Restore(Box, "tabindex", OriginalTab);
+            List.replaceChildren(...OriginalNodes);
+            Roots.delete(Form);
+        };
+        Dispose.refresh = () => Render();
+        Roots.set(Form, Dispose);
+        return Dispose;
     }
-    const invalidFields=()=>fields().filter(e=>!e.validity.valid);
-    function clear(){
-      for(const [e,v] of originalInvalid)restore(e,'aria-invalid',v);
-      originalInvalid.clear();list.replaceChildren();box.hidden=true;
-    }
-    function render(focus=false){
-      if(!active||!attempted)return;
-      const invalid=invalidFields(),set=new Set(invalid);
-      for(const [e,v] of originalInvalid)if(!set.has(e)){restore(e,'aria-invalid',v);originalInvalid.delete(e);}
-      if(!invalid.length){box.hidden=true;list.replaceChildren();return;}
-      const groups=new Map(),nodes=[];
-      for(const e of invalid){
-        if(!originalInvalid.has(e))originalInvalid.set(e,e.getAttribute('aria-invalid'));
-        e.setAttribute('aria-invalid','true');
-        const key=e instanceof HTMLInputElement&&e.type==='radio'&&e.name?'radio:'+e.name:e;
-        if(!groups.has(key))groups.set(key,[]);
-        groups.get(key).push(e);
-      }
-      for(const members of groups.values()){
-        // An invalid radio group can start with a visually hidden native input.
-        // Retain one error, but target an actual visible control in that group.
-        const first=members[0],target=members.find(canFocus);
-        const named=members.find(e=>e.hasAttribute('data-es-validation-label'))??target??first;
-        const item=doc.createElement('li'),text=[label(named),first.validationMessage].filter(Boolean).join(' : ');
-        if(target){
-          const button=doc.createElement('button');button.type='button';button.className='es-validation-summary__link';
-          button.textContent=text;button.addEventListener('click',()=>members.find(canFocus)?.focus());item.append(button);
-        }else item.textContent=text;
-        nodes.push(item);
-      }
-      list.replaceChildren(...nodes);box.hidden=false;
-      if(focus)box.focus();
-    }
-    const invalid=event=>{
-      const e=event.target;
-      if(e.form!==form||!fields().includes(e))return;
-      // The browser still blocks invalid submission; only the popup is replaced.
-      event.preventDefault();attempted=true;
-      if(timer!==null)clearTimeout(timer);
-      timer=setTimeout(()=>{timer=null;render(true);},0);
-    };
-    const change=event=>{if(event.target.form===form&&attempted)render();};
-    const reset=event=>{if(event.target!==form)return;if(timer!==null){clearTimeout(timer);timer=null;}attempted=false;clear();};
-    const submit=event=>{if(event.target===form){attempted=false;clear();}};
-    if(originalTab===null)box.tabIndex=-1;
-    doc.addEventListener('invalid',invalid,true);doc.addEventListener('input',change);doc.addEventListener('change',change);
-    form.addEventListener('reset',reset);form.addEventListener('submit',submit);
-    const dispose=()=>{
-      if(!active)return;active=false;
-      if(timer!==null)clearTimeout(timer);
-      doc.removeEventListener('invalid',invalid,true);doc.removeEventListener('input',change);doc.removeEventListener('change',change);
-      form.removeEventListener('reset',reset);form.removeEventListener('submit',submit);
-      clear();box.hidden=originalHidden;restore(box,'tabindex',originalTab);list.replaceChildren(...originalNodes);roots.delete(form);
-    };
-    dispose.refresh=()=>render();roots.set(form,dispose);return dispose;
-  }
-  ns.validationsummary=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('form[data-es-validation]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    Ns.validationsummary = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("form[data-es-validation]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.validationsummary;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.validationsummary;
+export default Api;
+export const init = Api.init;

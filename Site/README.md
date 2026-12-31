@@ -19,13 +19,13 @@ Les canaux de distribution restent indiqués comme prévus tant qu’aucune vers
 
 ## Internationalisation
 
-Les versions française (FR), anglaise (EN), espagnole (ES) et portugaise (PT) utilisent les mêmes gabarits et ressources. Les dictionnaires JSON `Site/Locales/EnderSite.<langue>.json` contiennent les clés stables. Pour ajouter des textes, construire le site puis lancer `python Site/localize.py --extract` et compléter les trois traductions. `python Site/localize.py --strict` vérifie la couverture exacte avant publication. Les blocs de code et aperçus associés restent identiques.
+Les versions française (FR), anglaise (EN), espagnole (ES), portugaise (PT), italienne (IT), japonaise (JA) et allemande (DE) utilisent les mêmes gabarits et ressources. Les dictionnaires JSON `Site/Locales/EnderSite.<langue>.json` contiennent les clés stables. Pour ajouter des textes, construire le site puis lancer `python Site/localize.py --extract` et compléter les six traductions. `python Site/localize.py --strict` vérifie la couverture exacte avant publication. Les blocs de code et aperçus associés restent identiques.
 
 Le serveur local `npm run site:serve -- 8123` fixe le type MIME des modules `.mjs` et n’écoute que sur 127.0.0.1.
 
 ## Versions et distribution
 
-`master` est la branche de développement. Chaque publication crée une branche `release/<version>` et un tag signé `v<version>` sur la même révision. GitHub Pages récupère les tags, reconstruit chaque instantané avec son propre générateur (`--standalone`) et le publie sous `versions/<version>/`, avec les langues disponibles dans cette version, sa recherche et ses ressources. Le site à la racine reste celui du développement. Le sélecteur conserve la page et la langue quand elles existent dans la version choisie ; les anciennes versions sans espagnol ou portugais utilisent leur langue française de référence. Aucun tag fictif n’est créé.
+`master` est la branche de développement. Chaque publication crée un tag signé `v<version>`. Les préversions restent des tags ; les branches de maintenance sont réservées aux familles majeures stables (par exemple `release/1.x` lorsque cette famille nécessite une maintenance distincte). GitHub Pages récupère les tags, reconstruit chaque instantané avec son propre générateur (`--standalone`) et le publie sous `versions/<version>/`, avec les langues disponibles dans cette version, sa recherche et ses ressources. Le site à la racine reste celui du développement. Le sélecteur conserve la page et la langue quand elles existent dans la version choisie ; les anciennes versions sans espagnol ou portugais utilisent leur langue française de référence. Aucun tag fictif n’est créé.
 
 `python Scripts/publication.py` produit un ZIP de distribution et son SHA-256 dans `Livraisons/Publication/`, à partir des fichiers suivis de `Dist`, `Src`, des licences et des fichiers de présentation. Le dossier `Site` et les recettes ne sont pas inclus. Après publication de la release, relancer le déploiement Pages pour intégrer le tag.
 

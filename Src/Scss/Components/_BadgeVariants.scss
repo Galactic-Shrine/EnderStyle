@@ -6,10 +6,11 @@
   --es-badge-tone:var(--#{vars.$prefix}Theme-Accent);
   --es-badge-on-tone:var(--#{vars.$prefix}Theme-On-Accent);
 }
-@each $state,$token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+@each $state,$token in (primary:Primary,secondary:Secondary,success: Success, warning: Warning, danger: Danger, info: Info) {
   .es-badge--#{$state} {
     --es-badge-tone:var(--#{vars.$prefix}Theme-#{$token});
     --es-badge-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    @if $state == primary or $state == secondary { --es-badge-on-tone:var(--#{vars.$prefix}Theme-On-#{$token}); }
   }
 }
 .es-badge--accent {
@@ -49,3 +50,5 @@
   white-space:nowrap;
   pointer-events:none;
 }
+
+.es-badge--relative {font-size:.75em;}

@@ -1,46 +1,139 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 Conditional
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
- 'use strict';
- const ns=globalThis.EnderStyle??={};if(ns.conditional)return;
- const roots=new WeakMap();
- function init(root){
-  if(!(root instanceof HTMLElement))throw new TypeError('Expected conditional field group.');
-  if(roots.has(root))return roots.get(root);
-  const own=s=>[...root.querySelectorAll(s)].filter(e=>e.closest('[data-es-conditional]')===root);
-  const controls=own('select[data-es-condition-control],input[type=radio][data-es-condition-control],input[type=checkbox][data-es-condition-control]');
-  const targets=own('fieldset[data-es-condition-value],fieldset[data-es-condition-values],fieldset[data-es-condition-empty]');
-  if(!controls.length||!targets.length)return()=>{};
-  const ready=root.getAttribute('data-es-condition-ready'),saved=targets.map(e=>({e,hidden:e.hidden,disabled:e.disabled}));
-  const required=own('[data-es-condition-required]').filter(e=>e instanceof HTMLInputElement||e instanceof HTMLSelectElement||e instanceof HTMLTextAreaElement).map(e=>({e,required:e.required}));
-  const forms=new Set(controls.map(e=>e.form).filter(Boolean));
-  let active=true;
-  const values=()=>new Set(controls.flatMap(e=>e instanceof HTMLSelectElement?[...e.selectedOptions].map(x=>x.value):e.checked?[e.value]:[]).filter(v=>v!==''));
-  function refresh(){
-   if(!active)return;
-   const chosen=values(),focused=document.activeElement;let restore=false;
-   for(const {e,hidden,disabled} of saved){
-    const rules=e.hasAttribute('data-es-condition-value')?[e.dataset.esConditionValue]:(e.dataset.esConditionValues??'').trim().split(/\s+/).filter(Boolean);
-    const matches=e.hasAttribute('data-es-condition-empty')?chosen.size===0:rules.some(v=>chosen.has(v)),show=e.hasAttribute('data-es-condition-not')?!matches:matches;
-    if((!show||hidden)&&e.contains(focused))restore=true;
-    e.hidden=hidden||!show;e.disabled=disabled||Boolean(hidden)||!show;
-   }
-   for(const {e,required:original} of required){
-    const owners=targets.filter(t=>t.contains(e));e.required=original||Boolean(owners.length&&owners.every(t=>!t.hidden&&!t.disabled)&&!e.matches(':disabled'));
-   }
-   if(restore){const focus=controls.find(e=>!e.matches(':disabled')&&e.getClientRects().length);focus?.focus({preventScroll:true});}
-  }
-  const reset=()=>setTimeout(refresh,0);
-  for(const control of controls){control.addEventListener('change',refresh);control.addEventListener('input',refresh);}
-  for(const form of forms)form.addEventListener('reset',reset);
-  root.setAttribute('data-es-condition-ready','');refresh();
-  const dispose=()=>{if(!active)return;active=false;for(const control of controls){control.removeEventListener('change',refresh);control.removeEventListener('input',refresh);}for(const form of forms)form.removeEventListener('reset',reset);for(const {e,hidden,disabled} of saved){e.hidden=hidden;e.disabled=disabled;}for(const {e,required:originalRequired} of required)e.required=originalRequired;ready===null?root.removeAttribute('data-es-condition-ready'):root.setAttribute('data-es-condition-ready',ready);roots.delete(root);};dispose.refresh=refresh;roots.set(root,dispose);return dispose;
- }
- ns.conditional=Object.freeze({init});
- const boot=()=>document.querySelectorAll('[data-es-conditional]').forEach(init);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.conditional) return;
+    const Roots = new WeakMap();
+    /**
+     * [EN] Connects conditional visibility of form sections.
+     * [FR] Relie la visibilité conditionnelle des sections de formulaire.
+     */
+    function Init(Root) {
+        if (!(Root instanceof HTMLElement)) throw new TypeError("Expected conditional field group.");
+        if (Roots.has(Root)) return Roots.get(Root);
+        const Own = (S) =>
+            [...Root.querySelectorAll(S)].filter((E) => E.closest("[data-es-conditional]") === Root);
+        const Controls = Own(
+            "select[data-es-condition-control],input[type=radio][data-es-condition-control],input[type=checkbox][data-es-condition-control]",
+        );
+        const Targets = Own(
+            "fieldset[data-es-condition-value],fieldset[data-es-condition-values],fieldset[data-es-condition-empty]",
+        );
+        if (!Controls.length || !Targets.length) return () => {};
+        const Ready = Root.getAttribute("data-es-condition-ready"),
+            Saved = Targets.map((E) => ({
+                e: E,
+                hidden: E.hidden,
+                disabled: E.disabled,
+            }));
+        const Required = Own("[data-es-condition-required]")
+            .filter(
+                (E) =>
+                    E instanceof HTMLInputElement ||
+                    E instanceof HTMLSelectElement ||
+                    E instanceof HTMLTextAreaElement,
+            )
+            .map((E) => ({
+                e: E,
+                required: E.required,
+            }));
+        const Forms = new Set(Controls.map((E) => E.form).filter(Boolean));
+        let Active = true;
+        const Values = () =>
+            new Set(
+                Controls.flatMap((E) =>
+                    E instanceof HTMLSelectElement
+                        ? [...E.selectedOptions].map((X) => X.value)
+                        : E.checked
+                          ? [E.value]
+                          : [],
+                ).filter((V) => V !== ""),
+            );
+        function Refresh() {
+            if (!Active) return;
+            const Chosen = Values(),
+                Focused = document.activeElement;
+            let Restore = false;
+            for (const { e: E, hidden: Hidden, disabled: Disabled } of Saved) {
+                const Rules = E.hasAttribute("data-es-condition-value")
+                    ? [E.dataset.esConditionValue]
+                    : (E.dataset.esConditionValues ?? "").trim().split(/\s+/).filter(Boolean);
+                const Matches = E.hasAttribute("data-es-condition-empty")
+                        ? Chosen.size === 0
+                        : Rules.some((V) => Chosen.has(V)),
+                    Show = E.hasAttribute("data-es-condition-not") ? !Matches : Matches;
+                if ((!Show || Hidden) && E.contains(Focused)) Restore = true;
+                E.hidden = Hidden || !Show;
+                E.disabled = Disabled || Boolean(Hidden) || !Show;
+            }
+            for (const { e: E, required: Original } of Required) {
+                const Owners = Targets.filter((T) => T.contains(E));
+                E.required =
+                    Original ||
+                    Boolean(
+                        Owners.length &&
+                        Owners.every((T) => !T.hidden && !T.disabled) &&
+                        !E.matches(":disabled"),
+                    );
+            }
+            if (Restore) {
+                const Focus = Controls.find((E) => !E.matches(":disabled") && E.getClientRects().length);
+                Focus?.focus({
+                    preventScroll: true,
+                });
+            }
+        }
+        const Reset = () => setTimeout(Refresh, 0);
+        for (const Control of Controls) {
+            Control.addEventListener("change", Refresh);
+            Control.addEventListener("input", Refresh);
+        }
+        for (const Form of Forms) Form.addEventListener("reset", Reset);
+        Root.setAttribute("data-es-condition-ready", "");
+        Refresh();
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            for (const Control of Controls) {
+                Control.removeEventListener("change", Refresh);
+                Control.removeEventListener("input", Refresh);
+            }
+            for (const Form of Forms) Form.removeEventListener("reset", Reset);
+            for (const { e: E, hidden: Hidden, disabled: Disabled } of Saved) {
+                E.hidden = Hidden;
+                E.disabled = Disabled;
+            }
+            for (const { e: E, required: OriginalRequired } of Required) E.required = OriginalRequired;
+            Ready === null
+                ? Root.removeAttribute("data-es-condition-ready")
+                : Root.setAttribute("data-es-condition-ready", Ready);
+            Roots.delete(Root);
+        };
+        Dispose.refresh = Refresh;
+        Roots.set(Root, Dispose);
+        return Dispose;
+    }
+    Ns.conditional = Object.freeze({
+        init: Init,
+    });
+    const Boot = () => document.querySelectorAll("[data-es-conditional]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.conditional;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.conditional;
+export default Api;
+export const init = Api.init;

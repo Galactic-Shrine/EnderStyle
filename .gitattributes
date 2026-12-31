@@ -9,3 +9,5 @@
 /Scripts export-ignore
 /.github export-ignore
 /.vscode export-ignore
+
+/.githooks export-ignore

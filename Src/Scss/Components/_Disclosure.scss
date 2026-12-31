@@ -1,17 +1,81 @@
 @use "../Configuration/Variables" as vars;
-.es-disclosure { border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$disclosure-radius; background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); margin-block-end:vars.$disclosure-margin; }
-.es-disclosure summary { cursor:pointer; padding:vars.$disclosure-summary-padding; font-weight:600; border-radius:vars.$disclosure-radius; }
+.es-disclosure { --es-disclosure-radius:#{vars.$disclosure-radius}; --es-disclosure-radius-ss:var(--es-disclosure-radius); --es-disclosure-radius-se:var(--es-disclosure-radius); --es-disclosure-radius-es:var(--es-disclosure-radius); --es-disclosure-radius-ee:var(--es-disclosure-radius); border:1px solid var(--#{vars.$prefix}Theme-Border); border-start-start-radius:var(--es-disclosure-radius-ss); border-start-end-radius:var(--es-disclosure-radius-se); border-end-start-radius:var(--es-disclosure-radius-es); border-end-end-radius:var(--es-disclosure-radius-ee); background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text); margin-block-end:vars.$disclosure-margin; }
+.es-disclosure > summary { cursor:pointer; padding:vars.$disclosure-summary-padding; font-weight:600; border-start-start-radius:var(--es-disclosure-radius-ss); border-start-end-radius:var(--es-disclosure-radius-se); border-end-start-radius:var(--es-disclosure-radius-es); border-end-end-radius:var(--es-disclosure-radius-ee); }
 .es-disclosure summary:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
-.es-disclosure[open] summary { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); border-end-start-radius:0; border-end-end-radius:0; }
+.es-disclosure[open] > summary { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); border-end-start-radius:0; border-end-end-radius:0; }
 .es-disclosure__body { padding:vars.$disclosure-body-padding; overflow-wrap:anywhere; }
+.es-disclosure > .es-disclosure__body:last-child {border-end-start-radius:var(--es-disclosure-radius-es);border-end-end-radius:var(--es-disclosure-radius-ee);}
 .es-dialog {
-  box-sizing:border-box; inline-size:min(vars.$dialog-width, calc(100% - vars.$dialog-viewport-space)); max-block-size:calc(100% - vars.$dialog-viewport-space); margin:auto; padding:0; overflow:auto;
+  box-sizing:border-box; inline-size:min(var(--es-dialog-width, #{vars.$dialog-width}), calc(100% - #{vars.$dialog-viewport-space})); max-block-size:calc(100% - vars.$dialog-viewport-space); margin:auto; padding:0; overflow:auto;
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
-  border:1px solid var(--#{vars.$prefix}Theme-Field-Border); border-radius:vars.$dialog-radius;
+  border:1px solid var(--es-dialog-border, var(--#{vars.$prefix}Theme-Field-Border)); border-radius:vars.$dialog-radius;
 }
 .es-dialog:not([open]) { display:none; }
 .es-dialog::backdrop { background:rgba(0,0,0,vars.$dialog-backdrop-opacity); }
 .es-dialog__header, .es-dialog__body, .es-dialog__footer { padding:vars.$dialog-padding; }
-.es-dialog__header { border-block-end:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-dialog__header { background:var(--es-dialog-header-background, transparent); color:var(--es-dialog-header-color, inherit); border-block-end:1px solid var(--es-dialog-border, var(--#{vars.$prefix}Theme-Border)); }
 .es-dialog__title { margin:0; font-size:vars.$dialog-title-size; }
 .es-dialog__footer { display:flex; gap:vars.$dialog-actions-gap; justify-content:flex-end; flex-wrap:wrap; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); }
+.es-dialog__body { overflow-wrap:anywhere; }
+.es-dialog > :where(.es-dialog__header,.es-dialog__body):first-child {border-start-start-radius:inherit;border-start-end-radius:inherit;}
+.es-dialog > :where(.es-dialog__footer,.es-dialog__body):last-child {border-end-start-radius:inherit;border-end-end-radius:inherit;}
+.es-dialog--sm { --es-dialog-width: #{vars.$dialog-small-width}; }
+.es-dialog--lg { --es-dialog-width: #{vars.$dialog-large-width}; }
+@each $variant, $token in (primary:Primary,secondary:Secondary,info: Info, success: Success, warning: Warning, danger: Danger) {
+  .es-dialog--#{$variant} {
+    --es-dialog-header-background: var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    --es-dialog-header-color: var(--#{vars.$prefix}Theme-#{$token});
+    --es-dialog-border: var(--#{vars.$prefix}Theme-#{$token});
+  }
+}
+
+// Native top layer positioning. Logical inline positions follow the direction.
+.es-dialog:is(.es-dialog--top,.es-dialog--bottom,.es-dialog--start,.es-dialog--end):modal { position:fixed; inset:0; }
+.es-dialog--top:modal { margin-block:calc(#{vars.$dialog-viewport-space} / 2) auto; }
+.es-dialog--bottom:modal { margin-block:auto calc(#{vars.$dialog-viewport-space} / 2); }
+.es-dialog--start:modal { margin-inline:calc(#{vars.$dialog-viewport-space} / 2) auto; }
+.es-dialog--end:modal { margin-inline:auto calc(#{vars.$dialog-viewport-space} / 2); }
+
+// Inline design sample, never a modal or a second interactive form.
+.es-dialog-preview-stage {
+  box-sizing:border-box; display:grid; place-items:center; min-block-size:17rem;
+  padding:.75rem; margin-block-end:.75rem; min-inline-size:0;
+  background:var(--#{vars.$prefix}Theme-Surface); border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$dialog-radius;
+}
+.es-dialog.es-dialog--preview {
+  display:block; position:relative; inset:auto; margin:0; min-inline-size:0;
+  inline-size:min(var(--es-dialog-width, #{vars.$dialog-width}), 100%); max-inline-size:100%; max-block-size:none;
+}
+.es-dialog--preview.es-dialog--top { align-self:start; }
+.es-dialog--preview.es-dialog--bottom { align-self:end; }
+.es-dialog--preview.es-dialog--start { justify-self:start; }
+.es-dialog--preview.es-dialog--end { justify-self:end; }
+
+// Opt-in external disclosure, driven by native hidden and the Toggler API.
+.es-collapse[hidden] {display:none!important;}
+.es-collapse {overflow:clip;}
+.es-collapse--horizontal {inline-size:max-content;max-inline-size:100%;}
+@supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) {
+ .es-collapse {interpolate-size:allow-keywords;block-size:auto;transition:block-size var(--es-collapse-duration,.2s) ease,display var(--es-collapse-duration,.2s) allow-discrete;}
+ .es-collapse[hidden] {block-size:0;}
+ .es-collapse--horizontal {transition:inline-size var(--es-collapse-duration,.2s) ease,display var(--es-collapse-duration,.2s) allow-discrete;}
+ .es-collapse--horizontal[hidden] {inline-size:0;}
+ @starting-style {.es-collapse:not([hidden]) {block-size:0;}.es-collapse--horizontal:not([hidden]) {inline-size:0;block-size:auto;}}
+}
+@media (prefers-reduced-motion:reduce) {.es-collapse {transition:none!important;}}
+.es-disclosure--custom-marker > summary {display:flex;align-items:center;justify-content:space-between;gap:.45rem;list-style:none;}
+.es-disclosure--custom-marker > summary::-webkit-details-marker {display:none;}
+.es-disclosure--custom-marker[open] .es-disclosure__marker--closed,
+.es-disclosure--custom-marker:not([open]) .es-disclosure__marker--open {display:none;}
+
+// Optional presentation and dismissal modes leave the native dialog default intact.
+.es-dialog--fullscreen:modal {inline-size:100%;block-size:100%;max-inline-size:none;max-block-size:none;border:0;border-radius:0;margin:0;}
+.es-dialog--scrollable[open] {display:flex;flex-direction:column;overflow:hidden;}
+.es-dialog--scrollable .es-dialog__body {flex:1 1 auto;min-block-size:0;overflow:auto;overscroll-behavior:contain;}
+.es-dialog--scrollable :is(.es-dialog__header,.es-dialog__footer) {flex:none;}
+.es-dialog[data-es-dialog-mode="nonmodal"][open] {position:fixed;inset:auto 1rem 1rem auto;margin:0;z-index:var(--es-dialog-layer,1050);}
+.es-dialog--slide-up[open] {animation:es-dialog-slide-up var(--es-dialog-duration,.2s) ease-out;}
+.es-dialog--slide-down[open] {animation:es-dialog-slide-down var(--es-dialog-duration,.2s) ease-out;}
+@keyframes es-dialog-slide-up {from{opacity:0;transform:translateY(1.5rem);}to{opacity:1;transform:none;}}
+@keyframes es-dialog-slide-down {from{opacity:0;transform:translateY(-1.5rem);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.es-dialog[open]{animation:none;}}

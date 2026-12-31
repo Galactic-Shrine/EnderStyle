@@ -12,11 +12,12 @@
 }
 .es-alert__title { margin:0 0 .35rem; font-weight:700; }
 .es-alert p { margin:0; }
-@each $state, $token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+@each $state, $token in (primary:Primary,secondary:Secondary,success: Success, warning: Warning, danger: Danger, info: Info) {
   .es-badge--#{$state}, .es-alert--#{$state} {
     background:var(--#{vars.$prefix}Theme-#{$token}-Surface); color:var(--#{vars.$prefix}Theme-#{$token});
   }
   .es-alert--#{$state} { border-color:currentColor; --es-alert-tone:var(--#{vars.$prefix}Theme-#{$token}); --es-alert-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface); }
+  @if $state == primary or $state == secondary { .es-alert--#{$state} { --es-alert-on-tone:var(--#{vars.$prefix}Theme-On-#{$token}); } }
 }
 .es-alert[hidden] { display:none !important; }
 .es-alert__actions {

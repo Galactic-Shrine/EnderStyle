@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "Grid",
+    "category": "layout",
+    "page": "grid.html",
+    "css": [
+      "Layout/Grid"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Flags",
+    "category": "resource",
+    "page": "flags.html",
+    "css": [
+      "Flags"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Theme",
+    "category": "utility",
+    "page": "themes.html",
+    "css": [],
+    "js": [
+      "Theme"
+    ],
+    "requires": []
+  },
+  {
+    "id": "Button",
+    "category": "component",
+    "page": "buttons.html",
+    "css": [
+      "Components/Button"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-button",
+      ".es-close-button"
+    ]
+  },
+  {
+    "id": "Form",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/Form"
+    ],
+    "js": [],
+    "requires": [
+      "ControlSizes"
+    ],
+    "visualSelectors": [
+      ".es-input",
+      ".es-textarea",
+      ".es-select",
+      ".es-check",
+      ".es-fieldset"
+    ]
+  },
+  {
+    "id": "FormAdorn",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/FormAdorn"
+    ],
+    "js": [],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-field-adorn"
+    ]
+  },
+  {
+    "id": "FloatingLabel",
+    "category": "form",
+    "page": "floating-labels.html",
+    "css": [
+      "Components/FloatingLabel"
+    ],
+    "js": [],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-floating-label"
+    ]
+  },
+  {
+    "id": "Password",
+    "category": "form",
+    "page": "password.html",
+    "css": [
+      "Components/Password"
+    ],
+    "js": [
+      "Password"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-password"
+    ]
+  },
+  {
+    "id": "Otp",
+    "category": "form",
+    "page": "otp.html",
+    "css": [
+      "Components/Otp"
+    ],
+    "js": [],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-otp-input"
+    ]
+  },
+  {
+    "id": "Rating",
+    "category": "form",
+    "page": "rating.html",
+    "css": [
+      "Components/Rating"
+    ],
+    "js": [],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-rating-field",
+      ".es-rating"
+    ]
+  },
+  {
+    "id": "Quantity",
+    "category": "form",
+    "page": "quantity.html",
+    "css": [
+      "Components/Quantity"
+    ],
+    "js": [
+      "Quantity"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-quantity"
+    ]
+  },
+  {
+    "id": "Duration",
+    "category": "form",
+    "page": "duration.html",
+    "css": [
+      "Components/Duration"
+    ],
+    "js": [
+      "Duration"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-duration"
+    ]
+  },
+  {
+    "id": "Temporal",
+    "category": "form",
+    "page": "temporal.html",
+    "css": [
+      "Components/Temporal"
+    ],
+    "js": [
+      "DateRange"
+    ],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-temporal",
+      ".es-temporal-group"
+    ]
+  },
+  {
+    "id": "Calendar",
+    "category": "component",
+    "page": "calendar.html",
+    "css": [
+      "Components/Calendar"
+    ],
+    "js": [
+      "Calendar"
+    ],
+    "requires": [
+      "Form",
+      "Button",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-calendar"
+    ]
+  },
+  {
+    "id": "DatePicker",
+    "category": "form",
+    "page": "datepicker.html",
+    "css": [
+      "Components/DatePicker"
+    ],
+    "js": [
+      "DatePicker"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-datepicker"
+    ]
+  },
+  {
+    "id": "Chip",
+    "category": "component",
+    "page": "chips.html",
+    "css": [
+      "Components/Chip"
+    ],
+    "js": [
+      "Chip"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-chip"
+    ]
+  },
+  {
+    "id": "TagInput",
+    "category": "form",
+    "page": "tag-input.html",
+    "css": [
+      "Components/TagInput"
+    ],
+    "js": [
+      "TagInput"
+    ],
+    "requires": [
+      "Form",
+      "Chip",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-tag-input"
+    ]
+  },
+  {
+    "id": "Combobox",
+    "category": "form",
+    "page": "combobox.html",
+    "css": [
+      "Components/Combobox"
+    ],
+    "js": [
+      "Combobox"
+    ],
+    "requires": [
+      "Form",
+      "Chip",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-combobox"
+    ]
+  },
+  {
+    "id": "Groups",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/Groups"
+    ],
+    "js": [],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-button-group",
+      ".es-segmented",
+      ".es-input-group"
+    ]
+  },
+  {
+    "id": "Controls",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/Controls"
+    ],
+    "js": [
+      "Range"
+    ],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-switch",
+      ".es-range",
+      ".es-file",
+      ".es-form-validation"
+    ]
+  },
+  {
+    "id": "Interval",
+    "category": "form",
+    "page": "interval.html",
+    "css": [
+      "Components/Interval"
+    ],
+    "js": [
+      "Interval"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-interval"
+    ]
+  },
+  {
+    "id": "Syntax",
+    "category": "component",
+    "page": "syntax.html",
+    "css": [
+      "Components/Syntax"
+    ],
+    "js": [
+      "Syntax"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-code-block",
+      ".es-code"
+    ]
+  },
+  {
+    "id": "Card",
+    "category": "component",
+    "page": "cards.html",
+    "css": [
+      "Components/Card"
+    ],
+    "js": [],
+    "requires": [
+      "Button",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-card"
+    ]
+  },
+  {
+    "id": "Kanban",
+    "category": "component",
+    "page": "kanban.html",
+    "css": [
+      "Components/Kanban"
+    ],
+    "js": [
+      "Kanban"
+    ],
+    "requires": [
+      "Card",
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-kanban"
+    ]
+  },
+  {
+    "id": "Filter",
+    "category": "component",
+    "page": "filter.html",
+    "css": [
+      "Components/Filter"
+    ],
+    "js": [
+      "Filter"
+    ],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-filter"
+    ]
+  },
+  {
+    "id": "Stats",
+    "category": "component",
+    "page": "stats.html",
+    "css": [
+      "Components/Stats"
+    ],
+    "js": [],
+    "requires": [
+      "Card",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-stat"
+    ]
+  },
+  {
+    "id": "BulkSelect",
+    "category": "component",
+    "page": "bulk-selection.html",
+    "css": [
+      "Components/BulkSelect"
+    ],
+    "js": [
+      "BulkSelect"
+    ],
+    "requires": [
+      "Form",
+      "Button",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-bulk"
+    ]
+  },
+  {
+    "id": "EmptyState",
+    "category": "component",
+    "page": "empty-states.html",
+    "css": [
+      "Components/EmptyState"
+    ],
+    "js": [],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-empty-state"
+    ]
+  },
+  {
+    "id": "Clipboard",
+    "category": "component",
+    "page": "clipboard.html",
+    "css": [
+      "Components/Clipboard"
+    ],
+    "js": [
+      "Clipboard"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-copy"
+    ]
+  },
+  {
+    "id": "ValidationSummary",
+    "category": "form",
+    "page": "validation-summary.html",
+    "css": [
+      "Components/ValidationSummary"
+    ],
+    "js": [
+      "ValidationSummary"
+    ],
+    "requires": [
+      "Form",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-validation-summary"
+    ]
+  },
+  {
+    "id": "InlineEdit",
+    "category": "form",
+    "page": "inline-edit.html",
+    "css": [
+      "Components/InlineEdit"
+    ],
+    "js": [
+      "InlineEdit"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-inline-edit"
+    ]
+  },
+  {
+    "id": "ContextMenu",
+    "category": "component",
+    "page": "context-menu.html",
+    "css": [
+      "Components/ContextMenu"
+    ],
+    "js": [
+      "ContextMenu"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-context"
+    ]
+  },
+  {
+    "id": "Keys",
+    "category": "utility",
+    "page": "keyboard.html",
+    "css": [
+      "Components/Keys"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-keys",
+      ".es-key"
+    ]
+  },
+  {
+    "id": "CommandPalette",
+    "category": "component",
+    "page": "command-palette.html",
+    "css": [
+      "Components/CommandPalette"
+    ],
+    "js": [
+      "CommandPalette"
+    ],
+    "requires": [
+      "Dialog",
+      "Form",
+      "Button",
+      "Keys"
+    ],
+    "visualSelectors": [
+      ".es-command"
+    ]
+  },
+  {
+    "id": "Reorder",
+    "category": "component",
+    "page": "reorder.html",
+    "css": [
+      "Components/Reorder"
+    ],
+    "js": [
+      "Reorder"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-reorder"
+    ]
+  },
+  {
+    "id": "ColorPicker",
+    "category": "form",
+    "page": "colors-picker.html",
+    "css": [
+      "Components/ColorPicker"
+    ],
+    "js": [
+      "ColorPicker"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-color"
+    ]
+  },
+  {
+    "id": "TransferList",
+    "category": "form",
+    "page": "transfer-lists.html",
+    "css": [
+      "Components/TransferList"
+    ],
+    "js": [
+      "TransferList"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-transfer"
+    ]
+  },
+  {
+    "id": "TextField",
+    "category": "form",
+    "page": "text-fields.html",
+    "css": [
+      "Components/TextField"
+    ],
+    "js": [
+      "TextField"
+    ],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-text-field"
+    ]
+  },
+  {
+    "id": "DetailList",
+    "category": "component",
+    "page": "detail-lists.html",
+    "css": [
+      "Components/DetailList"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-detail-list"
+    ]
+  },
+  {
+    "id": "ScrollRegion",
+    "category": "layout",
+    "page": "scroll-regions.html",
+    "css": [
+      "Components/ScrollRegion"
+    ],
+    "js": [
+      "ScrollRegion"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-scroll-region"
+    ]
+  },
+  {
+    "id": "Scrollbar",
+    "category": "utility",
+    "page": "scrollbars.html",
+    "css": [
+      "Utilities/Scrollbar"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "ImageCompare",
+    "category": "component",
+    "page": "image-compare.html",
+    "css": [
+      "Components/ImageCompare"
+    ],
+    "js": [
+      "ImageCompare"
+    ],
+    "requires": [
+      "Controls",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-compare"
+    ]
+  },
+  {
+    "id": "Lightbox",
+    "category": "component",
+    "page": "lightbox.html",
+    "css": [
+      "Components/Lightbox"
+    ],
+    "js": [
+      "Lightbox"
+    ],
+    "requires": [
+      "Dialog",
+      "Media",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-lightbox"
+    ]
+  },
+  {
+    "id": "AnchorNavigation",
+    "category": "utility",
+    "page": "anchor-navigation.html",
+    "css": [
+      "Components/AnchorNavigation"
+    ],
+    "js": [],
+    "requires": [
+      "Navigation"
+    ]
+  },
+  {
+    "id": "Repeater",
+    "category": "form",
+    "page": "repeat-fields.html",
+    "css": [
+      "Components/Repeater"
+    ],
+    "js": [
+      "Repeater"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-repeat"
+    ]
+  },
+  {
+    "id": "SearchField",
+    "category": "form",
+    "page": "search-fields.html",
+    "css": [
+      "Components/SearchField"
+    ],
+    "js": [
+      "SearchField"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-search-field"
+    ]
+  },
+  {
+    "id": "Conditional",
+    "category": "form",
+    "page": "conditional-fields.html",
+    "css": [
+      "Components/Conditional"
+    ],
+    "js": [
+      "Conditional"
+    ],
+    "requires": [
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-conditional"
+    ]
+  },
+  {
+    "id": "FileField",
+    "category": "form",
+    "page": "file-fields.html",
+    "css": [
+      "Components/FileField"
+    ],
+    "js": [
+      "FileField"
+    ],
+    "requires": [
+      "Controls",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-file-field"
+    ]
+  },
+  {
+    "id": "Media",
+    "category": "component",
+    "page": "media.html",
+    "css": [
+      "Components/Media"
+    ],
+    "js": [
+      "Carousel"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-media",
+      ".es-media-audio",
+      ".es-figure",
+      ".es-gallery",
+      ".es-carousel"
+    ]
+  },
+  {
+    "id": "List",
+    "category": "component",
+    "page": "lists.html",
+    "css": [
+      "Components/List"
+    ],
+    "js": [],
+    "requires": [
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-list",
+      ".es-avatar"
+    ]
+  },
+  {
+    "id": "Feedback",
+    "category": "component",
+    "page": "alerts.html",
+    "css": [
+      "Components/Feedback"
+    ],
+    "js": [
+      "Status"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-alert",
+      ".es-live-status"
+    ]
+  },
+  {
+    "id": "BadgeVariants",
+    "category": "component",
+    "page": "badges.html",
+    "css": [
+      "Components/BadgeVariants"
+    ],
+    "js": [],
+    "requires": [
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-badge"
+    ]
+  },
+  {
+    "id": "Navigation",
+    "category": "component",
+    "page": "navigation.html",
+    "css": [
+      "Components/Navigation"
+    ],
+    "js": [
+      "Navigation"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-nav"
+    ]
+  },
+  {
+    "id": "NavOverflow",
+    "category": "component",
+    "page": "nav-overflow.html",
+    "css": [
+      "Components/NavOverflow"
+    ],
+    "js": [
+      "NavOverflow"
+    ],
+    "requires": [
+      "Button",
+      "Navigation"
+    ]
+  },
+  {
+    "id": "ScrollSpy",
+    "category": "component",
+    "page": "scrollspy.html",
+    "css": [
+      "Components/ScrollSpy"
+    ],
+    "js": [
+      "ScrollSpy"
+    ],
+    "requires": [
+      "Navigation"
+    ],
+    "visualSelectors": [
+      ".es-scrollspy-region"
+    ]
+  },
+  {
+    "id": "Dropdown",
+    "category": "component",
+    "page": "dropdown.html",
+    "css": [
+      "Components/Dropdown"
+    ],
+    "js": [
+      "Dropdown"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-dropdown"
+    ]
+  },
+  {
+    "id": "Overlay",
+    "category": "component",
+    "page": "overlays.html",
+    "css": [
+      "Components/Overlay"
+    ],
+    "js": [
+      "Overlay"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-tooltip",
+      ".es-popover"
+    ]
+  },
+  {
+    "id": "Navbar",
+    "category": "component",
+    "page": "navbar-variantes.html",
+    "css": [
+      "Components/Navbar"
+    ],
+    "js": [
+      "Navbar"
+    ],
+    "requires": [
+      "Dropdown",
+      "Navigation",
+      "Button",
+      "Theme"
+    ],
+    "visualSelectors": [
+      ".es-navbar"
+    ]
+  },
+  {
+    "id": "Sidebar",
+    "category": "component",
+    "page": "sidebar.html",
+    "css": [
+      "Components/Sidebar"
+    ],
+    "js": [],
+    "requires": [
+      "Navigation"
+    ],
+    "visualSelectors": [
+      ".es-sidebar"
+    ]
+  },
+  {
+    "id": "SplitPane",
+    "category": "layout",
+    "page": "split-panes.html",
+    "css": [
+      "Components/SplitPane"
+    ],
+    "js": [
+      "SplitPane"
+    ],
+    "requires": [
+      "Grid",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-split"
+    ]
+  },
+  {
+    "id": "Tree",
+    "category": "component",
+    "page": "trees.html",
+    "css": [
+      "Components/Tree"
+    ],
+    "js": [],
+    "requires": [
+      "Dialog"
+    ],
+    "visualSelectors": [
+      ".es-tree"
+    ]
+  },
+  {
+    "id": "Drawer",
+    "category": "component",
+    "page": "drawers.html",
+    "css": [
+      "Components/Drawer"
+    ],
+    "js": [
+      "Drawer"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-drawer"
+    ]
+  },
+  {
+    "id": "Icon",
+    "category": "resource",
+    "page": "icons.html",
+    "css": [
+      "Components/Icon"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Breadcrumb",
+    "category": "component",
+    "page": "navigation.html",
+    "css": [
+      "Components/Breadcrumb"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-breadcrumb"
+    ]
+  },
+  {
+    "id": "Table",
+    "category": "component",
+    "page": "tables.html",
+    "css": [
+      "Components/Table"
+    ],
+    "js": [
+      "Table"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-table-scroll",
+      ".es-table"
+    ]
+  },
+  {
+    "id": "Dialog",
+    "category": "component",
+    "page": "dialogs.html",
+    "css": [
+      "Components/Disclosure"
+    ],
+    "js": [
+      "Dialog",
+      "Toggler"
+    ],
+    "requires": [
+      "Button",
+      "Form"
+    ],
+    "visualSelectors": [
+      ".es-disclosure",
+      ".es-dialog"
+    ]
+  },
+  {
+    "id": "Spoiler",
+    "category": "component",
+    "page": "spoilers.html",
+    "css": [
+      "Components/Spoiler"
+    ],
+    "js": [
+      "Spoiler"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-spoiler"
+    ]
+  },
+  {
+    "id": "Tabs",
+    "category": "component",
+    "page": "tabs.html",
+    "css": [
+      "Components/Tabs"
+    ],
+    "js": [
+      "Tabs"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-tabs"
+    ]
+  },
+  {
+    "id": "Progress",
+    "category": "component",
+    "page": "progress.html",
+    "css": [
+      "Components/Progress"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-progress"
+    ]
+  },
+  {
+    "id": "Meter",
+    "category": "component",
+    "page": "meters.html",
+    "css": [
+      "Components/Meter"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-meter"
+    ]
+  },
+  {
+    "id": "Toast",
+    "category": "component",
+    "page": "notifications.html",
+    "css": [
+      "Components/Toast"
+    ],
+    "js": [
+      "Toast"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-toast"
+    ]
+  },
+  {
+    "id": "Accordion",
+    "category": "component",
+    "page": "accordions.html",
+    "css": [
+      "Components/Accordion"
+    ],
+    "js": [
+      "Accordion"
+    ],
+    "requires": [
+      "Dialog"
+    ],
+    "visualSelectors": [
+      ".es-accordion"
+    ]
+  },
+  {
+    "id": "Stepper",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/Stepper"
+    ],
+    "js": [
+      "Stepper"
+    ],
+    "requires": [
+      "Form",
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-stepper"
+    ]
+  },
+  {
+    "id": "Timeline",
+    "category": "component",
+    "page": "timeline.html",
+    "css": [
+      "Components/Timeline"
+    ],
+    "js": [],
+    "requires": [
+      "Grid",
+      "Feedback"
+    ],
+    "visualSelectors": [
+      ".es-timeline"
+    ]
+  },
+  {
+    "id": "AdvancedInputs",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/AdvancedInputs"
+    ],
+    "js": [
+      "SelectSearch",
+      "Dropzone"
+    ],
+    "requires": [
+      "Form",
+      "Controls"
+    ],
+    "visualSelectors": [
+      ".es-select-search",
+      ".es-dropzone",
+      ".es-date-range"
+    ]
+  },
+  {
+    "id": "Loading",
+    "category": "component",
+    "page": "loading.html",
+    "css": [
+      "Components/Loading"
+    ],
+    "js": [],
+    "requires": [],
+    "visualSelectors": [
+      ".es-loading",
+      ".es-spinner",
+      ".es-loading-dots",
+      ".es-skeleton"
+    ]
+  },
+  {
+    "id": "Pagination",
+    "category": "component",
+    "page": "pagination.html",
+    "css": [
+      "Components/Pagination"
+    ],
+    "js": [
+      "PageList"
+    ],
+    "requires": [
+      "Button"
+    ],
+    "visualSelectors": [
+      ".es-pagination",
+      ".es-page-list"
+    ]
+  },
+  {
+    "id": "ControlSizes",
+    "category": "form",
+    "page": "forms-advanced.html",
+    "css": [
+      "Components/ControlSizes"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "AppShell",
+    "category": "layout",
+    "page": "app-layouts.html",
+    "css": [
+      "Layout/AppShell"
+    ],
+    "js": [],
+    "requires": [
+      "Grid",
+      "Navbar",
+      "Sidebar"
+    ],
+    "visualSelectors": [
+      ".es-app-shell"
+    ]
+  },
+  {
+    "id": "Composition",
+    "category": "utility",
+    "page": "composition.html",
+    "css": [
+      "Utilities/Composition"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Spacing",
+    "category": "utility",
+    "page": "utilities.html",
+    "css": [
+      "Utilities/Spacing"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Layout",
+    "category": "utility",
+    "page": "utilities.html",
+    "css": [
+      "Utilities/Layout"
+    ],
+    "js": [],
+    "requires": [
+      "Grid"
+    ]
+  },
+  {
+    "id": "Typography",
+    "category": "utility",
+    "page": "typography.html",
+    "css": [
+      "Utilities/Typography"
+    ],
+    "js": [],
+    "requires": []
+  },
+  {
+    "id": "Presentation",
+    "category": "utility",
+    "page": "helpers.html",
+    "css": [
+      "Utilities/Presentation"
+    ],
+    "js": [],
+    "requires": []
+  }
+]

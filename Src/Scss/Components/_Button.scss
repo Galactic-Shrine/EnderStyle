@@ -1,6 +1,7 @@
 @use "../Configuration/Variables" as vars;
 
 .es-button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,10 +18,11 @@
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
+  box-shadow:var(--es-visual-shadow,none);
   transition: filter .12s ease, box-shadow .12s ease;
 }
 .es-button:hover:not(:disabled) { filter: brightness(.92); }
-.es-button:active:not(:disabled) { filter: brightness(.84); }
+.es-button:active:not(:disabled) { filter: brightness(.84); box-shadow:var(--es-visual-pressed-shadow,var(--es-visual-shadow,none)); }
 .es-button:focus-visible {
   outline: 3px solid var(--#{vars.$prefix}Theme-Focus);
   outline-offset: 3px;
@@ -29,10 +31,15 @@
   opacity: .58;
   cursor: not-allowed;
 }
-.es-button--secondary {
-  background: var(--#{vars.$prefix}Theme-Panel);
-  color: var(--#{vars.$prefix}Theme-Text);
-  border-color: var(--#{vars.$prefix}Theme-Border);
+// Explicit primary and secondary filled variants use independent palette colors.
+@each $state,$token in (primary:Primary,secondary:Secondary) {
+  .es-button--#{$state} {
+    --es-button-tone:var(--#{vars.$prefix}Theme-#{$token});
+    --es-button-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    background:var(--es-button-tone);
+    color:var(--#{vars.$prefix}Theme-On-#{$token});
+    border-color:transparent;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .es-button { transition: none; }
@@ -49,6 +56,10 @@
 .es-button--outline {background:transparent;color:var(--es-button-tone,var(--#{vars.$prefix}Theme-Accent));border-color:currentColor;}
 .es-button--ghost {background:transparent;color:var(--es-button-tone,var(--#{vars.$prefix}Theme-Accent));border-color:transparent;}
 .es-button--ghost:not(:disabled):hover,.es-button--outline:not(:disabled):hover {background:var(--es-button-surface,var(--#{vars.$prefix}Theme-Surface));filter:none;}
+// [EN] Invisible appearance preserves the content and native keyboard focus, never a painted background.
+// [FR] Apparence invisible : contenu et focus visibles, sans fond ni contour.
+.es-button--invisible {background:transparent;color:var(--es-button-tone,var(--#{vars.$prefix}Theme-Accent));border-color:transparent;box-shadow:none;}
+.es-button--invisible:not(:disabled):is(:hover,:active) {background:transparent;border-color:transparent;filter:none;box-shadow:none;}
 .es-button--sm {min-block-size:vars.$button-height-sm;padding:vars.$button-padding-sm;font-size:vars.$button-font-sm;}
 .es-button--lg {min-block-size:vars.$button-height-lg;padding:vars.$button-padding-lg;font-size:vars.$button-font-lg;}
 .es-button--pill {border-radius:100vw;}
@@ -57,3 +68,17 @@
 .es-button--icon {box-sizing:border-box;inline-size:vars.$button-height;padding:0;}
 .es-button--icon.es-button--sm {inline-size:vars.$button-height-sm;}
 .es-button--icon.es-button--lg {inline-size:vars.$button-height-lg;}
+
+.es-button--link {box-shadow:none;background:transparent;color:var(--es-button-tone,var(--#{vars.$prefix}Theme-Accent));text-decoration:underline;border-color:transparent;}
+.es-button--soft {background:var(--es-button-surface,color-mix(in srgb,var(--#{vars.$prefix}Theme-Accent) 15%,var(--#{vars.$prefix}Theme-Panel)));color:var(--es-button-tone,var(--#{vars.$prefix}Theme-Accent));border-color:transparent;}
+.es-button--toggle[aria-pressed=true],.es-button-toggle > input:checked + .es-button {box-shadow:inset 0 0 0 2px currentColor;}
+.es-button--toggle[aria-pressed=true]:active:not(:disabled),.es-button-toggle > input:checked + .es-button:active:not(:disabled) {box-shadow:inset 0 0 0 2px currentColor;}
+.es-button-toggle {display:inline-flex;position:relative;min-inline-size:0;}
+.es-button-toggle > input {position:absolute;inline-size:1px;block-size:1px;opacity:0;}
+.es-button-toggle > input:focus-visible + .es-button {outline:3px solid var(--#{vars.$prefix}Theme-Focus);outline-offset:3px;}
+.es-button-toggle > input:disabled + .es-button {opacity:.55;cursor:not-allowed;}
+.es-close-button {box-sizing:border-box;display:inline-grid;place-items:center;inline-size:var(--es-close-size,2rem);block-size:var(--es-close-size,2rem);padding:0;border:0;border-radius:.3rem;background:transparent;color:inherit;font:inherit;cursor:pointer;}
+.es-close-button::before {content:"×";font-size:1.35em;line-height:1;}
+.es-close-button:hover:not(:disabled) {background:color-mix(in srgb,currentColor 12%,transparent);}
+.es-close-button:disabled {opacity:.5;cursor:not-allowed;}
+.es-close-button:focus-visible {outline:2px solid currentColor;outline-offset:2px;}

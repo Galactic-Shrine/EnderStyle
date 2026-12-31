@@ -21,6 +21,6 @@
 .es-stat--icon .es-stat__icon {grid-column:2;grid-row:1 / span 2;color:var(--es-stat-tone);font-size:vars.$stat-icon-size;}
 .es-stat__chart {display:block;width:100%;max-width:vars.$stat-chart-width;height:vars.$stat-chart-height;color:var(--es-stat-tone);}
 .es-stat--outline {border-color:var(--es-stat-tone);}
-@each $state,$token in (success:Success,warning:Warning,danger:Danger,info:Info) {
+@each $state,$token in (primary:Primary,secondary:Secondary,success:Success,warning:Warning,danger:Danger,info:Info) {
   .es-stat--#{$state} {--es-stat-tone:var(--#{vars.$prefix}Theme-#{$token});}
 }

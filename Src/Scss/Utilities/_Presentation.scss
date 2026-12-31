@@ -1,0 +1,83 @@
+@use "../Configuration/Variables" as vars;
+@use "../Layout/Grid" as grid;
+
+// Orthogonal presentation utilities, generated from public Sass maps.
+@mixin presentation($suffix: "") {
+    @each $name,$token in vars.$utility-colors {
+        .es-text#{$suffix}-#{$name} {color:var(--#{vars.$prefix}Theme-#{$token});}
+        .es-border-color#{$suffix}-#{$name} {--es-utility-border-color:var(--#{vars.$prefix}Theme-#{$token});border-color:var(--es-utility-border-color);}
+    }
+    @each $name,$token in vars.$utility-backgrounds {
+        .es-bg#{$suffix}-#{$name} {background-color:var(--#{vars.$prefix}Theme-#{$token});}
+    }
+    .es-bg#{$suffix}-transparent {background-color:transparent;}
+    .es-border-color#{$suffix}-default {--es-utility-border-color:var(--#{vars.$prefix}Theme-Border);border-color:var(--es-utility-border-color);}
+    .es-border-color#{$suffix}-transparent {--es-utility-border-color:transparent;border-color:transparent;}
+    .es-border-color#{$suffix}-current {--es-utility-border-color:currentColor;border-color:currentColor;}
+    .es-border#{$suffix} {border:var(--es-utility-border-width,1px) solid var(--es-utility-border-color,var(--#{vars.$prefix}Theme-Border));}
+    @each $name,$value in vars.$utility-border-widths {
+        .es-border#{$suffix}-#{$name} {--es-utility-border-width:#{$value};border-width:$value;}
+    }
+    @each $side,$property in (top:border-block-start,bottom:border-block-end,start:border-inline-start,end:border-inline-end) {
+        .es-border-#{$side}#{$suffix} {#{$property}:var(--es-utility-border-width,1px) solid var(--es-utility-border-color,var(--#{vars.$prefix}Theme-Border));}
+        .es-border-#{$side}#{$suffix}-0 {#{$property}:0;}
+    }
+    @each $name,$value in (solid:solid,dashed:dashed,dotted:dotted,double:double,none:none) {
+        .es-border-style#{$suffix}-#{$name} {border-style:$value;}
+    }
+    @each $key,$value in vars.$utility-radii {
+        .es-rounded-top#{$suffix}-#{$key} {border-start-start-radius:$value;border-start-end-radius:$value;}
+        .es-rounded-bottom#{$suffix}-#{$key} {border-end-start-radius:$value;border-end-end-radius:$value;}
+        .es-rounded-start#{$suffix}-#{$key} {border-start-start-radius:$value;border-end-start-radius:$value;}
+        .es-rounded-end#{$suffix}-#{$key} {border-start-end-radius:$value;border-end-end-radius:$value;}
+        @each $corner in start-start,start-end,end-start,end-end {
+            .es-rounded-#{$corner}#{$suffix}-#{$key} {border-#{$corner}-radius:$value;}
+        }
+    }
+    .es-divide-x#{$suffix} > :where(:not([hidden]) ~ :not([hidden])) {border-inline-start:var(--es-divide-width,1px) solid var(--es-divide-color,var(--#{vars.$prefix}Theme-Border));}
+    .es-divide-y#{$suffix} > :where(:not([hidden]) ~ :not([hidden])) {border-block-start:var(--es-divide-width,1px) solid var(--es-divide-color,var(--#{vars.$prefix}Theme-Border));}
+    @each $key,$value in vars.$utility-shadows {.es-shadow#{$suffix}-#{$key} {box-shadow:$value;}}
+    @each $key,$value in vars.$utility-opacities {.es-opacity#{$suffix}-#{$key} {opacity:$value;}}
+    @each $key,$value in vars.$utility-widths {
+        .es-h#{$suffix}-#{$key} {block-size:$value;}
+        .es-max-w#{$suffix}-#{$key} {max-inline-size:$value;}
+    }
+    .es-w#{$suffix}-100 {inline-size:100%;}
+    .es-h#{$suffix}-100 {block-size:100%;}
+    .es-min-h#{$suffix}-0 {min-block-size:0;}
+    .es-max-h#{$suffix}-full {max-block-size:100%;}
+    .es-min-vh#{$suffix}-100 {min-block-size:100vh;min-block-size:100dvh;}
+    .es-vh#{$suffix}-100 {block-size:100vh;block-size:100dvh;}
+    .es-vw#{$suffix}-100 {inline-size:100vw;}
+    @each $name,$value in vars.$utility-aspects {.es-aspect#{$suffix}-#{$name} {aspect-ratio:$value;}}
+    @each $value in contain,cover,fill,none,scale-down {.es-object#{$suffix}-#{$value} {object-fit:$value;}}
+    .es-visible#{$suffix} {visibility:visible;}
+    .es-invisible#{$suffix} {visibility:hidden;}
+    @each $name,$value in (start:inline-start,end:inline-end,none:none) {.es-float#{$suffix}-#{$name} {float:$value;}}
+    @each $name,$value in (start:inline-start,end:inline-end,both:both,none:none) {.es-clear#{$suffix}-#{$name} {clear:$value;}}
+    @each $value in auto,none {.es-pointer#{$suffix}-#{$value} {pointer-events:$value;}}
+    @each $value in auto,text,none,all {.es-user-select#{$suffix}-#{$value} {user-select:$value;}}
+    @each $value in light,dark,normal {.es-color-scheme#{$suffix}-#{$value} {color-scheme:$value;}}
+    .es-container-query#{$suffix} {container-type:inline-size;}
+    .es-container-query#{$suffix}-normal {container-type:normal;}
+    @each $name,$value in vars.$utility-weights {.es-font-weight#{$suffix}-#{$name} {font-weight:$value;}}
+    @each $name,$value in vars.$utility-line-heights {.es-leading#{$suffix}-#{$name} {line-height:$value;}}
+    .es-font#{$suffix}-system {font-family:var(--#{vars.$prefix}Font-Family);}
+    .es-font#{$suffix}-serif {font-family:Georgia,"Times New Roman",serif;}
+    .es-font#{$suffix}-mono {font-family:ui-monospace,Consolas,monospace;}
+    .es-font#{$suffix}-italic {font-style:italic;}
+    .es-font#{$suffix}-normal {font-style:normal;}
+    @each $value in tabular-nums,lining-nums,oldstyle-nums,proportional-nums {.es-numeric#{$suffix}-#{$value} {font-variant-numeric:$value;}}
+    @each $value in uppercase,lowercase,capitalize,none {.es-text-transform#{$suffix}-#{$value} {text-transform:$value;}}
+    @each $value in underline,line-through,none {.es-text-decoration#{$suffix}-#{$value} {text-decoration:$value;}}
+    .es-text#{$suffix}-nowrap {white-space:nowrap;}
+    .es-text#{$suffix}-balance {text-wrap:balance;}
+    .es-text#{$suffix}-pretty {text-wrap:pretty;}
+    .es-text#{$suffix}-break-all {word-break:break-all;}
+    .es-text#{$suffix}-justify {text-align:justify;}
+    @each $value in baseline,top,middle,bottom,text-top,text-bottom {.es-align#{$suffix}-#{$value} {vertical-align:$value;}}
+}
+@include presentation();
+@each $key,$width in grid.$breakpoints {
+    @media (min-width:$width) {@include presentation("-#{$key}");}
+}

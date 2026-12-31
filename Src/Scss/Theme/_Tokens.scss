@@ -1,4 +1,20 @@
 @use "../Configuration/Variables" as vars;
+@use "sass:list";
+
+@mixin override-palette($palette) {
+  @each $name, $value in $palette {
+    @if not list.index(Surface Panel Text Muted Border Field-Border Success Success-Surface Warning Warning-Surface Danger Danger-Surface Info Info-Surface Accent On-Accent Primary On-Primary Primary-Surface Secondary On-Secondary Secondary-Surface Focus, $name) {
+      @error "Unknown EnderStyle theme token: #{$name}";
+    }
+    --#{vars.$prefix}Theme-#{$name}: #{$value};
+    // [EN] Legacy Accent and the new Primary palette remain synchronized in Sass.
+    // [FR] Accent historique et la nouvelle palette Primary restent synchronisés en Sass.
+    @if $name == Accent { --#{vars.$prefix}Theme-Primary: #{$value}; }
+    @else if $name == Primary { --#{vars.$prefix}Theme-Accent: #{$value}; }
+    @else if $name == On-Accent { --#{vars.$prefix}Theme-On-Primary: #{$value}; }
+    @else if $name == On-Primary { --#{vars.$prefix}Theme-On-Accent: #{$value}; }
+  }
+}
 
 @mixin light {
   --#{vars.$prefix}Theme-Surface: #e9e9ee;
@@ -15,12 +31,19 @@
   --#{vars.$prefix}Theme-Danger-Surface: #fce9ee;
   --#{vars.$prefix}Theme-Info: #245c93;
   --#{vars.$prefix}Theme-Info-Surface: #e5f0ff;
-  --#{vars.$prefix}Theme-Accent: #6f42c1;
-  --#{vars.$prefix}Theme-On-Accent: #fff;
+  --#{vars.$prefix}Theme-Primary: #6f42c1;
+  --#{vars.$prefix}Theme-On-Primary: #fff;
+  --#{vars.$prefix}Theme-Primary-Surface: #f1e9ff;
+  --#{vars.$prefix}Theme-Secondary: #5c5868;
+  --#{vars.$prefix}Theme-On-Secondary: #fff;
+  --#{vars.$prefix}Theme-Secondary-Surface: #eeeaf2;
+  --#{vars.$prefix}Theme-Accent: var(--#{vars.$prefix}Theme-Primary);
+  --#{vars.$prefix}Theme-On-Accent: var(--#{vars.$prefix}Theme-On-Primary);
   --#{vars.$prefix}Theme-Focus: #542f9d;
+  @include override-palette(vars.$theme-light-overrides);
   color-scheme: light;
 }
-@mixin dark {
+@mixin dark($apply-overrides: true) {
   --#{vars.$prefix}Theme-Surface: #15141a;
   --#{vars.$prefix}Theme-Panel: #211f29;
   --#{vars.$prefix}Theme-Text: #f4f1fb;
@@ -35,24 +58,38 @@
   --#{vars.$prefix}Theme-Danger-Surface: #492631;
   --#{vars.$prefix}Theme-Info: #a9d2fb;
   --#{vars.$prefix}Theme-Info-Surface: #25384d;
-  --#{vars.$prefix}Theme-Accent: #b99df5;
-  --#{vars.$prefix}Theme-On-Accent: #24143d;
+  --#{vars.$prefix}Theme-Primary: #b99df5;
+  --#{vars.$prefix}Theme-On-Primary: #24143d;
+  --#{vars.$prefix}Theme-Primary-Surface: #38294e;
+  --#{vars.$prefix}Theme-Secondary: #bfb9cf;
+  --#{vars.$prefix}Theme-On-Secondary: #211f29;
+  --#{vars.$prefix}Theme-Secondary-Surface: #373143;
+  --#{vars.$prefix}Theme-Accent: var(--#{vars.$prefix}Theme-Primary);
+  --#{vars.$prefix}Theme-On-Accent: var(--#{vars.$prefix}Theme-On-Primary);
   --#{vars.$prefix}Theme-Focus: #d9c5ff;
+  @if $apply-overrides { @include override-palette(vars.$theme-dark-overrides); }
   color-scheme: dark;
 }
 :root, [data-es-theme="light"], [data-es-theme="auto"] { @include light; }
 [data-es-theme="dark"] { @include dark; }
 [data-es-theme="ender"] {
-  @include dark;
+  @include dark(false);
   --#{vars.$prefix}Theme-Surface: #100b19;
   --#{vars.$prefix}Theme-Panel: #20152e;
   --#{vars.$prefix}Theme-Text: #f2edf8;
   --#{vars.$prefix}Theme-Muted: #c9bfd7;
   --#{vars.$prefix}Theme-Border: #55416c;
   --#{vars.$prefix}Theme-Field-Border: #ad97c5;
-  --#{vars.$prefix}Theme-Accent: #c58bff;
-  --#{vars.$prefix}Theme-On-Accent: #1c1029;
+  --#{vars.$prefix}Theme-Primary: #c58bff;
+  --#{vars.$prefix}Theme-On-Primary: #1c1029;
+  --#{vars.$prefix}Theme-Primary-Surface: #37234f;
+  --#{vars.$prefix}Theme-Secondary: #c9bfd7;
+  --#{vars.$prefix}Theme-On-Secondary: #20152e;
+  --#{vars.$prefix}Theme-Secondary-Surface: #35264a;
+  --#{vars.$prefix}Theme-Accent: var(--#{vars.$prefix}Theme-Primary);
+  --#{vars.$prefix}Theme-On-Accent: var(--#{vars.$prefix}Theme-On-Primary);
   --#{vars.$prefix}Theme-Focus: #e6baff;
+  @include override-palette(vars.$theme-ender-overrides);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -29,4 +29,22 @@ class Versions(unittest.TestCase):
         self.assertIn('Paquet officiel prévu'.encode('utf-8'),merged['Assets/EnderDocSearch.index.js'])
         self.assertNotIn('Paquet officiel prévu'.encode('utf-8'),merged['versions/'+old+'/npm.html'])
         self.assertIn(b'1.0.0-alpha.2',merged['index.html'])
+    def test_release_groups_and_semver_order(self):
+        tiny={'index.html': b'<nav id="doc-shell-navbar"><ul><li class="es-site-language"></li></ul></nav>'}
+        archives={ver:tiny for ver in ('1.0.0-alpha.2','1.0.0-alpha.10','2.0.0-beta.1','1.1.0','1.0.0','2.0.0-rc.1')}
+        merged=compose(tiny,archives,current_version='2.0.0-rc.2')
+        html=merged['index.html'].decode()
+        self.assertIn('Versions stables',html)
+        self.assertIn('Préversions',html)
+        self.assertLess(html.index('versions/1.1.0/'),html.index('versions/1.0.0/'))
+        self.assertLess(html.index('data-es-version-group="stable"'),html.index('data-es-version-group="prerelease"'))
+        self.assertLess(html.index('versions/2.0.0-rc.1/'),html.index('versions/2.0.0-beta.1/'))
+        self.assertLess(html.index('versions/1.0.0-alpha.10/'),html.index('versions/1.0.0-alpha.2/'))
+        self.assertNotIn('2.0.0-rc.2',html)
+        self.assertEqual(html.count('aria-current="page"'),1)
+        self.assertIn('Développement',html)
+        only=compose(tiny,{'1.0.0-alpha.2':tiny})['index.html'].decode()
+        self.assertNotIn('data-es-version-group="stable"',only)
+        self.assertIn('data-es-version-group="prerelease"',only)
+
 if __name__=='__main__':unittest.main()

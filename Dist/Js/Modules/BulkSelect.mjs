@@ -1,101 +1,206 @@
-/*! EnderStyle — Galactic-Shrine — MIT License */
+/*!
+ * EnderStyle v1.0.0 BulkSelect
+ * https://Galactic-Shrine.com/Project/EnderStyle
+ * Copyright © ⋞Galactic-Shrine⋟ 2020-2026, Tous droits réservés.
+ * Licensed under MIT (https://github.com/Galactic-Shrine/EnderStyle/blob/master/LICENSE)
+ *
+ * [EN] This file is part of the EnderStyle project developed by ⋞Galactic-Shrine⋟ and its community.
+ * [FR] Ce fichier fait partie du projet EnderStyle développé par ⋞Galactic-Shrine⋟ et sa communauté.
+ */
 (() => {
-  'use strict';
-  const ns=globalThis.EnderStyle??={};if(ns.bulkselect)return;
-  const roots=new WeakMap();
-  function init(root){
-    if(!(root instanceof HTMLElement))throw new TypeError('Expected selection root.');
-    if(roots.has(root))return roots.get(root);
-    const own=selector=>[...root.querySelectorAll(selector)].filter(e=>e.closest('[data-es-bulk]')===root);
-    const masters=own('input[type=checkbox][data-es-bulk-all]');
-    const controls=own('[data-es-bulk-controls]');
-    const counts=own('[data-es-bulk-count]'),visibleCounts=own('[data-es-bulk-visible-count]');
-    const actions=own('button[data-es-bulk-action],button[type=button][data-es-bulk-clear]');
-    const clearButtons=actions.filter(e=>e.hasAttribute('data-es-bulk-clear')&&e.type==='button');
-    const masterState=masters.map(e=>({e,checked:e.checked,indeterminate:e.indeterminate,disabled:e.disabled}));
-    const hiddenState=controls.map(e=>[e,e.hidden]);
-    const actionState=actions.map(e=>[e,e.disabled]);
-    const countState=[...counts,...visibleCounts].map(e=>[e,e.textContent]);
-    let active=true,changing=false;
-    const items=()=>own('input[type=checkbox][data-es-bulk-item]').filter(e=>!e.matches(':disabled'));
-    const visible=e=>!e.closest('[hidden],[data-es-filter-excluded]');
-    const candidates=()=>items().filter(e=>root.dataset.esBulkScope==='all'||visible(e));
-    const eligible=e=>active&&e.closest('[data-es-bulk]')===root&&e.matches('input[type=checkbox][data-es-bulk-item]:not(:disabled)');
-    const inScope=(e,scoped)=>eligible(e)&&(!scoped||root.dataset.esBulkScope==='all'||visible(e));
-    const setDisabled=(e,v)=>{if(e.disabled!==v)e.disabled=v;};
-    function refresh(){
-      if(!active)return;
-      const all=items(),scope=candidates(),total=all.filter(e=>e.checked).length,chosen=scope.filter(e=>e.checked).length;
-      for(const saved of masterState){
-        saved.e.checked=scope.length>0&&chosen===scope.length;
-        saved.e.indeterminate=chosen>0&&chosen<scope.length;
-        setDisabled(saved.e,saved.disabled||scope.length===0);
-      }
-      counts.forEach(e=>{if(e.textContent!==String(total))e.textContent=String(total);});
-      const visibleTotal=all.filter(e=>visible(e)&&e.checked).length;
-      visibleCounts.forEach(e=>{if(e.textContent!==String(visibleTotal))e.textContent=String(visibleTotal);});
-      for(const [e,disabled] of actionState)setDisabled(e,disabled||total===0);
-    }
-    function apply(targets,checked,scoped=false){
-      if(!active||changing)return;
-      changing=true;
-      try{
-        for(const e of targets){
-          // An earlier app handler can move, hide or disable a later checkbox,
-          // or dispose the entire instance. Recheck ownership before each mutation.
-          if(!active)break;
-          if(e.checked===checked||!inScope(e,scoped))continue;
-          e.checked=checked;
-          e.dispatchEvent(new Event('input',{bubbles:true}));
-          if(eligible(e))e.dispatchEvent(new Event('change',{bubbles:true}));
+    "use strict";
+
+    const Ns = (globalThis.EnderStyle ??= {});
+    if (Ns.bulkselect) return;
+    const Roots = new WeakMap();
+    /**
+     * [EN] Coordinates selection across related checkboxes.
+     * [FR] Coordonne la sélection de cases à cocher associées.
+     */
+    function Init(Root) {
+        if (!(Root instanceof HTMLElement)) throw new TypeError("Expected selection root.");
+        if (Roots.has(Root)) return Roots.get(Root);
+        const Own = (Selector) =>
+            [...Root.querySelectorAll(Selector)].filter((E) => E.closest("[data-es-bulk]") === Root);
+        const Masters = Own("input[type=checkbox][data-es-bulk-all]");
+        const Controls = Own("[data-es-bulk-controls]");
+        const Counts = Own("[data-es-bulk-count]"),
+            VisibleCounts = Own("[data-es-bulk-visible-count]");
+        const Actions = Own("button[data-es-bulk-action],button[type=button][data-es-bulk-clear]");
+        const ClearButtons = Actions.filter(
+            (E) => E.hasAttribute("data-es-bulk-clear") && E.type === "button",
+        );
+        const MasterState = Masters.map((E) => ({
+            e: E,
+            checked: E.checked,
+            indeterminate: E.indeterminate,
+            disabled: E.disabled,
+        }));
+        const HiddenState = Controls.map((E) => [E, E.hidden]);
+        const ActionState = Actions.map((E) => [E, E.disabled]);
+        const CountState = [...Counts, ...VisibleCounts].map((E) => [E, E.textContent]);
+        let Active = true,
+            Changing = false;
+        const Items = () =>
+            Own("input[type=checkbox][data-es-bulk-item]").filter((E) => !E.matches(":disabled"));
+        const Visible = (E) => !E.closest("[hidden],[data-es-filter-excluded],[data-es-page-excluded]");
+        const Candidates = () => Items().filter((E) => Root.dataset.esBulkScope === "all" || Visible(E));
+        const Eligible = (E) =>
+            Active &&
+            E.closest("[data-es-bulk]") === Root &&
+            E.matches("input[type=checkbox][data-es-bulk-item]:not(:disabled)");
+        const InScope = (E, Scoped) =>
+            Eligible(E) && (!Scoped || Root.dataset.esBulkScope === "all" || Visible(E));
+        const SetDisabled = (E, V) => {
+            if (E.disabled !== V) E.disabled = V;
+        };
+        function Refresh() {
+            if (!Active) return;
+            const All = Items(),
+                Scope = Candidates(),
+                Total = All.filter((E) => E.checked).length,
+                Chosen = Scope.filter((E) => E.checked).length;
+            for (const Saved of MasterState) {
+                Saved.e.checked = Scope.length > 0 && Chosen === Scope.length;
+                Saved.e.indeterminate = Chosen > 0 && Chosen < Scope.length;
+                SetDisabled(Saved.e, Saved.disabled || Scope.length === 0);
+            }
+            Counts.forEach((E) => {
+                if (E.textContent !== String(Total)) E.textContent = String(Total);
+            });
+            const VisibleTotal = All.filter((E) => Visible(E) && E.checked).length;
+            VisibleCounts.forEach((E) => {
+                if (E.textContent !== String(VisibleTotal)) E.textContent = String(VisibleTotal);
+            });
+            for (const [E, Disabled] of ActionState) SetDisabled(E, Disabled || Total === 0);
         }
-      }finally{changing=false;refresh();}
+        function Apply(Targets, Checked, Scoped = false) {
+            if (!Active || Changing) return;
+            Changing = true;
+            try {
+                for (const E of Targets) {
+                    // An earlier app handler can move, hide or disable a later checkbox,
+                    // or dispose the entire instance. Recheck ownership before each mutation.
+                    if (!Active) break;
+                    if (E.checked === Checked || !InScope(E, Scoped)) continue;
+                    E.checked = Checked;
+                    E.dispatchEvent(
+                        new Event("input", {
+                            bubbles: true,
+                        }),
+                    );
+                    if (Eligible(E))
+                        E.dispatchEvent(
+                            new Event("change", {
+                                bubbles: true,
+                            }),
+                        );
+                }
+            } finally {
+                Changing = false;
+                Refresh();
+            }
+        }
+        function Change(EventValue) {
+            const E = EventValue.target;
+            if (Changing || !(E instanceof HTMLInputElement) || E.closest("[data-es-bulk]") !== Root) return;
+            if (Masters.includes(E) && !E.matches(":disabled")) Apply(Candidates(), E.checked, true);
+            else if (E.matches("input[type=checkbox][data-es-bulk-item]")) Refresh();
+        }
+        const Clear = (EventValue) => {
+            if (
+                !Active ||
+                Changing ||
+                EventValue.currentTarget.closest("[data-es-bulk]") !== Root ||
+                EventValue.currentTarget.matches(":disabled")
+            )
+                return;
+            const Doc = Root.ownerDocument,
+                HadFocus = EventValue.currentTarget === Doc.activeElement;
+            Apply(Items(), false);
+            if (
+                Active &&
+                HadFocus &&
+                (Doc.activeElement === EventValue.currentTarget || Doc.activeElement === Doc.body)
+            ) {
+                const Target =
+                    Masters.find((E) => !E.matches(":disabled")) ??
+                    Items().find(Visible) ??
+                    Own("input[data-es-filter-query]").find((E) => !E.matches(":disabled") && Visible(E));
+                Target?.focus();
+            }
+        };
+        const Reset = (EventValue) => {
+            if (
+                Items().some((E) => E.form === EventValue.target) ||
+                Masters.some((E) => E.form === EventValue.target)
+            )
+                setTimeout(Refresh, 0);
+        };
+        Controls.forEach((E) => (E.hidden = false));
+        Root.addEventListener("change", Change);
+        Root.ownerDocument.addEventListener("reset", Reset, true);
+        ClearButtons.forEach((E) => E.addEventListener("click", Clear));
+        // Watch only structural or eligibility changes, not our own counters.
+        const Observer = new MutationObserver((Records) => {
+            if (
+                Records.some(
+                    (R) =>
+                        R.type === "attributes" ||
+                        [...R.addedNodes, ...R.removedNodes].some((N) => N.nodeType === 1),
+                )
+            )
+                Refresh();
+        });
+        Observer.observe(Root, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: [
+                "disabled",
+                "hidden",
+                "checked",
+                "data-es-filter-excluded",
+                "data-es-page-excluded",
+                "data-es-bulk-scope",
+                "data-es-bulk-item",
+                "type",
+            ],
+        });
+        Refresh();
+        const Dispose = () => {
+            if (!Active) return;
+            Active = false;
+            Observer.disconnect();
+            Root.removeEventListener("change", Change);
+            Root.ownerDocument.removeEventListener("reset", Reset, true);
+            ClearButtons.forEach((E) => E.removeEventListener("click", Clear));
+            for (const S of MasterState) {
+                S.e.checked = S.checked;
+                S.e.indeterminate = S.indeterminate;
+                S.e.disabled = S.disabled;
+            }
+            HiddenState.forEach(([E, V]) => (E.hidden = V));
+            ActionState.forEach(([E, V]) => (E.disabled = V));
+            CountState.forEach(([E, V]) => (E.textContent = V));
+            Roots.delete(Root);
+        };
+        Dispose.refresh = Refresh;
+        Roots.set(Root, Dispose);
+        return Dispose;
     }
-    function change(event){
-      const e=event.target;
-      if(changing||!(e instanceof HTMLInputElement)||e.closest('[data-es-bulk]')!==root)return;
-      if(masters.includes(e)&&!e.matches(':disabled'))apply(candidates(),e.checked,true);
-      else if(e.matches('input[type=checkbox][data-es-bulk-item]'))refresh();
-    }
-    const clear=event=>{
-      if(!active||changing||event.currentTarget.closest('[data-es-bulk]')!==root||event.currentTarget.matches(':disabled'))return;
-      const doc=root.ownerDocument,hadFocus=event.currentTarget===doc.activeElement;
-      apply(items(),false);
-      if(active&&hadFocus&&(doc.activeElement===event.currentTarget||doc.activeElement===doc.body)){
-        const target=masters.find(e=>!e.matches(':disabled'))??items().find(visible)??own('input[data-es-filter-query]').find(e=>!e.matches(':disabled')&&visible(e));
-        target?.focus();
-      }
-    };
-    const reset=event=>{if(items().some(e=>e.form===event.target)||masters.some(e=>e.form===event.target))setTimeout(refresh,0);};
-    controls.forEach(e=>e.hidden=false);
-    root.addEventListener('change',change);
-    root.ownerDocument.addEventListener('reset',reset,true);
-    clearButtons.forEach(e=>e.addEventListener('click',clear));
-    // Watch only structural or eligibility changes, not our own counters.
-    const observer=new MutationObserver(records=>{
-      if(records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1)))refresh();
+    Ns.bulkselect = Object.freeze({
+        init: Init,
     });
-    observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','checked','data-es-filter-excluded','data-es-bulk-scope','data-es-bulk-item','type']});
-    refresh();
-    const dispose=()=>{
-      if(!active)return;active=false;
-      observer.disconnect();
-      root.removeEventListener('change',change);
-      root.ownerDocument.removeEventListener('reset',reset,true);
-      clearButtons.forEach(e=>e.removeEventListener('click',clear));
-      for(const s of masterState){s.e.checked=s.checked;s.e.indeterminate=s.indeterminate;s.e.disabled=s.disabled;}
-      hiddenState.forEach(([e,v])=>e.hidden=v);actionState.forEach(([e,v])=>e.disabled=v);
-      countState.forEach(([e,v])=>e.textContent=v);roots.delete(root);
-    };
-    dispose.refresh=refresh;
-    roots.set(root,dispose);return dispose;
-  }
-  ns.bulkselect=Object.freeze({init});
-  const boot=()=>document.querySelectorAll('[data-es-bulk]').forEach(init);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+    const Boot = () => document.querySelectorAll("[data-es-bulk]").forEach(Init);
+    if (document.readyState === "loading")
+        document.addEventListener("DOMContentLoaded", Boot, {
+            once: true,
+        });
+    else Boot();
 })();
 
 ;
-const api = globalThis.EnderStyle.bulkselect;
-export default api;
-export const init = api.init;
+const Api = globalThis.EnderStyle.bulkselect;
+export default Api;
+export const init = Api.init;

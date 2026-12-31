@@ -15,6 +15,7 @@
       "/Tests",
       "/Scripts",
       "/.github",
+      "/.githooks",
       "/.vscode",
       "/Documentation",
       "/Historique",

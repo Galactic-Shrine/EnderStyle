@@ -9,3 +9,8 @@
 .es-breadcrumb a:hover { text-decoration:underline; }
 .es-breadcrumb a:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:3px; border-radius:.2rem; }
 .es-breadcrumb [aria-current="page"] { color:var(--#{vars.$prefix}Theme-Muted); font-weight:600; }
+
+.es-breadcrumb--text li+li::before {content:var(--es-breadcrumb-divider,"/");inline-size:auto;block-size:auto;border:0;color:var(--#{vars.$prefix}Theme-Muted);transform:none;}
+.es-breadcrumb--svg li+li::before {content:"";border:0;transform:none;background:var(--#{vars.$prefix}Theme-Muted);mask:var(--es-breadcrumb-mask) center / contain no-repeat;}
+.es-breadcrumb--svg:dir(rtl) li+li::before {transform:scaleX(-1);}
+.es-breadcrumb--text:dir(rtl) li+li::before {transform:none;}

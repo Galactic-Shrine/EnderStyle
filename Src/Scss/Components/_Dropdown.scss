@@ -3,10 +3,12 @@
   position:relative; min-inline-size:0;
   > summary {
     display:flex; align-items:center; gap:.45rem; cursor:pointer; padding:vars.$dropdown-trigger-padding;
-    color:var(--#{vars.$prefix}Theme-Text); border-radius:.45rem; list-style:none;
+    border-radius:.45rem; list-style:none;
+    // Native summaries also accept the normal button variants: retain their paired colors.
+    &:not(.es-button) { color:var(--#{vars.$prefix}Theme-Text); }
     &::-webkit-details-marker { display:none; }
     &::after { content:""; inline-size:.45em; block-size:.45em; border-inline-end:2px solid currentColor; border-block-end:2px solid currentColor; transform:rotate(45deg); margin-inline-start:auto; }
-    &:hover { background:var(--#{vars.$prefix}Theme-Surface); }
+    &:not(.es-button):hover { background:var(--#{vars.$prefix}Theme-Surface); }
     &:focus-visible { outline:3px solid var(--#{vars.$prefix}Theme-Focus); outline-offset:2px; }
   }
   &[open] > summary::after { transform:rotate(225deg); }
@@ -15,7 +17,7 @@
   box-sizing:border-box; inline-size:max-content; min-inline-size:min(vars.$dropdown-min-width,100%,var(--es-dropdown-width,100%)); max-inline-size:min(vars.$dropdown-max-width,calc(100vw - 1rem),var(--es-dropdown-width,100vw));
   background:var(--#{vars.$prefix}Theme-Panel); color:var(--#{vars.$prefix}Theme-Text);
   border:1px solid var(--#{vars.$prefix}Theme-Border); border-radius:vars.$dropdown-panel-radius; padding:vars.$dropdown-panel-padding; margin-block-start:vars.$dropdown-gap;
-  box-shadow:0 .6rem 1.6rem #0003; overflow:auto;
+  box-shadow:var(--es-visual-shadow,0 .6rem 1.6rem #0003); overflow:auto;
 }
 .es-dropdown[data-es-dropdown-ready] > .es-dropdown__panel {
   position:absolute; z-index:20; inset-block-start:100%; inset-inline-start:0;
@@ -44,3 +46,29 @@
 .es-dropdown__heading { margin:.25rem .65rem; color:var(--#{vars.$prefix}Theme-Muted); font-size:.8rem; font-weight:700; }
 .es-dropdown__divider { border:0; border-block-start:1px solid var(--#{vars.$prefix}Theme-Border); margin:.35rem 0; }
 .es-dropdown__panel--wide { inline-size:min(19rem,calc(100vw - 1rem)); }
+
+// Descendant disclosures expand within the outer panel instead of being clipped
+// by its scrolling surface. Logical indentation works in LTR and RTL.
+.es-dropdown__panel .es-dropdown > summary {
+  overflow-wrap:anywhere; min-inline-size:0;
+}
+.es-dropdown__panel .es-dropdown > summary::after { flex:none; }
+.es-dropdown__panel .es-dropdown > .es-dropdown__panel,
+.es-dropdown__panel .es-dropdown[data-es-dropdown-ready] > .es-dropdown__panel {
+  position:static; z-index:auto; inset:auto; transform:none;
+  inline-size:auto; min-inline-size:0; max-inline-size:100%; max-block-size:none;
+  margin:0; margin-inline-start:var(--es-dropdown-submenu-indent, #{vars.$dropdown-submenu-indent});
+  padding:0; border:0; border-inline-start:1px solid var(--#{vars.$prefix}Theme-Border);
+  border-radius:0; box-shadow:none; overflow:visible; background:transparent;
+}
+
+.es-dropdown__panel--translucent {
+ background:color-mix(in srgb,var(--#{vars.$prefix}Theme-Panel) var(--es-dropdown-opacity,90%),transparent);
+ backdrop-filter:blur(var(--es-dropdown-blur,10px));
+}
+.es-dropdown__item[aria-pressed="true"],.es-dropdown__item[aria-selected="true"],
+.es-dropdown__item[aria-current]:not([aria-current="false"]) {
+ background:var(--#{vars.$prefix}Theme-Accent);color:var(--#{vars.$prefix}Theme-On-Accent);
+}
+.es-dropdown__description {display:block;font-size:.85em;color:var(--#{vars.$prefix}Theme-Muted);overflow-wrap:anywhere;}
+.es-dropdown__item:is([aria-pressed="true"],[aria-selected="true"],[aria-current]:not([aria-current="false"])) .es-dropdown__description {color:inherit;}

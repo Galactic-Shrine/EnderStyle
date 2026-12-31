@@ -107,3 +107,36 @@ test('an attempted open while the lightbox is already open cannot replace its in
   await p.locator('#next').click();assert.equal(await p.locator('#caption').textContent(),'Image 1');
  }finally{await p.close();}
 });
+
+
+test('transferred lightbox links retain the new owner and restore authored aria when no longer eligible',async()=>{
+ const p=await page(gallery().replace('id="link0"','id="link0" aria-haspopup="menu" aria-controls="authored-menu"')+'<div id="other-gallery" data-es-lightbox><dialog id="other-dialog" data-es-lightbox-dialog><img data-es-lightbox-image alt=""><span data-es-lightbox-caption></span></dialog></div><div id="authored-menu"></div>');
+ try{
+  const link=p.locator('#link0');assert.equal(await link.getAttribute('aria-controls'),'dialog');
+  await p.evaluate(()=>{const first=EnderStyle.lightbox.init(document.getElementById('gallery')),other=document.getElementById('other-gallery'),next=EnderStyle.lightbox.init(other);other.prepend(document.getElementById('link0'));next.refresh();first();});
+  assert.equal(await link.getAttribute('aria-controls'),'other-dialog');assert.equal(await link.getAttribute('aria-haspopup'),'dialog');
+  await link.evaluate(e=>e.target='_blank');await p.waitForFunction(()=>document.getElementById('link0').getAttribute('aria-controls')==='authored-menu');assert.equal(await link.getAttribute('aria-haspopup'),'menu');
+  await link.evaluate(e=>e.removeAttribute('target'));await p.waitForFunction(()=>document.getElementById('link0').getAttribute('aria-controls')==='other-dialog');
+  await link.evaluate(e=>e.removeAttribute('data-es-lightbox-link'));await p.waitForFunction(()=>document.getElementById('link0').getAttribute('aria-controls')==='authored-menu');assert.equal(await link.getAttribute('aria-haspopup'),'menu');
+ }finally{await p.close();}
+});
+test('open lightbox follows local gallery changes without navigating to removed items',async()=>{
+ const p=await page(gallery().replace('<img data-es-lightbox-image','<form method="dialog"><button id="close" autofocus>Close</button></form><img data-es-lightbox-image'));try{
+  await p.evaluate(noNavigation);await p.locator('#link0').click();assert.equal(await p.locator('#caption').textContent(),'Image 0');
+  await p.locator('#link0').evaluate(e=>e.remove());await p.waitForFunction(()=>document.getElementById('caption').textContent==='Image 1');assert.equal(await p.locator('#status').textContent(),'1 / 2');
+  await p.locator('#next').click();assert.equal(await p.locator('#caption').textContent(),'Image 2');
+  await p.locator('#link2').evaluate(e=>e.remove());await p.waitForFunction(()=>document.getElementById('caption').textContent==='Image 1');assert.equal(await p.locator('#status').textContent(),'1 / 1');assert.equal(await p.evaluate(()=>document.activeElement.id),'close');
+  await p.locator('#link1').evaluate(e=>e.remove());await p.waitForFunction(()=>!document.getElementById('dialog').open);
+ }finally{await p.close();}
+});
+
+
+test('new and reordered lightbox links update the active index by element identity',async()=>{
+ const p=await page(gallery());try{
+  await p.evaluate(noNavigation);await p.locator('#link1').click();assert.equal(await p.locator('#caption').textContent(),'Image 1');
+  await p.evaluate(()=>{const root=document.getElementById('gallery'),selected=document.getElementById('link1'),added=document.getElementById('link2').cloneNode(true);added.id='new-link';added.dataset.esLightboxCaption='New';root.prepend(added);root.prepend(selected);});
+  await p.waitForFunction(()=>document.getElementById('status').textContent==='1 / 4');assert.equal(await p.locator('#caption').textContent(),'Image 1');assert.equal(await p.locator('#new-link').getAttribute('aria-controls'),'dialog');
+  await p.locator('#next').click();assert.equal(await p.locator('#caption').textContent(),'New');
+  await p.locator('#new-link').evaluate(e=>e.dataset.esLightboxCaption='Updated');await p.waitForFunction(()=>document.getElementById('caption').textContent==='Updated');
+ }finally{await p.close();}
+});

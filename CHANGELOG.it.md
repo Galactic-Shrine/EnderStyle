@@ -2,6 +2,25 @@
 
 Questo documento riepiloga l’evoluzione di EnderStyle dalla sua creazione. I primi commit sono stati ricostruiti a partire dai backup di sviluppo e inviati insieme. Le modifiche sono raggruppate per ambito, senza indicare la data di ogni singola modifica. Le voci di sviluppo non costituiscono versioni pubblicate.
 
+## [1.0.0]
+
+### Aggiunto
+- Documentazione ed esempi in sette lingue; selettore di versioni stabili e anteprime.
+- Configuratore dedicato: CSS, SCSS, JS/MJS e risorse selettive, temi personalizzati, due anteprime sincronizzate e opzioni Sass per componente.
+- Primary e Secondary indipendenti, palette generata da Sass, toni globali o per zona: pieno, tenue, contorno, testo e vetro.
+- Bandiere per continente, due formati, cinque dimensioni, forme riutilizzabili ed esempi immagine/classe; cinque dimensioni delle icone.
+- Moduli e varianti: ScrollSpy, intervalli numerici, calendari, etichette, Kanban, anteprime, utilità, schede e moduli ampliati.
+- Barre di scorrimento personalizzabili, forme globali, pulsante invisibile e modalità visiva combinata.
+
+### Modificato
+- Variabili Sass organizzate per funzione; nucleo autonomo, icone e carattere opzionali.
+- Classi delle bandiere con prefisso es-; migrazione della sola versione corrente, con esempi prima/dopo.
+- Sorgenti JavaScript formattati in modo uniforme; distribuzione JS classica ed ESM.
+
+### Corretto
+- Accessibilità, focus, tastiera, RTL, adattamento mobile e ciclo di vita dei componenti dinamici.
+- Allineamento di pulsanti e collegamenti; colori e angoli di notifiche, schede, liste e fisarmoniche senza sovrapposizioni.
+
 ## [1.0.0-alpha.3]
 
 ### Aggiunto

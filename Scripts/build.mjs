@@ -26,21 +26,25 @@ for (const name of ['EnderStyle', 'EnderStyle-Construction', 'EnderStyle-ShrineS
 }
 const jsOutput = resolve(root, 'Dist/Js');
 await mkdir(jsOutput, { recursive: true });
-const moduleNames = ['Theme', 'Navigation', 'Dialog', 'Tabs', 'Status', 'Dropdown', 'Navbar', 'Drawer', 'Range', 'Syntax', 'Table', 'Spoiler', 'Overlay', 'Carousel', 'Toast', 'Accordion', 'Stepper', 'SelectSearch', 'Dropzone', 'DateRange', 'Chip', 'Password', 'ScrollSpy', 'Quantity', 'Duration', 'SplitPane', 'Filter', 'BulkSelect', 'Clipboard', 'ValidationSummary', 'InlineEdit','ContextMenu','CommandPalette','Reorder','ColorPicker','TransferList','TextField','ScrollRegion','ImageCompare','Lightbox','Repeater','SearchField','Conditional','FileField'];
+const moduleNames = ['Theme', 'Navigation', 'Dialog', 'Tabs', 'Status', 'Dropdown', 'Navbar', 'Drawer', 'Range', 'Syntax', 'Table', 'Spoiler', 'Overlay', 'Carousel', 'Toast', 'Accordion', 'Stepper', 'SelectSearch', 'Dropzone', 'DateRange', 'Chip', 'Password', 'ScrollSpy', 'Quantity', 'Duration', 'SplitPane', 'Filter', 'BulkSelect', 'Clipboard', 'ValidationSummary', 'InlineEdit','ContextMenu','CommandPalette','Reorder','ColorPicker','TransferList','TextField','ScrollRegion','ImageCompare','Lightbox','Repeater','SearchField','Conditional','FileField','Calendar','TagInput','Kanban','Interval','PageList','Toggler','NavOverflow','Combobox','DatePicker'];
 const modules = await Promise.all(moduleNames.map(name => readFile(resolve(root, 'Src/Js', name + '.js'), 'utf8')));
+const header = modules[0].match(/^\/\*![\s\S]*?\*\//)?.[0];
+if (!header) throw new Error('JavaScript license banner missing.');
+const bundleHeader = header.replace('EnderStyle v1.0.0 Theme', 'EnderStyle v1.0.0 JavaScript');
+const withoutHeader = source => source.replace(/^\/\*![\s\S]*?\*\/\s*/, '');
 // Both formats use the same guarded browser implementations. ES modules expose
 // their public API, and can be loaded independently without the classic bundle.
 const moduleOutput = resolve(jsOutput, 'Modules');
 await mkdir(moduleOutput,{recursive:true});
-const methods = {Theme:['set','init'], Status:['announce','initDismiss','initShow','initAnnounce'], Syntax:['tokenize','highlight','register'], Overlay:['initTooltip','initPopover'], Toast:['init','show','close']};
+const methods = {Theme:['set','init'], Status:['announce','initDismiss','initShow','initAnnounce'], Syntax:['tokenize','highlight','register'], Overlay:['initTooltip','initPopover'], Toast:['init','show','close'], Toggler:['init','toggle','refresh']};
 for (const [i,name] of moduleNames.entries()) {
   const api = 'globalThis.EnderStyle.' + name.toLowerCase();
-  const exports = (methods[name] ?? ['init']).map(key => 'export const ' + key + ' = api.' + key + ';').join('\n');
-  await writeFile(resolve(moduleOutput,name+'.mjs'),modules[i]+'\n;\nconst api = '+api+';\nexport default api;\n'+exports+'\n');
+  const exports = (methods[name] ?? ['init']).map(key => 'export const ' + key + ' = Api.' + key + ';').join('\n');
+  await writeFile(resolve(moduleOutput,name+'.mjs'),modules[i]+'\n;\nconst Api = '+api+';\nexport default Api;\n'+exports+'\n');
 }
-await writeFile(resolve(moduleOutput,'EnderStyle.mjs'),moduleNames.map(name=>`export { default as ${name} } from './${name}.mjs';`).join('\n')+'\n');
+await writeFile(resolve(moduleOutput,'EnderStyle.mjs'),bundleHeader+'\n'+moduleNames.map(name=>`export { default as ${name} } from './${name}.mjs';`).join('\n')+'\n');
 console.log('Built '+moduleNames.length+' independent ES modules and aggregate entrypoint');
-const bundle = modules.join('\n;\n') + '\n';
+const bundle = bundleHeader+'\n'+modules.map(withoutHeader).join('\n;\n') + '\n';
 await writeFile(resolve(jsOutput, 'EnderStyle.js'), bundle);
 const compact = await minify(bundle, { ecma: 2020, compress: true, mangle: true, format: { comments: /^!/ } });
 if (!compact.code) throw new Error('Empty minified JavaScript');

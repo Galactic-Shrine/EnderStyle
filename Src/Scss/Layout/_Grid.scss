@@ -1,6 +1,7 @@
 @use "sass:math";
 @use "sass:meta";
 @use "sass:map";
+@use "sass:list";
 
 $columns: 12 !default;
 // Mobile first: the unqualified classes cover XS; MD and LG retain their published values.
@@ -68,6 +69,13 @@ $container-widths: (sm: 34rem, md: 46rem, lg: 62rem, xl: 76rem, xxl: 92rem) !def
     .es-grid > .es-span#{$suffix}-#{$i} { grid-column: span $i; }
   }
   .es-grid > .es-span#{$suffix}-full { grid-column: 1 / -1; }
+  @for $i from 1 through ($columns + 1) {
+    .es-grid > .es-col-start#{$suffix}-#{$i} {grid-column-start:$i;}
+    .es-grid > .es-col-end#{$suffix}-#{$i} {grid-column-end:$i;}
+  }
+  @for $i from 1 through $columns {
+    .es-grid > .es-row-span#{$suffix}-#{$i} {grid-row:span $i;}
+  }
 }
 @include column-count();
 @include spans();
@@ -75,5 +83,17 @@ $container-widths: (sm: 34rem, md: 46rem, lg: 62rem, xl: 76rem, xxl: 92rem) !def
   @media (min-width: $width) {
     @include column-count("-#{$key}");
     @include spans("-#{$key}");
+  }
+}
+
+:root {
+  @each $key,$width in $breakpoints {--es-breakpoint-#{$key}:#{$width};}
+}
+@each $name,$minimum in $breakpoints {
+  .es-container-#{$name} {box-sizing:border-box;width:calc(100% - 2 * #{$container-padding});margin-inline:auto;}
+  @each $key,$threshold in $breakpoints {
+    @if list.index(map.keys($breakpoints),$key) >= list.index(map.keys($breakpoints),$name) and map.has-key($container-widths,$key) {
+      @media(min-width:$threshold) {.es-container-#{$name} {max-inline-size:map.get($container-widths,$key);}}
+    }
   }
 }

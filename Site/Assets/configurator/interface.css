@@ -1,0 +1,34 @@
+.doc-shell.cfg-page{box-sizing:border-box;width:calc(100% - 2rem);max-width:none;min-width:0;margin-inline:auto;overflow-wrap:anywhere}@media(max-width:48rem){.doc-shell.cfg-page{width:calc(100% - 1rem)}}
+.cfg-toolbar,.cfg-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.cfg-workspace{display:grid;grid-template-columns:minmax(16rem,23rem) minmax(0,1fr);gap:1.25rem}.cfg-settings{display:grid;gap:1rem;align-content:start;min-width:0}.cfg-settings fieldset{border:1px solid var(--Es-Theme-Border);border-radius:.7rem;padding:.85rem;display:grid;gap:.65rem;min-width:0}.cfg-settings legend{font-weight:700;padding-inline:.35rem}.cfg-settings label{display:grid;gap:.3rem;overflow-wrap:anywhere}.cfg-settings label:has(input[type=checkbox]){display:flex;align-items:center;gap:.5rem}.cfg-settings input[type=color]{width:100%;height:2.4rem}.cfg-list{display:grid;gap:.4rem;max-height:17rem;overflow:auto;padding:.25rem;overscroll-behavior:contain}.cfg-list[hidden],.cfg-settings [hidden]{display:none!important}.cfg-previews{display:grid;gap:1rem;min-width:0;align-content:start}.cfg-preview{display:grid;gap:.5rem;min-width:0}.cfg-preview iframe{width:100%;height:34rem;border:1px solid var(--Es-Theme-Border);border-radius:.75rem;background:var(--Es-Theme-Surface)}.cfg-preview:last-child iframe{height:25rem}.cfg-list label{font-size:.875rem;line-height:1.4}.cfg-list input{flex-shrink:0}.cfg-list label[hidden]{display:none}.cfg-preview>label{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.cfg-preview>label select{flex:1;min-width:10rem}@media(max-width:850px){.cfg-workspace{grid-template-columns:1fr}.cfg-preview iframe{height:32rem}}
+
+.cfg-options label {display:grid;grid-template-columns:1fr;gap:.2rem;padding-block:.3rem;min-width:0}.cfg-options input {min-width:0;width:100%;font-family:monospace;font-size:.8rem}.cfg-options code {overflow-wrap:anywhere;white-space:normal}.cfg-options input:disabled {opacity:.65}.cfg-previews {position:sticky;top:4.5rem;align-self:start;max-height:calc(100vh - 5.5rem);overflow:auto;scrollbar-width:thin;padding-right:.3rem}.cfg-settings {min-width:0}@media(max-width:850px){.cfg-previews {position:static;max-height:none;overflow:visible;padding-right:0}}
+
+/* Categories and choices are native disclosure/radio controls, not dropdown menus. */
+.cfg-category {border:1px solid var(--Es-Theme-Border);border-radius:.7rem;min-width:0;background:var(--Es-Theme-Panel);}
+.cfg-category>summary {font-weight:700;cursor:pointer;padding:.85rem 1rem;overflow-wrap:anywhere;}
+.cfg-category>summary:focus-visible {outline:2px solid var(--Es-Theme-Focus);outline-offset:2px;border-radius:.65rem;}
+.cfg-category>fieldset {border:0;border-top:1px solid var(--Es-Theme-Border);border-radius:0;padding:1rem;margin:0;}
+.cfg-hidden-label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.cfg-choice {display:grid;gap:.45rem;min-width:0;}
+.cfg-choice>[role=radiogroup] {display:flex;flex-wrap:wrap;gap:.35rem;}
+.cfg-choice>[role=radiogroup]>label {display:flex;align-items:center;gap:.35rem;border:1px solid var(--Es-Theme-Border);border-radius:.45rem;padding:.4rem .55rem;cursor:pointer;min-width:0;}
+.cfg-choice>[role=radiogroup]>label:has(input:checked) {border-color:var(--Es-Theme-Accent);box-shadow:0 0 0 1px var(--Es-Theme-Accent);}
+.cfg-choice input {accent-color:var(--Es-Theme-Accent);flex:none;}
+.cfg-choice input:focus-visible {outline:2px solid var(--Es-Theme-Focus);outline-offset:2px;}
+.cfg-settings [data-cfg-scripts] {max-height:23rem;}
+
+.cfg-palette {display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.65rem;min-width:0;}
+.cfg-palette label {font-size:.875rem;min-width:0;}
+.cfg-palette input[type=color] {border:1px solid var(--Es-Theme-Border);border-radius:.35rem;background:var(--Es-Theme-Surface);padding:.15rem;}
+.cfg-settings [data-cfg-theme-scheme-wrap][hidden],.cfg-settings [data-cfg-theme-id][hidden] {display:none!important;}
+
+.cfg-sass-category {min-width:0;border-bottom:1px solid var(--Es-Theme-Border);padding:.3rem;}
+.cfg-sass-category>summary {cursor:pointer;font-family:monospace;font-weight:600;overflow-wrap:anywhere;padding:.35rem;}
+.cfg-sass-category[hidden] {display:none!important;}
+
+.cfg-component-sass {min-width:0;border-top:1px solid var(--Es-Theme-Border);padding-top:.6rem;}
+.cfg-component-sass>summary {cursor:pointer;font-weight:600;overflow-wrap:anywhere;padding-block:.4rem;}
+
+.cfg-settings [data-cfg-global-tone-custom][hidden],.cfg-settings [data-cfg-component-tone-custom][hidden] {display:none!important;}
+
+.cfg-component-sass[hidden] {display:none!important;}

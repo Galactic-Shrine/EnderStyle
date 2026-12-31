@@ -18,3 +18,18 @@
     :where(.es-stack--vertical-#{$key}) {flex-direction:column;align-items:stretch;}
   }
 }
+
+// Accessible interaction and composition helpers.
+.es-focus-ring:focus-visible {
+    outline:var(--es-focus-ring-width,#{vars.$focus-ring-width}) solid var(--es-focus-ring-color,var(--#{vars.$prefix}Theme-Focus));
+    outline-offset:var(--es-focus-ring-offset,#{vars.$focus-ring-offset});
+}
+.es-hover-lift {transition:translate var(--es-hover-lift-duration,#{vars.$hover-lift-duration}) ease,box-shadow var(--es-hover-lift-duration,#{vars.$hover-lift-duration}) ease;}
+.es-hover-lift:is(:focus-visible,[open],[aria-expanded=true]) {translate:0 calc(-1 * var(--es-hover-lift-distance,#{vars.$hover-lift-distance}));box-shadow:var(--es-hover-lift-shadow,0 .6rem 1.5rem #0004);}
+@media (hover:hover) {.es-hover-lift:hover {translate:0 calc(-1 * var(--es-hover-lift-distance,#{vars.$hover-lift-distance}));box-shadow:var(--es-hover-lift-shadow,0 .6rem 1.5rem #0004);}}
+@media (prefers-reduced-motion:reduce) {.es-hover-lift {transition:none;translate:none!important;}}
+.es-icon-link {display:inline-flex;align-items:center;gap:var(--es-icon-link-gap,.4em);color:var(--#{vars.$prefix}Theme-Accent);}
+.es-icon-link > .es-icon {flex:none;}
+.es-stretched-link::after {position:absolute;inset:0;content:"";z-index:var(--es-stretched-link-z,1);}
+.es-vrule {display:inline-block;align-self:stretch;inline-size:var(--es-vrule-width,1px);min-block-size:1em;background:currentColor;opacity:var(--es-vrule-opacity,.35);}
+.es-clearfix::after {display:block;clear:both;content:"";}

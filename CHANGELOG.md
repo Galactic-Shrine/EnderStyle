@@ -2,6 +2,25 @@
 
 Ce document résume les évolutions d’EnderStyle depuis sa création. Les premiers commits ont été reconstruits à partir des sauvegardes de développement et envoyés ensemble. Les changements sont regroupés par domaine, sans date de modification individuelle. Les entrées de développement ne constituent pas des versions publiées.
 
+## [1.0.0]
+
+### Ajouté
+- Documentation et exemples dans sept langues ; sélecteur de versions stables et préversions.
+- Configurateur dédié : distribution sélective CSS, SCSS, JS/MJS et ressources ; thèmes personnalisés, deux aperçus synchronisés et réglages Sass par composant.
+- Primary et Secondary indépendants, nuancier généré depuis Sass, coloration globale ou par zone avec effets plein, teinté, contour, texte et verre.
+- Drapeaux par continent, deux formats, cinq tailles, formes réutilisables et exemples image/classe ; cinq tailles d’icônes.
+- Modules et variantes : ScrollSpy, plages numériques, calendrier, étiquettes, Kanban, aperçu des composants, utilitaires, cartes et formulaires enrichis.
+- Barres de défilement personnalisables, formes globales, bouton invisible et mode visuel combiné.
+
+### Modifié
+- Variables Sass réparties par fonction ; bibliothèque cœur autonome, icônes et police optionnelles.
+- Classes de drapeaux préfixées es- ; migration de la version courante uniquement, avec exemples avant/après.
+- Sources JavaScript formatées selon les conventions ; distribution JS classique et ESM.
+
+### Corrigé
+- Accessibilité, focus, clavier, RTL, adaptation mobile et cycle de vie des composants dynamiques.
+- Alignement des boutons et liens ; coloration et arrondis des notifications, cartes, listes et accordéons sans chevauchement.
+
 ## [1.0.0-alpha.3]
 
 ### Ajouté

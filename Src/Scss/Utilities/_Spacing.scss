@@ -7,6 +7,8 @@ $space: vars.$spacing-scale !default;
     .es-p#{$suffix}-#{$key} { padding: $value; }
     .es-px#{$suffix}-#{$key} { padding-inline: $value; }
     .es-py#{$suffix}-#{$key} { padding-block: $value; }
+    .es-pt#{$suffix}-#{$key} { padding-block-start: $value; }
+    .es-pb#{$suffix}-#{$key} { padding-block-end: $value; }
     .es-ps#{$suffix}-#{$key} { padding-inline-start: $value; }
     .es-pe#{$suffix}-#{$key} { padding-inline-end: $value; }
     .es-m#{$suffix}-#{$key} { margin: $value; }
@@ -19,8 +21,16 @@ $space: vars.$spacing-scale !default;
     .es-gap#{$suffix}-#{$key} { gap: $value; }
     .es-gap-x#{$suffix}-#{$key} { column-gap: $value; }
     .es-gap-y#{$suffix}-#{$key} { row-gap: $value; }
+    .es-space-x#{$suffix}-#{$key} > :where(:not([hidden]) ~ :not([hidden])) { margin-inline-start:$value; }
+    .es-space-y#{$suffix}-#{$key} > :where(:not([hidden]) ~ :not([hidden])) { margin-block-start:$value; }
   }
   .es-mx#{$suffix}-auto { margin-inline: auto; }
+  .es-m#{$suffix}-auto { margin:auto; }
+  .es-my#{$suffix}-auto { margin-block:auto; }
+  .es-mt#{$suffix}-auto { margin-block-start:auto; }
+  .es-mb#{$suffix}-auto { margin-block-end:auto; }
+  .es-ms#{$suffix}-auto { margin-inline-start:auto; }
+  .es-me#{$suffix}-auto { margin-inline-end:auto; }
 }
 @include scale();
 @each $key, $width in grid.$breakpoints {

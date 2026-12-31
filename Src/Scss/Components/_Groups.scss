@@ -1,7 +1,7 @@
 @use "../Configuration/Variables" as vars;
 .es-button-group,.es-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:var(--es-group-gap,vars.$group-gap); min-inline-size:0; }
 .es-button-group--vertical { align-items:stretch; flex-direction:column; }
-.es-button-group--joined { gap:0; flex-wrap:nowrap; }
+.es-button-group--joined { gap:0; flex-wrap:nowrap; align-items:stretch; }
 .es-button-group--joined > .es-button { border-radius:0; min-inline-size:0; }
 .es-button-group--joined > .es-button:first-child { border-start-start-radius:vars.$group-button-radius; border-end-start-radius:vars.$group-button-radius; }
 .es-button-group--joined > .es-button:last-child { border-start-end-radius:vars.$group-button-radius; border-end-end-radius:vars.$group-button-radius; }
@@ -28,3 +28,6 @@
 @media (forced-colors:active) {
   .es-segmented__option input:checked + .es-segmented__label { outline:2px solid Highlight; color:HighlightText; background:Highlight; forced-color-adjust:none; }
 }
+
+.es-button-group--divided > :not(:first-child) {border-inline-start:1px solid var(--#{vars.$prefix}Theme-Border);}
+.es-button-group--vertical.es-button-group--divided > :not(:first-child) {border-inline-start:0;border-block-start:1px solid var(--#{vars.$prefix}Theme-Border);}

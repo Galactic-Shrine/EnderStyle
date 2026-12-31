@@ -38,11 +38,12 @@
 .es-chip__label { min-inline-size:0; overflow-wrap:anywhere; }
 .es-chip--sm { min-block-size:vars.$chip-small-height; padding:vars.$chip-small-padding; font-size:vars.$chip-small-font-size; }
 .es-chip--lg { min-block-size:vars.$chip-large-height; padding:vars.$chip-large-padding; font-size:vars.$chip-large-font-size; }
-@each $state,$token in (success: Success, warning: Warning, danger: Danger, info: Info) {
+@each $state,$token in (primary:Primary,secondary:Secondary,success: Success, warning: Warning, danger: Danger, info: Info) {
   .es-chip--#{$state} {
     --es-chip-tone:var(--#{vars.$prefix}Theme-#{$token});
     --es-chip-surface:var(--#{vars.$prefix}Theme-#{$token}-Surface);
     --es-chip-on-tone:var(--#{vars.$prefix}Theme-#{$token}-Surface);
+    @if $state == primary or $state == secondary { --es-chip-on-tone:var(--#{vars.$prefix}Theme-On-#{$token}); }
     color:var(--es-chip-tone);
     border-color:currentColor;
   }

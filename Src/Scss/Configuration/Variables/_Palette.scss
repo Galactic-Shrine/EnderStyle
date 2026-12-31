@@ -1,0 +1,7 @@
+// [EN] Base palette overrides and generated tint/shade stops.
+// [FR] Couleurs de base personnalisables et niveaux de nuances.
+$palette-colors: () !default;
+$palette-tints: ("025": 95%, "050": 90%, "100": 80%, "200": 60%, "300": 40%, "400": 20%) !default;
+$palette-shades: ("600": 15%, "700": 30%, "800": 45%, "900": 60%, "950": 75%, "975": 90%) !default;
+$palette-tint-color: #fff !default;
+$palette-shade-color: #000 !default;

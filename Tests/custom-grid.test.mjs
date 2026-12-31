@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compileString } from 'sass';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 test('grid can generate 24 configured columns without modifying default',()=>{
   const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
   const result=compileString('@use "Layout/Grid" with ($columns: 24);',{loadPaths:[src]}).css;
@@ -744,9 +744,95 @@ test('every copyable Sass guide example compiles and covers all public options',
   assert.doesNotThrow(()=>compileString(source,{loadPaths:[src]}),title);
   for(const match of source.matchAll(/\$(?:config|grid)-[\w-]+(?=\s*:)/g))names.add(match[0]);
  }
- const config=readFileSync(new URL('../Src/Scss/Configuration/_Variables.scss',import.meta.url),'utf8');
+ const directory=new URL('../Src/Scss/Configuration/Variables/',import.meta.url);
+ const config=readdirSync(directory).filter(name=>name.endsWith('.scss')).sort().map(name=>readFileSync(new URL(name,directory),'utf8')).join('\n');
  const grid=readFileSync(new URL('../Src/Scss/Layout/_Grid.scss',import.meta.url),'utf8');
  const exported=new Set([...config.matchAll(/^\$([\w-]+):.*!default;/gm)].map(m=>'$config-'+m[1]));
  for(const m of grid.matchAll(/^\$([\w-]+):.*!default;/gm))exported.add('$grid-'+m[1]);
  assert.deepEqual([...exported].sort(),[...names].sort());
+});
+
+test('native scrollbars expose effective Sass colors, widths and rounding',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-scrollbar-thumb: #123456, $config-scrollbar-track: #654321, $config-scrollbar-hover: #abcdef, $config-scrollbar-size: 15px, $config-scrollbar-wide-size: 21px, $config-scrollbar-radius: 6px, $config-scrollbar-inset: 3px);',{loadPaths:[src]}).css;
+ for(const pattern of [/--es-scrollbar-thumb, #123456/,/--es-scrollbar-track, #654321/,/--es-scrollbar-hover, #abcdef/,/--es-scrollbar-size, 15px/,/--es-scrollbar-size:\s*21px/,/--es-scrollbar-radius, 6px/,/--es-scrollbar-inset, 3px/])assert.match(css,pattern);
+});
+
+test('native dialog variants expose configurable small and large widths',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-dialog-small-width: 20rem, $config-dialog-large-width: 60rem);',{loadPaths:[src]}).css;
+ assert.match(css,/\.es-dialog--sm\s*\{[^}]*--es-dialog-width:\s*20rem/);
+ assert.match(css,/\.es-dialog--lg\s*\{[^}]*--es-dialog-width:\s*60rem/);
+});
+
+test('nested dropdown indentation is a public Sass option',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-dropdown-submenu-indent: 1.15rem);',{loadPaths:[src]}).css;
+ assert.match(css,/margin-inline-start:\s*var\(--es-dropdown-submenu-indent, 1.15rem\)/);
+});
+
+test('numeric reorder field width is configurable through Sass',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-reorder-rank-width: 6rem);',{loadPaths:[src]}).css;
+ assert.match(css,/inline-size:\s*var\(--es-reorder-rank-width, 6rem\)/);
+});
+
+test('scrollbar track and thumb radii can be configured independently',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-scrollbar-thumb-radius: 4px, $config-scrollbar-track-radius: 13px);',{loadPaths:[src]}).css;
+ assert.match(css,/--es-scrollbar-track-radius, 13px/);
+ assert.match(css,/--es-scrollbar-thumb-radius, var\(--es-scrollbar-radius, 4px\)/);
+});
+
+test('carousel background and border opacity can be configured independently through Sass',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-carousel-control-background-opacity: 50%, $config-carousel-control-border-opacity: 10%);',{loadPaths:[src]}).css;
+ assert.match(css,/--es-carousel-control-background-opacity:\s*50%/);
+ assert.match(css,/--es-carousel-control-border-opacity:\s*10%/);
+});
+
+
+test('calendar widths and radius are effective public Sass settings',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-calendar-gap: 1rem, $config-calendar-radius: 12px, $config-calendar-day-height: 3rem, $config-calendar-compact-day-height: 2rem);',{loadPaths:[src]}).css;
+ for(const pattern of [/--es-calendar-gap:\s*1rem/,/--es-calendar-radius:\s*12px/,/--es-calendar-day-height:\s*3rem/,/\.es-calendar--compact\s*\{[^}]*--es-calendar-day-height:\s*2rem/])assert.match(css,pattern);
+});
+
+
+test('free text tag layout exposes all Sass settings',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-tag-input-gap: 1rem, $config-tag-input-radius: 12px, $config-tag-input-min-width: 13rem, $config-tag-input-compact-gap: .3rem);',{loadPaths:[src]}).css;
+ for(const pattern of [/--es-tag-input-gap:\s*1rem/,/--es-tag-input-radius:\s*12px/,/--es-tag-input-min-width:\s*13rem/,/\.es-tag-input--compact\s*\{[^}]*--es-tag-input-gap:\s*0?\.3rem/])assert.match(css,pattern);
+});
+
+
+test('Kanban board layout exposes all Sass settings',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-kanban-gap: 1rem, $config-kanban-min-column: 17rem, $config-kanban-radius: 12px, $config-kanban-column-padding: 1.25rem, $config-kanban-compact-gap: .3rem);',{loadPaths:[src]}).css;
+ for(const pattern of [/--es-kanban-gap:\s*1rem/,/--es-kanban-min-column:\s*17rem/,/--es-kanban-radius:\s*12px/,/--es-kanban-column-padding:\s*1\.25rem/,/\.es-kanban--compact\s*\{[^}]*--es-kanban-gap:\s*0?\.3rem/])assert.match(css,pattern);
+});
+
+
+test('numeric interval exposes effective Sass dimensions',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-interval-gap: 1rem, $config-interval-thumb-size: 24px, $config-interval-track-height: 7px, $config-interval-control-height: 40px, $config-interval-compact-thumb-size: 18px);',{loadPaths:[src]}).css;
+ for(const pattern of [/--es-interval-gap:\s*1rem/,/--es-interval-thumb-size:\s*24px/,/--es-interval-track-height:\s*7px/,/--es-interval-control-height:\s*40px/,/\.es-interval--compact\s*\{[^}]*--es-interval-thumb-size:\s*18px/])assert.match(css,pattern);
+});
+
+test('table column visibility controls expose their native layout gap',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-table-columns-gap: 1.15rem);',{loadPaths:[src]}).css;
+ assert.match(css,/--es-table-columns-gap, 1\.15rem/);
+});
+
+test('local pagination layout gap is publicly configurable',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-page-list-gap: 1.15rem);',{loadPaths:[src]}).css;
+ assert.match(css,/--es-page-list-gap, 1\.15rem/);
+});
+
+test('resizable table column controls expose public native width control minimum',()=>{
+ const src=fileURLToPath(new URL('../Src/Scss',import.meta.url));
+ const css=compileString('@use "EnderStyle" with ($config-table-width-control-min: 9rem);',{loadPaths:[src]}).css;
+ assert.match(css,/--es-table-width-control-min, 9rem/);
 });

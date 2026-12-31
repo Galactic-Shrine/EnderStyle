@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-const languages=['','en','es','pt','it','ja'];
+const languages=['','en','es','pt','it','ja','de'];
 const path=(kind,lang)=>new URL('../'+kind+(lang?'.'+lang:'')+'.md',import.meta.url);
 test('all public changelog translations preserve version order, sections and numeric data',async()=>{
  const source=await readFile(path('CHANGELOG',''),'utf8'),lines=source.split('\n');
@@ -22,4 +22,11 @@ test('all public changelog translations preserve version order, sections and num
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
  assert.ok(versions.includes(pkg.version));
  assert.ok(pkg.files.includes('CHANGELOG*.md')&&pkg.files.includes('README*.md'));
+});
+
+test('the generated documentation outline keeps the canonical native ScrollSpy integration',async()=>{
+ const source=await readFile(new URL('../Src/Js/Documentation/EnderDocToc.js',import.meta.url));
+ const generated=await readFile(new URL('../Demo/Assets/documentation.js',import.meta.url));
+ assert.deepEqual(generated,source,'regenerate from the canonical documentation source, not a stale copy');
+ assert.match(source.toString('utf8'),/EnderStyle\.scrollspy\.init\(Toc\)/);
 });
