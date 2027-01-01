@@ -32,6 +32,7 @@ jobs:
       - run: npm test
       - run: npm run site:check
       - run: python Tests/site_versions_test.py
+      - run: python Tests/site_seo_test.py
       - run: python Tests/media_ranges_test.py
       - run: python Site/localize.py --strict
         if: inputs.publish == true

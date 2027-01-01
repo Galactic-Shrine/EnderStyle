@@ -30,3 +30,7 @@ Le serveur local `npm run site:serve -- 8123` fixe le type MIME des modules `.mj
 `python Scripts/publication.py` produit un ZIP de distribution et son SHA-256 dans `Livraisons/Publication/`, à partir des fichiers suivis de `Dist`, `Src`, des licences et des fichiers de présentation. Le dossier `Site` et les recettes ne sont pas inclus. Après publication de la release, relancer le déploiement Pages pour intégrer le tag.
 
 Les archives GitHub destinées à Composer excluent les dossiers de développement avec `export-ignore` dans `.gitattributes`. Le générateur des versions utilise une copie Git exacte de chaque tag, et non une archive de distribution. Les anciens tags restent intacts. Pour chaque instantané disposant du configurateur, les dépendances npm sont installées dans sa copie temporaire à partir du fichier de verrouillage du tag, sans scripts d’installation. Ainsi le compilateur Sass livré reste exactement celui de la version publiée.
+
+## Indexation
+
+La génération complète crée `robots.txt` et `sitemap.xml` depuis le domaine public déclaré dans `Site/site.json`. Les URL canoniques et les liens `hreflang` sont absolus, dans les sept langues disponibles. Les doublons identiques du développement et de la dernière version stable sont consolidés par langue ; les pages réellement différentes et archives restent accessibles. Le sitemap privilégie la vitrine et les documentations stables, sans bloquer les robots ni modifier les tags.

@@ -119,12 +119,30 @@ def generated_source(page,entry):
             code=f'<pre class="es-code-block"><code id="{key}" data-es-language="{escape(lang)}">{escape(example)}</code></pre><button type="button" class="es-button es-button--secondary" data-doc-copy="{key}" hidden>Copier le code</button><span role="status" aria-live="polite"></span>'
         cards.append(f'<section class="doc-card es-p-4" id="guide-{i}"><h2>{escape(heading)}</h2><p>{escape(paragraph)}</p>{code}</section>')
     if page=="about.html":
+        def legal_card(ident,heading,description,notices):
+            links=[]
+            texts=[]
+            for label,path,language in notices:
+                href="LICENSE.txt" if path==ROOT/"LICENSE" else path.relative_to(ROOT).as_posix()
+                if href.startswith("node_modules/"):
+                    href="Assets/configurator/vendor/"+("LICENSE.sass.txt" if "sass/" in href else "LICENSE.immutable.txt")
+                links.append(f'<a href="{escape(href,quote=True)}" download>{escape(label)}</a>')
+                texts.append(f'<pre class="es-code-block" lang="{language}" style="white-space:pre-wrap">{escape(read_asset(path).decode("utf-8-sig"))}</pre>')
+            return f'<section class="doc-card es-p-4" id="{ident}"><h2>{escape(heading)}</h2><p>{escape(description)}</p><p>'+" · ".join(links)+"</p>"+"".join(texts)+"</section>"
+        cards.append(legal_card("enderstyle-license","Licence EnderStyle","Le cœur, les styles, les scripts et les pictogrammes originaux sont distribués sous licence MIT. Les ressources tierces et Shrine Sans suivent leurs propres conditions.",[("Licence MIT",ROOT/"LICENSE","en")]))
         flags=ROOT/"Dist/Images/Flags"
         license_text=read_asset(flags/"LICENSE.flag-icons.txt").decode("utf-8-sig")
         cards.extend([
           '<section class="doc-card es-p-4" id="flags-provenance"><h2>Provenance des drapeaux</h2><p>EnderStyle intègre exclusivement les SVG de flag-icons 7.10.0, soit 278 drapeaux en deux formats (556 fichiers). Les SVG ont été comparés au tag officiel ; seules les fins de ligne diffèrent. Les styles et le générateur EnderStyle sont indépendants.</p><p>Dépôt d’origine : <a href="https://github.com/lipis/flag-icons">lipis/flag-icons</a> · v7.10.0</p><p>Copyright © 2013 Panayiotis Lipiridis.</p></section>',
           '<section class="doc-card es-p-4" id="flags-license"><h2>Licence des drapeaux</h2><p>Les fichiers SVG sont distribués sous licence MIT. Le texte original de la licence figure ci-dessous, sans modification, et reste inclus dans la distribution.</p><pre class="es-code-block" lang="en" style="white-space:pre-wrap">'+escape(license_text)+'</pre></section>'
         ])
+        cards.extend([
+            legal_card("brands-licenses","Marques et technologies","Les marques appartiennent à leurs titulaires. Les notices indiquent les sources, les licences et les adaptations monochromes ; aucune affiliation ou approbation n’est sous-entendue.",[("Notice des logos originaux",ROOT/"Dist/Images/Brands/NOTICE.txt","fr"),("Attributions des adaptations",ROOT/"Dist/Images/Brands/Flat/NOTICE.txt","fr")]),
+            legal_card("font-license","Licence Shrine Sans","La police facultative est soumise à une licence d’utilisation distincte. La modification et la redistribution des fichiers de police sont interdites.",[("Licence Shrine Sans",ROOT/"Dist/Fonts/ShrineSans/LICENSE.txt","fr")]),
+            legal_card("configurator-licenses","Licences du configurateur","Le configurateur utilise les éditions navigateur du compilateur Sass et d’Immutable.js ; leurs licences originales sont conservées.",[("Licence Sass",ROOT/"node_modules/sass/LICENSE","en"),("Licence Immutable.js",ROOT/"node_modules/immutable/LICENSE","en")]),
+        ])
+    if page in {"webpack.html","vite.html","parcel.html","composer.html"}:
+        cards.append('<p><a href="about.html#enderstyle-license">Attributions et licences</a></p>')
     if page=="docs.html":
         for i,(label,links,description) in enumerate(DOC_GROUPS):
             items="".join(f'<li><a class="es-sidebar__link" href="{href}">{escape(text)}</a></li>' for href,text in links)
@@ -495,6 +513,9 @@ def build_files(standalone=False):
     if not standalone:
         from versions import assemble
         files=assemble(ROOT,files)
+        from seo import apply as apply_seo
+        version=json.loads((ROOT/"package.json").read_text(encoding="utf-8"))["version"]
+        files=apply_seo(files,cfg["custom_domain"],version)
     # Keep domain association in GitHub settings, not a local deployment side effect.
     validate(files)
     hashes={n:hashlib.sha256(b).hexdigest() for n,b in sorted(files.items())}
